@@ -235,7 +235,7 @@ const FuelUI = (function(){
 
       <div class="fuel-settings">
         <label class="fs-field"><span>Body weight</span><span class="fs-input"><input id="fuelWeight" type="text" inputmode="decimal" value="${ctx.escapeHtml(String(s.weight || DEFAULT_WEIGHT))}" maxlength="5"><em>kg</em></span></label>
-        <label class="fs-field"><span>${ctx.escapeHtml(race.city || race.label)} start</span><span class="fs-input"><input id="fuelStart" type="time" value="${ctx.escapeHtml(start)}"></span></label>
+        <div class="fs-field"><span>${ctx.escapeHtml(race.city || race.label)} start (24-hour)</span>${TimeBox.html('fuelStart', minutesOf(start) * 60, { parts: 'hm', clock: true, label: 'Race start' })}</div>
         ${windowNote ? `<p class="fs-note">${ctx.escapeHtml(windowNote)}</p>` : ''}
       </div>
 
@@ -279,10 +279,13 @@ const FuelUI = (function(){
       select(race.id, offset);
       renderTab(el);
     });
-    const sIn = el.querySelector('#fuelStart');
-    sIn.addEventListener('change', () => {
+    const sBox = el.querySelector('[data-tbox="fuelStart"]');
+    TimeBox.wire(sBox.parentNode, (n, secs) => {
+      if (secs === null) return;
       const cur = settings();
-      if (/^\d{1,2}:\d{2}$/.test(sIn.value)){ cur.starts[race.id] = sIn.value; saveSettings(cur); }
+      const mins = Math.round(secs / 60);
+      cur.starts[race.id] = `${String(Math.floor(mins / 60)).padStart(2, '0')}:${String(mins % 60).padStart(2, '0')}`;
+      saveSettings(cur);
       select(race.id, offset);
       renderTab(el);
     });

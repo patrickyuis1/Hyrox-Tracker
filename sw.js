@@ -2,7 +2,7 @@
    opens with no signal. Online: always fetches the latest files (and
    refreshes the copy); if the network is slow or missing, serves the copy.
    Bump VERSION whenever files change so old copies are cleared. */
-const VERSION = 'hyrox-daily-v5';
+const VERSION = 'hyrox-daily-v6';
 const SHELL = [
   './',
   'index.html',
@@ -12,6 +12,7 @@ const SHELL = [
   'js/pictograms-mobility.js',
   'js/program-data.js',
   'js/routines-data.js',
+  'js/timebox.js',
   'js/fuel-data.js',
   'js/fuel.js',
   'js/mobility.js',

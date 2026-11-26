@@ -15,6 +15,7 @@
   const HOLIDAY_KEY = 'hyroxHoliday_v1';
   const PROFILES_KEY = 'hyroxProfiles_v1';
   const ACTIVE_PROFILE_KEY = 'hyroxActiveProfile_v1';
+  const OWN_KEY = 'hyroxOwn_v1';
   // Race weeks are fixed to the real race date, so swapping is switched off for them.
   const RACES = PROGRAM.races || [{ id: 'race1', label: 'Race 1', date: PROGRAM.race1 }, { id: 'race2', label: 'Race 2', date: PROGRAM.race2 }];
   const LOCKED_WEEKS = PROGRAM.weeks.filter(w => w.days.some(d => RACES.some(r => r.date === d.date))).map(w => w.weekNum);
@@ -152,6 +153,20 @@
     const pos = posInWeek(dateStr);
     return week.days[perm[pos]];
   }
+  /* ---------------- persistence: "did my own session" ---------------- */
+  function loadOwn(){
+    try { return JSON.parse(localStorage.getItem(nsKey(OWN_KEY))) || {}; }
+    catch(e){ return {}; }
+  }
+  function saveOwn(o){
+    try { localStorage.setItem(nsKey(OWN_KEY), JSON.stringify(o)); } catch(e){}
+  }
+  function ownSession(dateStr){ return loadOwn()[dateStr] || null; }
+  function setOwnSession(dateStr, note){
+    const o = loadOwn();
+    if (note === null) delete o[dateStr]; else o[dateStr] = { note: note || '' };
+    saveOwn(o);
+  }
   function isSwapped(dateStr){
     const week = weekOf(dateStr);
     const perm = getWeekOrder(week.days[0].date);
@@ -173,6 +188,22 @@
     if (b === undefined) delete prog[dateA]; else prog[dateA] = b;
     if (a === undefined) delete prog[dateB]; else prog[dateB] = a;
     saveProgress(prog);
+    const own = loadOwn();
+    const oa = own[dateA], ob = own[dateB];
+    if (ob === undefined) delete own[dateA]; else own[dateA] = ob;
+    if (oa === undefined) delete own[dateB]; else own[dateB] = oa;
+    saveOwn(own);
+  }
+  function resetWeekOrder(weekStart){
+    // undo swaps one at a time so ticks travel back with their sessions
+    const week = PROGRAM.weeks.find(w => w.days[0].date === weekStart);
+    for (let guard = 0; guard < 10; guard++){
+      const perm = getWeekOrder(weekStart);
+      const i = perm.findIndex((v, idx) => v !== idx);
+      if (i < 0) break;
+      const j = perm.indexOf(i);
+      performSwap(week.days[i].date, week.days[j].date);
+    }
   }
 
   /* ---------------- persistence: exercise history log ---------------- */
@@ -207,6 +238,7 @@
   function formatEntryValue(field, entry){
     const v = entry ? entry[field.key] : null;
     if (!v) return null;
+    if (isDuration(field)){ const secs = parseLooseTime(v); return secs ? TimeBox.format(secs) : v; }
     return `${v}${field.unit || ''}`;
   }
 
@@ -241,6 +273,7 @@
     return content.blocks.map((b,i)=>i).filter(i => !isNote(content.blocks[i]));
   }
   function isDayComplete(dateStr){
+    if (ownSession(dateStr)) return true;
     const content = getContentFor(dateStr);
     if (!content) return false;
     const idxs = checkableIndices(content);
@@ -248,6 +281,7 @@
     return idxs.every(i => isChecked(dateStr, i));
   }
   function dayCompletionPct(dateStr){
+    if (ownSession(dateStr)) return 100;
     const content = getContentFor(dateStr);
     if (!content) return 0;
     const idxs = checkableIndices(content);
@@ -266,9 +300,10 @@
   let sheetOpener = null;
 
   /* ---------------- modules (Fuel, Mobility) share these helpers ---------------- */
-  const CTX = { nsKey, todayISO, fromISO, toISO, addDays, fmtShort, escapeHtml, getContentFor };
+  const CTX = { nsKey, todayISO, fromISO, toISO, addDays, fmtShort, escapeHtml, getContentFor, loadExerciseLog, openSheet: (t, m, h) => openSheet(t, m, h) };
   FuelUI.init(CTX);
   MobilityUI.init(CTX);
+  const T = str => str || '';
 
   /* ---------------- tabs ---------------- */
   const VIEWS = { plan: 'planView', fuel: 'fuelView', mobility: 'mobilityView' };
@@ -294,17 +329,20 @@
     try { window.scrollTo(0, 0); } catch(e){}
   }
 
-  /* ---------------- routine sheet ---------------- */
-  function openRoutine(key, opener){
-    const r = ROUTINES[key];
-    if (!r) return;
-    sheetOpener = opener || null;
-    document.getElementById('sheetTitle').textContent = r.name;
-    document.getElementById('sheetMeta').textContent = `${r.duration} · ${r.when}`;
-    document.getElementById('sheetBody').innerHTML = MobilityUI.stepsHTML(key);
+  /* ---------------- bottom sheet (routines, rearrange, progression) ---------------- */
+  function openSheet(title, meta, html, opener){
+    sheetOpener = opener || document.activeElement || null;
+    document.getElementById('sheetTitle').textContent = title;
+    document.getElementById('sheetMeta').textContent = meta || '';
+    document.getElementById('sheetBody').innerHTML = html;
     document.getElementById('sheet').hidden = false;
     document.body.classList.add('sheet-open');
     document.getElementById('sheetCloseBtn').focus();
+  }
+  function openRoutine(key, opener){
+    const r = ROUTINES[key];
+    if (!r) return;
+    openSheet(r.name, `${r.duration} · ${r.when}`, MobilityUI.stepsHTML(key), opener);
   }
   function closeSheet(){
     const sheet = document.getElementById('sheet');
@@ -365,7 +403,7 @@
     const active = profiles.find(p => p.id === getActiveProfileId());
     document.getElementById('activeProfileName').textContent = active ? active.name : '';
     viewDate = clampISO(todayISO());
-    swapPanelOpen = false;
+    swapPanelOpen = false; ownEditing = false;
     closeSheet();
     showTab('plan');
   }
@@ -399,7 +437,7 @@
     const real = todayISO();
     if (real < PROGRAM_START){
       const days = Math.round((fromISO(PROGRAM_START) - fromISO(real)) / 86400000);
-      el.innerHTML = `<div class="banner">Program starts <b>${fmtLong(PROGRAM_START)}</b> — <b>${days} day${days===1?'':'s'}</b> to go. Previewing Week 1, Day 1.</div>`;
+      el.innerHTML = `<div class="banner">Plan starts <b>${fmtLong(PROGRAM_START)}</b> — <b>${days} day${days===1?'':'s'}</b> to go. You're previewing week ${weekOf(viewDate).weekNum}.</div>`;
     } else if (real > PROGRAM_END){
       el.innerHTML = `<div class="banner">Season complete — all ${RACES.length} races done. This is the final logged day.</div>`;
     } else {
@@ -431,15 +469,10 @@
     }
     document.getElementById('raceCountdown').textContent = countdown;
 
-    const throughDate = real < PROGRAM_START ? null : (real > PROGRAM_END ? PROGRAM_END : real);
-    if (throughDate){
-      const elapsed = FLAT_DATES.filter(d => d <= throughDate && !isHoliday(d));
-      const done = elapsed.filter(d => isDayComplete(d)).length;
-      const adhPct = elapsed.length ? Math.round((done/elapsed.length)*100) : 0;
-      document.getElementById('adherenceStat').textContent = `${adhPct}% adherence`;
-    } else {
-      document.getElementById('adherenceStat').textContent = '—';
-    }
+    // This week: training days done vs planned (rest days don't count).
+    const trainDays = week.days.filter(d => getContentFor(d.date).sessionType !== 'rest' && !isHoliday(d.date));
+    const doneDays = trainDays.filter(d => isDayComplete(d.date)).length;
+    document.getElementById('adherenceStat').textContent = `This week: ${doneDays} / ${trainDays.length} sessions`;
   }
 
   function renderWeekRail(){
@@ -457,11 +490,51 @@
       const btn = document.createElement('button');
       btn.className = `week-dot type-${content.sessionType} ${done?'done':''} ${partial?'partial':''} ${onHoliday?'holiday':''} ${realDate===real?'is-today':''} ${realDate===viewDate?'is-viewing':''}`;
       if (partial) btn.style.setProperty('--pct', pct + '%');
-      btn.innerHTML = `<span class="wd-letter">${slot.dayName.slice(0,1)}</span><span class="wd-ring">${onHoliday ? '⛱' : fromISO(realDate).getDate()}</span>`;
+      btn.innerHTML = `<span class="wd-letter">${slot.dayName.slice(0,3)}</span><span class="wd-ring">${onHoliday ? '⛱' : fromISO(realDate).getDate()}</span><span class="wd-flag">${realDate===real ? 'Today' : ''}</span>`;
+      if (realDate === viewDate) btn.setAttribute('aria-current', 'date');
       btn.setAttribute('aria-label', `${slot.dayName} ${fmtShort(realDate)}${onHoliday?' - holiday mode':(done?' - complete':'')}`);
-      btn.addEventListener('click', () => { viewDate = realDate; swapPanelOpen = false; renderAll(); });
+      btn.addEventListener('click', () => { viewDate = realDate; swapPanelOpen = false; ownEditing = false; renderAll(); });
       rail.appendChild(btn);
     });
+  }
+
+  // Instructions are stored one per line. Lines that start "Label: ..." get
+  // the label picked out so a session reads like a recipe.
+  function detailHTML(text, cls){
+    const t = T(text);
+    if (!t) return '';
+    // One instruction per line. Plan text written as sentences is split at
+    // sentence ends and semicolons, so "Round 1: ... Round 2: ..." reads as steps.
+    let rows = t.split('\n').filter(Boolean);
+    if (rows.length === 1) rows = splitSentences(rows[0]);
+    if (rows.length === 1 && !/^[A-Z][A-Za-z -]{1,14}: /.test(rows[0])) return `<div class="${cls || 'station-detail'}">${escapeHtml(rows[0])}</div>`;
+    return `<ul class="${cls || 'station-detail'} steps">${rows.map(r => {
+      const m = /^([A-Z][A-Za-z0-9 -]{1,14}): (.*)$/.exec(r);
+      return m ? `<li><b>${escapeHtml(m[1])}:</b> ${escapeHtml(m[2])}</li>` : `<li>${escapeHtml(r)}</li>`;
+    }).join('')}</ul>`;
+  }
+
+  function splitSentences(t){
+    const safe = t.replace(/\b(e\.g|i\.e|vs|approx|incl|min|max)\.\s/gi, m => m.replace('. ', '.\u0000'));
+    return safe.split(/(?<=[.;!?])\s+(?=[A-Z0-9~(])/).map(x => x.replace(/\u0000/g, ' ').replace(/;$/, '').trim()).filter(Boolean);
+  }
+
+  // Time fields: anything typed "time", shown as separate boxes.
+  function isDuration(f){ return f.type === 'duration' || f.key === 'time'; }
+  // Older entries were typed by hand ("1:55", "1.55", "155"). Read what we
+  // can; anything unreadable is kept exactly as it was and shown alongside.
+  function parseLooseTime(v){
+    if (v === undefined || v === null || v === '') return null;
+    let secs = TimeBox.parse(v);
+    if (secs) return secs;
+    const t = String(v).trim().toLowerCase().replace(/\s+/g, '');
+    let m = /^(\d+)[.,m'](\d{1,2})s?"?$/.exec(t);                  // 1.55  1m55  1'55
+    if (m) return (+m[1]) * 60 + (+m[2]);
+    m = /^(\d+)s(ec)?$/.exec(t);                                       // 95s
+    if (m) return +m[1];
+    m = /^(\d{3,4})$/.exec(t);                                          // 155 -> 1:55
+    if (m) return Math.floor(+m[1] / 100) * 60 + (+m[1] % 100);
+    return null;
   }
 
   function logInputHTML(block, dateStr){
@@ -475,16 +548,29 @@
       ? `Last: <b>${escapeHtml(prevParts.join(' / '))}</b> (${fmtShort(prev.date)})`
       : 'No previous log yet';
 
-    const inputs = fields.map(f => `
+    const inputs = fields.filter(f => !isDuration(f)).map(f => `
       <span class="log-field">
         <input class="log-input" data-logfield="${f.key}" type="text" inputmode="${f.inputmode || 'text'}"
                placeholder="${escapeHtml(f.placeholder || '')}" value="${escapeHtml(current[f.key] || '')}">
         <span class="log-field-label">${escapeHtml(f.label)}</span>
       </span>`).join('');
+    const hasDistance = fields.some(f => f.key === 'distance');
+    const durations = fields.filter(isDuration).map(f => {
+      const raw = current[f.key] || '';
+      const secs = parseLooseTime(raw);
+      const keepRaw = raw && !secs;
+      return `
+      <div class="log-duration"><span class="log-dur-label">${escapeHtml(f.label)}</span>${TimeBox.html(f.key, secs, { parts: hasDistance ? 'hms' : 'ms', label: block.name + ' ' + f.label })
+        .replace('class="tbox', keepRaw ? `data-raw="${escapeHtml(raw)}" class="tbox` : 'class="tbox')}
+        ${keepRaw ? `<span class="log-raw">Saved as "${escapeHtml(raw)}"</span>` : ''}</div>`;
+    }).join('');
+    const histCount = getExerciseHistory(block.name).length;
 
     return `<div class="log-row" data-logname="${escapeHtml(block.name)}">
       <span class="log-prev">${prevText}</span>
-      <span class="log-inputs">${inputs}</span>
+      ${inputs ? `<span class="log-inputs">${inputs}</span>` : ''}
+      ${durations}
+      <span class="log-foot"><span class="log-saved" aria-live="polite"></span>${histCount >= 2 ? `<button class="log-progress" data-progress="${escapeHtml(block.name)}">Progress ›</button>` : ''}</span>
     </div>`;
   }
 
@@ -499,7 +585,7 @@
         <div class="station-node">${PICTOGRAMS['rest']}</div>
         <div class="station-body">
           <div class="station-name">${b.name}</div>
-          <div class="station-detail">${b.detail || ''}</div>
+          ${detailHTML(b.detail)}
         </div>
       </div>`;
     }
@@ -517,9 +603,9 @@
         </button>
         <div class="station-body">
           <div class="station-name">${b.name}</div>
-          ${b.prescription ? `<div class="station-prescription">${b.prescription}</div>` : ''}
-          ${b.detail ? `<div class="station-detail">${b.detail}</div>` : ''}
-          ${b.cue ? `<div class="station-cue">${b.cue}</div>` : ''}
+          ${b.prescription ? `<div class="station-prescription">${T(b.prescription)}</div>` : ''}
+          ${detailHTML(b.detail)}
+          ${b.cue ? `<div class="station-cue">${escapeHtml(T(b.cue))}</div>` : ''}
           ${videoLink}
           ${MobilityUI.routineForBlock(b.name) ? `<button class="routine-link" data-routine="${MobilityUI.routineForBlock(b.name)}">Show the moves ›</button>` : ''}
           ${logInputHTML(b, dateStr)}
@@ -539,7 +625,7 @@
         </button>
         <div class="station-body">
           <div class="station-name">${b.name}</div>
-          <div class="station-detail">${b.detail || ''}</div>
+          ${detailHTML(b.detail)}
           <button class="routine-link" data-routine="offday">Off-day mobility · 20 min ›</button>
         </div>
       </div>`;
@@ -553,12 +639,12 @@
     const savedTime = times[dateStr] || '';
     return `
       <div class="race-block">
-        <div class="race-lead">${b.detail || ''}</div>
+        ${detailHTML(b.detail, 'race-lead')}
         <div class="time-input-row">
-          <label for="raceTimeInput">Finish time</label>
-          <input class="time-input" id="raceTimeInput" placeholder="h:mm:ss" value="${savedTime}">
+          <span class="tir-label">Finish time</span>
+          ${TimeBox.html('raceTime', TimeBox.parse(savedTime), { label: 'Finish time' })}
         </div>
-        <div class="race-cue">${b.cue || ''}</div>
+        <div class="race-cue">${escapeHtml(T(b.cue))}</div>
         <button class="race-complete-btn ${checked?'done':''}" id="raceCompleteBtn" data-toggle="${idx}">
           ${checked ? '✓ Race Logged' : 'Mark Race Complete'}
         </button>
@@ -568,38 +654,201 @@
   function renderSwapUI(){
     const week = weekOf(viewDate);
     const btn = document.getElementById('swapToggleBtn');
-    const panel = document.getElementById('swapPanel');
     const lockedNote = document.getElementById('swapLockedNote');
-
+    document.getElementById('swapPanel').hidden = true;
     if (!weekAllowsSwap(week)){
       btn.hidden = true;
-      panel.hidden = true;
       lockedNote.hidden = false;
       return;
     }
     lockedNote.hidden = true;
     btn.hidden = false;
-    btn.textContent = swapPanelOpen ? 'Cancel' : '⇄ Swap with another day this week';
-    panel.hidden = !swapPanelOpen;
+    btn.textContent = '⇄ Move sessions around this week';
+  }
 
-    if (swapPanelOpen){
-      const others = week.days.filter(s => s.date !== viewDate);
-      panel.innerHTML = others.map(s => {
-        const content = getContentFor(s.date);
-        const tag = { gym:'Gym', run:'Run', rest:'Rest' }[content.sessionType] || content.sessionType;
-        return `<button class="swap-option" data-swapdate="${s.date}">
-          <span class="swap-option-day">${s.dayName}<span class="swap-option-date">${fmtShort(s.date)}</span></span>
-          <span class="swap-option-tag type-${content.sessionType}">${tag}</span>
-          <span class="swap-option-title">${content.title}</span>
-        </button>`;
-      }).join('');
-      panel.querySelectorAll('[data-swapdate]').forEach(elm => {
-        elm.addEventListener('click', () => {
-          performSwap(viewDate, elm.getAttribute('data-swapdate'));
-          swapPanelOpen = false;
-          renderAll();
+  /* ---------------- rearrange-the-week sheet ---------------- */
+  // Drag a session onto another day to swap them, or tap one then tap another.
+  let rrSelected = null;
+  function rearrangeHTML(week){
+    const real = todayISO();
+    const order = getWeekOrder(week.days[0].date);
+    const moved = order.some((v, i) => v !== i);
+    return `
+      <p class="rr-help">Drag a session onto another day to swap them - or tap one session, then tap the day you want it on.</p>
+      <ol class="rr-list" id="rrList">${week.days.map((slot, i) => {
+        const c = getContentFor(slot.date);
+        const tag = { gym:'Gym', run:'Run', rest:'Rest', race:'Race' }[c.sessionType];
+        const flags = [slot.date === real ? '<span class="rr-flag is-today">Today</span>' : '', slot.date === viewDate ? '<span class="rr-flag">Viewing</span>' : ''].join('');
+        return `<li class="rr-row ${rrSelected === slot.date ? 'is-source' : ''} ${rrSelected && rrSelected !== slot.date ? 'is-droppable' : ''}" data-date="${slot.date}">
+          <div class="rr-day"><b>${slot.dayName.slice(0,3)}</b><span>${fromISO(slot.date).getDate()} ${fromISO(slot.date).toLocaleDateString('en-GB', { month: 'short' })}</span>${flags}</div>
+          <button class="rr-tile type-${c.sessionType} ${rrSelected === slot.date ? 'is-selected' : ''}" data-date="${slot.date}" aria-pressed="${rrSelected === slot.date}">
+            <span class="rr-grip" aria-hidden="true">⠿</span>
+            <span class="rr-tag">${tag}</span>
+            <span class="rr-title">${escapeHtml(c.title)}</span>
+            ${isDayComplete(slot.date) ? '<span class="rr-done" aria-label="done">✓</span>' : ''}
+            ${isSwapped(slot.date) ? '<span class="rr-moved" title="Moved from its original day">⇄</span>' : ''}
+          </button>
+        </li>`;
+      }).join('')}</ol>
+      <p class="rr-status" id="rrStatus" role="status">${rrSelected ? `Now tap the day to swap <b>${escapeHtml(getContentFor(rrSelected).title)}</b> with.` : ''}</p>
+      <div class="rr-actions">
+        <button class="ghost-btn" id="rrReset" ${moved ? '' : 'disabled'}>Reset week</button>
+        <button class="today-btn" id="rrDone">Done</button>
+      </div>`;
+  }
+  function openRearrange(opener){
+    rrSelected = null;
+    const week = weekOf(viewDate);
+    openSheet('Move sessions around', `Week ${week.weekNum} · ${week.dateRange}. Ticks and logs move with their session.`, rearrangeHTML(week), opener);
+    wireRearrange(week);
+  }
+  function refreshRearrange(week, flash){
+    document.getElementById('sheetBody').innerHTML = rearrangeHTML(week);
+    wireRearrange(week);
+    (flash || []).forEach(d => { const row = document.querySelector(`.rr-row[data-date="${d}"]`); if (row) row.classList.add('just-swapped'); });
+    renderAll();
+  }
+  function doSwap(week, a, b){
+    if (!a || !b || a === b) return;
+    performSwap(a, b);
+    rrSelected = null;
+    refreshRearrange(week, [a, b]);
+  }
+  function wireRearrange(week){
+    const body = document.getElementById('sheetBody');
+    body.querySelector('#rrDone').addEventListener('click', closeSheet);
+    body.querySelector('#rrReset').addEventListener('click', () => { resetWeekOrder(week.days[0].date); rrSelected = null; refreshRearrange(week); });
+    body.querySelectorAll('.rr-row').forEach(row => row.addEventListener('click', e => {
+      // tapping anywhere on a row (not the tile) when a session is picked = drop it here
+      if (rrSelected && !e.target.closest('.rr-tile')) doSwap(week, rrSelected, row.getAttribute('data-date'));
+    }));
+    body.querySelectorAll('.rr-tile').forEach(tile => {
+      let start = null, dragging = false, target = null;
+      const rows = () => [...body.querySelectorAll('.rr-row')];
+      tile.addEventListener('pointerdown', e => {
+        if (e.button !== undefined && e.button !== 0) return;
+        start = { x: e.clientX, y: e.clientY }; dragging = false; target = null;
+        try { tile.setPointerCapture(e.pointerId); } catch(err){}
+      });
+      tile.addEventListener('pointermove', e => {
+        if (!start) return;
+        const dy = e.clientY - start.y;
+        if (!dragging && Math.abs(dy) > 8){ dragging = true; tile.classList.add('is-dragging'); body.classList.add('rr-dragging'); }
+        if (!dragging) return;
+        e.preventDefault();
+        tile.style.transform = `translateY(${dy}px)`;
+        target = null;
+        rows().forEach(r => {
+          const rc = r.getBoundingClientRect();
+          const over = e.clientY >= rc.top && e.clientY <= rc.bottom && r.getAttribute('data-date') !== tile.getAttribute('data-date');
+          r.classList.toggle('is-target', over);
+          if (over) target = r.getAttribute('data-date');
         });
       });
+      const end = () => {
+        if (!start) return;
+        const wasDrag = dragging;
+        start = null; dragging = false;
+        tile.style.transform = '';
+        tile.classList.remove('is-dragging'); body.classList.remove('rr-dragging');
+        rows().forEach(r => r.classList.remove('is-target'));
+        const me = tile.getAttribute('data-date');
+        if (wasDrag){ if (target) doSwap(week, me, target); return; }
+        // a tap: pick this session, or drop the picked one here
+        if (rrSelected && rrSelected !== me) doSwap(week, rrSelected, me);
+        else { rrSelected = rrSelected === me ? null : me; refreshRearrange(week); }
+      };
+      tile.addEventListener('pointerup', end);
+      tile.addEventListener('pointercancel', () => { start = null; dragging = false; tile.style.transform = ''; tile.classList.remove('is-dragging'); body.classList.remove('rr-dragging'); });
+      tile.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); start = { x: 0, y: 0 }; end(); } });
+    });
+  }
+
+  /* ---------------- exercise progression ---------------- */
+  // One small line chart per logged field (weight, time, power...) over time.
+  function chartSVG(points, opts){
+    const W = 320, H = 150, L = 46, R = 12, Tp = 14, B = 26;
+    if (!points.length) return '';
+    const vs = points.map(p => p.v);
+    let lo = Math.min(...vs), hi = Math.max(...vs);
+    if (hi - lo < 1e-9){ lo -= 1; hi += 1; }
+    const padV = (hi - lo) * 0.15; lo -= padV; hi += padV;
+    const X = i => points.length === 1 ? (L + (W - L - R) / 2) : L + i * (W - L - R) / (points.length - 1);
+    const Y = v => Tp + (hi - v) / (hi - lo) * (H - Tp - B);
+    const ticks = [hi - padV, (hi + lo) / 2, lo + padV];
+    const grid = ticks.map(t => `<line class="ch-grid" x1="${L}" x2="${W - R}" y1="${Y(t).toFixed(1)}" y2="${Y(t).toFixed(1)}"/>
+      <text class="ch-ylab" x="${L - 6}" y="${(Y(t) + 3.5).toFixed(1)}" text-anchor="end">${opts.fmt(t)}</text>`).join('');
+    const path = points.map((p, i) => `${i ? 'L' : 'M'}${X(i).toFixed(1)},${Y(p.v).toFixed(1)}`).join(' ');
+    const dots = points.map((p, i) => `<g class="ch-pt" tabindex="0" data-tip="${escapeHtml(p.tip)}">
+        <circle class="ch-hit" cx="${X(i).toFixed(1)}" cy="${Y(p.v).toFixed(1)}" r="14"/>
+        <circle class="ch-dot" cx="${X(i).toFixed(1)}" cy="${Y(p.v).toFixed(1)}" r="4.5"/><title>${escapeHtml(p.tip)}</title></g>`).join('');
+    const xl = points.length > 1
+      ? `<text class="ch-xlab" x="${L}" y="${H - 6}" text-anchor="start">${points[0].x}</text><text class="ch-xlab" x="${W - R}" y="${H - 6}" text-anchor="end">${points[points.length - 1].x}</text>`
+      : `<text class="ch-xlab" x="${X(0)}" y="${H - 6}" text-anchor="middle">${points[0].x}</text>`;
+    return `<figure class="chart">
+      <figcaption class="ch-title">${escapeHtml(opts.title)}<span>${escapeHtml(opts.caption || '')}</span></figcaption>
+      <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${escapeHtml(opts.title)}">${grid}<path class="ch-line" d="${path}"/>${dots}${xl}</svg>
+      <div class="ch-tip" aria-live="polite">Tap a point for details</div>
+    </figure>`;
+  }
+  function fieldsForExercise(name){
+    // the log fields this exercise has used anywhere in the plan
+    const out = [];
+    PROGRAM.weeks.forEach(w => w.days.forEach(d => d.blocks.forEach(b => {
+      if (b.name === name && b.log) b.log.fields.forEach(f => { if (!out.some(o => o.key === f.key)) out.push(f); });
+    })));
+    return out;
+  }
+  function openProgress(name, opener){
+    const hist = getExerciseHistory(name);
+    const sd = iso => fromISO(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+    const charts = [], lines = [];
+    fieldsForExercise(name).forEach(f => {
+      const dur = isDuration(f);
+      const pts = hist.map(e => ({ e, v: dur ? parseLooseTime(e[f.key]) : parseFloat(e[f.key]) })).filter(p => p.v > 0);
+      if (!pts.length) return;
+      const fmt = v => dur ? TimeBox.format(v) : `${Math.round(v * 10) / 10}${f.unit || ''}`;
+      const lowerBetter = dur && f.key === 'time';
+      const first = pts[0].v, last = pts[pts.length - 1].v;
+      if (pts.length > 1 && first !== last){
+        const better = lowerBetter ? last < first : last > first;
+        const diff = Math.abs(last - first);
+        lines.push(`<b>${escapeHtml(f.label)}:</b> ${fmt(first)} → ${fmt(last)} (${dur ? TimeBox.format(diff) : (Math.round(diff * 10) / 10) + (f.unit || '')} ${lowerBetter ? (better ? 'faster' : 'slower') : (better ? 'up' : 'down')})`);
+      }
+      charts.push(chartSVG(pts.map(p => ({ x: sd(p.e.date), v: p.v, tip: `${sd(p.e.date)} · ${fieldsForExercise(name).map(g => formatEntryValue(g, p.e)).filter(Boolean).join(' / ')}` })),
+        { title: f.label, caption: lowerBetter ? 'lower is faster' : (f.unit ? f.unit.trim() : ''), fmt }));
+    });
+    const html = `<p class="pg-verdict">${lines.length ? lines.join('<br>') : `${hist.length} sessions logged.`}</p>${charts.join('') || '<p class="pg-verdict">Nothing with numbers to chart yet.</p>'}`;
+    openSheet(`Progress · ${name}`, `${hist.length} logged sessions`, html, opener);
+    document.querySelectorAll('#sheetBody .chart').forEach(ch => ch.querySelectorAll('.ch-pt').forEach(pt => {
+      const show = () => { ch.querySelectorAll('.ch-pt').forEach(x => x.classList.remove('is-on')); pt.classList.add('is-on'); ch.querySelector('.ch-tip').textContent = pt.getAttribute('data-tip'); };
+      pt.addEventListener('click', show); pt.addEventListener('focus', show); pt.addEventListener('mouseenter', show);
+    }));
+  }
+
+  /* ---------------- "I did my own session" ---------------- */
+  let ownEditing = false;
+  function renderOwnUI(content){
+    const slot = document.getElementById('ownSlot');
+    const rail = document.getElementById('stationRail');
+    if (content.sessionType === 'rest' || content.sessionType === 'race'){ slot.innerHTML = ''; rail.classList.remove('is-own'); return; }
+    const own = ownSession(viewDate);
+    rail.classList.toggle('is-own', !!own);
+    if (own){
+      slot.innerHTML = `<div class="own-banner"><span class="own-tick">✓</span><div><b>Own session - counted as done</b>${own.note ? `<span>${escapeHtml(own.note)}</span>` : ''}</div><button class="ac-change" id="ownUndo">Undo</button></div>`;
+      slot.querySelector('#ownUndo').addEventListener('click', () => { setOwnSession(viewDate, null); renderAll(); });
+    } else if (ownEditing){
+      slot.innerHTML = `<div class="own-panel">
+        <label for="ownNote">What did you do instead? <small>(optional)</small></label>
+        <input id="ownNote" type="text" maxlength="100" placeholder="e.g. 45 min spin class, my usual leg day">
+        <div class="own-actions"><button class="ghost-btn" id="ownCancel">Cancel</button><button class="today-btn" id="ownSave">Count today as done</button></div>
+      </div>`;
+      slot.querySelector('#ownCancel').addEventListener('click', () => { ownEditing = false; renderOwnUI(content); });
+      slot.querySelector('#ownSave').addEventListener('click', () => { setOwnSession(viewDate, slot.querySelector('#ownNote').value.trim()); ownEditing = false; renderAll(); });
+      slot.querySelector('#ownNote').focus();
+    } else {
+      slot.innerHTML = `<button class="own-btn" id="ownBtn">Doing my own session today instead</button>`;
+      slot.querySelector('#ownBtn').addEventListener('click', () => { ownEditing = true; renderOwnUI(content); });
     }
   }
 
@@ -675,19 +924,29 @@
     rail.querySelectorAll('.log-row').forEach(row => {
       const name = row.getAttribute('data-logname');
       const inputs = row.querySelectorAll('.log-input');
-      inputs.forEach(inp => {
-        inp.addEventListener('change', () => {
-          const values = {};
-          inputs.forEach(i2 => { values[i2.getAttribute('data-logfield')] = i2.value.trim(); });
-          if (Object.values(values).some(v => v)){
-            saveExerciseEntry(name, viewDate, values);
-          }
+      const save = () => {
+        const values = {};
+        inputs.forEach(i2 => { values[i2.getAttribute('data-logfield')] = i2.value.trim(); });
+        row.querySelectorAll('.tbox').forEach(box => {
+          const secs = TimeBox.read(box);
+          const raw = box.getAttribute('data-raw');
+          values[box.getAttribute('data-tbox')] = secs ? TimeBox.format(secs) : (raw || '');
         });
-      });
+        if (Object.values(values).some(v => v)){
+          saveExerciseEntry(name, viewDate, values);
+          const ok = row.querySelector('.log-saved');
+          if (ok){ ok.textContent = 'Saved ✓'; clearTimeout(ok._t); ok._t = setTimeout(() => { ok.textContent = ''; }, 1600); }
+        }
+      };
+      inputs.forEach(inp => inp.addEventListener('change', save));
+      TimeBox.wire(row, save);
     });
-    const timeInput = document.getElementById('raceTimeInput');
-    if (timeInput){
-      timeInput.addEventListener('change', () => saveRaceTime(viewDate, timeInput.value));
+    rail.querySelectorAll('[data-progress]').forEach(btn => btn.addEventListener('click', () => openProgress(btn.getAttribute('data-progress'), btn)));
+    const raceBox = rail.querySelector('[data-tbox="raceTime"]');
+    if (raceBox){
+      TimeBox.wire(raceBox.parentNode, (n, secs) => {
+        saveRaceTime(viewDate, secs ? TimeBox.format(secs) : '');
+      });
     }
     [rail, links].forEach(scope => scope.querySelectorAll('[data-routine]').forEach(btn => {
       btn.addEventListener('click', () => openRoutine(btn.getAttribute('data-routine'), btn));
@@ -698,6 +957,7 @@
       showTab('fuel', hit ? { raceId: hit.race.id, offset: hit.offset } : {});
     }));
 
+    renderOwnUI(content);
     renderSwapUI();
     renderHolidayUI();
   }
@@ -740,23 +1000,20 @@
   /* ---------------- events ---------------- */
   document.getElementById('prevDayBtn').addEventListener('click', () => {
     viewDate = clampISO(addDays(viewDate, -1));
-    swapPanelOpen = false;
+    swapPanelOpen = false; ownEditing = false;
     renderAll();
   });
   document.getElementById('nextDayBtn').addEventListener('click', () => {
     viewDate = clampISO(addDays(viewDate, 1));
-    swapPanelOpen = false;
+    swapPanelOpen = false; ownEditing = false;
     renderAll();
   });
   document.getElementById('todayBtn').addEventListener('click', () => {
     viewDate = clampISO(todayISO());
-    swapPanelOpen = false;
+    swapPanelOpen = false; ownEditing = false;
     renderAll();
   });
-  document.getElementById('swapToggleBtn').addEventListener('click', () => {
-    swapPanelOpen = !swapPanelOpen;
-    renderSwapUI();
-  });
+  document.getElementById('swapToggleBtn').addEventListener('click', (e) => openRearrange(e.currentTarget));
   document.getElementById('switchProfileBtn').addEventListener('click', () => {
     closeSheet();
     showProfileScreen();
