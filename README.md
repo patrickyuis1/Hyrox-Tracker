@@ -14,25 +14,46 @@ today's session, tick things off. It opens on the right day every time.
 
 Four tabs along the bottom:
 
-- **Plan** - the day's session, week strip, streaks, day swaps, holiday mode,
-  exercise logging, and this week's running against target.
+- **Plan** - days to the next race, the week, then the day's session one
+  exercise at a time, and this week's running against target. The **⋯** button
+  (top right) holds day swaps, holiday mode, "I did my own session" and backup.
 - **Fuel** - the race-week food plan for each event, scaled to your body
   weight, with a race-day timeline that fits your start time (including
   gels for the half marathon).
 - **Mobility** - warm-up, cool-down and off-day routines with looping demos.
-- **Targets** - race calendar, heart rate zones, pace targets, weekly
-  running planned v done, and the race comparison table.
+- **Targets** - where the next minutes are, the weekly distance ramp,
+  easy/grey/hard running, planned v done, race calendar, heart rate zones,
+  pace targets and the race comparison table.
 
 **Season structure:** 301 days, Mon 3 Aug 2026 to Sun 30 May 2027. The plan
 from 22 Dec 2026 was rebuilt after London. Every day up to 21 Dec is frozen.
+
+## Logging
+
+- **Gym:** one exercise is open at a time. A dimmed weight comes from the plan
+  or your last session and is **not saved** until you change it or tap the big
+  button. That button saves, ticks, opens the next one and starts the rest timer.
+- **Runs:** enter distance, time and average heart rate; pace is worked out for
+  you. For interval sessions the boxes say whether they mean one rep or the whole run.
+- **Simulations:** on the day, "Time this session" gives one button per split.
+- **Races:** splits, finish time and penalties (none / what and how long).
+- **Past days** open folded up, so a stray tap can't record anything.
+
+## Priorities, breaks and missed sessions
+
+Sessions are labelled Key, Useful or Optional. If you miss some, a note says
+what to protect and what to drop. After a week with nothing ticked or logged it
+suggests two sessions at about 70%. Holiday days come off the week's km target.
 
 ## Weekly running
 
 The "This week's running" card counts, in this order: distances you log
 inside a session, ticked sessions with no distance (counted as planned), and
 runs you add with **+ Add a run**. Don't add a run you've already logged
-inside a session. The Zone 2 share only uses runs with both a time and Zone 2
-minutes; a run logged with 0 Zone 2 minutes counts as 0%. On a treadmill, log the machine's distance, not the watch's.
+inside a session. A run averaging 150 bpm or less counts wholly as easy
+minutes; a harder one counts only the Zone 2 minutes you logged. The
+easy/grey/hard chart goes by each run's average heart rate (up to 150,
+151-165, 166 and over). On a treadmill, log the machine's distance, not the watch's.
 
 ## What's in this folder
 
@@ -47,6 +68,8 @@ js/fuel-data.js             race-week fuel plan: targets, meals, race-day timeli
 js/fuel.js                  the Fuel tab
 js/mobility.js              the Mobility tab and routine sheet
 js/targets.js               the Targets tab, weekly running card and add-a-run sheet
+js/coach.js                 Key / Useful / Optional labels
+js/sim.js                   simulation timer and rest timer
 js/store.js                 every read, write, backup and restore of saved data
 js/app.js                   Plan tab, profiles, dates, ticks, logging, tabs, backup, install
 js/timebox.js               minute / second input boxes
@@ -124,7 +147,7 @@ Like everything else, this is stored per-profile and per-browser.
 
 ## Holiday mode
 
-Every non-race day has a **"🏖 Mark as Holiday Mode"** toggle. Turn it on for
+Every non-race day has **"Mark as Holiday Mode"** in the **⋯** menu. Turn it on for
 a day you'll genuinely miss (travel, no gym access, illness) and optionally
 note why. That day is left out of both the "In a row" count and the "Training
 done" percentage instead of counting as a miss. It shows as a small palm-tree marker in the week strip so you can tell
@@ -152,7 +175,7 @@ job — let me know if that's what you're after.
 
 ## Moving sessions around
 
-Tap **"⇄ Move sessions around this week"** on any day. The week opens as a
+Tap **⋯**, then **"Move sessions around this week"**. The week opens as a
 list: drag a session onto another day, or tap one session and then tap the
 day you want it on. Ticks and logs move with the session, "Reset week" puts
 everything back, and a moved day shows a small **"⇄ moved"** badge.
@@ -161,9 +184,8 @@ back to its planned order and the app tells you. Swaps stay within the week (Mon
 
 ## Doing your own session
 
-At the bottom of any gym or run day: **"Doing my own session today
-instead"**. It counts the day as done, with
-an optional note of what you did. Undo any time.
+On any gym or run day, tap **⋯** then **"I did my own session instead"**. It
+counts the day as done, with an optional note of what you did. Undo any time.
 
 ## Times and progress
 

@@ -346,4 +346,4 @@ PICTOGRAMS.bike = svgWrap('bike', `
 
 if (typeof module !== 'undefined') { module.exports = { PICTOGRAMS }; }
 
-(window.HYROX_FILES = window.HYROX_FILES || {})['pictograms'] = 'v8'; /* end hyrox v8 */
+(window.HYROX_FILES = window.HYROX_FILES || {})['pictograms'] = 'v9'; /* end hyrox v9 */

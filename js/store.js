@@ -9,7 +9,7 @@
 const Store = (function(){
   "use strict";
   const PREFIX = 'hyrox', DAMAGED = 'hyroxDamaged_v1::', APP = 'hyrox-daily', PROFILES = 'hyroxProfiles_v1';
-  const OBJECTS = ['hyroxProgress_v1', 'hyroxRaceTimes_v1', 'hyroxDayOrder_v1', 'hyroxExerciseLog_v1', 'hyroxHoliday_v1', 'hyroxOwn_v1', 'hyroxFuelSettings_v1', 'hyroxOrderSig_v1'];
+  const OBJECTS = ['hyroxProgress_v1', 'hyroxRaceTimes_v1', 'hyroxDayOrder_v1', 'hyroxExerciseLog_v1', 'hyroxHoliday_v1', 'hyroxOwn_v1', 'hyroxFuelSettings_v1', 'hyroxOrderSig_v1', 'hyroxSim_v1'];
   const LISTS = [PROFILES, 'hyroxRunLog_v1'];
   let failHandler = () => {}, damageHandler = () => {};
   const seen = {}, blocked = {};
@@ -108,4 +108,4 @@ const Store = (function(){
     onFail: f => { failHandler = f; }, onDamage: f => { damageHandler = f; } };
 })();
 
-(window.HYROX_FILES = window.HYROX_FILES || {})['store'] = 'v8'; /* end hyrox v8 */
+(window.HYROX_FILES = window.HYROX_FILES || {})['store'] = 'v9'; /* end hyrox v9 */
