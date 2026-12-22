@@ -1,26 +1,38 @@
 # HYROX Daily — Training Tracker
 
-A single-page, no-build web app for the 2026-27 season: Birmingham (done,
-1:13:43), London (Fri 4 Dec), Manchester (Sun 24 Jan) and Glasgow (Sun 14
-Mar). Open it, see today's session, tap through the exercises, tick them
-off. It opens on the right day every time.
+A single-page, no-build web app for the 2026-27 season. Open it, see
+today's session, tick things off. It opens on the right day every time.
 
-Three tabs along the bottom:
+| Date | Event | Priority | Goal |
+|---|---|---|---|
+| 1 Nov 2026 | HYROX Birmingham | done | 1:13:43 |
+| 4 Dec 2026 | HYROX London | done | 1:11:21 |
+| Sun 24 Jan 2027 | HYROX Manchester | B | 1:09:45-1:10:30 |
+| Sat 27 Feb 2027 | METRIX Manchester (pairs) | B | replaces the last HYROX simulation |
+| Sun 14 Mar 2027 | HYROX Glasgow | A | sub-1:09 |
+| Sun 23 May 2027 | Great Manchester Half | A | sub-1:45 (4:58/km) |
 
-- **Plan** — the day's session, week strip, streaks, day swaps, holiday mode,
-  exercise logging. During race week a fuel card for that day sits above
-  the session.
-- **Fuel** — the race-week food plan (D-6 to the day after), scaled to your
-  body weight, with a race-day timeline that fits your start time.
-- **Mobility** — warm-up, run warm-up, race-day warm-up, cool-down and
-  off-day routines, every move with a looping demo. The same routines open
-  from the Warm-Up / Cool-Down blocks, run days and rest days.
+Four tabs along the bottom:
 
-**Season structure:** 231 days, Mon 3 Aug 2026 to Sun 21 Mar 2027. The
-London block was rebuilt after Birmingham (sleds were the weakest stations
-vs the field in both races, so race-load sled work is now twice a week).
-Manchester and Glasgow each get a seven-week block: recover, build, peak
-(full simulation 16 days out), sharpen (half simulation 9 days out), taper.
+- **Plan** - the day's session, week strip, streaks, day swaps, holiday mode,
+  exercise logging, and this week's running against target.
+- **Fuel** - the race-week food plan for each event, scaled to your body
+  weight, with a race-day timeline that fits your start time (including
+  gels for the half marathon).
+- **Mobility** - warm-up, cool-down and off-day routines with looping demos.
+- **Targets** - race calendar, heart rate zones, pace targets, weekly
+  running planned v done, and the race comparison table.
+
+**Season structure:** 301 days, Mon 3 Aug 2026 to Sun 30 May 2027. The plan
+from 22 Dec 2026 was rebuilt after London. Every day up to 21 Dec is frozen.
+
+## Weekly running
+
+The "This week's running" card counts, in this order: distances you log
+inside a session, ticked sessions with no distance (counted as planned), and
+runs you add with **+ Add a run**. Don't add a run you've already logged
+inside a session. The Zone 2 share only uses runs with both a time and Zone 2
+minutes; a run logged with 0 Zone 2 minutes counts as 0%. On a treadmill, log the machine's distance, not the watch's.
 
 ## What's in this folder
 
@@ -29,16 +41,21 @@ index.html                  the app shell
 css/style.css               all styling
 js/pictograms.js            animated exercise icons (SVG + CSS, no external images)
 js/pictograms-mobility.js   animated stretch / warm-up icons
-js/program-data.js          the 33-week program - plain, editable data
+js/program-data.js          the 43-week program - plain, editable data
 js/routines-data.js         warm-up, cool-down and off-day routines
 js/fuel-data.js             race-week fuel plan: targets, meals, race-day timeline, supplements
 js/fuel.js                  the Fuel tab
 js/mobility.js              the Mobility tab and routine sheet
+js/targets.js               the Targets tab, weekly running card and add-a-run sheet
+js/store.js                 every read, write, backup and restore of saved data
 js/app.js                   Plan tab, profiles, dates, ticks, logging, tabs, backup, install
+js/timebox.js               minute / second input boxes
 sw.js                       service worker - keeps a copy on the phone so it works offline
 manifest.webmanifest        name, colours and icons for "install to home screen"
 icons/                      app icons
 fonts/                      self-hosted fonts (SIL Open Font License, see fonts/LICENSE.txt)
+plan_lock.json              fingerprints of every past day, used by the freeze check
+stamp.py                    sets the version number on every file
 generate_program.py         the script that generated program-data.js (see "Updating the plan")
 ```
 
@@ -47,9 +64,9 @@ host works.
 
 ## Fuel tab
 
-Set your body weight and the start time for each race once your wave is
-announced (London's window is 14:30-15:10, Manchester 08:00-12:10, Glasgow
-08:00-12:00). Both are saved to your profile. The race-day timeline changes
+Set your body weight and the start time for each race once it's announced
+(HYROX Manchester's window is 08:00-12:10, Glasgow's 08:00-12:00; check your
+half marathon wave). Both are saved to your profile. The race-day timeline changes
 with the start time:
 
 - **Before 10:00** — get up 3 h out, smaller breakfast 2.5 h before, and the
@@ -88,7 +105,9 @@ actually varies for that movement:
 - **Total Time + Rest Interval + Per (reps/metres)** — Wall Balls and Burpee
   Broad Jumps, so you can see not just the final time but how you paced it
   (e.g. "6:45 total, resting 15s every 20 reps")
-- **Distance + Avg HR** — Easy, Tempo, Progression, and Long runs
+- **Distance + Time + Avg HR + Zone 2 minutes** — runs from 22 Dec 2026 (earlier runs: distance and HR)
+- Simulations keep a separate time for each of the eight 1 km runs
+- **Clean lanes** — Sled Pull, counting lanes with no foot on the front line
 
 Fill in whichever fields apply, leave the rest blank — nothing's required.
 Next time that exercise comes up you'll see something like "Last: 80kg /
@@ -97,15 +116,18 @@ Back Squat and Pause Squat (which alternate week to week) are tracked
 separately, as are the standalone "Weighted Pull-up" and the day-1 combo
 version.
 
+Entries save as you type. **Clear** removes one entry (with Undo). A number that
+can't be right (1420 bpm, 1:75) turns red with the reason and isn't saved; what
+was there before stays.
+
 Like everything else, this is stored per-profile and per-browser.
 
 ## Holiday mode
 
 Every non-race day has a **"🏖 Mark as Holiday Mode"** toggle. Turn it on for
 a day you'll genuinely miss (travel, no gym access, illness) and optionally
-note why. That day won't break your streak and won't count against your
-block-adherence percentage — it's excluded from both instead of counted as a
-miss. It shows as a small palm-tree marker in the week strip so you can tell
+note why. That day is left out of both the "In a row" count and the "Training
+done" percentage instead of counting as a miss. It shows as a small palm-tree marker in the week strip so you can tell
 it apart from a day you actually skipped. It's not available on race days
 themselves, since those are fixed to the real date regardless.
 
@@ -128,23 +150,32 @@ from any device (or want your own data to follow you between your phone and
 laptop), that needs a real backend/database behind it, which is a bigger
 job — let me know if that's what you're after.
 
-## Swapping days
+## Moving sessions around
 
-If you won't have gym access on a scheduled gym day (travel, holiday, hotel
-gym is a joke, whatever), open that day and tap **"⇄ Swap with another day
-this week"**. Pick any other day in the same week and the two sessions trade
-places — the run moves to where the gym day was and vice versa. Any progress
-you'd already ticked off moves with its session, not the calendar date.
+Tap **"⇄ Move sessions around this week"** on any day. The week opens as a
+list: drag a session onto another day, or tap one session and then tap the
+day you want it on. Ticks and logs move with the session, "Reset week" puts
+everything back, and a moved day shows a small **"⇄ moved"** badge.
+If a plan update changes a future week you'd already rearranged, that week goes
+back to its planned order and the app tells you. Swaps stay within the week (Monday-Sunday), and race weeks are locked.
 
-A couple of things worth knowing:
-- Swaps are **within the same week only** (Monday-Sunday) — it won't reshuffle
-  across week boundaries, since that starts running into the taper/race-week
-  timing the whole plan is built around.
-- **Race weeks are locked** — those days are fixed around the actual race
-  date, so swapping isn't offered there.
-- A day that's been moved shows a small **"⇄ moved"** badge so you can tell
-  at a glance it's not the original schedule for that date.
-- This is stored the same way as your checkboxes — in this browser only.
+## Doing your own session
+
+At the bottom of any gym or run day: **"Doing my own session today
+instead"**. It counts the day as done, with
+an optional note of what you did. Undo any time.
+
+## Times and progress
+
+- Every time (station times, runs, race finish, race start on the Fuel tab)
+  is typed into separate minute / second boxes (plus hours where it can go
+  over an hour) - no ":" to type. Older entries typed by hand ("1:55",
+  "1.55", "155") are read automatically; anything unreadable is kept as it
+  was and shown next to the boxes.
+- Once an exercise has two or more logs, **"Progress ›"** under its log
+  opens charts of each logged number (weight, time, power...) over the
+  season.
+- Session instructions show one step per line.
 
 ## How your progress is stored
 
@@ -167,9 +198,10 @@ this device":
   downloads. It holds every profile on the device: ticks, logged weights
   and times, day swaps, holiday days, race times and fuel settings.
 - **Restore from a file** loads a backup and replaces what's on the device
-  (it asks first). Use it on a new phone, or after clearing browser data.
+  (it asks first, shows what's in the file, and offers Undo). A damaged or
+  half-downloaded file is refused and nothing changes.
 
-A backup now and then (say, after each race) is cheap insurance.
+The Plan tab reminds you when it's been 14 days since your last backup.
 
 ## Install it and use it offline
 
@@ -179,11 +211,22 @@ on your phone:
 - **Android / Chrome:** a banner offers **Install**; or ⋮ menu → Install app.
 - **iPhone / Safari:** Share → Add to Home Screen.
 
-It then opens full-screen from its own icon, and keeps working with no
-signal - handy in a basement gym. When you're online it always loads the
-latest version you've uploaded; offline it uses the copy on the phone. If
-you ever re-upload changed files, also upload the new `sw.js` so phones
-drop the old copy.
+It then opens full-screen from its own icon, straight from the copy on the
+phone, with or without signal. When a new version has been uploaded it downloads
+in the background, every file is checked, and an **Update ready** bar appears.
+
+## Uploading a new version
+
+1. In the app: **Switch → Back up to a file**.
+2. On the GitHub repo: **Add file → Upload files**, and drag in *everything
+   inside* the `hyrox-tracker` folder in one go. Commit.
+3. Wait for the green tick next to the commit (a minute or two).
+4. Open the app, then close and reopen it. **Switch** shows the version number.
+
+A half-finished upload can't break the app: every file carries the same version
+stamp, and the phone keeps its working copy until a complete, matching set is there.
+The training log is stored separately and an upload never touches it. A public
+repo on the free plan is all this needs.
 
 ## Deploying to GitHub Pages
 
@@ -238,22 +281,23 @@ Served at `https://storage.googleapis.com/<your-bucket-name>/index.html`
 
 ## Updating the plan as training data comes in
 
-`js/program-data.js` is plain data — a `PROGRAM` object with `weeks[].days[].blocks[]`.
-Each block is `{name, pattern, prescription, detail, cue, videoQuery}`. To
-hand-edit any single day, just open the file, find the date, change the
-text, save, redeploy (or just refresh if running locally).
+The plan is built by `generate_program.py`. After editing it:
 
-For bigger structural changes, `generate_program.py` is the script that
-built the whole file from the periodization logic — it's commented with the
-phase-by-phase reasoning (sled progression, simulation build-up, taper). Re-run
-it with `python3 generate_program.py` after editing to regenerate
-`program-data.js` from scratch. Either approach is fine; the file is just
-JSON-shaped data either way.
+```
+python3 generate_program.py     # rebuilds js/program-data.js
+python3 stamp.py v9             # next version number, on every file
+```
 
-The natural workflow going forward: send me updated Samsung Health /
-Mywellness exports periodically, and I'll hand you back an updated
-`program-data.js` (or specific day edits) reflecting how you're actually
-responding — same as the coaching plan itself.
+**Freeze check.** Every day up to `FROZEN_THROUGH` has a fingerprint in
+`plan_lock.json`. If an edit would change one of them, the script stops, lists
+the dates and writes nothing. To move the freeze forward, change
+`FROZEN_THROUGH` and run `python3 generate_program.py --extend-lock`.
+
+The script also stops if a race's targets (runs + stations + Roxzone) don't add
+up to its goal.
+
+If you hand-edit any file, run `stamp.py` with a new number afterwards, or
+phones will keep the copy they already have.
 
 ## Exercise visuals
 

@@ -241,3 +241,5 @@
     `),
   });
 })();
+
+(window.HYROX_FILES = window.HYROX_FILES || {})['pictograms-mobility'] = 'v8'; /* end hyrox v8 */

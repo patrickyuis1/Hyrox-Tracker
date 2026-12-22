@@ -7,6 +7,7 @@ const PROGRAM = {
   "races": [
     {
       "id": "race1",
+      "kind": "hyrox",
       "label": "Race 1",
       "city": "Birmingham",
       "date": "2026-11-01",
@@ -14,35 +15,228 @@ const PROGRAM = {
     },
     {
       "id": "race2",
+      "kind": "hyrox",
       "label": "Race 2",
       "city": "London",
       "date": "2026-12-04",
       "startWindow": [
         "14:30",
         "15:10"
-      ]
+      ],
+      "result": "1:11:21"
     },
     {
       "id": "race3",
+      "kind": "hyrox",
       "label": "Race 3",
       "city": "Manchester",
+      "short": "HYROX Manchester",
       "date": "2027-01-24",
       "startWindow": [
         "08:00",
         "12:10"
-      ]
+      ],
+      "priority": "B",
+      "goal": "1:09:45-1:10:30",
+      "targets": {
+        "stations": {
+          "ski": "4:00",
+          "push": "2:12",
+          "pull": "3:45",
+          "bbj": "3:24",
+          "row": "4:35",
+          "farmers": "1:35",
+          "lunges": "3:50",
+          "wallballs": "4:30"
+        },
+        "runtotal": "37:20",
+        "roxzone": "5:00",
+        "stationtotal": "27:51",
+        "total": "1:10:11"
+      }
+    },
+    {
+      "id": "metrix1",
+      "kind": "metrix",
+      "label": "METRIX",
+      "city": "Manchester",
+      "short": "METRIX",
+      "date": "2027-02-27",
+      "priority": "B",
+      "goal": "Steady output, no injuries"
     },
     {
       "id": "race4",
+      "kind": "hyrox",
       "label": "Race 4",
       "city": "Glasgow",
+      "short": "HYROX Glasgow",
       "date": "2027-03-14",
       "startWindow": [
         "08:00",
         "12:00"
-      ]
+      ],
+      "priority": "A",
+      "goal": "Sub-1:09",
+      "targets": {
+        "stations": {
+          "ski": "3:56",
+          "push": "2:12",
+          "pull": "3:45",
+          "bbj": "3:24",
+          "row": "4:35",
+          "farmers": "1:35",
+          "lunges": "3:50",
+          "wallballs": "4:30"
+        },
+        "runtotal": "36:30",
+        "roxzone": "4:35",
+        "stationtotal": "27:47",
+        "total": "1:08:52"
+      }
+    },
+    {
+      "id": "half1",
+      "kind": "half",
+      "label": "Half marathon",
+      "city": "Great Manchester",
+      "short": "Half marathon",
+      "date": "2027-05-23",
+      "startWindow": [
+        "08:00",
+        "08:30"
+      ],
+      "priority": "A",
+      "goal": "Sub-1:45 (4:58/km)"
     }
   ],
+  "results": [
+    {
+      "name": "Cardiff",
+      "date": "2026",
+      "overall": "1:22:32",
+      "runrox": "51:04",
+      "stations": {
+        "ski": "4:13",
+        "push": "2:53",
+        "pull": "4:10",
+        "bbj": "3:53",
+        "row": "4:55",
+        "farmers": "2:24",
+        "lunges": "4:10",
+        "wallballs": "4:50"
+      }
+    },
+    {
+      "name": "Birmingham",
+      "date": "2026-11-01",
+      "overall": "1:13:43",
+      "runtotal": "37:54",
+      "roxzone": "5:52",
+      "runrox": "43:46",
+      "penalty": "30 s",
+      "avgHr": 177,
+      "stations": {
+        "ski": "3:56",
+        "push": "3:06",
+        "pull": "4:35",
+        "bbj": "3:24",
+        "row": "4:36",
+        "farmers": "1:34",
+        "lunges": "4:05",
+        "wallballs": "4:46"
+      }
+    },
+    {
+      "name": "London",
+      "date": "2026-12-04",
+      "overall": "1:11:21",
+      "runtotal": "28:30",
+      "roxzone": "13:12",
+      "runrox": "41:42",
+      "penalty": "15 s",
+      "avgHr": 177,
+      "stations": {
+        "ski": "4:22",
+        "push": "2:14",
+        "pull": "4:08",
+        "bbj": "3:35",
+        "row": "4:43",
+        "farmers": "1:59",
+        "lunges": "3:55",
+        "wallballs": "4:48"
+      }
+    }
+  ],
+  "athlete": {
+    "restHr": 44,
+    "maxHr": 196,
+    "lthr": 175,
+    "zones": [
+      {
+        "z": "Z1",
+        "lo": 120,
+        "hi": 135,
+        "use": "Warm-ups, recovery"
+      },
+      {
+        "z": "Z2",
+        "lo": 135,
+        "hi": 150,
+        "use": "Easy and long runs - about 80% of your running"
+      },
+      {
+        "z": "Z3",
+        "lo": 150,
+        "hi": 166,
+        "use": "Grey zone - pass through it, don't live in it"
+      },
+      {
+        "z": "Z4",
+        "lo": 166,
+        "hi": 181,
+        "use": "Threshold, half marathon and HYROX race effort"
+      },
+      {
+        "z": "Z5",
+        "lo": 181,
+        "hi": 196,
+        "use": "The last part of a race"
+      }
+    ],
+    "paces": [
+      {
+        "name": "Easy",
+        "pace": "5:35-5:55/km",
+        "hr": "135-150"
+      },
+      {
+        "name": "Long",
+        "pace": "5:35-5:55/km",
+        "hr": "135-150, up to 155 in the last 20 min"
+      },
+      {
+        "name": "Threshold 1 km reps",
+        "pace": "4:35-4:45/km",
+        "hr": "168-176"
+      },
+      {
+        "name": "Half marathon",
+        "pace": "4:55-4:58/km",
+        "hr": "165-172"
+      },
+      {
+        "name": "HYROX laps, Manchester",
+        "pace": "4:35-4:45/km",
+        "hr": "172 or below on run 1, then 175-180"
+      },
+      {
+        "name": "HYROX laps, Glasgow",
+        "pace": "4:30-4:40/km",
+        "hr": "172 or below on run 1, then 175-180"
+      }
+    ]
+  },
   "phases": [
     {
       "id": "p1",
@@ -170,10 +364,16 @@ const PROGRAM = {
       ]
     },
     {
-      "id": "g3",
-      "name": "Glasgow Block - Peak & Sharpen",
+      "id": "metrix1",
+      "name": "METRIX Week",
       "weeks": [
-        30,
+        30
+      ]
+    },
+    {
+      "id": "g3",
+      "name": "Glasgow Block - Sharpen",
+      "weeks": [
         31
       ]
     },
@@ -185,13 +385,48 @@ const PROGRAM = {
       ]
     },
     {
-      "id": "off",
-      "name": "Season Recovery",
+      "id": "h0",
+      "name": "Recovery & Reset",
       "weeks": [
         33
       ]
+    },
+    {
+      "id": "h1",
+      "name": "Half Marathon - Build",
+      "weeks": [
+        34,
+        35,
+        36,
+        37
+      ]
+    },
+    {
+      "id": "h2",
+      "name": "Half Marathon - Peak",
+      "weeks": [
+        38,
+        39,
+        40
+      ]
+    },
+    {
+      "id": "h3",
+      "name": "Half Marathon - Taper & Race",
+      "weeks": [
+        41,
+        42
+      ]
+    },
+    {
+      "id": "off",
+      "name": "Season Recovery",
+      "weeks": [
+        43
+      ]
     }
   ],
+  "frozenThrough": "2026-12-21",
   "weeks": [
     {
       "weekNum": 1,
@@ -12075,6 +12310,14 @@ const PROGRAM = {
       "weekNum": 21,
       "phase": "Manchester Block - Build",
       "dateRange": "Dec 21 - Dec 27",
+      "runTarget": {
+        "km": 15.6,
+        "hardKm": 1.6,
+        "longKm": 6.5,
+        "easyPct": 90,
+        "z2Min": 70,
+        "tag": ""
+      },
       "days": [
         {
           "date": "2026-12-21",
@@ -12229,15 +12472,17 @@ const PROGRAM = {
           "date": "2026-12-22",
           "dayName": "Tuesday",
           "sessionType": "run",
-          "title": "Aerobic Base",
-          "subtitle": "",
+          "title": "Easy Run",
+          "subtitle": "All Zone 2",
           "blocks": [
             {
               "name": "Easy Aerobic Run",
               "pattern": "run",
-              "prescription": "35 min",
-              "detail": "HR 130-150, ~5:30-6:30/km",
-              "cue": "Conversational effort - this run should feel easy.",
+              "prescription": "5.5 km (~32 min)",
+              "detail": "HR 135-150, usually 5:35-5:55/km for you. Heart rate wins: over 150, slow down or walk until it drops.\nTreadmill at 1% is fine. Log the treadmill's distance - your watch reads long on a treadmill.",
+              "cue": "You should be able to talk in full sentences.",
+              "km": 5.5,
+              "hardKm": 0,
               "log": {
                 "fields": [
                   {
@@ -12248,11 +12493,25 @@ const PROGRAM = {
                     "unit": "km"
                   },
                   {
+                    "key": "mins",
+                    "label": "Time",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min"
+                  },
+                  {
                     "key": "hr",
                     "label": "Avg HR",
                     "placeholder": "bpm",
                     "inputmode": "numeric",
                     "unit": "bpm"
+                  },
+                  {
+                    "key": "z2",
+                    "label": "Mins in Zone 2",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min in Z2"
                   }
                 ]
               }
@@ -12261,8 +12520,8 @@ const PROGRAM = {
               "name": "Strides",
               "pattern": "run",
               "prescription": "5 x 20 sec",
-              "detail": "Fast-start pace practice (~5:15-5:30/km), full recovery between.",
-              "cue": "Rehearsing a confident opening kilometre - not a Cardiff-style conservative start."
+              "detail": "At the end of the run. Quick but relaxed, full recovery between.",
+              "cue": "Leg speed, not effort."
             }
           ]
         },
@@ -12394,8 +12653,10 @@ const PROGRAM = {
               "name": "Burpee Broad Jump + 400m",
               "pattern": "burpee",
               "prescription": "4 rounds",
-              "detail": "20 m burpee broad jumps straight into 400 m at race pace. 90 s rest.",
+              "detail": "Easy 2 km first, HR under 150.\n20 m burpee broad jumps straight into 400 m at race pace (4:35-4:45/km).\nRest 90 s.",
               "cue": "",
+              "km": 3.6,
+              "hardKm": 1.6,
               "log": {
                 "fields": [
                   {
@@ -12445,14 +12706,16 @@ const PROGRAM = {
           "dayName": "Saturday",
           "sessionType": "run",
           "title": "Boxing Day Run",
-          "subtitle": "",
+          "subtitle": "Easy - treadmill, or outside if the gym is shut",
           "blocks": [
             {
               "name": "Long Aerobic Run",
               "pattern": "run",
-              "prescription": "40-50 min easy",
-              "detail": "Easy - or a long walk if the day gets away from you.",
-              "cue": "",
+              "prescription": "6.5 km (~37 min)",
+              "detail": "HR 135-150, usually 5:35-5:55/km for you. Up to 155 is OK in the last 20 min only.\nFirst run outside in a while? Keep it to 5 km on the flat.",
+              "cue": "Time on feet. Finish feeling you could do 2 km more.",
+              "km": 6.5,
+              "hardKm": 0,
               "log": {
                 "fields": [
                   {
@@ -12463,11 +12726,25 @@ const PROGRAM = {
                     "unit": "km"
                   },
                   {
+                    "key": "mins",
+                    "label": "Time",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min"
+                  },
+                  {
                     "key": "hr",
                     "label": "Avg HR",
                     "placeholder": "bpm",
                     "inputmode": "numeric",
                     "unit": "bpm"
+                  },
+                  {
+                    "key": "z2",
+                    "label": "Mins in Zone 2",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min in Z2"
                   }
                 ]
               }
@@ -12496,13 +12773,21 @@ const PROGRAM = {
       "weekNum": 22,
       "phase": "Manchester Block - Build",
       "dateRange": "Dec 28 - Jan 3",
+      "runTarget": {
+        "km": 16.5,
+        "hardKm": 3.5,
+        "longKm": 5.5,
+        "easyPct": 79,
+        "z2Min": 65,
+        "tag": ""
+      },
       "days": [
         {
           "date": "2026-12-28",
           "dayName": "Monday",
           "sessionType": "gym",
-          "title": "Lower Body + Race-Load Sleds",
-          "subtitle": "Manchester block - Build II",
+          "title": "Lower Body + Sleds",
+          "subtitle": "Manchester block - Build",
           "blocks": [
             {
               "name": "Warm-Up",
@@ -12573,7 +12858,7 @@ const PROGRAM = {
               "pattern": "sledpush",
               "prescription": "6 x 12.5m at 152 kg",
               "detail": "One lane each with Simon (solo: 45 s rest). Time each lane.",
-              "cue": "Arms locked, hips low, short fast steps. A stopped sled costs more than a slow one.",
+              "cue": "Arms locked, hips low, short fast steps. London 2:14, 52 s quicker than Birmingham - keep it there.",
               "videoQuery": "hyrox sled push technique",
               "log": {
                 "fields": [
@@ -12598,8 +12883,8 @@ const PROGRAM = {
               "name": "Sled Pull - race load",
               "pattern": "sledpull",
               "prescription": "6 x 12.5m at 103 kg",
-              "detail": "Same format. Time each lane.",
-              "cue": "Sit back, long hand-over-hand pulls, feet inside the box - Birmingham's 30 s penalty came from here.",
+              "detail": "Set-up: mark a 2 m box with tape or chalk at the pulling end.\nBefore you grip: front foot 15-20 cm behind the front line. Look down and check it.\nPull: sit back, long hand-over-hand. If you creep forward, stop, step back, re-grip.\nRest: one lane each with Simon, or 45 s solo.\nCount it: a lane is clean only if the front foot never touches the line.",
+              "cue": "Both race penalties (30 s and 15 s) were a front foot on the line. Clean beats fast.",
               "videoQuery": "hyrox sled pull technique",
               "log": {
                 "fields": [
@@ -12616,31 +12901,13 @@ const PROGRAM = {
                     "placeholder": "mm:ss",
                     "inputmode": "numeric",
                     "unit": ""
-                  }
-                ]
-              }
-            },
-            {
-              "name": "Sled Push - overload",
-              "pattern": "sledpush",
-              "prescription": "3 x 12.5m at 170-180 kg",
-              "detail": "Full rest (2 min). Strength reserve for race weight.",
-              "cue": "",
-              "log": {
-                "fields": [
-                  {
-                    "key": "weight",
-                    "label": "Load",
-                    "placeholder": "kg",
-                    "inputmode": "decimal",
-                    "unit": "kg"
                   },
                   {
-                    "key": "time",
-                    "label": "Time",
-                    "placeholder": "mm:ss",
+                    "key": "clean",
+                    "label": "Clean lanes",
+                    "placeholder": "e.g. 6",
                     "inputmode": "numeric",
-                    "unit": ""
+                    "unit": " clean"
                   }
                 ]
               }
@@ -12649,7 +12916,7 @@ const PROGRAM = {
               "name": "Standing Calf Raise",
               "pattern": "calf",
               "prescription": "3 x 12",
-              "detail": "Heavy, 2 s pause at the top.",
+              "detail": "Heavy, 2 s pause at the top. Protects the calves and Achilles as road running comes back.",
               "cue": "",
               "log": {
                 "fields": [
@@ -12676,15 +12943,17 @@ const PROGRAM = {
           "date": "2026-12-29",
           "dayName": "Tuesday",
           "sessionType": "run",
-          "title": "Tempo Run",
-          "subtitle": "",
+          "title": "Easy Run",
+          "subtitle": "All Zone 2",
           "blocks": [
             {
-              "name": "Tempo Run",
+              "name": "Easy Aerobic Run",
               "pattern": "run",
-              "prescription": "25 min",
-              "detail": "~4:30-4:50/km, HR 155-170. 10 min easy before and after.",
-              "cue": "Controlled hard, not a race.",
+              "prescription": "5.5 km (~32 min)",
+              "detail": "HR 135-150, usually 5:35-5:55/km for you. Heart rate wins: over 150, slow down or walk until it drops.\nTreadmill at 1% is fine. Log the treadmill's distance - your watch reads long on a treadmill.",
+              "cue": "You should be able to talk in full sentences.",
+              "km": 5.5,
+              "hardKm": 0,
               "log": {
                 "fields": [
                   {
@@ -12695,11 +12964,25 @@ const PROGRAM = {
                     "unit": "km"
                   },
                   {
+                    "key": "mins",
+                    "label": "Time",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min"
+                  },
+                  {
                     "key": "hr",
                     "label": "Avg HR",
                     "placeholder": "bpm",
                     "inputmode": "numeric",
                     "unit": "bpm"
+                  },
+                  {
+                    "key": "z2",
+                    "label": "Mins in Zone 2",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min in Z2"
                   }
                 ]
               }
@@ -12711,7 +12994,7 @@ const PROGRAM = {
           "dayName": "Wednesday",
           "sessionType": "gym",
           "title": "Upper Body + Wall Balls + Row",
-          "subtitle": "Manchester block - Build II",
+          "subtitle": "Manchester block - Build",
           "blocks": [
             {
               "name": "Warm-Up",
@@ -12797,18 +13080,25 @@ const PROGRAM = {
               }
             },
             {
-              "name": "Wall Ball EMOM",
+              "name": "Wall Balls - big sets",
               "pattern": "wallball",
-              "prescription": "10 min: 15 reps every minute",
-              "detail": "6 kg to the 3 m target. Drop to 12 if 15 takes longer than 40 s.",
-              "cue": "Log how many full rounds of 15 you completed.",
+              "prescription": "4 x 25, 75 s rest",
+              "detail": "6 kg to the 3 m target. Every set unbroken.\nIf you have to drop the ball, take 5 breaths, finish the set and note where it broke.",
+              "cue": "Three races between 4:46 and 4:50. Bigger sets are what moves it.",
               "videoQuery": "wall ball technique",
               "log": {
                 "fields": [
                   {
-                    "key": "rounds",
-                    "label": "Rounds done",
-                    "placeholder": "e.g. 10",
+                    "key": "bigset",
+                    "label": "Biggest unbroken set",
+                    "placeholder": "reps",
+                    "inputmode": "numeric",
+                    "unit": " reps"
+                  },
+                  {
+                    "key": "time",
+                    "label": "Total time",
+                    "placeholder": "mm:ss",
                     "inputmode": "numeric",
                     "unit": ""
                   }
@@ -12818,7 +13108,7 @@ const PROGRAM = {
             {
               "name": "Row Intervals - race pace",
               "pattern": "rowerg",
-              "prescription": "5 x 500m, 60 s rest",
+              "prescription": "4 x 500m, 60 s rest",
               "detail": "Aim ~1:55-2:00/500m.",
               "cue": "Log your average split.",
               "log": {
@@ -12846,37 +13136,66 @@ const PROGRAM = {
           "date": "2026-12-31",
           "dayName": "Thursday",
           "sessionType": "run",
-          "title": "Race-Pace Compromised Kilometres",
+          "title": "Station-to-Run Practice",
           "subtitle": "New Year's Eve - done by lunchtime",
           "blocks": [
             {
-              "name": "Station + 1km at goal race pace",
+              "name": "Easy Aerobic Run",
+              "pattern": "run",
+              "prescription": "2.5 km warm-up and cool-down",
+              "detail": "HR 135-150, usually 5:35-5:55/km for you. Heart rate wins: over 150, slow down or walk until it drops.",
+              "cue": "",
+              "km": 2.5,
+              "hardKm": 0,
+              "log": {
+                "fields": [
+                  {
+                    "key": "distance",
+                    "label": "Distance",
+                    "placeholder": "km",
+                    "inputmode": "decimal",
+                    "unit": "km"
+                  },
+                  {
+                    "key": "mins",
+                    "label": "Time",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min"
+                  },
+                  {
+                    "key": "hr",
+                    "label": "Avg HR",
+                    "placeholder": "bpm",
+                    "inputmode": "numeric",
+                    "unit": "bpm"
+                  },
+                  {
+                    "key": "z2",
+                    "label": "Mins in Zone 2",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min in Z2"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Station + 500m at race pace",
               "pattern": "wallball",
               "prescription": "4 rounds",
-              "detail": "Rotate: 25 m sled push at 152 kg / 25 wall balls / 25 m sandbag lunges / 20 m burpee broad jumps, each straight into 1 km at 4:40. 2 min rest.",
+              "detail": "Round 1: 25 m sled push at 152 kg\nRound 2: 25 wall balls, unbroken\nRound 3: 25 m sandbag lunges\nRound 4: 20 m burpee broad jumps\nEach goes straight into 500 m at 4:35-4:45/km. Rest 2 min.",
               "cue": "",
+              "km": 2.0,
+              "hardKm": 2.0,
               "log": {
                 "fields": [
                   {
                     "key": "time",
-                    "label": "Total Time",
+                    "label": "Time",
                     "placeholder": "mm:ss",
                     "inputmode": "numeric",
                     "unit": ""
-                  },
-                  {
-                    "key": "restTime",
-                    "label": "Rest Interval",
-                    "placeholder": "sec",
-                    "inputmode": "numeric",
-                    "unit": "s"
-                  },
-                  {
-                    "key": "restEvery",
-                    "label": "Per (reps)",
-                    "placeholder": "e.g. 20",
-                    "inputmode": "numeric",
-                    "unit": " reps"
                   }
                 ]
               }
@@ -12916,9 +13235,11 @@ const PROGRAM = {
             {
               "name": "Race-Pace Station Circuit",
               "pattern": "sledpush",
-              "prescription": "4 rounds",
-              "detail": "Each round: 1 km run + 25 m sled push (152 kg) + 25 m sled pull (103 kg) + 25 m sandbag lunges + 25 wall balls. 2 min between rounds. Practise every partner switch.",
+              "prescription": "3 rounds",
+              "detail": "500 m run at race pace\n25 m sled push (152 kg)\n25 m sandbag lunges (20 kg)\n25 wall balls, unbroken\nRest 2 min between rounds. Practise every partner switch.",
               "cue": "Log total time.",
+              "km": 1.5,
+              "hardKm": 1.5,
               "log": {
                 "fields": [
                   {
@@ -12932,19 +13253,71 @@ const PROGRAM = {
               }
             },
             {
-              "name": "Farmers Carry",
+              "name": "Sled Pull - clean resets under fatigue",
+              "pattern": "sledpull",
+              "prescription": "5 x 12.5m at 103 kg",
+              "detail": "Set-up: mark a 2 m box with tape or chalk at the pulling end.\nBefore every lane: 200 m hard row, then straight to the rope.\nBefore you grip: front foot 15-20 cm behind the front line. Look down and check it.\nMid-lane: let go once, take one breath, reset the foot, re-grip, finish.\nIf your foot touches the line, the lane doesn't count - repeat it.",
+              "cue": "The faults happen when you're tired, so practise the reset tired.",
+              "videoQuery": "hyrox sled pull technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "clean",
+                    "label": "Clean lanes",
+                    "placeholder": "e.g. 6",
+                    "inputmode": "numeric",
+                    "unit": " clean"
+                  },
+                  {
+                    "key": "time",
+                    "label": "Avg lane",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Row into Farmers Carry",
               "pattern": "carry",
-              "prescription": "4 x 50m at 2 x 24 kg",
-              "detail": "Race weight, unbroken, 60 s rest. Last round heavier if it felt easy.",
-              "cue": "",
+              "prescription": "4 x (250m row + 50m carry)",
+              "detail": "Row: 250 m at race pace.\nCarry: straight off the rower, 2 x 28-32 kg - heavier than the 24 kg you race with. No putting them down.\nRest: 75 s.",
+              "cue": "Birmingham 1:34, London 1:59. Get the grip back.",
+              "videoQuery": "farmers carry technique",
               "log": {
                 "fields": [
                   {
                     "key": "weight",
-                    "label": "Load",
+                    "label": "Per hand",
                     "placeholder": "kg",
                     "inputmode": "decimal",
                     "unit": "kg"
+                  },
+                  {
+                    "key": "time",
+                    "label": "Avg 50 m",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  }
+                ]
+              }
+            },
+            {
+              "name": "SkiErg",
+              "pattern": "skierg",
+              "prescription": "4 x 250m, 60 s rest",
+              "detail": "Aim for 1:55-1:58 per 500 m. London was 26 s slower than Birmingham here.",
+              "cue": "",
+              "log": {
+                "fields": [
+                  {
+                    "key": "power",
+                    "label": "Power Setting",
+                    "placeholder": "e.g. 8",
+                    "inputmode": "numeric",
+                    "unit": ""
                   },
                   {
                     "key": "time",
@@ -12976,15 +13349,18 @@ const PROGRAM = {
           "date": "2027-01-03",
           "dayName": "Sunday",
           "sessionType": "run",
-          "title": "Long Aerobic Run",
-          "subtitle": "Moved to Sunday",
+          "title": "Easy Road Run",
+          "subtitle": "First road run of the year - short on purpose",
           "blocks": [
             {
               "name": "Long Aerobic Run",
               "pattern": "run",
-              "prescription": "60 min",
-              "detail": "Easy-to-steady, HR 130-155. Time-on-feet over pace.",
-              "cue": "",
+              "prescription": "5 km (~29 min)",
+              "detail": "HR 135-150, usually 5:35-5:55/km for you. Up to 155 is OK in the last 20 min only.\nOutdoors on the road today, to rebuild tarmac durability.\nFlat route, cushioned shoes. Calves sore tomorrow is normal; sharp or one-sided pain is not.",
+              "cue": "Time on feet. Finish feeling you could do 2 km more.",
+              "km": 5,
+              "hardKm": 0,
+              "road": true,
               "log": {
                 "fields": [
                   {
@@ -12995,11 +13371,25 @@ const PROGRAM = {
                     "unit": "km"
                   },
                   {
+                    "key": "mins",
+                    "label": "Time",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min"
+                  },
+                  {
                     "key": "hr",
                     "label": "Avg HR",
                     "placeholder": "bpm",
                     "inputmode": "numeric",
                     "unit": "bpm"
+                  },
+                  {
+                    "key": "z2",
+                    "label": "Mins in Zone 2",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min in Z2"
                   }
                 ]
               }
@@ -13012,215 +13402,21 @@ const PROGRAM = {
       "weekNum": 23,
       "phase": "Manchester Block - Peak & Sharpen",
       "dateRange": "Jan 4 - Jan 10",
+      "runTarget": {
+        "km": 18,
+        "hardKm": 8,
+        "longKm": 6,
+        "easyPct": 56,
+        "z2Min": 50,
+        "tag": "sim"
+      },
       "days": [
         {
           "date": "2027-01-04",
           "dayName": "Monday",
           "sessionType": "gym",
-          "title": "Lower Body + Race-Load Sleds",
-          "subtitle": "Manchester block - Peak",
-          "blocks": [
-            {
-              "name": "Warm-Up",
-              "pattern": "run",
-              "prescription": "8-10 min",
-              "detail": "Easy bike or row, then dynamic mobility - leg swings, hip openers, ankle rocks.",
-              "cue": ""
-            },
-            {
-              "name": "Front Squat",
-              "pattern": "squat",
-              "prescription": "4 x 5",
-              "detail": "RPE 7-8.",
-              "cue": "",
-              "videoQuery": "front squat technique",
-              "log": {
-                "fields": [
-                  {
-                    "key": "weight",
-                    "label": "Weight",
-                    "placeholder": "kg",
-                    "inputmode": "decimal",
-                    "unit": "kg"
-                  }
-                ]
-              }
-            },
-            {
-              "name": "Romanian Deadlift",
-              "pattern": "hinge",
-              "prescription": "3 x 8",
-              "detail": "RPE 7.",
-              "cue": "",
-              "videoQuery": "romanian deadlift technique",
-              "log": {
-                "fields": [
-                  {
-                    "key": "weight",
-                    "label": "Weight",
-                    "placeholder": "kg",
-                    "inputmode": "decimal",
-                    "unit": "kg"
-                  }
-                ]
-              }
-            },
-            {
-              "name": "Bulgarian Split Squat",
-              "pattern": "lunge",
-              "prescription": "3 x 8 /leg",
-              "detail": "RPE 7.",
-              "cue": "",
-              "videoQuery": "bulgarian split squat technique",
-              "log": {
-                "fields": [
-                  {
-                    "key": "weight",
-                    "label": "Weight",
-                    "placeholder": "kg",
-                    "inputmode": "decimal",
-                    "unit": "kg"
-                  }
-                ]
-              }
-            },
-            {
-              "name": "Sled Push - race load",
-              "pattern": "sledpush",
-              "prescription": "6 x 12.5m at 152 kg",
-              "detail": "One lane each with Simon (solo: 45 s rest). Time each lane.",
-              "cue": "Arms locked, hips low, short fast steps. A stopped sled costs more than a slow one.",
-              "videoQuery": "hyrox sled push technique",
-              "log": {
-                "fields": [
-                  {
-                    "key": "weight",
-                    "label": "Load",
-                    "placeholder": "kg",
-                    "inputmode": "decimal",
-                    "unit": "kg"
-                  },
-                  {
-                    "key": "time",
-                    "label": "Time",
-                    "placeholder": "mm:ss",
-                    "inputmode": "numeric",
-                    "unit": ""
-                  }
-                ]
-              }
-            },
-            {
-              "name": "Sled Pull - race load",
-              "pattern": "sledpull",
-              "prescription": "6 x 12.5m at 103 kg",
-              "detail": "Same format. Time each lane.",
-              "cue": "Sit back, long hand-over-hand pulls, feet inside the box - Birmingham's 30 s penalty came from here.",
-              "videoQuery": "hyrox sled pull technique",
-              "log": {
-                "fields": [
-                  {
-                    "key": "weight",
-                    "label": "Load",
-                    "placeholder": "kg",
-                    "inputmode": "decimal",
-                    "unit": "kg"
-                  },
-                  {
-                    "key": "time",
-                    "label": "Time",
-                    "placeholder": "mm:ss",
-                    "inputmode": "numeric",
-                    "unit": ""
-                  }
-                ]
-              }
-            },
-            {
-              "name": "Sled Push - overload",
-              "pattern": "sledpush",
-              "prescription": "3 x 12.5m at 170-180 kg",
-              "detail": "Full rest (2 min). Strength reserve for race weight.",
-              "cue": "",
-              "log": {
-                "fields": [
-                  {
-                    "key": "weight",
-                    "label": "Load",
-                    "placeholder": "kg",
-                    "inputmode": "decimal",
-                    "unit": "kg"
-                  },
-                  {
-                    "key": "time",
-                    "label": "Time",
-                    "placeholder": "mm:ss",
-                    "inputmode": "numeric",
-                    "unit": ""
-                  }
-                ]
-              }
-            },
-            {
-              "name": "Standing Calf Raise",
-              "pattern": "calf",
-              "prescription": "3 x 12",
-              "detail": "Heavy, 2 s pause at the top.",
-              "cue": "",
-              "log": {
-                "fields": [
-                  {
-                    "key": "weight",
-                    "label": "Weight",
-                    "placeholder": "kg",
-                    "inputmode": "decimal",
-                    "unit": "kg"
-                  }
-                ]
-              }
-            },
-            {
-              "name": "Cool-Down + Mobility",
-              "pattern": "core",
-              "prescription": "8-10 min",
-              "detail": "Easy walk or spin, then static stretching - hips, hamstrings, shoulders.",
-              "cue": ""
-            }
-          ]
-        },
-        {
-          "date": "2027-01-05",
-          "dayName": "Tuesday",
-          "sessionType": "run",
-          "title": "Threshold Intervals",
-          "subtitle": "",
-          "blocks": [
-            {
-              "name": "Threshold Intervals",
-              "pattern": "run",
-              "prescription": "6 x 1km",
-              "detail": "~4:25-4:35/km, HR 165-175, 90 s easy jog between. 10 min easy before and after.",
-              "cue": "Log your average km.",
-              "log": {
-                "fields": [
-                  {
-                    "key": "time",
-                    "label": "Time",
-                    "placeholder": "mm:ss",
-                    "inputmode": "numeric",
-                    "unit": ""
-                  }
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "date": "2027-01-06",
-          "dayName": "Wednesday",
-          "sessionType": "gym",
-          "title": "Upper Body + Wall Balls + Row",
-          "subtitle": "Manchester block - Peak",
+          "title": "Upper Body + SkiErg",
+          "subtitle": "Legs off after the circuit and the road run",
           "blocks": [
             {
               "name": "Warm-Up",
@@ -13306,18 +13502,163 @@ const PROGRAM = {
               }
             },
             {
-              "name": "Wall Ball EMOM",
-              "pattern": "wallball",
-              "prescription": "10 min: 15 reps every minute",
-              "detail": "6 kg to the 3 m target. Drop to 12 if 15 takes longer than 40 s.",
-              "cue": "Log how many full rounds of 15 you completed.",
-              "videoQuery": "wall ball technique",
+              "name": "SkiErg - race pace",
+              "pattern": "skierg",
+              "prescription": "6 x 250m, 45 s rest",
+              "detail": "Aim for 1:55-1:58 per 500 m, every rep the same.",
+              "cue": "Birmingham 3:56, London 4:22. Long pull from the hips, not the arms.",
+              "videoQuery": "skierg technique",
               "log": {
                 "fields": [
                   {
-                    "key": "rounds",
-                    "label": "Rounds done",
-                    "placeholder": "e.g. 10",
+                    "key": "time",
+                    "label": "Average /500m",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": "",
+                    "parts": "ms"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Cool-Down + Mobility",
+              "pattern": "core",
+              "prescription": "8-10 min",
+              "detail": "Easy walk or spin, then static stretching - hips, hamstrings, shoulders.",
+              "cue": ""
+            }
+          ]
+        },
+        {
+          "date": "2027-01-05",
+          "dayName": "Tuesday",
+          "sessionType": "run",
+          "title": "Easy Run",
+          "subtitle": "All Zone 2",
+          "blocks": [
+            {
+              "name": "Easy Aerobic Run",
+              "pattern": "run",
+              "prescription": "4 km (~23 min)",
+              "detail": "HR 135-150, usually 5:35-5:55/km for you. Heart rate wins: over 150, slow down or walk until it drops.\nTreadmill at 1% is fine. Log the treadmill's distance - your watch reads long on a treadmill.",
+              "cue": "You should be able to talk in full sentences.",
+              "km": 4,
+              "hardKm": 0,
+              "log": {
+                "fields": [
+                  {
+                    "key": "distance",
+                    "label": "Distance",
+                    "placeholder": "km",
+                    "inputmode": "decimal",
+                    "unit": "km"
+                  },
+                  {
+                    "key": "mins",
+                    "label": "Time",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min"
+                  },
+                  {
+                    "key": "hr",
+                    "label": "Avg HR",
+                    "placeholder": "bpm",
+                    "inputmode": "numeric",
+                    "unit": "bpm"
+                  },
+                  {
+                    "key": "z2",
+                    "label": "Mins in Zone 2",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min in Z2"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Strides",
+              "pattern": "run",
+              "prescription": "4 x 20 sec",
+              "detail": "At the end of the run. Quick but relaxed, full recovery between.",
+              "cue": "Leg speed, not effort."
+            }
+          ]
+        },
+        {
+          "date": "2027-01-06",
+          "dayName": "Wednesday",
+          "sessionType": "gym",
+          "title": "Lower Body + Sleds (short)",
+          "subtitle": "Two days before the simulation - crisp, nothing to failure",
+          "blocks": [
+            {
+              "name": "Warm-Up",
+              "pattern": "run",
+              "prescription": "8-10 min",
+              "detail": "Easy bike or row, then dynamic mobility - leg swings, hip openers, ankle rocks.",
+              "cue": ""
+            },
+            {
+              "name": "Front Squat",
+              "pattern": "squat",
+              "prescription": "3 x 3",
+              "detail": "RPE 7. Fast up.",
+              "cue": "",
+              "videoQuery": "front squat technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Romanian Deadlift",
+              "pattern": "hinge",
+              "prescription": "2 x 6",
+              "detail": "RPE 6.",
+              "cue": "",
+              "videoQuery": "romanian deadlift technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Sled Push - race load",
+              "pattern": "sledpush",
+              "prescription": "3 x 12.5m at 152 kg",
+              "detail": "Race speed, full rest.",
+              "cue": "Arms locked, hips low, short fast steps. London 2:14, 52 s quicker than Birmingham - keep it there.",
+              "videoQuery": "hyrox sled push technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Load",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  },
+                  {
+                    "key": "time",
+                    "label": "Time",
+                    "placeholder": "mm:ss",
                     "inputmode": "numeric",
                     "unit": ""
                   }
@@ -13325,16 +13666,57 @@ const PROGRAM = {
               }
             },
             {
-              "name": "Row Intervals - race pace",
-              "pattern": "rowerg",
-              "prescription": "4 x 500m, 60 s rest",
-              "detail": "Aim ~1:55-2:00/500m.",
-              "cue": "Log your average split.",
+              "name": "Sled Pull - race load",
+              "pattern": "sledpull",
+              "prescription": "4 x 12.5m at 103 kg",
+              "detail": "Set-up: mark a 2 m box with tape or chalk at the pulling end.\nBefore you grip: front foot 15-20 cm behind the front line. Look down and check it.\nPull: sit back, long hand-over-hand. If you creep forward, stop, step back, re-grip.\nRest: one lane each with Simon, or 45 s solo.\nCount it: a lane is clean only if the front foot never touches the line.",
+              "cue": "Both race penalties (30 s and 15 s) were a front foot on the line. Clean beats fast.",
+              "videoQuery": "hyrox sled pull technique",
               "log": {
                 "fields": [
                   {
+                    "key": "weight",
+                    "label": "Load",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  },
+                  {
                     "key": "time",
                     "label": "Time",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  },
+                  {
+                    "key": "clean",
+                    "label": "Clean lanes",
+                    "placeholder": "e.g. 6",
+                    "inputmode": "numeric",
+                    "unit": " clean"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Wall Balls - big sets",
+              "pattern": "wallball",
+              "prescription": "2 x 25, 90 s rest",
+              "detail": "6 kg to the 3 m target. Every set unbroken.\nIf you have to drop the ball, take 5 breaths, finish the set and note where it broke.",
+              "cue": "Three races between 4:46 and 4:50. Bigger sets are what moves it.",
+              "videoQuery": "wall ball technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "bigset",
+                    "label": "Biggest unbroken set",
+                    "placeholder": "reps",
+                    "inputmode": "numeric",
+                    "unit": " reps"
+                  },
+                  {
+                    "key": "time",
+                    "label": "Total time",
                     "placeholder": "mm:ss",
                     "inputmode": "numeric",
                     "unit": ""
@@ -13354,27 +13736,16 @@ const PROGRAM = {
         {
           "date": "2027-01-07",
           "dayName": "Thursday",
-          "sessionType": "run",
-          "title": "Compromised Running - Lunges + Wall Balls",
-          "subtitle": "",
+          "sessionType": "rest",
+          "title": "Rest / Active Recovery",
+          "subtitle": "Fresh legs for tomorrow",
           "blocks": [
             {
-              "name": "Sandbag Lunges + Wall Balls + 400m",
-              "pattern": "lunge",
-              "prescription": "5 rounds",
-              "detail": "25 m sandbag lunges (20 kg) + 20 wall balls, straight into 400 m at race pace. 90 s rest.",
-              "cue": "Log total time for all rounds.",
-              "log": {
-                "fields": [
-                  {
-                    "key": "time",
-                    "label": "Time",
-                    "placeholder": "mm:ss",
-                    "inputmode": "numeric",
-                    "unit": ""
-                  }
-                ]
-              }
+              "name": "Rest / Active Recovery",
+              "pattern": "rest",
+              "prescription": "Full rest day",
+              "detail": "Full rest, or a 20-30 min easy walk plus the off-day mobility routine.",
+              "cue": ""
             }
           ]
         },
@@ -13396,8 +13767,10 @@ const PROGRAM = {
               "name": "1km Run",
               "pattern": "run",
               "prescription": "1km",
-              "detail": "Hold 4:35-4:45 per lap; Run 1 no quicker than 4:50.",
+              "detail": "4:35-4:45/km. Run 1: HR 172 or below. Then settle at 175-180. Open up from run 7.",
               "cue": "",
+              "km": 1,
+              "hardKm": 1,
               "log": {
                 "fields": [
                   {
@@ -13414,7 +13787,7 @@ const PROGRAM = {
               "name": "SkiErg",
               "pattern": "skierg",
               "prescription": "1000m",
-              "detail": "Race best so far 3:56 (Birmingham). Swap every 250 m.",
+              "detail": "Birmingham 3:56, London 4:22. Swap every 250 m, aim for 4:00 or better.",
               "cue": "",
               "log": {
                 "fields": [
@@ -13439,8 +13812,10 @@ const PROGRAM = {
               "name": "1km Run",
               "pattern": "run",
               "prescription": "1km",
-              "detail": "Hold 4:35-4:45 per lap; Run 1 no quicker than 4:50.",
+              "detail": "4:35-4:45/km. Run 1: HR 172 or below. Then settle at 175-180. Open up from run 7.",
               "cue": "",
+              "km": 1,
+              "hardKm": 1,
               "log": {
                 "fields": [
                   {
@@ -13457,7 +13832,7 @@ const PROGRAM = {
               "name": "Sled Push",
               "pattern": "sledpush",
               "prescription": "50m",
-              "detail": "Race best so far 3:06 (Birmingham) - check your London split. Swap every lane, keep it moving.",
+              "detail": "Birmingham 3:06, London 2:14. Swap every lane, keep it moving, hold 2:10-2:15.",
               "cue": "",
               "log": {
                 "fields": [
@@ -13482,8 +13857,10 @@ const PROGRAM = {
               "name": "1km Run",
               "pattern": "run",
               "prescription": "1km",
-              "detail": "Hold 4:35-4:45 per lap; Run 1 no quicker than 4:50.",
+              "detail": "4:35-4:45/km. Run 1: HR 172 or below. Then settle at 175-180. Open up from run 7.",
               "cue": "",
+              "km": 1,
+              "hardKm": 1,
               "log": {
                 "fields": [
                   {
@@ -13500,7 +13877,7 @@ const PROGRAM = {
               "name": "Sled Pull",
               "pattern": "sledpull",
               "prescription": "50m",
-              "detail": "Race best so far 4:35 (Birmingham, incl. penalty). Feet inside the box, swap every lane.",
+              "detail": "Birmingham 4:35 (30 s penalty), London 4:08 (15 s penalty). Front foot 15-20 cm behind the line before every grip. Zero faults, aim for 3:45.",
               "cue": "",
               "log": {
                 "fields": [
@@ -13525,8 +13902,10 @@ const PROGRAM = {
               "name": "1km Run",
               "pattern": "run",
               "prescription": "1km",
-              "detail": "Hold 4:35-4:45 per lap; Run 1 no quicker than 4:50.",
+              "detail": "4:35-4:45/km. Run 1: HR 172 or below. Then settle at 175-180. Open up from run 7.",
               "cue": "",
+              "km": 1,
+              "hardKm": 1,
               "log": {
                 "fields": [
                   {
@@ -13543,7 +13922,7 @@ const PROGRAM = {
               "name": "Burpee Broad Jump",
               "pattern": "burpee",
               "prescription": "80m",
-              "detail": "Race best so far 3:24 (Birmingham). Swap every 20 m.",
+              "detail": "Birmingham 3:24, London 3:35. Swap every 20 m, keep the rhythm, aim for 3:24.",
               "cue": "",
               "log": {
                 "fields": [
@@ -13575,8 +13954,10 @@ const PROGRAM = {
               "name": "1km Run",
               "pattern": "run",
               "prescription": "1km",
-              "detail": "Hold 4:35-4:45 per lap; Run 1 no quicker than 4:50.",
+              "detail": "4:35-4:45/km. Run 1: HR 172 or below. Then settle at 175-180. Open up from run 7.",
               "cue": "",
+              "km": 1,
+              "hardKm": 1,
               "log": {
                 "fields": [
                   {
@@ -13593,7 +13974,7 @@ const PROGRAM = {
               "name": "Row",
               "pattern": "rowerg",
               "prescription": "1000m",
-              "detail": "Race best so far 4:36 (Birmingham). Swap every 250 m.",
+              "detail": "Birmingham 4:36, London 4:43. Swap every 250 m, aim for 4:35.",
               "cue": "",
               "log": {
                 "fields": [
@@ -13611,8 +13992,10 @@ const PROGRAM = {
               "name": "1km Run",
               "pattern": "run",
               "prescription": "1km",
-              "detail": "Hold 4:35-4:45 per lap; Run 1 no quicker than 4:50.",
+              "detail": "4:35-4:45/km. Run 1: HR 172 or below. Then settle at 175-180. Open up from run 7.",
               "cue": "",
+              "km": 1,
+              "hardKm": 1,
               "log": {
                 "fields": [
                   {
@@ -13629,7 +14012,7 @@ const PROGRAM = {
               "name": "Farmers Carry",
               "pattern": "carry",
               "prescription": "200m",
-              "detail": "Race best so far 1:34 (Birmingham). Unbroken.",
+              "detail": "Birmingham 1:34, London 1:59. Unbroken, aim for 1:35.",
               "cue": "",
               "log": {
                 "fields": [
@@ -13654,8 +14037,10 @@ const PROGRAM = {
               "name": "1km Run",
               "pattern": "run",
               "prescription": "1km",
-              "detail": "Hold 4:35-4:45 per lap; Run 1 no quicker than 4:50.",
+              "detail": "4:35-4:45/km. Run 1: HR 172 or below. Then settle at 175-180. Open up from run 7.",
               "cue": "",
+              "km": 1,
+              "hardKm": 1,
               "log": {
                 "fields": [
                   {
@@ -13672,7 +14057,7 @@ const PROGRAM = {
               "name": "Sandbag Lunges",
               "pattern": "lunge",
               "prescription": "100m",
-              "detail": "Race best so far 4:05 (Birmingham). Swap every 25 m.",
+              "detail": "Cardiff 4:10, Birmingham 4:05, London 3:55. Swap every 25 m, aim for 3:50.",
               "cue": "",
               "log": {
                 "fields": [
@@ -13690,8 +14075,10 @@ const PROGRAM = {
               "name": "1km Run",
               "pattern": "run",
               "prescription": "1km",
-              "detail": "Hold 4:35-4:45 per lap; Run 1 no quicker than 4:50.",
+              "detail": "4:35-4:45/km. Run 1: HR 172 or below. Then settle at 175-180. Open up from run 7.",
               "cue": "",
+              "km": 1,
+              "hardKm": 1,
               "log": {
                 "fields": [
                   {
@@ -13708,7 +14095,7 @@ const PROGRAM = {
               "name": "Wall Balls",
               "pattern": "wallball",
               "prescription": "100 reps",
-              "detail": "Race best so far 4:46 (Birmingham). 6 kg to 3 m, swap every 10.",
+              "detail": "Cardiff 4:50, Birmingham 4:46, London 4:48. Sets of 15-20 before you swap, aim for 4:30.",
               "cue": "",
               "log": {
                 "fields": [
@@ -13740,7 +14127,7 @@ const PROGRAM = {
               "name": "Log every split",
               "pattern": "rest",
               "prescription": "",
-              "detail": "Last full-length test before Manchester. Compare every split with your best race and practise every partner switch.",
+              "detail": "Last full-length test before Manchester. Have someone watch your front foot on the sled pull. Compare with Birmingham and London in the Targets tab.\nRoxzone: jog in and out of every station, about 35-40 s each time. The Manchester target is 5:00 in total, against 5:52 in Birmingham.",
               "cue": ""
             },
             {
@@ -13755,16 +14142,35 @@ const PROGRAM = {
         {
           "date": "2027-01-09",
           "dayName": "Saturday",
+          "sessionType": "rest",
+          "title": "Rest / Active Recovery",
+          "subtitle": "No run the day after a full simulation",
+          "blocks": [
+            {
+              "name": "Rest / Active Recovery",
+              "pattern": "rest",
+              "prescription": "Full rest day",
+              "detail": "Full rest, or a 20-30 min easy walk plus the off-day mobility routine.",
+              "cue": ""
+            }
+          ]
+        },
+        {
+          "date": "2027-01-10",
+          "dayName": "Sunday",
           "sessionType": "run",
-          "title": "Long Aerobic Run",
+          "title": "Easy Road Run",
           "subtitle": "",
           "blocks": [
             {
               "name": "Long Aerobic Run",
               "pattern": "run",
-              "prescription": "50 min easy",
-              "detail": "Easy-to-steady, HR 130-155. Time-on-feet over pace.",
-              "cue": "",
+              "prescription": "6 km (~34 min)",
+              "detail": "HR 135-150, usually 5:35-5:55/km for you. Up to 155 is OK in the last 20 min only.\nOutdoors on the road today, to rebuild tarmac durability.",
+              "cue": "Time on feet. Finish feeling you could do 2 km more.",
+              "km": 6,
+              "hardKm": 0,
+              "road": true,
               "log": {
                 "fields": [
                   {
@@ -13775,30 +14181,28 @@ const PROGRAM = {
                     "unit": "km"
                   },
                   {
+                    "key": "mins",
+                    "label": "Time",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min"
+                  },
+                  {
                     "key": "hr",
                     "label": "Avg HR",
                     "placeholder": "bpm",
                     "inputmode": "numeric",
                     "unit": "bpm"
+                  },
+                  {
+                    "key": "z2",
+                    "label": "Mins in Zone 2",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min in Z2"
                   }
                 ]
               }
-            }
-          ]
-        },
-        {
-          "date": "2027-01-10",
-          "dayName": "Sunday",
-          "sessionType": "rest",
-          "title": "Rest / Active Recovery",
-          "subtitle": "",
-          "blocks": [
-            {
-              "name": "Rest / Active Recovery",
-              "pattern": "rest",
-              "prescription": "Full rest day",
-              "detail": "Full rest, or 20-30min easy walk + mobility. Protect sleep tonight.",
-              "cue": ""
             }
           ]
         }
@@ -13808,12 +14212,20 @@ const PROGRAM = {
       "weekNum": 24,
       "phase": "Manchester Block - Peak & Sharpen",
       "dateRange": "Jan 11 - Jan 17",
+      "runTarget": {
+        "km": 18.0,
+        "hardKm": 4,
+        "longKm": 6,
+        "easyPct": 78,
+        "z2Min": 70,
+        "tag": ""
+      },
       "days": [
         {
           "date": "2027-01-11",
           "dayName": "Monday",
           "sessionType": "gym",
-          "title": "Lower Body + Race-Load Sleds (sharp)",
+          "title": "Lower Body + Sleds (sharp)",
           "subtitle": "Manchester block - Sharpen",
           "blocks": [
             {
@@ -13866,7 +14278,7 @@ const PROGRAM = {
               "pattern": "sledpush",
               "prescription": "6 x 12.5m at 152 kg",
               "detail": "One lane each with Simon (solo: 45 s rest). Time each lane.",
-              "cue": "Arms locked, hips low, short fast steps. A stopped sled costs more than a slow one.",
+              "cue": "Arms locked, hips low, short fast steps. London 2:14, 52 s quicker than Birmingham - keep it there.",
               "videoQuery": "hyrox sled push technique",
               "log": {
                 "fields": [
@@ -13891,8 +14303,8 @@ const PROGRAM = {
               "name": "Sled Pull - race load",
               "pattern": "sledpull",
               "prescription": "6 x 12.5m at 103 kg",
-              "detail": "Same format. Time each lane.",
-              "cue": "Sit back, long hand-over-hand pulls, feet inside the box - Birmingham's 30 s penalty came from here.",
+              "detail": "Set-up: mark a 2 m box with tape or chalk at the pulling end.\nBefore you grip: front foot 15-20 cm behind the front line. Look down and check it.\nPull: sit back, long hand-over-hand. If you creep forward, stop, step back, re-grip.\nRest: one lane each with Simon, or 45 s solo.\nCount it: a lane is clean only if the front foot never touches the line.",
+              "cue": "Both race penalties (30 s and 15 s) were a front foot on the line. Clean beats fast.",
               "videoQuery": "hyrox sled pull technique",
               "log": {
                 "fields": [
@@ -13909,6 +14321,13 @@ const PROGRAM = {
                     "placeholder": "mm:ss",
                     "inputmode": "numeric",
                     "unit": ""
+                  },
+                  {
+                    "key": "clean",
+                    "label": "Clean lanes",
+                    "placeholder": "e.g. 6",
+                    "inputmode": "numeric",
+                    "unit": " clean"
                   }
                 ]
               }
@@ -13935,7 +14354,7 @@ const PROGRAM = {
               "name": "Standing Calf Raise",
               "pattern": "calf",
               "prescription": "3 x 12",
-              "detail": "Heavy, 2 s pause at the top.",
+              "detail": "Heavy, 2 s pause at the top. Protects the calves and Achilles as road running comes back.",
               "cue": "",
               "log": {
                 "fields": [
@@ -13962,15 +14381,17 @@ const PROGRAM = {
           "date": "2027-01-12",
           "dayName": "Tuesday",
           "sessionType": "run",
-          "title": "Aerobic Base",
-          "subtitle": "",
+          "title": "Easy Run",
+          "subtitle": "All Zone 2",
           "blocks": [
             {
               "name": "Easy Aerobic Run",
               "pattern": "run",
-              "prescription": "30 min",
-              "detail": "HR 130-150, ~5:30-6:30/km",
-              "cue": "Conversational effort - this run should feel easy.",
+              "prescription": "4.5 km (~26 min)",
+              "detail": "HR 135-150, usually 5:35-5:55/km for you. Heart rate wins: over 150, slow down or walk until it drops.\nTreadmill at 1% is fine. Log the treadmill's distance - your watch reads long on a treadmill.",
+              "cue": "You should be able to talk in full sentences.",
+              "km": 4.5,
+              "hardKm": 0,
               "log": {
                 "fields": [
                   {
@@ -13981,11 +14402,25 @@ const PROGRAM = {
                     "unit": "km"
                   },
                   {
+                    "key": "mins",
+                    "label": "Time",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min"
+                  },
+                  {
                     "key": "hr",
                     "label": "Avg HR",
                     "placeholder": "bpm",
                     "inputmode": "numeric",
                     "unit": "bpm"
+                  },
+                  {
+                    "key": "z2",
+                    "label": "Mins in Zone 2",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min in Z2"
                   }
                 ]
               }
@@ -13994,8 +14429,8 @@ const PROGRAM = {
               "name": "Strides",
               "pattern": "run",
               "prescription": "5 x 20 sec",
-              "detail": "Fast-start pace practice (~5:15-5:30/km), full recovery between.",
-              "cue": "Rehearsing a confident opening kilometre - not a Cardiff-style conservative start."
+              "detail": "At the end of the run. Quick but relaxed, full recovery between.",
+              "cue": "Leg speed, not effort."
             }
           ]
         },
@@ -14003,7 +14438,7 @@ const PROGRAM = {
           "date": "2027-01-13",
           "dayName": "Wednesday",
           "sessionType": "gym",
-          "title": "Upper Body + Wall Balls + Row (sharp)",
+          "title": "Upper Body + Wall Balls (sharp)",
           "subtitle": "Manchester block - Sharpen",
           "blocks": [
             {
@@ -14071,18 +14506,25 @@ const PROGRAM = {
               }
             },
             {
-              "name": "Wall Ball EMOM",
+              "name": "Wall Balls - big sets",
               "pattern": "wallball",
-              "prescription": "8 min: 15 reps every minute",
-              "detail": "6 kg to the 3 m target. Drop to 12 if 15 takes longer than 40 s.",
-              "cue": "Log how many full rounds of 15 you completed.",
+              "prescription": "3 x 25, 90 s rest",
+              "detail": "6 kg to the 3 m target. Every set unbroken.\nIf you have to drop the ball, take 5 breaths, finish the set and note where it broke.",
+              "cue": "Three races between 4:46 and 4:50. Bigger sets are what moves it.",
               "videoQuery": "wall ball technique",
               "log": {
                 "fields": [
                   {
-                    "key": "rounds",
-                    "label": "Rounds done",
-                    "placeholder": "e.g. 10",
+                    "key": "bigset",
+                    "label": "Biggest unbroken set",
+                    "placeholder": "reps",
+                    "inputmode": "numeric",
+                    "unit": " reps"
+                  },
+                  {
+                    "key": "time",
+                    "label": "Total time",
+                    "placeholder": "mm:ss",
                     "inputmode": "numeric",
                     "unit": ""
                   }
@@ -14120,37 +14562,46 @@ const PROGRAM = {
           "date": "2027-01-14",
           "dayName": "Thursday",
           "sessionType": "run",
-          "title": "Race-Pace Compromised Kilometres",
-          "subtitle": "",
+          "title": "Easy Run",
+          "subtitle": "Short",
           "blocks": [
             {
-              "name": "Station + 1km at goal race pace",
-              "pattern": "wallball",
-              "prescription": "4 rounds",
-              "detail": "Rotate: 25 m sled push at 152 kg / 25 wall balls / 25 m sandbag lunges / 20 m burpee broad jumps, each straight into 1 km at 4:40. 2 min rest.",
-              "cue": "",
+              "name": "Easy Aerobic Run",
+              "pattern": "run",
+              "prescription": "3.5 km (~20 min)",
+              "detail": "HR 135-150, usually 5:35-5:55/km for you. Heart rate wins: over 150, slow down or walk until it drops.\nTreadmill at 1% is fine. Log the treadmill's distance - your watch reads long on a treadmill.",
+              "cue": "You should be able to talk in full sentences.",
+              "km": 3.5,
+              "hardKm": 0,
               "log": {
                 "fields": [
                   {
-                    "key": "time",
-                    "label": "Total Time",
-                    "placeholder": "mm:ss",
-                    "inputmode": "numeric",
-                    "unit": ""
+                    "key": "distance",
+                    "label": "Distance",
+                    "placeholder": "km",
+                    "inputmode": "decimal",
+                    "unit": "km"
                   },
                   {
-                    "key": "restTime",
-                    "label": "Rest Interval",
-                    "placeholder": "sec",
-                    "inputmode": "numeric",
-                    "unit": "s"
+                    "key": "mins",
+                    "label": "Time",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min"
                   },
                   {
-                    "key": "restEvery",
-                    "label": "Per (reps)",
-                    "placeholder": "e.g. 20",
+                    "key": "hr",
+                    "label": "Avg HR",
+                    "placeholder": "bpm",
                     "inputmode": "numeric",
-                    "unit": " reps"
+                    "unit": "bpm"
+                  },
+                  {
+                    "key": "z2",
+                    "label": "Mins in Zone 2",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min in Z2"
                   }
                 ]
               }
@@ -14175,8 +14626,10 @@ const PROGRAM = {
               "name": "1km Run",
               "pattern": "run",
               "prescription": "1km",
-              "detail": "Hold 4:35-4:45 per lap; Run 1 no quicker than 4:50.",
+              "detail": "4:35-4:45/km. Run 1: HR 172 or below. Then settle at 175-180. Open up from run 7.",
               "cue": "",
+              "km": 1,
+              "hardKm": 1,
               "log": {
                 "fields": [
                   {
@@ -14193,7 +14646,7 @@ const PROGRAM = {
               "name": "SkiErg",
               "pattern": "skierg",
               "prescription": "1000m",
-              "detail": "Race best so far 3:56 (Birmingham). Swap every 250 m.",
+              "detail": "Birmingham 3:56, London 4:22. Swap every 250 m, aim for 4:00 or better.",
               "cue": "",
               "log": {
                 "fields": [
@@ -14218,8 +14671,10 @@ const PROGRAM = {
               "name": "1km Run",
               "pattern": "run",
               "prescription": "1km",
-              "detail": "Hold 4:35-4:45 per lap; Run 1 no quicker than 4:50.",
+              "detail": "4:35-4:45/km. Run 1: HR 172 or below. Then settle at 175-180. Open up from run 7.",
               "cue": "",
+              "km": 1,
+              "hardKm": 1,
               "log": {
                 "fields": [
                   {
@@ -14236,7 +14691,7 @@ const PROGRAM = {
               "name": "Sled Push",
               "pattern": "sledpush",
               "prescription": "50m",
-              "detail": "Race best so far 3:06 (Birmingham) - check your London split. Swap every lane, keep it moving.",
+              "detail": "Birmingham 3:06, London 2:14. Swap every lane, keep it moving, hold 2:10-2:15.",
               "cue": "",
               "log": {
                 "fields": [
@@ -14261,8 +14716,10 @@ const PROGRAM = {
               "name": "1km Run",
               "pattern": "run",
               "prescription": "1km",
-              "detail": "Hold 4:35-4:45 per lap; Run 1 no quicker than 4:50.",
+              "detail": "4:35-4:45/km. Run 1: HR 172 or below. Then settle at 175-180. Open up from run 7.",
               "cue": "",
+              "km": 1,
+              "hardKm": 1,
               "log": {
                 "fields": [
                   {
@@ -14279,7 +14736,7 @@ const PROGRAM = {
               "name": "Sled Pull",
               "pattern": "sledpull",
               "prescription": "50m",
-              "detail": "Race best so far 4:35 (Birmingham, incl. penalty). Feet inside the box, swap every lane.",
+              "detail": "Birmingham 4:35 (30 s penalty), London 4:08 (15 s penalty). Front foot 15-20 cm behind the line before every grip. Zero faults, aim for 3:45.",
               "cue": "",
               "log": {
                 "fields": [
@@ -14304,8 +14761,10 @@ const PROGRAM = {
               "name": "1km Run",
               "pattern": "run",
               "prescription": "1km",
-              "detail": "Hold 4:35-4:45 per lap; Run 1 no quicker than 4:50.",
+              "detail": "4:35-4:45/km. Run 1: HR 172 or below. Then settle at 175-180. Open up from run 7.",
               "cue": "",
+              "km": 1,
+              "hardKm": 1,
               "log": {
                 "fields": [
                   {
@@ -14322,7 +14781,7 @@ const PROGRAM = {
               "name": "Burpee Broad Jump",
               "pattern": "burpee",
               "prescription": "80m",
-              "detail": "Race best so far 3:24 (Birmingham). Swap every 20 m.",
+              "detail": "Birmingham 3:24, London 3:35. Swap every 20 m, keep the rhythm, aim for 3:24.",
               "cue": "",
               "log": {
                 "fields": [
@@ -14354,7 +14813,7 @@ const PROGRAM = {
               "name": "Log every split",
               "pattern": "rest",
               "prescription": "",
-              "detail": "Full race intensity, half the volume. Last hard session before Manchester.",
+              "detail": "Full race intensity, half the volume. Last hard session before Manchester. Target: zero foot faults on the pull.\nRoxzone: jog in and out of every station, about 35-40 s each time. The Manchester target is 5:00 in total, against 5:52 in Birmingham.",
               "cue": ""
             },
             {
@@ -14369,16 +14828,35 @@ const PROGRAM = {
         {
           "date": "2027-01-16",
           "dayName": "Saturday",
+          "sessionType": "rest",
+          "title": "Rest / Active Recovery",
+          "subtitle": "",
+          "blocks": [
+            {
+              "name": "Rest / Active Recovery",
+              "pattern": "rest",
+              "prescription": "Full rest day",
+              "detail": "Full rest, or a 20-30 min easy walk plus the off-day mobility routine.",
+              "cue": ""
+            }
+          ]
+        },
+        {
+          "date": "2027-01-17",
+          "dayName": "Sunday",
           "sessionType": "run",
-          "title": "Long Aerobic Run",
-          "subtitle": "Shorter - taper starts Monday",
+          "title": "Easy Road Run",
+          "subtitle": "Taper starts tomorrow",
           "blocks": [
             {
               "name": "Long Aerobic Run",
               "pattern": "run",
-              "prescription": "40-45 min easy",
-              "detail": "Easy, HR under 150.",
-              "cue": "",
+              "prescription": "6 km (~34 min)",
+              "detail": "HR 135-150, usually 5:35-5:55/km for you. Up to 155 is OK in the last 20 min only.\nOutdoors on the road today, to rebuild tarmac durability.",
+              "cue": "Time on feet. Finish feeling you could do 2 km more.",
+              "km": 6,
+              "hardKm": 0,
+              "road": true,
               "log": {
                 "fields": [
                   {
@@ -14389,30 +14867,28 @@ const PROGRAM = {
                     "unit": "km"
                   },
                   {
+                    "key": "mins",
+                    "label": "Time",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min"
+                  },
+                  {
                     "key": "hr",
                     "label": "Avg HR",
                     "placeholder": "bpm",
                     "inputmode": "numeric",
                     "unit": "bpm"
+                  },
+                  {
+                    "key": "z2",
+                    "label": "Mins in Zone 2",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min in Z2"
                   }
                 ]
               }
-            }
-          ]
-        },
-        {
-          "date": "2027-01-17",
-          "dayName": "Sunday",
-          "sessionType": "rest",
-          "title": "Rest / Active Recovery",
-          "subtitle": "",
-          "blocks": [
-            {
-              "name": "Rest / Active Recovery",
-              "pattern": "rest",
-              "prescription": "Full rest day",
-              "detail": "Full rest, or an easy walk + the off-day mobility routine.",
-              "cue": ""
             }
           ]
         }
@@ -14422,6 +14898,14 @@ const PROGRAM = {
       "weekNum": 25,
       "phase": "Taper & Race 3 - Manchester",
       "dateRange": "Jan 18 - Jan 24",
+      "runTarget": {
+        "km": 8.5,
+        "hardKm": 0,
+        "longKm": 4,
+        "easyPct": 100,
+        "z2Min": 40,
+        "tag": "race"
+      },
       "days": [
         {
           "date": "2027-01-18",
@@ -14484,8 +14968,8 @@ const PROGRAM = {
               "name": "Sled Pull - race load",
               "pattern": "sledpull",
               "prescription": "2 x 12.5m at 103 kg",
-              "detail": "Crisp lanes, full rest.",
-              "cue": "Feet inside the box.",
+              "detail": "Before you grip: front foot 15-20 cm behind the front line. Look down and check it.\nCrisp lanes, full rest.",
+              "cue": "Same routine as race day: foot, look, grip.",
               "log": {
                 "fields": [
                   {
@@ -14501,6 +14985,13 @@ const PROGRAM = {
                     "placeholder": "mm:ss",
                     "inputmode": "numeric",
                     "unit": ""
+                  },
+                  {
+                    "key": "clean",
+                    "label": "Clean lanes",
+                    "placeholder": "e.g. 6",
+                    "inputmode": "numeric",
+                    "unit": " clean"
                   }
                 ]
               }
@@ -14538,6 +15029,44 @@ const PROGRAM = {
               }
             },
             {
+              "name": "Burpee Broad Jumps",
+              "pattern": "burpee",
+              "prescription": "2 x 10m",
+              "detail": "Rhythm only, full rest.",
+              "cue": "Birmingham 3:24, London 3:35. Keep the rhythm, not the longest jump.",
+              "videoQuery": "hyrox burpee broad jump technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "time",
+                    "label": "Total time",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Sandbag Lunges",
+              "pattern": "lunge",
+              "prescription": "2 x 12.5m (20 kg)",
+              "detail": "Rhythm only, full rest.",
+              "cue": "",
+              "videoQuery": "hyrox sandbag lunges technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "time",
+                    "label": "Time",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  }
+                ]
+              }
+            },
+            {
               "name": "Cool-Down",
               "pattern": "core",
               "prescription": "5 min",
@@ -14550,15 +15079,18 @@ const PROGRAM = {
           "date": "2027-01-19",
           "dayName": "Tuesday",
           "sessionType": "run",
-          "title": "Easy + Strides",
+          "title": "Easy Road Run + Strides",
           "subtitle": "",
           "blocks": [
             {
               "name": "Easy Aerobic Run",
               "pattern": "run",
-              "prescription": "25 min",
-              "detail": "HR 130-150, ~5:30-6:30/km",
-              "cue": "Conversational effort - this run should feel easy.",
+              "prescription": "4 km (~23 min)",
+              "detail": "HR 135-150, usually 5:35-5:55/km for you. Heart rate wins: over 150, slow down or walk until it drops.\nOutdoors on the road today, to rebuild tarmac durability.",
+              "cue": "You should be able to talk in full sentences.",
+              "km": 4,
+              "hardKm": 0,
+              "road": true,
               "log": {
                 "fields": [
                   {
@@ -14569,11 +15101,25 @@ const PROGRAM = {
                     "unit": "km"
                   },
                   {
+                    "key": "mins",
+                    "label": "Time",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min"
+                  },
+                  {
                     "key": "hr",
                     "label": "Avg HR",
                     "placeholder": "bpm",
                     "inputmode": "numeric",
                     "unit": "bpm"
+                  },
+                  {
+                    "key": "z2",
+                    "label": "Mins in Zone 2",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min in Z2"
                   }
                 ]
               }
@@ -14582,8 +15128,8 @@ const PROGRAM = {
               "name": "Strides",
               "pattern": "run",
               "prescription": "4 x 20 sec",
-              "detail": "Fast-start pace practice (~5:15-5:30/km), full recovery between.",
-              "cue": "Rehearsing a confident opening kilometre - not a Cardiff-style conservative start."
+              "detail": "At the end of the run. Quick but relaxed, full recovery between.",
+              "cue": "Leg speed, not effort."
             }
           ]
         },
@@ -14663,6 +15209,32 @@ const PROGRAM = {
               }
             },
             {
+              "name": "Sled Pull - clean resets",
+              "pattern": "sledpull",
+              "prescription": "2 x 12.5m at 60-80 kg",
+              "detail": "Set-up: mark a 2 m box with tape or chalk at the pulling end.\nBefore you grip: front foot 15-20 cm behind the front line. Look down and check it.\nOne deliberate reset per lane.",
+              "cue": "Light. This is footwork, not strength.",
+              "videoQuery": "hyrox sled pull technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "clean",
+                    "label": "Clean lanes",
+                    "placeholder": "e.g. 6",
+                    "inputmode": "numeric",
+                    "unit": " clean"
+                  },
+                  {
+                    "key": "time",
+                    "label": "Avg lane",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  }
+                ]
+              }
+            },
+            {
               "name": "Cool-Down",
               "pattern": "core",
               "prescription": "5 min",
@@ -14681,9 +15253,11 @@ const PROGRAM = {
             {
               "name": "Easy Aerobic Run",
               "pattern": "run",
-              "prescription": "20 min",
-              "detail": "HR 130-150, ~5:30-6:30/km",
-              "cue": "Conversational effort - this run should feel easy.",
+              "prescription": "3 km (~17 min)",
+              "detail": "HR 135-150, usually 5:35-5:55/km for you. Heart rate wins: over 150, slow down or walk until it drops.\nTreadmill at 1% is fine. Log the treadmill's distance - your watch reads long on a treadmill.",
+              "cue": "You should be able to talk in full sentences.",
+              "km": 3,
+              "hardKm": 0,
               "log": {
                 "fields": [
                   {
@@ -14694,11 +15268,25 @@ const PROGRAM = {
                     "unit": "km"
                   },
                   {
+                    "key": "mins",
+                    "label": "Time",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min"
+                  },
+                  {
                     "key": "hr",
                     "label": "Avg HR",
                     "placeholder": "bpm",
                     "inputmode": "numeric",
                     "unit": "bpm"
+                  },
+                  {
+                    "key": "z2",
+                    "label": "Mins in Zone 2",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min in Z2"
                   }
                 ]
               }
@@ -14707,8 +15295,8 @@ const PROGRAM = {
               "name": "Strides",
               "pattern": "run",
               "prescription": "3 x 20 sec",
-              "detail": "Fast-start pace practice (~5:15-5:30/km), full recovery between.",
-              "cue": "Rehearsing a confident opening kilometre - not a Cardiff-style conservative start."
+              "detail": "At the end of the run. Quick but relaxed, full recovery between.",
+              "cue": "Leg speed, not effort."
             }
           ]
         },
@@ -14741,6 +15329,8 @@ const PROGRAM = {
               "prescription": "10-15 min",
               "detail": "Very easy + 2-3 strides. Biggest carb meal at lunch.",
               "cue": "Early wave? Set your start time on the Fuel tab and an alarm for breakfast.",
+              "km": 1.5,
+              "hardKm": 0,
               "log": {
                 "fields": [
                   {
@@ -14751,11 +15341,25 @@ const PROGRAM = {
                     "unit": "km"
                   },
                   {
+                    "key": "mins",
+                    "label": "Time",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min"
+                  },
+                  {
                     "key": "hr",
                     "label": "Avg HR",
                     "placeholder": "bpm",
                     "inputmode": "numeric",
                     "unit": "bpm"
+                  },
+                  {
+                    "key": "z2",
+                    "label": "Mins in Zone 2",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min in Z2"
                   }
                 ]
               }
@@ -14767,14 +15371,108 @@ const PROGRAM = {
           "dayName": "Sunday",
           "sessionType": "race",
           "title": "RACE DAY - HYROX Manchester",
-          "subtitle": "Race 3 of 4 - wave between 08:00 and 12:10",
+          "subtitle": "B-race - wave between 08:00 and 12:10",
           "blocks": [
             {
               "name": "HYROX Race 3 - Manchester",
               "pattern": "run",
-              "prescription": "Beat your best",
-              "detail": "Runs: 4:35-4:45 laps, Run 1 no quicker than 4:50. Sleds: swap every lane and keep the sled moving; feet inside the box on the pull. Wall balls: swap every 10. Lunges: swap every 25 m.",
-              "cue": "Same plan that worked in Birmingham - the sleds are where the next minute is."
+              "prescription": "1:09:45-1:10:30",
+              "detail": "Goal: 1:09:45-1:10:30.\nThe sums: runs 37:20 + stations 27:51 + Roxzone 5:00 = 1:10:11.\nRun 1: HR 172 or below, no quicker than 4:50/km.\nRuns 2-6: 4:35-4:45/km, HR 175-180.\nRuns 7-8: open up, 4:30-4:40/km.\nRoxzone: 5:00 in total, about 38 s per station. Jog in, jog out, know which side you exit.\nSkiErg: 4:00, swap every 250 m.\nSled push: swap every lane, never let it stop.\nSled pull: front foot 15-20 cm behind the line, look down before every grip.\nFarmers carry: unbroken.\nLunges: swap every 25 m.\nWall balls: sets of 15-20 before you swap.",
+              "cue": "Your best splits so far already add up to about 1:10. A clean sled pull gets you under it.",
+              "log": {
+                "fields": [
+                  {
+                    "key": "ski",
+                    "label": "SkiErg",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": "",
+                    "type": "duration",
+                    "parts": "ms"
+                  },
+                  {
+                    "key": "push",
+                    "label": "Sled Push",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": "",
+                    "type": "duration",
+                    "parts": "ms"
+                  },
+                  {
+                    "key": "pull",
+                    "label": "Sled Pull",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": "",
+                    "type": "duration",
+                    "parts": "ms"
+                  },
+                  {
+                    "key": "bbj",
+                    "label": "Burpee Broad Jump",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": "",
+                    "type": "duration",
+                    "parts": "ms"
+                  },
+                  {
+                    "key": "row",
+                    "label": "Row",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": "",
+                    "type": "duration",
+                    "parts": "ms"
+                  },
+                  {
+                    "key": "farmers",
+                    "label": "Farmers Carry",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": "",
+                    "type": "duration",
+                    "parts": "ms"
+                  },
+                  {
+                    "key": "lunges",
+                    "label": "Sandbag Lunges",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": "",
+                    "type": "duration",
+                    "parts": "ms"
+                  },
+                  {
+                    "key": "wallballs",
+                    "label": "Wall Balls",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": "",
+                    "type": "duration",
+                    "parts": "ms"
+                  },
+                  {
+                    "key": "runtotal",
+                    "label": "Run total",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": "",
+                    "type": "duration",
+                    "parts": "ms"
+                  },
+                  {
+                    "key": "roxzone",
+                    "label": "Roxzone",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": "",
+                    "type": "duration",
+                    "parts": "ms"
+                  }
+                ]
+              }
             }
           ]
         }
@@ -14784,6 +15482,14 @@ const PROGRAM = {
       "weekNum": 26,
       "phase": "Glasgow Block - Recovery",
       "dateRange": "Jan 25 - Jan 31",
+      "runTarget": {
+        "km": 15.5,
+        "hardKm": 0,
+        "longKm": 7,
+        "easyPct": 100,
+        "z2Min": 80,
+        "tag": ""
+      },
       "days": [
         {
           "date": "2027-01-25",
@@ -14796,7 +15502,7 @@ const PROGRAM = {
               "name": "Rest / Active Recovery",
               "pattern": "rest",
               "prescription": "Full rest day",
-              "detail": "Easy walk, eat well, protein at every meal. Log your race splits.",
+              "detail": "Easy walk, eat well, protein at every meal. Log your race splits on Sunday's page.",
               "cue": ""
             }
           ]
@@ -14806,14 +15512,16 @@ const PROGRAM = {
           "dayName": "Tuesday",
           "sessionType": "run",
           "title": "Easy Run",
-          "subtitle": "",
+          "subtitle": "Loosen up",
           "blocks": [
             {
               "name": "Easy Aerobic Run",
               "pattern": "run",
-              "prescription": "20-25 min",
-              "detail": "Very easy, HR under 145.",
-              "cue": "Conversational effort - this run should feel easy.",
+              "prescription": "3.5 km (~20 min)",
+              "detail": "HR 135-150, usually 5:35-5:55/km for you. Heart rate wins: over 150, slow down or walk until it drops.\nVery easy, HR under 145. Treadmill at 1% is fine. Log the treadmill's distance - your watch reads long on a treadmill.",
+              "cue": "You should be able to talk in full sentences.",
+              "km": 3.5,
+              "hardKm": 0,
               "log": {
                 "fields": [
                   {
@@ -14824,11 +15532,25 @@ const PROGRAM = {
                     "unit": "km"
                   },
                   {
+                    "key": "mins",
+                    "label": "Time",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min"
+                  },
+                  {
                     "key": "hr",
                     "label": "Avg HR",
                     "placeholder": "bpm",
                     "inputmode": "numeric",
                     "unit": "bpm"
+                  },
+                  {
+                    "key": "z2",
+                    "label": "Mins in Zone 2",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min in Z2"
                   }
                 ]
               }
@@ -14922,6 +15644,32 @@ const PROGRAM = {
               }
             },
             {
+              "name": "Sled Pull - clean resets",
+              "pattern": "sledpull",
+              "prescription": "3 x 12.5m at 60-80 kg",
+              "detail": "Set-up: mark a 2 m box with tape or chalk at the pulling end.\nBefore you grip: front foot 15-20 cm behind the front line. Look down and check it.\nOne deliberate reset per lane.",
+              "cue": "Light. This is footwork, not strength.",
+              "videoQuery": "hyrox sled pull technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "clean",
+                    "label": "Clean lanes",
+                    "placeholder": "e.g. 6",
+                    "inputmode": "numeric",
+                    "unit": " clean"
+                  },
+                  {
+                    "key": "time",
+                    "label": "Avg lane",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  }
+                ]
+              }
+            },
+            {
               "name": "Cool-Down",
               "pattern": "core",
               "prescription": "5 min",
@@ -14934,15 +15682,17 @@ const PROGRAM = {
           "date": "2027-01-28",
           "dayName": "Thursday",
           "sessionType": "run",
-          "title": "Aerobic Base",
-          "subtitle": "",
+          "title": "Easy Run",
+          "subtitle": "All Zone 2",
           "blocks": [
             {
               "name": "Easy Aerobic Run",
               "pattern": "run",
-              "prescription": "30 min",
-              "detail": "HR 130-150, ~5:30-6:30/km",
-              "cue": "Conversational effort - this run should feel easy.",
+              "prescription": "5 km (~29 min)",
+              "detail": "HR 135-150, usually 5:35-5:55/km for you. Heart rate wins: over 150, slow down or walk until it drops.\nTreadmill at 1% is fine. Log the treadmill's distance - your watch reads long on a treadmill.",
+              "cue": "You should be able to talk in full sentences.",
+              "km": 5,
+              "hardKm": 0,
               "log": {
                 "fields": [
                   {
@@ -14953,11 +15703,25 @@ const PROGRAM = {
                     "unit": "km"
                   },
                   {
+                    "key": "mins",
+                    "label": "Time",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min"
+                  },
+                  {
                     "key": "hr",
                     "label": "Avg HR",
                     "placeholder": "bpm",
                     "inputmode": "numeric",
                     "unit": "bpm"
+                  },
+                  {
+                    "key": "z2",
+                    "label": "Mins in Zone 2",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min in Z2"
                   }
                 ]
               }
@@ -14966,8 +15730,8 @@ const PROGRAM = {
               "name": "Strides",
               "pattern": "run",
               "prescription": "4 x 20 sec",
-              "detail": "Fast-start pace practice (~5:15-5:30/km), full recovery between.",
-              "cue": "Rehearsing a confident opening kilometre - not a Cardiff-style conservative start."
+              "detail": "At the end of the run. Quick but relaxed, full recovery between.",
+              "cue": "Leg speed, not effort."
             }
           ]
         },
@@ -14976,7 +15740,7 @@ const PROGRAM = {
           "dayName": "Friday",
           "sessionType": "gym",
           "title": "Light Station Technique",
-          "subtitle": "Sleds at race load, short and crisp",
+          "subtitle": "Short and crisp",
           "blocks": [
             {
               "name": "Warm-Up",
@@ -15039,8 +15803,9 @@ const PROGRAM = {
               "name": "Sled Pull - race load",
               "pattern": "sledpull",
               "prescription": "3 x 12.5m at 103 kg",
-              "detail": "Technique only, full rest.",
-              "cue": "Feet inside the box.",
+              "detail": "Set-up: mark a 2 m box with tape or chalk at the pulling end.\nBefore you grip: front foot 15-20 cm behind the front line. Look down and check it.\nPull: sit back, long hand-over-hand. If you creep forward, stop, step back, re-grip.\nRest: one lane each with Simon, or 45 s solo.\nCount it: a lane is clean only if the front foot never touches the line.",
+              "cue": "Both race penalties (30 s and 15 s) were a front foot on the line. Clean beats fast.",
+              "videoQuery": "hyrox sled pull technique",
               "log": {
                 "fields": [
                   {
@@ -15050,6 +15815,51 @@ const PROGRAM = {
                     "inputmode": "decimal",
                     "unit": "kg"
                   },
+                  {
+                    "key": "time",
+                    "label": "Time",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  },
+                  {
+                    "key": "clean",
+                    "label": "Clean lanes",
+                    "placeholder": "e.g. 6",
+                    "inputmode": "numeric",
+                    "unit": " clean"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Burpee Broad Jumps",
+              "pattern": "burpee",
+              "prescription": "2 x 20m",
+              "detail": "Swap every 20 m with Simon, or rest 60 s solo. Land soft, straight into the next one.",
+              "cue": "Birmingham 3:24, London 3:35. Keep the rhythm, not the longest jump.",
+              "videoQuery": "hyrox burpee broad jump technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "time",
+                    "label": "Total time",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Sandbag Lunges",
+              "pattern": "lunge",
+              "prescription": "2 x 25m (20 kg)",
+              "detail": "Race rhythm. Short steps, knee kisses the floor, full rest.",
+              "cue": "",
+              "videoQuery": "hyrox sandbag lunges technique",
+              "log": {
+                "fields": [
                   {
                     "key": "time",
                     "label": "Time",
@@ -15105,15 +15915,18 @@ const PROGRAM = {
           "date": "2027-01-30",
           "dayName": "Saturday",
           "sessionType": "run",
-          "title": "Long Aerobic Run",
+          "title": "Easy Road Run",
           "subtitle": "",
           "blocks": [
             {
               "name": "Long Aerobic Run",
               "pattern": "run",
-              "prescription": "40-45 min",
-              "detail": "Easy, HR under 150.",
-              "cue": "",
+              "prescription": "7 km (~40 min)",
+              "detail": "HR 135-150, usually 5:35-5:55/km for you. Up to 155 is OK in the last 20 min only.\nOutdoors on the road today, to rebuild tarmac durability.",
+              "cue": "Time on feet. Finish feeling you could do 2 km more.",
+              "km": 7,
+              "hardKm": 0,
+              "road": true,
               "log": {
                 "fields": [
                   {
@@ -15124,11 +15937,25 @@ const PROGRAM = {
                     "unit": "km"
                   },
                   {
+                    "key": "mins",
+                    "label": "Time",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min"
+                  },
+                  {
                     "key": "hr",
                     "label": "Avg HR",
                     "placeholder": "bpm",
                     "inputmode": "numeric",
                     "unit": "bpm"
+                  },
+                  {
+                    "key": "z2",
+                    "label": "Mins in Zone 2",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min in Z2"
                   }
                 ]
               }
@@ -15146,7 +15973,7 @@ const PROGRAM = {
               "name": "Rest / Active Recovery",
               "pattern": "rest",
               "prescription": "Full rest day",
-              "detail": "Full rest, or 20-30min easy walk + mobility. Protect sleep tonight.",
+              "detail": "Full rest, or a 20-30 min easy walk plus the off-day mobility routine.",
               "cue": ""
             }
           ]
@@ -15157,12 +15984,20 @@ const PROGRAM = {
       "weekNum": 27,
       "phase": "Glasgow Block - Build",
       "dateRange": "Feb 1 - Feb 7",
+      "runTarget": {
+        "km": 19.5,
+        "hardKm": 3.5,
+        "longKm": 8,
+        "easyPct": 82,
+        "z2Min": 80,
+        "tag": ""
+      },
       "days": [
         {
           "date": "2027-02-01",
           "dayName": "Monday",
           "sessionType": "gym",
-          "title": "Lower Body + Race-Load Sleds",
+          "title": "Lower Body + Sleds",
           "subtitle": "Glasgow block - Build I",
           "blocks": [
             {
@@ -15234,7 +16069,7 @@ const PROGRAM = {
               "pattern": "sledpush",
               "prescription": "6 x 12.5m at 152 kg",
               "detail": "One lane each with Simon (solo: 45 s rest). Time each lane.",
-              "cue": "Arms locked, hips low, short fast steps. A stopped sled costs more than a slow one.",
+              "cue": "Arms locked, hips low, short fast steps. London 2:14, 52 s quicker than Birmingham - keep it there.",
               "videoQuery": "hyrox sled push technique",
               "log": {
                 "fields": [
@@ -15259,8 +16094,8 @@ const PROGRAM = {
               "name": "Sled Pull - race load",
               "pattern": "sledpull",
               "prescription": "6 x 12.5m at 103 kg",
-              "detail": "Same format. Time each lane.",
-              "cue": "Sit back, long hand-over-hand pulls, feet inside the box - Birmingham's 30 s penalty came from here.",
+              "detail": "Set-up: mark a 2 m box with tape or chalk at the pulling end.\nBefore you grip: front foot 15-20 cm behind the front line. Look down and check it.\nPull: sit back, long hand-over-hand. If you creep forward, stop, step back, re-grip.\nRest: one lane each with Simon, or 45 s solo.\nCount it: a lane is clean only if the front foot never touches the line.",
+              "cue": "Both race penalties (30 s and 15 s) were a front foot on the line. Clean beats fast.",
               "videoQuery": "hyrox sled pull technique",
               "log": {
                 "fields": [
@@ -15277,31 +16112,13 @@ const PROGRAM = {
                     "placeholder": "mm:ss",
                     "inputmode": "numeric",
                     "unit": ""
-                  }
-                ]
-              }
-            },
-            {
-              "name": "Sled Push - overload",
-              "pattern": "sledpush",
-              "prescription": "3 x 12.5m at 170-180 kg",
-              "detail": "Full rest (2 min). Strength reserve for race weight.",
-              "cue": "",
-              "log": {
-                "fields": [
-                  {
-                    "key": "weight",
-                    "label": "Load",
-                    "placeholder": "kg",
-                    "inputmode": "decimal",
-                    "unit": "kg"
                   },
                   {
-                    "key": "time",
-                    "label": "Time",
-                    "placeholder": "mm:ss",
+                    "key": "clean",
+                    "label": "Clean lanes",
+                    "placeholder": "e.g. 6",
                     "inputmode": "numeric",
-                    "unit": ""
+                    "unit": " clean"
                   }
                 ]
               }
@@ -15310,7 +16127,7 @@ const PROGRAM = {
               "name": "Standing Calf Raise",
               "pattern": "calf",
               "prescription": "3 x 12",
-              "detail": "Heavy, 2 s pause at the top.",
+              "detail": "Heavy, 2 s pause at the top. Protects the calves and Achilles as road running comes back.",
               "cue": "",
               "log": {
                 "fields": [
@@ -15337,23 +16154,46 @@ const PROGRAM = {
           "date": "2027-02-02",
           "dayName": "Tuesday",
           "sessionType": "run",
-          "title": "Threshold Intervals",
-          "subtitle": "",
+          "title": "Easy Run",
+          "subtitle": "All Zone 2",
           "blocks": [
             {
-              "name": "Threshold Intervals",
+              "name": "Easy Aerobic Run",
               "pattern": "run",
-              "prescription": "5 x 1km",
-              "detail": "~4:25-4:35/km, HR 165-175, 90 s easy jog between. 10 min easy before and after.",
-              "cue": "Log your average km.",
+              "prescription": "5.5 km (~32 min)",
+              "detail": "HR 135-150, usually 5:35-5:55/km for you. Heart rate wins: over 150, slow down or walk until it drops.\nTreadmill at 1% is fine. Log the treadmill's distance - your watch reads long on a treadmill.",
+              "cue": "You should be able to talk in full sentences.",
+              "km": 5.5,
+              "hardKm": 0,
               "log": {
                 "fields": [
                   {
-                    "key": "time",
+                    "key": "distance",
+                    "label": "Distance",
+                    "placeholder": "km",
+                    "inputmode": "decimal",
+                    "unit": "km"
+                  },
+                  {
+                    "key": "mins",
                     "label": "Time",
-                    "placeholder": "mm:ss",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min"
+                  },
+                  {
+                    "key": "hr",
+                    "label": "Avg HR",
+                    "placeholder": "bpm",
                     "inputmode": "numeric",
-                    "unit": ""
+                    "unit": "bpm"
+                  },
+                  {
+                    "key": "z2",
+                    "label": "Mins in Zone 2",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min in Z2"
                   }
                 ]
               }
@@ -15364,7 +16204,7 @@ const PROGRAM = {
           "date": "2027-02-03",
           "dayName": "Wednesday",
           "sessionType": "gym",
-          "title": "Upper Body + Wall Balls + Row",
+          "title": "Upper Body + Wall Balls + SkiErg",
           "subtitle": "Glasgow block - Build I",
           "blocks": [
             {
@@ -15451,18 +16291,25 @@ const PROGRAM = {
               }
             },
             {
-              "name": "Wall Ball EMOM",
+              "name": "Wall Balls - big sets",
               "pattern": "wallball",
-              "prescription": "10 min: 15 reps every minute",
-              "detail": "6 kg to the 3 m target. Drop to 12 if 15 takes longer than 40 s.",
-              "cue": "Log how many full rounds of 15 you completed.",
+              "prescription": "4 x 25, 60 s rest",
+              "detail": "6 kg to the 3 m target. Every set unbroken.\nIf you have to drop the ball, take 5 breaths, finish the set and note where it broke.",
+              "cue": "Three races between 4:46 and 4:50. Bigger sets are what moves it.",
               "videoQuery": "wall ball technique",
               "log": {
                 "fields": [
                   {
-                    "key": "rounds",
-                    "label": "Rounds done",
-                    "placeholder": "e.g. 10",
+                    "key": "bigset",
+                    "label": "Biggest unbroken set",
+                    "placeholder": "reps",
+                    "inputmode": "numeric",
+                    "unit": " reps"
+                  },
+                  {
+                    "key": "time",
+                    "label": "Total time",
+                    "placeholder": "mm:ss",
                     "inputmode": "numeric",
                     "unit": ""
                   }
@@ -15470,19 +16317,21 @@ const PROGRAM = {
               }
             },
             {
-              "name": "Row Intervals - race pace",
-              "pattern": "rowerg",
-              "prescription": "4 x 500m, 60 s rest",
-              "detail": "Aim ~1:55-2:00/500m.",
-              "cue": "Log your average split.",
+              "name": "SkiErg - race pace",
+              "pattern": "skierg",
+              "prescription": "8 x 250m, 45 s rest",
+              "detail": "Aim for 1:55-1:58 per 500 m, every rep the same.",
+              "cue": "Birmingham 3:56, London 4:22. Long pull from the hips, not the arms.",
+              "videoQuery": "skierg technique",
               "log": {
                 "fields": [
                   {
                     "key": "time",
-                    "label": "Time",
+                    "label": "Average /500m",
                     "placeholder": "mm:ss",
                     "inputmode": "numeric",
-                    "unit": ""
+                    "unit": "",
+                    "parts": "ms"
                   }
                 ]
               }
@@ -15500,15 +16349,58 @@ const PROGRAM = {
           "date": "2027-02-04",
           "dayName": "Thursday",
           "sessionType": "run",
-          "title": "Compromised Running",
-          "subtitle": "Running off the stations that matter",
+          "title": "Station-to-Run Practice",
+          "subtitle": "Lunges + wall balls",
           "blocks": [
+            {
+              "name": "Easy Aerobic Run",
+              "pattern": "run",
+              "prescription": "2.5 km warm-up and cool-down",
+              "detail": "HR 135-150, usually 5:35-5:55/km for you. Heart rate wins: over 150, slow down or walk until it drops.",
+              "cue": "",
+              "km": 2.5,
+              "hardKm": 0,
+              "log": {
+                "fields": [
+                  {
+                    "key": "distance",
+                    "label": "Distance",
+                    "placeholder": "km",
+                    "inputmode": "decimal",
+                    "unit": "km"
+                  },
+                  {
+                    "key": "mins",
+                    "label": "Time",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min"
+                  },
+                  {
+                    "key": "hr",
+                    "label": "Avg HR",
+                    "placeholder": "bpm",
+                    "inputmode": "numeric",
+                    "unit": "bpm"
+                  },
+                  {
+                    "key": "z2",
+                    "label": "Mins in Zone 2",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min in Z2"
+                  }
+                ]
+              }
+            },
             {
               "name": "Sandbag Lunges + Wall Balls + 400m",
               "pattern": "lunge",
               "prescription": "5 rounds",
-              "detail": "25 m sandbag lunges (20 kg) + 20 wall balls, straight into 400 m at race pace. 90 s rest.",
+              "detail": "25 m sandbag lunges (20 kg)\n20 wall balls, unbroken\n400 m at race pace (4:35-4:45/km)\nRest 90 s between rounds",
               "cue": "Log total time for all rounds.",
+              "km": 2.0,
+              "hardKm": 2.0,
               "log": {
                 "fields": [
                   {
@@ -15541,13 +16433,67 @@ const PROGRAM = {
               "name": "Race-Pace Station Circuit",
               "pattern": "sledpush",
               "prescription": "3 rounds",
-              "detail": "Each round: 1 km run + 25 m sled push (152 kg) + 25 m sled pull (103 kg) + 25 m sandbag lunges + 25 wall balls. 2 min between rounds. Practise every partner switch.",
+              "detail": "500 m run at race pace\n25 m sled push (152 kg)\n20 m burpee broad jumps\n25 m sandbag lunges (20 kg)\n25 wall balls, unbroken\nRest 2 min between rounds. Practise every partner switch.",
               "cue": "Log total time.",
+              "km": 1.5,
+              "hardKm": 1.5,
               "log": {
                 "fields": [
                   {
                     "key": "time",
                     "label": "Time",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Sled Pull - clean resets under fatigue",
+              "pattern": "sledpull",
+              "prescription": "5 x 12.5m at 103 kg",
+              "detail": "Set-up: mark a 2 m box with tape or chalk at the pulling end.\nBefore every lane: 200 m hard row, then straight to the rope.\nBefore you grip: front foot 15-20 cm behind the front line. Look down and check it.\nMid-lane: let go once, take one breath, reset the foot, re-grip, finish.\nIf your foot touches the line, the lane doesn't count - repeat it.",
+              "cue": "The faults happen when you're tired, so practise the reset tired.",
+              "videoQuery": "hyrox sled pull technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "clean",
+                    "label": "Clean lanes",
+                    "placeholder": "e.g. 6",
+                    "inputmode": "numeric",
+                    "unit": " clean"
+                  },
+                  {
+                    "key": "time",
+                    "label": "Avg lane",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Row into Farmers Carry",
+              "pattern": "carry",
+              "prescription": "4 x (250m row + 50m carry)",
+              "detail": "Row: 250 m at race pace.\nCarry: straight off the rower, 2 x 28-32 kg - heavier than the 24 kg you race with. No putting them down.\nRest: 75 s.",
+              "cue": "Birmingham 1:34, London 1:59. Get the grip back.",
+              "videoQuery": "farmers carry technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Per hand",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  },
+                  {
+                    "key": "time",
+                    "label": "Avg 50 m",
                     "placeholder": "mm:ss",
                     "inputmode": "numeric",
                     "unit": ""
@@ -15559,7 +16505,7 @@ const PROGRAM = {
               "name": "SkiErg",
               "pattern": "skierg",
               "prescription": "4 x 250m, 60 s rest",
-              "detail": "Race pace - keep your strongest station sharp.",
+              "detail": "Aim for 1:55-1:58 per 500 m. London was 26 s slower than Birmingham here.",
               "cue": "",
               "log": {
                 "fields": [
@@ -15569,31 +16515,6 @@ const PROGRAM = {
                     "placeholder": "e.g. 8",
                     "inputmode": "numeric",
                     "unit": ""
-                  },
-                  {
-                    "key": "time",
-                    "label": "Time",
-                    "placeholder": "mm:ss",
-                    "inputmode": "numeric",
-                    "unit": ""
-                  }
-                ]
-              }
-            },
-            {
-              "name": "Farmers Carry",
-              "pattern": "carry",
-              "prescription": "4 x 50m at 2 x 24 kg",
-              "detail": "Race weight, unbroken, 60 s rest. Last round heavier if it felt easy.",
-              "cue": "",
-              "log": {
-                "fields": [
-                  {
-                    "key": "weight",
-                    "label": "Load",
-                    "placeholder": "kg",
-                    "inputmode": "decimal",
-                    "unit": "kg"
                   },
                   {
                     "key": "time",
@@ -15625,15 +16546,18 @@ const PROGRAM = {
           "date": "2027-02-06",
           "dayName": "Saturday",
           "sessionType": "run",
-          "title": "Long Aerobic Run",
+          "title": "Long Road Run",
           "subtitle": "",
           "blocks": [
             {
               "name": "Long Aerobic Run",
               "pattern": "run",
-              "prescription": "55-60 min",
-              "detail": "Easy-to-steady, HR 130-155. Time-on-feet over pace.",
-              "cue": "",
+              "prescription": "8 km (~46 min)",
+              "detail": "HR 135-150, usually 5:35-5:55/km for you. Up to 155 is OK in the last 20 min only.\nOutdoors on the road today, to rebuild tarmac durability.",
+              "cue": "Time on feet. Finish feeling you could do 2 km more.",
+              "km": 8,
+              "hardKm": 0,
+              "road": true,
               "log": {
                 "fields": [
                   {
@@ -15644,11 +16568,25 @@ const PROGRAM = {
                     "unit": "km"
                   },
                   {
+                    "key": "mins",
+                    "label": "Time",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min"
+                  },
+                  {
                     "key": "hr",
                     "label": "Avg HR",
                     "placeholder": "bpm",
                     "inputmode": "numeric",
                     "unit": "bpm"
+                  },
+                  {
+                    "key": "z2",
+                    "label": "Mins in Zone 2",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min in Z2"
                   }
                 ]
               }
@@ -15666,7 +16604,7 @@ const PROGRAM = {
               "name": "Rest / Active Recovery",
               "pattern": "rest",
               "prescription": "Full rest day",
-              "detail": "Full rest, or 20-30min easy walk + mobility. Protect sleep tonight.",
+              "detail": "Full rest, or a 20-30 min easy walk plus the off-day mobility routine.",
               "cue": ""
             }
           ]
@@ -15677,12 +16615,20 @@ const PROGRAM = {
       "weekNum": 28,
       "phase": "Glasgow Block - Build",
       "dateRange": "Feb 8 - Feb 14",
+      "runTarget": {
+        "km": 22.5,
+        "hardKm": 4.5,
+        "longKm": 9,
+        "easyPct": 80,
+        "z2Min": 90,
+        "tag": ""
+      },
       "days": [
         {
           "date": "2027-02-08",
           "dayName": "Monday",
           "sessionType": "gym",
-          "title": "Lower Body + Race-Load Sleds",
+          "title": "Lower Body + Sleds",
           "subtitle": "Glasgow block - Build II",
           "blocks": [
             {
@@ -15696,7 +16642,7 @@ const PROGRAM = {
               "name": "Back Squat",
               "pattern": "squat",
               "prescription": "5 x 4",
-              "detail": "RPE 7-8 - heavier strength block.",
+              "detail": "RPE 7-8.",
               "cue": "",
               "videoQuery": "back squat technique",
               "log": {
@@ -15754,7 +16700,7 @@ const PROGRAM = {
               "pattern": "sledpush",
               "prescription": "6 x 12.5m at 152 kg",
               "detail": "One lane each with Simon (solo: 45 s rest). Time each lane.",
-              "cue": "Arms locked, hips low, short fast steps. A stopped sled costs more than a slow one.",
+              "cue": "Arms locked, hips low, short fast steps. London 2:14, 52 s quicker than Birmingham - keep it there.",
               "videoQuery": "hyrox sled push technique",
               "log": {
                 "fields": [
@@ -15779,8 +16725,8 @@ const PROGRAM = {
               "name": "Sled Pull - race load",
               "pattern": "sledpull",
               "prescription": "6 x 12.5m at 103 kg",
-              "detail": "Same format. Time each lane.",
-              "cue": "Sit back, long hand-over-hand pulls, feet inside the box - Birmingham's 30 s penalty came from here.",
+              "detail": "Set-up: mark a 2 m box with tape or chalk at the pulling end.\nBefore you grip: front foot 15-20 cm behind the front line. Look down and check it.\nPull: sit back, long hand-over-hand. If you creep forward, stop, step back, re-grip.\nRest: one lane each with Simon, or 45 s solo.\nCount it: a lane is clean only if the front foot never touches the line.",
+              "cue": "Both race penalties (30 s and 15 s) were a front foot on the line. Clean beats fast.",
               "videoQuery": "hyrox sled pull technique",
               "log": {
                 "fields": [
@@ -15797,31 +16743,13 @@ const PROGRAM = {
                     "placeholder": "mm:ss",
                     "inputmode": "numeric",
                     "unit": ""
-                  }
-                ]
-              }
-            },
-            {
-              "name": "Sled Push - overload",
-              "pattern": "sledpush",
-              "prescription": "3 x 12.5m at 170-180 kg",
-              "detail": "Full rest (2 min). Strength reserve for race weight.",
-              "cue": "",
-              "log": {
-                "fields": [
-                  {
-                    "key": "weight",
-                    "label": "Load",
-                    "placeholder": "kg",
-                    "inputmode": "decimal",
-                    "unit": "kg"
                   },
                   {
-                    "key": "time",
-                    "label": "Time",
-                    "placeholder": "mm:ss",
+                    "key": "clean",
+                    "label": "Clean lanes",
+                    "placeholder": "e.g. 6",
                     "inputmode": "numeric",
-                    "unit": ""
+                    "unit": " clean"
                   }
                 ]
               }
@@ -15830,7 +16758,7 @@ const PROGRAM = {
               "name": "Standing Calf Raise",
               "pattern": "calf",
               "prescription": "3 x 12",
-              "detail": "Heavy, 2 s pause at the top.",
+              "detail": "Heavy, 2 s pause at the top. Protects the calves and Achilles as road running comes back.",
               "cue": "",
               "log": {
                 "fields": [
@@ -15857,15 +16785,17 @@ const PROGRAM = {
           "date": "2027-02-09",
           "dayName": "Tuesday",
           "sessionType": "run",
-          "title": "Tempo Run",
-          "subtitle": "",
+          "title": "Easy Run",
+          "subtitle": "All Zone 2",
           "blocks": [
             {
-              "name": "Tempo Run",
+              "name": "Easy Aerobic Run",
               "pattern": "run",
-              "prescription": "25 min",
-              "detail": "~4:30-4:50/km, HR 155-170. 10 min easy before and after.",
-              "cue": "Controlled hard, not a race.",
+              "prescription": "6 km (~34 min)",
+              "detail": "HR 135-150, usually 5:35-5:55/km for you. Heart rate wins: over 150, slow down or walk until it drops.\nTreadmill at 1% is fine. Log the treadmill's distance - your watch reads long on a treadmill.",
+              "cue": "You should be able to talk in full sentences.",
+              "km": 6,
+              "hardKm": 0,
               "log": {
                 "fields": [
                   {
@@ -15876,11 +16806,25 @@ const PROGRAM = {
                     "unit": "km"
                   },
                   {
+                    "key": "mins",
+                    "label": "Time",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min"
+                  },
+                  {
                     "key": "hr",
                     "label": "Avg HR",
                     "placeholder": "bpm",
                     "inputmode": "numeric",
                     "unit": "bpm"
+                  },
+                  {
+                    "key": "z2",
+                    "label": "Mins in Zone 2",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min in Z2"
                   }
                 ]
               }
@@ -15891,7 +16835,7 @@ const PROGRAM = {
           "date": "2027-02-10",
           "dayName": "Wednesday",
           "sessionType": "gym",
-          "title": "Upper Body + Wall Balls + Row",
+          "title": "Upper Body + Wall Balls + SkiErg",
           "subtitle": "Glasgow block - Build II",
           "blocks": [
             {
@@ -15978,18 +16922,25 @@ const PROGRAM = {
               }
             },
             {
-              "name": "Wall Ball EMOM",
+              "name": "Wall Balls - big sets",
               "pattern": "wallball",
-              "prescription": "12 min: 15 reps every minute",
-              "detail": "6 kg to the 3 m target. Drop to 12 if 15 takes longer than 40 s.",
-              "cue": "Log how many full rounds of 15 you completed.",
+              "prescription": "4 x 30, 75 s rest",
+              "detail": "6 kg to the 3 m target. Every set unbroken.\nIf you have to drop the ball, take 5 breaths, finish the set and note where it broke.",
+              "cue": "Three races between 4:46 and 4:50. Bigger sets are what moves it.",
               "videoQuery": "wall ball technique",
               "log": {
                 "fields": [
                   {
-                    "key": "rounds",
-                    "label": "Rounds done",
-                    "placeholder": "e.g. 10",
+                    "key": "bigset",
+                    "label": "Biggest unbroken set",
+                    "placeholder": "reps",
+                    "inputmode": "numeric",
+                    "unit": " reps"
+                  },
+                  {
+                    "key": "time",
+                    "label": "Total time",
+                    "placeholder": "mm:ss",
                     "inputmode": "numeric",
                     "unit": ""
                   }
@@ -15997,19 +16948,21 @@ const PROGRAM = {
               }
             },
             {
-              "name": "Row Intervals - race pace",
-              "pattern": "rowerg",
-              "prescription": "4 x 500m, 60 s rest",
-              "detail": "Aim ~1:55-2:00/500m.",
-              "cue": "Log your average split.",
+              "name": "SkiErg - race pace",
+              "pattern": "skierg",
+              "prescription": "4 x 500m, 75 s rest",
+              "detail": "Aim for 1:57-2:00 per 500 m. Hold it on the last one.",
+              "cue": "Birmingham 3:56, London 4:22. Long pull from the hips, not the arms.",
+              "videoQuery": "skierg technique",
               "log": {
                 "fields": [
                   {
                     "key": "time",
-                    "label": "Time",
+                    "label": "Average /500m",
                     "placeholder": "mm:ss",
                     "inputmode": "numeric",
-                    "unit": ""
+                    "unit": "",
+                    "parts": "ms"
                   }
                 ]
               }
@@ -16027,37 +16980,54 @@ const PROGRAM = {
           "date": "2027-02-11",
           "dayName": "Thursday",
           "sessionType": "run",
-          "title": "Compromised Running",
-          "subtitle": "Running off the stations that matter",
+          "title": "Threshold Run",
+          "subtitle": "The one hard run this week",
           "blocks": [
             {
-              "name": "Burpee Broad Jump + 400m",
-              "pattern": "burpee",
-              "prescription": "5 rounds",
-              "detail": "20 m burpee broad jumps straight into 400 m at race pace. 90 s rest.",
-              "cue": "",
+              "name": "Threshold Intervals",
+              "pattern": "run",
+              "prescription": "3 x 1km",
+              "detail": "Warm-up and cool-down: 3 km in total, HR under 150.\nReps: 4:35-4:45/km, HR 168-176.\nRecovery: 90 s easy jog.\nWhere: treadmill at 1%, or a flat road or track.",
+              "cue": "Controlled, not a race. The old 4:25-4:35 target was your 5-10 km race pace.",
+              "km": 6,
+              "hardKm": 3,
               "log": {
                 "fields": [
                   {
                     "key": "time",
-                    "label": "Total Time",
+                    "label": "Average rep",
                     "placeholder": "mm:ss",
                     "inputmode": "numeric",
-                    "unit": ""
+                    "unit": "",
+                    "parts": "ms"
                   },
                   {
-                    "key": "restTime",
-                    "label": "Rest Interval",
-                    "placeholder": "sec",
-                    "inputmode": "numeric",
-                    "unit": "s"
+                    "key": "distance",
+                    "label": "Distance",
+                    "placeholder": "km",
+                    "inputmode": "decimal",
+                    "unit": "km"
                   },
                   {
-                    "key": "restEvery",
-                    "label": "Per (metres)",
-                    "placeholder": "e.g. 20",
+                    "key": "mins",
+                    "label": "Time",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min"
+                  },
+                  {
+                    "key": "hr",
+                    "label": "Avg HR",
+                    "placeholder": "bpm",
                     "inputmode": "numeric",
-                    "unit": "m"
+                    "unit": "bpm"
+                  },
+                  {
+                    "key": "z2",
+                    "label": "Mins in Zone 2",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min in Z2"
                   }
                 ]
               }
@@ -16081,9 +17051,11 @@ const PROGRAM = {
             {
               "name": "Race-Pace Station Circuit",
               "pattern": "sledpush",
-              "prescription": "4 rounds",
-              "detail": "Each round: 1 km run + 25 m sled push (152 kg) + 25 m sled pull (103 kg) + 25 m sandbag lunges + 25 wall balls. 2 min between rounds. Practise every partner switch.",
+              "prescription": "3 rounds",
+              "detail": "500 m run at race pace\n25 m sled push (152 kg)\n20 m burpee broad jumps\n25 m sandbag lunges (20 kg)\n25 wall balls, unbroken\nRest 2 min between rounds. Practise every partner switch.",
               "cue": "Log total time.",
+              "km": 1.5,
+              "hardKm": 1.5,
               "log": {
                 "fields": [
                   {
@@ -16097,19 +17069,71 @@ const PROGRAM = {
               }
             },
             {
-              "name": "Farmers Carry",
+              "name": "Sled Pull - clean resets under fatigue",
+              "pattern": "sledpull",
+              "prescription": "5 x 12.5m at 103 kg",
+              "detail": "Set-up: mark a 2 m box with tape or chalk at the pulling end.\nBefore every lane: 200 m hard row, then straight to the rope.\nBefore you grip: front foot 15-20 cm behind the front line. Look down and check it.\nMid-lane: let go once, take one breath, reset the foot, re-grip, finish.\nIf your foot touches the line, the lane doesn't count - repeat it.",
+              "cue": "The faults happen when you're tired, so practise the reset tired.",
+              "videoQuery": "hyrox sled pull technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "clean",
+                    "label": "Clean lanes",
+                    "placeholder": "e.g. 6",
+                    "inputmode": "numeric",
+                    "unit": " clean"
+                  },
+                  {
+                    "key": "time",
+                    "label": "Avg lane",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Row into Farmers Carry",
               "pattern": "carry",
-              "prescription": "4 x 50m at 2 x 24 kg",
-              "detail": "Race weight, unbroken, 60 s rest. Last round heavier if it felt easy.",
-              "cue": "",
+              "prescription": "4 x (250m row + 50m carry)",
+              "detail": "Row: 250 m at race pace.\nCarry: straight off the rower, 2 x 28-32 kg - heavier than the 24 kg you race with. No putting them down.\nRest: 75 s.",
+              "cue": "Birmingham 1:34, London 1:59. Get the grip back.",
+              "videoQuery": "farmers carry technique",
               "log": {
                 "fields": [
                   {
                     "key": "weight",
-                    "label": "Load",
+                    "label": "Per hand",
                     "placeholder": "kg",
                     "inputmode": "decimal",
                     "unit": "kg"
+                  },
+                  {
+                    "key": "time",
+                    "label": "Avg 50 m",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  }
+                ]
+              }
+            },
+            {
+              "name": "SkiErg",
+              "pattern": "skierg",
+              "prescription": "4 x 250m, 60 s rest",
+              "detail": "Aim for 1:55-1:58 per 500 m. London was 26 s slower than Birmingham here.",
+              "cue": "",
+              "log": {
+                "fields": [
+                  {
+                    "key": "power",
+                    "label": "Power Setting",
+                    "placeholder": "e.g. 8",
+                    "inputmode": "numeric",
+                    "unit": ""
                   },
                   {
                     "key": "time",
@@ -16141,15 +17165,18 @@ const PROGRAM = {
           "date": "2027-02-13",
           "dayName": "Saturday",
           "sessionType": "run",
-          "title": "Long Aerobic Run",
+          "title": "Long Road Run",
           "subtitle": "",
           "blocks": [
             {
               "name": "Long Aerobic Run",
               "pattern": "run",
-              "prescription": "60-65 min",
-              "detail": "Easy-to-steady, HR 130-155. Time-on-feet over pace.",
-              "cue": "",
+              "prescription": "9 km (~52 min)",
+              "detail": "HR 135-150, usually 5:35-5:55/km for you. Up to 155 is OK in the last 20 min only.\nOutdoors on the road today, to rebuild tarmac durability.",
+              "cue": "Time on feet. Finish feeling you could do 2 km more.",
+              "km": 9,
+              "hardKm": 0,
+              "road": true,
               "log": {
                 "fields": [
                   {
@@ -16160,11 +17187,25 @@ const PROGRAM = {
                     "unit": "km"
                   },
                   {
+                    "key": "mins",
+                    "label": "Time",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min"
+                  },
+                  {
                     "key": "hr",
                     "label": "Avg HR",
                     "placeholder": "bpm",
                     "inputmode": "numeric",
                     "unit": "bpm"
+                  },
+                  {
+                    "key": "z2",
+                    "label": "Mins in Zone 2",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min in Z2"
                   }
                 ]
               }
@@ -16182,7 +17223,7 @@ const PROGRAM = {
               "name": "Rest / Active Recovery",
               "pattern": "rest",
               "prescription": "Full rest day",
-              "detail": "Full rest, or 20-30min easy walk + mobility. Protect sleep tonight.",
+              "detail": "Full rest, or a 20-30 min easy walk plus the off-day mobility routine.",
               "cue": ""
             }
           ]
@@ -16193,12 +17234,20 @@ const PROGRAM = {
       "weekNum": 29,
       "phase": "Glasgow Block - Build",
       "dateRange": "Feb 15 - Feb 21",
+      "runTarget": {
+        "km": 25,
+        "hardKm": 4,
+        "longKm": 10,
+        "easyPct": 84,
+        "z2Min": 105,
+        "tag": ""
+      },
       "days": [
         {
           "date": "2027-02-15",
           "dayName": "Monday",
           "sessionType": "gym",
-          "title": "Lower Body + Race-Load Sleds",
+          "title": "Lower Body + Sleds",
           "subtitle": "Glasgow block - Build III",
           "blocks": [
             {
@@ -16212,7 +17261,7 @@ const PROGRAM = {
               "name": "Back Squat",
               "pattern": "squat",
               "prescription": "5 x 3",
-              "detail": "RPE 7-8 - heavier strength block.",
+              "detail": "RPE 8. Last heavy squat day before METRIX.",
               "cue": "",
               "videoQuery": "back squat technique",
               "log": {
@@ -16247,30 +17296,11 @@ const PROGRAM = {
               }
             },
             {
-              "name": "Bulgarian Split Squat",
-              "pattern": "lunge",
-              "prescription": "3 x 8 /leg",
-              "detail": "RPE 7.",
-              "cue": "",
-              "videoQuery": "bulgarian split squat technique",
-              "log": {
-                "fields": [
-                  {
-                    "key": "weight",
-                    "label": "Weight",
-                    "placeholder": "kg",
-                    "inputmode": "decimal",
-                    "unit": "kg"
-                  }
-                ]
-              }
-            },
-            {
               "name": "Sled Push - race load",
               "pattern": "sledpush",
-              "prescription": "8 x 12.5m at 152 kg",
+              "prescription": "6 x 12.5m at 152 kg",
               "detail": "One lane each with Simon (solo: 45 s rest). Time each lane.",
-              "cue": "Arms locked, hips low, short fast steps. A stopped sled costs more than a slow one.",
+              "cue": "Arms locked, hips low, short fast steps. London 2:14, 52 s quicker than Birmingham - keep it there.",
               "videoQuery": "hyrox sled push technique",
               "log": {
                 "fields": [
@@ -16294,9 +17324,9 @@ const PROGRAM = {
             {
               "name": "Sled Pull - race load",
               "pattern": "sledpull",
-              "prescription": "8 x 12.5m at 103 kg",
-              "detail": "Same format. Time each lane.",
-              "cue": "Sit back, long hand-over-hand pulls, feet inside the box - Birmingham's 30 s penalty came from here.",
+              "prescription": "6 x 12.5m at 103 kg",
+              "detail": "Set-up: mark a 2 m box with tape or chalk at the pulling end.\nBefore you grip: front foot 15-20 cm behind the front line. Look down and check it.\nPull: sit back, long hand-over-hand. If you creep forward, stop, step back, re-grip.\nRest: one lane each with Simon, or 45 s solo.\nCount it: a lane is clean only if the front foot never touches the line.",
+              "cue": "Both race penalties (30 s and 15 s) were a front foot on the line. Clean beats fast.",
               "videoQuery": "hyrox sled pull technique",
               "log": {
                 "fields": [
@@ -16313,25 +17343,25 @@ const PROGRAM = {
                     "placeholder": "mm:ss",
                     "inputmode": "numeric",
                     "unit": ""
+                  },
+                  {
+                    "key": "clean",
+                    "label": "Clean lanes",
+                    "placeholder": "e.g. 6",
+                    "inputmode": "numeric",
+                    "unit": " clean"
                   }
                 ]
               }
             },
             {
-              "name": "Sled Push - overload",
-              "pattern": "sledpush",
-              "prescription": "3 x 12.5m at 170-180 kg",
-              "detail": "Full rest (2 min). Strength reserve for race weight.",
-              "cue": "",
+              "name": "Sandbag Lunges - 50m repeats",
+              "pattern": "lunge",
+              "prescription": "2 x 50m (20 kg)",
+              "detail": "Unbroken, short steps. 2 min rest.",
+              "cue": "Log your faster 50 m.",
               "log": {
                 "fields": [
-                  {
-                    "key": "weight",
-                    "label": "Load",
-                    "placeholder": "kg",
-                    "inputmode": "decimal",
-                    "unit": "kg"
-                  },
                   {
                     "key": "time",
                     "label": "Time",
@@ -16346,7 +17376,7 @@ const PROGRAM = {
               "name": "Standing Calf Raise",
               "pattern": "calf",
               "prescription": "3 x 12",
-              "detail": "Heavy, 2 s pause at the top.",
+              "detail": "Heavy, 2 s pause at the top. Protects the calves and Achilles as road running comes back.",
               "cue": "",
               "log": {
                 "fields": [
@@ -16373,23 +17403,46 @@ const PROGRAM = {
           "date": "2027-02-16",
           "dayName": "Tuesday",
           "sessionType": "run",
-          "title": "Threshold Intervals",
-          "subtitle": "",
+          "title": "Easy Run",
+          "subtitle": "All Zone 2",
           "blocks": [
             {
-              "name": "Threshold Intervals",
+              "name": "Easy Aerobic Run",
               "pattern": "run",
-              "prescription": "6 x 1km",
-              "detail": "~4:25-4:35/km, HR 165-175, 90 s easy jog between. 10 min easy before and after.",
-              "cue": "Log your average km.",
+              "prescription": "6 km (~34 min)",
+              "detail": "HR 135-150, usually 5:35-5:55/km for you. Heart rate wins: over 150, slow down or walk until it drops.\nTreadmill at 1% is fine. Log the treadmill's distance - your watch reads long on a treadmill.",
+              "cue": "You should be able to talk in full sentences.",
+              "km": 6,
+              "hardKm": 0,
               "log": {
                 "fields": [
                   {
-                    "key": "time",
+                    "key": "distance",
+                    "label": "Distance",
+                    "placeholder": "km",
+                    "inputmode": "decimal",
+                    "unit": "km"
+                  },
+                  {
+                    "key": "mins",
                     "label": "Time",
-                    "placeholder": "mm:ss",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min"
+                  },
+                  {
+                    "key": "hr",
+                    "label": "Avg HR",
+                    "placeholder": "bpm",
                     "inputmode": "numeric",
-                    "unit": ""
+                    "unit": "bpm"
+                  },
+                  {
+                    "key": "z2",
+                    "label": "Mins in Zone 2",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min in Z2"
                   }
                 ]
               }
@@ -16400,7 +17453,7 @@ const PROGRAM = {
           "date": "2027-02-17",
           "dayName": "Wednesday",
           "sessionType": "gym",
-          "title": "Upper Body + Wall Balls + Row",
+          "title": "Upper Body + Wall Balls + SkiErg",
           "subtitle": "Glasgow block - Build III",
           "blocks": [
             {
@@ -16487,18 +17540,25 @@ const PROGRAM = {
               }
             },
             {
-              "name": "Wall Ball EMOM",
+              "name": "Wall Balls - big sets",
               "pattern": "wallball",
-              "prescription": "14 min: 15 reps every minute",
-              "detail": "6 kg to the 3 m target. Drop to 12 if 15 takes longer than 40 s.",
-              "cue": "Log how many full rounds of 15 you completed.",
+              "prescription": "3 x 35, 90 s rest",
+              "detail": "6 kg to the 3 m target. Every set unbroken.\nIf you have to drop the ball, take 5 breaths, finish the set and note where it broke.",
+              "cue": "Three races between 4:46 and 4:50. Bigger sets are what moves it.",
               "videoQuery": "wall ball technique",
               "log": {
                 "fields": [
                   {
-                    "key": "rounds",
-                    "label": "Rounds done",
-                    "placeholder": "e.g. 10",
+                    "key": "bigset",
+                    "label": "Biggest unbroken set",
+                    "placeholder": "reps",
+                    "inputmode": "numeric",
+                    "unit": " reps"
+                  },
+                  {
+                    "key": "time",
+                    "label": "Total time",
+                    "placeholder": "mm:ss",
                     "inputmode": "numeric",
                     "unit": ""
                   }
@@ -16506,19 +17566,21 @@ const PROGRAM = {
               }
             },
             {
-              "name": "Row Intervals - race pace",
-              "pattern": "rowerg",
-              "prescription": "5 x 500m, 60 s rest",
-              "detail": "Aim ~1:55-2:00/500m.",
-              "cue": "Log your average split.",
+              "name": "SkiErg - race pace",
+              "pattern": "skierg",
+              "prescription": "2 x 1000m with Simon, 3 min rest",
+              "detail": "Swap every 250 m, exactly as you will in Glasgow. Aim for 3:56-4:00.\nSolo: 6 x 250 m, 45 s rest.",
+              "cue": "Birmingham 3:56, London 4:22. Long pull from the hips, not the arms.",
+              "videoQuery": "skierg technique",
               "log": {
                 "fields": [
                   {
                     "key": "time",
-                    "label": "Time",
+                    "label": "Average /500m",
                     "placeholder": "mm:ss",
                     "inputmode": "numeric",
-                    "unit": ""
+                    "unit": "",
+                    "parts": "ms"
                   }
                 ]
               }
@@ -16536,37 +17598,46 @@ const PROGRAM = {
           "date": "2027-02-18",
           "dayName": "Thursday",
           "sessionType": "run",
-          "title": "Compromised Running",
-          "subtitle": "Running off the stations that matter",
+          "title": "Easy Run",
+          "subtitle": "All Zone 2",
           "blocks": [
             {
-              "name": "Station + 1km at goal race pace",
-              "pattern": "wallball",
-              "prescription": "5 rounds",
-              "detail": "Rotate: 25 m sled push at 152 kg / 25 wall balls / 25 m sandbag lunges / 20 m burpee broad jumps, each straight into 1 km at 4:40. 2 min rest.",
-              "cue": "",
+              "name": "Easy Aerobic Run",
+              "pattern": "run",
+              "prescription": "5 km (~29 min)",
+              "detail": "HR 135-150, usually 5:35-5:55/km for you. Heart rate wins: over 150, slow down or walk until it drops.\nTreadmill at 1% is fine. Log the treadmill's distance - your watch reads long on a treadmill.",
+              "cue": "You should be able to talk in full sentences.",
+              "km": 5,
+              "hardKm": 0,
               "log": {
                 "fields": [
                   {
-                    "key": "time",
-                    "label": "Total Time",
-                    "placeholder": "mm:ss",
-                    "inputmode": "numeric",
-                    "unit": ""
+                    "key": "distance",
+                    "label": "Distance",
+                    "placeholder": "km",
+                    "inputmode": "decimal",
+                    "unit": "km"
                   },
                   {
-                    "key": "restTime",
-                    "label": "Rest Interval",
-                    "placeholder": "sec",
-                    "inputmode": "numeric",
-                    "unit": "s"
+                    "key": "mins",
+                    "label": "Time",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min"
                   },
                   {
-                    "key": "restEvery",
-                    "label": "Per (reps)",
-                    "placeholder": "e.g. 20",
+                    "key": "hr",
+                    "label": "Avg HR",
+                    "placeholder": "bpm",
                     "inputmode": "numeric",
-                    "unit": " reps"
+                    "unit": "bpm"
+                  },
+                  {
+                    "key": "z2",
+                    "label": "Mins in Zone 2",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min in Z2"
                   }
                 ]
               }
@@ -16577,8 +17648,8 @@ const PROGRAM = {
           "date": "2027-02-19",
           "dayName": "Friday",
           "sessionType": "gym",
-          "title": "SIMULATION - Stations 1-6 at race pace",
-          "subtitle": "Glasgow block - Build III",
+          "title": "HALF SIMULATION - Stations 1-4 at race pace",
+          "subtitle": "Glasgow block - Build III - your last run-and-station test before Glasgow",
           "blocks": [
             {
               "name": "Warm-Up",
@@ -16591,8 +17662,10 @@ const PROGRAM = {
               "name": "1km Run",
               "pattern": "run",
               "prescription": "1km",
-              "detail": "Hold 4:35-4:45 per lap; Run 1 no quicker than 4:50.",
+              "detail": "4:35-4:45/km. Run 1: HR 172 or below. Then settle at 175-180. Open up from run 7.",
               "cue": "",
+              "km": 1,
+              "hardKm": 1,
               "log": {
                 "fields": [
                   {
@@ -16609,7 +17682,7 @@ const PROGRAM = {
               "name": "SkiErg",
               "pattern": "skierg",
               "prescription": "1000m",
-              "detail": "Race best so far 3:56 (Birmingham). Swap every 250 m.",
+              "detail": "Birmingham 3:56, London 4:22. Swap every 250 m, aim for 4:00 or better.",
               "cue": "",
               "log": {
                 "fields": [
@@ -16634,8 +17707,10 @@ const PROGRAM = {
               "name": "1km Run",
               "pattern": "run",
               "prescription": "1km",
-              "detail": "Hold 4:35-4:45 per lap; Run 1 no quicker than 4:50.",
+              "detail": "4:35-4:45/km. Run 1: HR 172 or below. Then settle at 175-180. Open up from run 7.",
               "cue": "",
+              "km": 1,
+              "hardKm": 1,
               "log": {
                 "fields": [
                   {
@@ -16652,7 +17727,7 @@ const PROGRAM = {
               "name": "Sled Push",
               "pattern": "sledpush",
               "prescription": "50m",
-              "detail": "Race best so far 3:06 (Birmingham) - check your London split. Swap every lane, keep it moving.",
+              "detail": "Birmingham 3:06, London 2:14. Swap every lane, keep it moving, hold 2:10-2:15.",
               "cue": "",
               "log": {
                 "fields": [
@@ -16677,8 +17752,10 @@ const PROGRAM = {
               "name": "1km Run",
               "pattern": "run",
               "prescription": "1km",
-              "detail": "Hold 4:35-4:45 per lap; Run 1 no quicker than 4:50.",
+              "detail": "4:35-4:45/km. Run 1: HR 172 or below. Then settle at 175-180. Open up from run 7.",
               "cue": "",
+              "km": 1,
+              "hardKm": 1,
               "log": {
                 "fields": [
                   {
@@ -16695,7 +17772,7 @@ const PROGRAM = {
               "name": "Sled Pull",
               "pattern": "sledpull",
               "prescription": "50m",
-              "detail": "Race best so far 4:35 (Birmingham, incl. penalty). Feet inside the box, swap every lane.",
+              "detail": "Birmingham 4:35 (30 s penalty), London 4:08 (15 s penalty). Front foot 15-20 cm behind the line before every grip. Zero faults, aim for 3:45.",
               "cue": "",
               "log": {
                 "fields": [
@@ -16720,8 +17797,10 @@ const PROGRAM = {
               "name": "1km Run",
               "pattern": "run",
               "prescription": "1km",
-              "detail": "Hold 4:35-4:45 per lap; Run 1 no quicker than 4:50.",
+              "detail": "4:35-4:45/km. Run 1: HR 172 or below. Then settle at 175-180. Open up from run 7.",
               "cue": "",
+              "km": 1,
+              "hardKm": 1,
               "log": {
                 "fields": [
                   {
@@ -16738,7 +17817,7 @@ const PROGRAM = {
               "name": "Burpee Broad Jump",
               "pattern": "burpee",
               "prescription": "80m",
-              "detail": "Race best so far 3:24 (Birmingham). Swap every 20 m.",
+              "detail": "Birmingham 3:24, London 3:35. Swap every 20 m, keep the rhythm, aim for 3:24.",
               "cue": "",
               "log": {
                 "fields": [
@@ -16767,89 +17846,10 @@ const PROGRAM = {
               }
             },
             {
-              "name": "1km Run",
-              "pattern": "run",
-              "prescription": "1km",
-              "detail": "Hold 4:35-4:45 per lap; Run 1 no quicker than 4:50.",
-              "cue": "",
-              "log": {
-                "fields": [
-                  {
-                    "key": "time",
-                    "label": "Time",
-                    "placeholder": "mm:ss",
-                    "inputmode": "numeric",
-                    "unit": ""
-                  }
-                ]
-              }
-            },
-            {
-              "name": "Row",
-              "pattern": "rowerg",
-              "prescription": "1000m",
-              "detail": "Race best so far 4:36 (Birmingham). Swap every 250 m.",
-              "cue": "",
-              "log": {
-                "fields": [
-                  {
-                    "key": "time",
-                    "label": "Time",
-                    "placeholder": "mm:ss",
-                    "inputmode": "numeric",
-                    "unit": ""
-                  }
-                ]
-              }
-            },
-            {
-              "name": "1km Run",
-              "pattern": "run",
-              "prescription": "1km",
-              "detail": "Hold 4:35-4:45 per lap; Run 1 no quicker than 4:50.",
-              "cue": "",
-              "log": {
-                "fields": [
-                  {
-                    "key": "time",
-                    "label": "Time",
-                    "placeholder": "mm:ss",
-                    "inputmode": "numeric",
-                    "unit": ""
-                  }
-                ]
-              }
-            },
-            {
-              "name": "Farmers Carry",
-              "pattern": "carry",
-              "prescription": "200m",
-              "detail": "Race best so far 1:34 (Birmingham). Unbroken.",
-              "cue": "",
-              "log": {
-                "fields": [
-                  {
-                    "key": "weight",
-                    "label": "Load",
-                    "placeholder": "kg",
-                    "inputmode": "decimal",
-                    "unit": "kg"
-                  },
-                  {
-                    "key": "time",
-                    "label": "Time",
-                    "placeholder": "mm:ss",
-                    "inputmode": "numeric",
-                    "unit": ""
-                  }
-                ]
-              }
-            },
-            {
               "name": "Log every split",
               "pattern": "rest",
               "prescription": "",
-              "detail": "Race pace through station 6, then stop. Note every partner switch.",
+              "detail": "METRIX replaces the full simulation, so treat this as the HYROX pacing check. Target: zero foot faults on the pull.\nRoxzone: jog in and out of every station, about 35-40 s each time. The Manchester target is 5:00 in total, against 5:52 in Birmingham.",
               "cue": ""
             },
             {
@@ -16864,16 +17864,35 @@ const PROGRAM = {
         {
           "date": "2027-02-20",
           "dayName": "Saturday",
+          "sessionType": "rest",
+          "title": "Rest / Active Recovery",
+          "subtitle": "",
+          "blocks": [
+            {
+              "name": "Rest / Active Recovery",
+              "pattern": "rest",
+              "prescription": "Full rest day",
+              "detail": "Full rest, or a 20-30 min easy walk plus the off-day mobility routine.",
+              "cue": ""
+            }
+          ]
+        },
+        {
+          "date": "2027-02-21",
+          "dayName": "Sunday",
           "sessionType": "run",
-          "title": "Long Aerobic Run",
+          "title": "Long Road Run",
           "subtitle": "",
           "blocks": [
             {
               "name": "Long Aerobic Run",
               "pattern": "run",
-              "prescription": "65-70 min",
-              "detail": "Easy-to-steady, HR 130-155. Time-on-feet over pace.",
-              "cue": "",
+              "prescription": "10 km (~58 min)",
+              "detail": "HR 135-150, usually 5:35-5:55/km for you. Up to 155 is OK in the last 20 min only.\nOutdoors on the road today, to rebuild tarmac durability.",
+              "cue": "Time on feet. Finish feeling you could do 2 km more.",
+              "km": 10,
+              "hardKm": 0,
+              "road": true,
               "log": {
                 "fields": [
                   {
@@ -16884,30 +17903,28 @@ const PROGRAM = {
                     "unit": "km"
                   },
                   {
+                    "key": "mins",
+                    "label": "Time",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min"
+                  },
+                  {
                     "key": "hr",
                     "label": "Avg HR",
                     "placeholder": "bpm",
                     "inputmode": "numeric",
                     "unit": "bpm"
+                  },
+                  {
+                    "key": "z2",
+                    "label": "Mins in Zone 2",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min in Z2"
                   }
                 ]
               }
-            }
-          ]
-        },
-        {
-          "date": "2027-02-21",
-          "dayName": "Sunday",
-          "sessionType": "rest",
-          "title": "Rest / Active Recovery",
-          "subtitle": "",
-          "blocks": [
-            {
-              "name": "Rest / Active Recovery",
-              "pattern": "rest",
-              "prescription": "Full rest day",
-              "detail": "Full rest, or 20-30min easy walk + mobility. Protect sleep tonight.",
-              "cue": ""
             }
           ]
         }
@@ -16915,28 +17932,36 @@ const PROGRAM = {
     },
     {
       "weekNum": 30,
-      "phase": "Glasgow Block - Peak & Sharpen",
+      "phase": "METRIX Week",
       "dateRange": "Feb 22 - Feb 28",
+      "runTarget": {
+        "km": 11,
+        "hardKm": 0,
+        "longKm": 7,
+        "easyPct": 100,
+        "z2Min": 55,
+        "tag": "race"
+      },
       "days": [
         {
           "date": "2027-02-22",
           "dayName": "Monday",
           "sessionType": "gym",
-          "title": "Lower Body + Race-Load Sleds",
-          "subtitle": "Glasgow block - Peak",
+          "title": "Lower Body + Sleds (moderate)",
+          "subtitle": "METRIX week - nothing to failure",
           "blocks": [
             {
               "name": "Warm-Up",
               "pattern": "run",
-              "prescription": "8-10 min",
-              "detail": "Easy bike or row, then dynamic mobility - leg swings, hip openers, ankle rocks.",
-              "cue": ""
+              "prescription": "5-8 min",
+              "detail": "Easy movement - just enough to feel ready.",
+              "cue": "Keep it light - this session is intentionally shorter this week."
             },
             {
               "name": "Front Squat",
               "pattern": "squat",
-              "prescription": "4 x 5",
-              "detail": "RPE 7-8.",
+              "prescription": "3 x 4",
+              "detail": "RPE 7.",
               "cue": "",
               "videoQuery": "front squat technique",
               "log": {
@@ -16954,7 +17979,7 @@ const PROGRAM = {
             {
               "name": "Romanian Deadlift",
               "pattern": "hinge",
-              "prescription": "3 x 8",
+              "prescription": "2 x 6",
               "detail": "RPE 7.",
               "cue": "",
               "videoQuery": "romanian deadlift technique",
@@ -16971,30 +17996,11 @@ const PROGRAM = {
               }
             },
             {
-              "name": "Bulgarian Split Squat",
-              "pattern": "lunge",
-              "prescription": "3 x 8 /leg",
-              "detail": "RPE 7.",
-              "cue": "",
-              "videoQuery": "bulgarian split squat technique",
-              "log": {
-                "fields": [
-                  {
-                    "key": "weight",
-                    "label": "Weight",
-                    "placeholder": "kg",
-                    "inputmode": "decimal",
-                    "unit": "kg"
-                  }
-                ]
-              }
-            },
-            {
               "name": "Sled Push - race load",
               "pattern": "sledpush",
-              "prescription": "6 x 12.5m at 152 kg",
+              "prescription": "4 x 12.5m at 152 kg",
               "detail": "One lane each with Simon (solo: 45 s rest). Time each lane.",
-              "cue": "Arms locked, hips low, short fast steps. A stopped sled costs more than a slow one.",
+              "cue": "Arms locked, hips low, short fast steps. London 2:14, 52 s quicker than Birmingham - keep it there.",
               "videoQuery": "hyrox sled push technique",
               "log": {
                 "fields": [
@@ -17018,9 +18024,9 @@ const PROGRAM = {
             {
               "name": "Sled Pull - race load",
               "pattern": "sledpull",
-              "prescription": "6 x 12.5m at 103 kg",
-              "detail": "Same format. Time each lane.",
-              "cue": "Sit back, long hand-over-hand pulls, feet inside the box - Birmingham's 30 s penalty came from here.",
+              "prescription": "4 x 12.5m at 103 kg",
+              "detail": "Set-up: mark a 2 m box with tape or chalk at the pulling end.\nBefore you grip: front foot 15-20 cm behind the front line. Look down and check it.\nPull: sit back, long hand-over-hand. If you creep forward, stop, step back, re-grip.\nRest: one lane each with Simon, or 45 s solo.\nCount it: a lane is clean only if the front foot never touches the line.",
+              "cue": "Both race penalties (30 s and 15 s) were a front foot on the line. Clean beats fast.",
               "videoQuery": "hyrox sled pull technique",
               "log": {
                 "fields": [
@@ -17037,31 +18043,13 @@ const PROGRAM = {
                     "placeholder": "mm:ss",
                     "inputmode": "numeric",
                     "unit": ""
-                  }
-                ]
-              }
-            },
-            {
-              "name": "Sled Push - overload",
-              "pattern": "sledpush",
-              "prescription": "3 x 12.5m at 170-180 kg",
-              "detail": "Full rest (2 min). Strength reserve for race weight.",
-              "cue": "",
-              "log": {
-                "fields": [
-                  {
-                    "key": "weight",
-                    "label": "Load",
-                    "placeholder": "kg",
-                    "inputmode": "decimal",
-                    "unit": "kg"
                   },
                   {
-                    "key": "time",
-                    "label": "Time",
-                    "placeholder": "mm:ss",
+                    "key": "clean",
+                    "label": "Clean lanes",
+                    "placeholder": "e.g. 6",
                     "inputmode": "numeric",
-                    "unit": ""
+                    "unit": " clean"
                   }
                 ]
               }
@@ -17070,7 +18058,7 @@ const PROGRAM = {
               "name": "Standing Calf Raise",
               "pattern": "calf",
               "prescription": "3 x 12",
-              "detail": "Heavy, 2 s pause at the top.",
+              "detail": "Heavy, 2 s pause at the top. Protects the calves and Achilles as road running comes back.",
               "cue": "",
               "log": {
                 "fields": [
@@ -17085,27 +18073,12 @@ const PROGRAM = {
               }
             },
             {
-              "name": "Cool-Down + Mobility",
-              "pattern": "core",
-              "prescription": "8-10 min",
-              "detail": "Easy walk or spin, then static stretching - hips, hamstrings, shoulders.",
-              "cue": ""
-            }
-          ]
-        },
-        {
-          "date": "2027-02-23",
-          "dayName": "Tuesday",
-          "sessionType": "run",
-          "title": "Threshold Intervals",
-          "subtitle": "",
-          "blocks": [
-            {
-              "name": "Threshold Intervals",
-              "pattern": "run",
-              "prescription": "6 x 1km",
-              "detail": "~4:25-4:35/km, HR 165-175, 90 s easy jog between. 10 min easy before and after.",
-              "cue": "Log your average km.",
+              "name": "Sandbag Lunges",
+              "pattern": "lunge",
+              "prescription": "2 x 25m (20 kg)",
+              "detail": "Race rhythm. Short steps, knee kisses the floor, full rest.",
+              "cue": "",
+              "videoQuery": "hyrox sandbag lunges technique",
               "log": {
                 "fields": [
                   {
@@ -17117,6 +18090,64 @@ const PROGRAM = {
                   }
                 ]
               }
+            },
+            {
+              "name": "Cool-Down",
+              "pattern": "core",
+              "prescription": "5 min",
+              "detail": "Easy movement + a brief stretch.",
+              "cue": ""
+            }
+          ]
+        },
+        {
+          "date": "2027-02-23",
+          "dayName": "Tuesday",
+          "sessionType": "run",
+          "title": "Easy Road Run",
+          "subtitle": "This week's longest - no run on Sunday",
+          "blocks": [
+            {
+              "name": "Long Aerobic Run",
+              "pattern": "run",
+              "prescription": "7 km (~40 min)",
+              "detail": "HR 135-150, usually 5:35-5:55/km for you. Up to 155 is OK in the last 20 min only.\nOutdoors on the road today, to rebuild tarmac durability.",
+              "cue": "Time on feet. Finish feeling you could do 2 km more.",
+              "km": 7,
+              "hardKm": 0,
+              "road": true,
+              "log": {
+                "fields": [
+                  {
+                    "key": "distance",
+                    "label": "Distance",
+                    "placeholder": "km",
+                    "inputmode": "decimal",
+                    "unit": "km"
+                  },
+                  {
+                    "key": "mins",
+                    "label": "Time",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min"
+                  },
+                  {
+                    "key": "hr",
+                    "label": "Avg HR",
+                    "placeholder": "bpm",
+                    "inputmode": "numeric",
+                    "unit": "bpm"
+                  },
+                  {
+                    "key": "z2",
+                    "label": "Mins in Zone 2",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min in Z2"
+                  }
+                ]
+              }
             }
           ]
         },
@@ -17124,8 +18155,273 @@ const PROGRAM = {
           "date": "2027-02-24",
           "dayName": "Wednesday",
           "sessionType": "gym",
-          "title": "Upper Body + Wall Balls + Row",
-          "subtitle": "Glasgow block - Peak",
+          "title": "METRIX Rehearsal",
+          "subtitle": "Short work-rest switches with Simon",
+          "blocks": [
+            {
+              "name": "Warm-Up",
+              "pattern": "run",
+              "prescription": "5-8 min",
+              "detail": "Easy movement - just enough to feel ready.",
+              "cue": "Keep it light - this session is intentionally shorter this week."
+            },
+            {
+              "name": "SkiErg, you-go-I-go",
+              "pattern": "skierg",
+              "prescription": "2 x 3 min, 90 s rest",
+              "detail": "Swap every 20-30 s, or every 100-125 m.\nHold a pace you could repeat for 10 min.",
+              "cue": "Decide your swap length today.",
+              "log": {
+                "fields": [
+                  {
+                    "key": "dist",
+                    "label": "Best 3 min",
+                    "placeholder": "m",
+                    "inputmode": "numeric",
+                    "unit": " m"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Lateral Burpees, you-go-I-go",
+              "pattern": "burpee",
+              "prescription": "2 x 2 min, 90 s rest",
+              "detail": "Swap every 6-8 reps. Low, quick hops over the line.",
+              "cue": "Rhythm over speed.",
+              "videoQuery": "lateral burpee over line technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "reps",
+                    "label": "Best 2 min",
+                    "placeholder": "reps",
+                    "inputmode": "numeric",
+                    "unit": " reps"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "BikeErg, you-go-I-go",
+              "pattern": "bike",
+              "prescription": "2 x 3 min, 90 s rest",
+              "detail": "Swap every 30-40 s. Set the seat height so you can both ride it, or practise the change.",
+              "cue": "Seat changes cost metres.",
+              "videoQuery": "bikeerg technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "dist",
+                    "label": "Best 3 min",
+                    "placeholder": "m",
+                    "inputmode": "numeric",
+                    "unit": " m"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Sled Pull - clean resets",
+              "pattern": "sledpull",
+              "prescription": "3 x 12.5m at 60-80 kg",
+              "detail": "Set-up: mark a 2 m box with tape or chalk at the pulling end.\nBefore you grip: front foot 15-20 cm behind the front line. Look down and check it.\nOne deliberate reset per lane.",
+              "cue": "Light. This is footwork, not strength.",
+              "videoQuery": "hyrox sled pull technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "clean",
+                    "label": "Clean lanes",
+                    "placeholder": "e.g. 6",
+                    "inputmode": "numeric",
+                    "unit": " clean"
+                  },
+                  {
+                    "key": "time",
+                    "label": "Avg lane",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Cool-Down",
+              "pattern": "core",
+              "prescription": "5 min",
+              "detail": "Easy movement + a brief stretch.",
+              "cue": ""
+            }
+          ]
+        },
+        {
+          "date": "2027-02-25",
+          "dayName": "Thursday",
+          "sessionType": "run",
+          "title": "Easy + Strides",
+          "subtitle": "",
+          "blocks": [
+            {
+              "name": "Easy Aerobic Run",
+              "pattern": "run",
+              "prescription": "4 km (~23 min)",
+              "detail": "HR 135-150, usually 5:35-5:55/km for you. Heart rate wins: over 150, slow down or walk until it drops.\nTreadmill at 1% is fine. Log the treadmill's distance - your watch reads long on a treadmill.",
+              "cue": "You should be able to talk in full sentences.",
+              "km": 4,
+              "hardKm": 0,
+              "log": {
+                "fields": [
+                  {
+                    "key": "distance",
+                    "label": "Distance",
+                    "placeholder": "km",
+                    "inputmode": "decimal",
+                    "unit": "km"
+                  },
+                  {
+                    "key": "mins",
+                    "label": "Time",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min"
+                  },
+                  {
+                    "key": "hr",
+                    "label": "Avg HR",
+                    "placeholder": "bpm",
+                    "inputmode": "numeric",
+                    "unit": "bpm"
+                  },
+                  {
+                    "key": "z2",
+                    "label": "Mins in Zone 2",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min in Z2"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Strides",
+              "pattern": "run",
+              "prescription": "4 x 20 sec",
+              "detail": "At the end of the run. Quick but relaxed, full recovery between.",
+              "cue": "Leg speed, not effort."
+            }
+          ]
+        },
+        {
+          "date": "2027-02-26",
+          "dayName": "Friday",
+          "sessionType": "rest",
+          "title": "Rest",
+          "subtitle": "Fuel-up day - see the Fuel tab",
+          "blocks": [
+            {
+              "name": "Rest / Active Recovery",
+              "pattern": "rest",
+              "prescription": "Full rest day",
+              "detail": "Full rest, or a 20-30 min easy walk plus the off-day mobility routine.",
+              "cue": ""
+            }
+          ]
+        },
+        {
+          "date": "2027-02-27",
+          "dayName": "Saturday",
+          "sessionType": "race",
+          "title": "RACE DAY - METRIX Manchester",
+          "subtitle": "B-race - pairs, replaces the final HYROX simulation",
+          "blocks": [
+            {
+              "name": "METRIX Manchester",
+              "pattern": "skierg",
+              "prescription": "5 x 10 min, 4 min rest",
+              "detail": "Format: 5 stations, 10 min each, 4 min rest between. One works, one rests.\nSkiErg: swap every 100-125 m, even pace from minute 1.\nLateral burpees: swap every 6-8 reps and never stop moving.\nRowErg: swap every 150-250 m, pull hard for the last 90 s.\nBikeErg: swap every 30-40 s, high cadence to spare your legs.\nShuttle runs: swap every 2-4 lengths, low on the turns.\nEffort: HR 170-180. Glasgow is 15 days away, so race hard but don't chase the last rep into a strain.",
+              "cue": "Go out at a pace you can repeat. The score is the total, not the first 2 minutes.",
+              "log": {
+                "fields": [
+                  {
+                    "key": "ski",
+                    "label": "SkiErg",
+                    "placeholder": "metres",
+                    "inputmode": "numeric",
+                    "unit": " m"
+                  },
+                  {
+                    "key": "burpees",
+                    "label": "Lateral burpees",
+                    "placeholder": "reps",
+                    "inputmode": "numeric",
+                    "unit": " reps"
+                  },
+                  {
+                    "key": "row",
+                    "label": "RowErg",
+                    "placeholder": "metres",
+                    "inputmode": "numeric",
+                    "unit": " m"
+                  },
+                  {
+                    "key": "bike",
+                    "label": "BikeErg",
+                    "placeholder": "metres",
+                    "inputmode": "numeric",
+                    "unit": " m"
+                  },
+                  {
+                    "key": "shuttle",
+                    "label": "Shuttle lengths",
+                    "placeholder": "count",
+                    "inputmode": "numeric",
+                    "unit": " lengths"
+                  }
+                ]
+              },
+              "noFinishTime": true
+            }
+          ]
+        },
+        {
+          "date": "2027-02-28",
+          "dayName": "Sunday",
+          "sessionType": "rest",
+          "title": "Recovery",
+          "subtitle": "No long run today - this protects Glasgow",
+          "blocks": [
+            {
+              "name": "Rest / Active Recovery",
+              "pattern": "rest",
+              "prescription": "Full rest day",
+              "detail": "Easy 20-30 min walk and the off-day mobility routine. No running.",
+              "cue": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "weekNum": 31,
+      "phase": "Glasgow Block - Sharpen",
+      "dateRange": "Mar 1 - Mar 7",
+      "runTarget": {
+        "km": 19.5,
+        "hardKm": 1,
+        "longKm": 8,
+        "easyPct": 95,
+        "z2Min": 95,
+        "tag": ""
+      },
+      "days": [
+        {
+          "date": "2027-03-01",
+          "dayName": "Monday",
+          "sessionType": "gym",
+          "title": "Upper Body (moderate)",
+          "subtitle": "Two days after METRIX - legs off",
           "blocks": [
             {
               "name": "Warm-Up",
@@ -17137,8 +18433,8 @@ const PROGRAM = {
             {
               "name": "Barbell Bench Press",
               "pattern": "press",
-              "prescription": "4 x 6",
-              "detail": "RPE 7 - continue your established progression.",
+              "prescription": "3 x 5",
+              "detail": "RPE 7.",
               "cue": "",
               "videoQuery": "barbell bench press technique",
               "log": {
@@ -17156,7 +18452,7 @@ const PROGRAM = {
             {
               "name": "Weighted Pull-up",
               "pattern": "pullup",
-              "prescription": "4 x 6-8",
+              "prescription": "3 x 6",
               "detail": "RPE 7.",
               "cue": "",
               "videoQuery": "weighted pull up technique",
@@ -17211,41 +18507,11 @@ const PROGRAM = {
               }
             },
             {
-              "name": "Wall Ball EMOM",
-              "pattern": "wallball",
-              "prescription": "10 min: 15 reps every minute",
-              "detail": "6 kg to the 3 m target. Drop to 12 if 15 takes longer than 40 s.",
-              "cue": "Log how many full rounds of 15 you completed.",
-              "videoQuery": "wall ball technique",
-              "log": {
-                "fields": [
-                  {
-                    "key": "rounds",
-                    "label": "Rounds done",
-                    "placeholder": "e.g. 10",
-                    "inputmode": "numeric",
-                    "unit": ""
-                  }
-                ]
-              }
-            },
-            {
-              "name": "Row Intervals - race pace",
-              "pattern": "rowerg",
-              "prescription": "4 x 500m, 60 s rest",
-              "detail": "Aim ~1:55-2:00/500m.",
-              "cue": "Log your average split.",
-              "log": {
-                "fields": [
-                  {
-                    "key": "time",
-                    "label": "Time",
-                    "placeholder": "mm:ss",
-                    "inputmode": "numeric",
-                    "unit": ""
-                  }
-                ]
-              }
+              "name": "Dead Bug",
+              "pattern": "deadbug",
+              "prescription": "3 x 8 /side",
+              "detail": "Lower back pressed into the floor.",
+              "cue": ""
             },
             {
               "name": "Cool-Down + Mobility",
@@ -17257,419 +18523,20 @@ const PROGRAM = {
           ]
         },
         {
-          "date": "2027-02-25",
-          "dayName": "Thursday",
+          "date": "2027-03-02",
+          "dayName": "Tuesday",
           "sessionType": "run",
-          "title": "Compromised Running - Lunges + Wall Balls",
-          "subtitle": "",
+          "title": "Easy Run",
+          "subtitle": "All Zone 2",
           "blocks": [
             {
-              "name": "Sandbag Lunges + Wall Balls + 400m",
-              "pattern": "lunge",
-              "prescription": "5 rounds",
-              "detail": "25 m sandbag lunges (20 kg) + 20 wall balls, straight into 400 m at race pace. 90 s rest.",
-              "cue": "Log total time for all rounds.",
-              "log": {
-                "fields": [
-                  {
-                    "key": "time",
-                    "label": "Time",
-                    "placeholder": "mm:ss",
-                    "inputmode": "numeric",
-                    "unit": ""
-                  }
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "date": "2027-02-26",
-          "dayName": "Friday",
-          "sessionType": "gym",
-          "title": "FULL SIMULATION - Glasgow dress rehearsal",
-          "subtitle": "Glasgow block - Peak - 16 days out",
-          "blocks": [
-            {
-              "name": "Warm-Up",
+              "name": "Easy Aerobic Run",
               "pattern": "run",
-              "prescription": "12-15 min",
-              "detail": "Easy bike or row, then full dynamic mobility (leg swings, hip openers, ankle rocks, band work), finishing with 2-3 short build-up efforts.",
-              "cue": "This is a maximal-effort day - don't rush this."
-            },
-            {
-              "name": "1km Run",
-              "pattern": "run",
-              "prescription": "1km",
-              "detail": "Hold 4:35-4:45 per lap; Run 1 no quicker than 4:50.",
-              "cue": "",
-              "log": {
-                "fields": [
-                  {
-                    "key": "time",
-                    "label": "Time",
-                    "placeholder": "mm:ss",
-                    "inputmode": "numeric",
-                    "unit": ""
-                  }
-                ]
-              }
-            },
-            {
-              "name": "SkiErg",
-              "pattern": "skierg",
-              "prescription": "1000m",
-              "detail": "Race best so far 3:56 (Birmingham). Swap every 250 m.",
-              "cue": "",
-              "log": {
-                "fields": [
-                  {
-                    "key": "power",
-                    "label": "Power Setting",
-                    "placeholder": "e.g. 8",
-                    "inputmode": "numeric",
-                    "unit": ""
-                  },
-                  {
-                    "key": "time",
-                    "label": "Time",
-                    "placeholder": "mm:ss",
-                    "inputmode": "numeric",
-                    "unit": ""
-                  }
-                ]
-              }
-            },
-            {
-              "name": "1km Run",
-              "pattern": "run",
-              "prescription": "1km",
-              "detail": "Hold 4:35-4:45 per lap; Run 1 no quicker than 4:50.",
-              "cue": "",
-              "log": {
-                "fields": [
-                  {
-                    "key": "time",
-                    "label": "Time",
-                    "placeholder": "mm:ss",
-                    "inputmode": "numeric",
-                    "unit": ""
-                  }
-                ]
-              }
-            },
-            {
-              "name": "Sled Push",
-              "pattern": "sledpush",
-              "prescription": "50m",
-              "detail": "Race best so far 3:06 (Birmingham) - check your London split. Swap every lane, keep it moving.",
-              "cue": "",
-              "log": {
-                "fields": [
-                  {
-                    "key": "weight",
-                    "label": "Load",
-                    "placeholder": "kg",
-                    "inputmode": "decimal",
-                    "unit": "kg"
-                  },
-                  {
-                    "key": "time",
-                    "label": "Time",
-                    "placeholder": "mm:ss",
-                    "inputmode": "numeric",
-                    "unit": ""
-                  }
-                ]
-              }
-            },
-            {
-              "name": "1km Run",
-              "pattern": "run",
-              "prescription": "1km",
-              "detail": "Hold 4:35-4:45 per lap; Run 1 no quicker than 4:50.",
-              "cue": "",
-              "log": {
-                "fields": [
-                  {
-                    "key": "time",
-                    "label": "Time",
-                    "placeholder": "mm:ss",
-                    "inputmode": "numeric",
-                    "unit": ""
-                  }
-                ]
-              }
-            },
-            {
-              "name": "Sled Pull",
-              "pattern": "sledpull",
-              "prescription": "50m",
-              "detail": "Race best so far 4:35 (Birmingham, incl. penalty). Feet inside the box, swap every lane.",
-              "cue": "",
-              "log": {
-                "fields": [
-                  {
-                    "key": "weight",
-                    "label": "Load",
-                    "placeholder": "kg",
-                    "inputmode": "decimal",
-                    "unit": "kg"
-                  },
-                  {
-                    "key": "time",
-                    "label": "Time",
-                    "placeholder": "mm:ss",
-                    "inputmode": "numeric",
-                    "unit": ""
-                  }
-                ]
-              }
-            },
-            {
-              "name": "1km Run",
-              "pattern": "run",
-              "prescription": "1km",
-              "detail": "Hold 4:35-4:45 per lap; Run 1 no quicker than 4:50.",
-              "cue": "",
-              "log": {
-                "fields": [
-                  {
-                    "key": "time",
-                    "label": "Time",
-                    "placeholder": "mm:ss",
-                    "inputmode": "numeric",
-                    "unit": ""
-                  }
-                ]
-              }
-            },
-            {
-              "name": "Burpee Broad Jump",
-              "pattern": "burpee",
-              "prescription": "80m",
-              "detail": "Race best so far 3:24 (Birmingham). Swap every 20 m.",
-              "cue": "",
-              "log": {
-                "fields": [
-                  {
-                    "key": "time",
-                    "label": "Total Time",
-                    "placeholder": "mm:ss",
-                    "inputmode": "numeric",
-                    "unit": ""
-                  },
-                  {
-                    "key": "restTime",
-                    "label": "Rest Interval",
-                    "placeholder": "sec",
-                    "inputmode": "numeric",
-                    "unit": "s"
-                  },
-                  {
-                    "key": "restEvery",
-                    "label": "Per (metres)",
-                    "placeholder": "e.g. 20",
-                    "inputmode": "numeric",
-                    "unit": "m"
-                  }
-                ]
-              }
-            },
-            {
-              "name": "1km Run",
-              "pattern": "run",
-              "prescription": "1km",
-              "detail": "Hold 4:35-4:45 per lap; Run 1 no quicker than 4:50.",
-              "cue": "",
-              "log": {
-                "fields": [
-                  {
-                    "key": "time",
-                    "label": "Time",
-                    "placeholder": "mm:ss",
-                    "inputmode": "numeric",
-                    "unit": ""
-                  }
-                ]
-              }
-            },
-            {
-              "name": "Row",
-              "pattern": "rowerg",
-              "prescription": "1000m",
-              "detail": "Race best so far 4:36 (Birmingham). Swap every 250 m.",
-              "cue": "",
-              "log": {
-                "fields": [
-                  {
-                    "key": "time",
-                    "label": "Time",
-                    "placeholder": "mm:ss",
-                    "inputmode": "numeric",
-                    "unit": ""
-                  }
-                ]
-              }
-            },
-            {
-              "name": "1km Run",
-              "pattern": "run",
-              "prescription": "1km",
-              "detail": "Hold 4:35-4:45 per lap; Run 1 no quicker than 4:50.",
-              "cue": "",
-              "log": {
-                "fields": [
-                  {
-                    "key": "time",
-                    "label": "Time",
-                    "placeholder": "mm:ss",
-                    "inputmode": "numeric",
-                    "unit": ""
-                  }
-                ]
-              }
-            },
-            {
-              "name": "Farmers Carry",
-              "pattern": "carry",
-              "prescription": "200m",
-              "detail": "Race best so far 1:34 (Birmingham). Unbroken.",
-              "cue": "",
-              "log": {
-                "fields": [
-                  {
-                    "key": "weight",
-                    "label": "Load",
-                    "placeholder": "kg",
-                    "inputmode": "decimal",
-                    "unit": "kg"
-                  },
-                  {
-                    "key": "time",
-                    "label": "Time",
-                    "placeholder": "mm:ss",
-                    "inputmode": "numeric",
-                    "unit": ""
-                  }
-                ]
-              }
-            },
-            {
-              "name": "1km Run",
-              "pattern": "run",
-              "prescription": "1km",
-              "detail": "Hold 4:35-4:45 per lap; Run 1 no quicker than 4:50.",
-              "cue": "",
-              "log": {
-                "fields": [
-                  {
-                    "key": "time",
-                    "label": "Time",
-                    "placeholder": "mm:ss",
-                    "inputmode": "numeric",
-                    "unit": ""
-                  }
-                ]
-              }
-            },
-            {
-              "name": "Sandbag Lunges",
-              "pattern": "lunge",
-              "prescription": "100m",
-              "detail": "Race best so far 4:05 (Birmingham). Swap every 25 m.",
-              "cue": "",
-              "log": {
-                "fields": [
-                  {
-                    "key": "time",
-                    "label": "Time",
-                    "placeholder": "mm:ss",
-                    "inputmode": "numeric",
-                    "unit": ""
-                  }
-                ]
-              }
-            },
-            {
-              "name": "1km Run",
-              "pattern": "run",
-              "prescription": "1km",
-              "detail": "Hold 4:35-4:45 per lap; Run 1 no quicker than 4:50.",
-              "cue": "",
-              "log": {
-                "fields": [
-                  {
-                    "key": "time",
-                    "label": "Time",
-                    "placeholder": "mm:ss",
-                    "inputmode": "numeric",
-                    "unit": ""
-                  }
-                ]
-              }
-            },
-            {
-              "name": "Wall Balls",
-              "pattern": "wallball",
-              "prescription": "100 reps",
-              "detail": "Race best so far 4:46 (Birmingham). 6 kg to 3 m, swap every 10.",
-              "cue": "",
-              "log": {
-                "fields": [
-                  {
-                    "key": "time",
-                    "label": "Total Time",
-                    "placeholder": "mm:ss",
-                    "inputmode": "numeric",
-                    "unit": ""
-                  },
-                  {
-                    "key": "restTime",
-                    "label": "Rest Interval",
-                    "placeholder": "sec",
-                    "inputmode": "numeric",
-                    "unit": "s"
-                  },
-                  {
-                    "key": "restEvery",
-                    "label": "Per (reps)",
-                    "placeholder": "e.g. 20",
-                    "inputmode": "numeric",
-                    "unit": " reps"
-                  }
-                ]
-              }
-            },
-            {
-              "name": "Log every split",
-              "pattern": "rest",
-              "prescription": "",
-              "detail": "Last full-length test before Glasgow. Compare every split with your best race and practise every partner switch.",
-              "cue": ""
-            },
-            {
-              "name": "Cool-Down + Mobility",
-              "pattern": "core",
-              "prescription": "10-12 min",
-              "detail": "Easy walk or spin, then extended stretching - hips, hamstrings, shoulders, calves.",
-              "cue": "Prioritise recovery after a maximal effort."
-            }
-          ]
-        },
-        {
-          "date": "2027-02-27",
-          "dayName": "Saturday",
-          "sessionType": "run",
-          "title": "Long Aerobic Run",
-          "subtitle": "",
-          "blocks": [
-            {
-              "name": "Long Aerobic Run",
-              "pattern": "run",
-              "prescription": "50 min easy",
-              "detail": "Easy-to-steady, HR 130-155. Time-on-feet over pace.",
-              "cue": "",
+              "prescription": "6 km (~34 min)",
+              "detail": "HR 135-150, usually 5:35-5:55/km for you. Heart rate wins: over 150, slow down or walk until it drops.\nTreadmill at 1% is fine. Log the treadmill's distance - your watch reads long on a treadmill.",
+              "cue": "You should be able to talk in full sentences.",
+              "km": 6,
+              "hardKm": 0,
               "log": {
                 "fields": [
                   {
@@ -17680,11 +18547,25 @@ const PROGRAM = {
                     "unit": "km"
                   },
                   {
+                    "key": "mins",
+                    "label": "Time",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min"
+                  },
+                  {
                     "key": "hr",
                     "label": "Avg HR",
                     "placeholder": "bpm",
                     "inputmode": "numeric",
                     "unit": "bpm"
+                  },
+                  {
+                    "key": "z2",
+                    "label": "Mins in Zone 2",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min in Z2"
                   }
                 ]
               }
@@ -17692,33 +18573,10 @@ const PROGRAM = {
           ]
         },
         {
-          "date": "2027-02-28",
-          "dayName": "Sunday",
-          "sessionType": "rest",
-          "title": "Rest / Active Recovery",
-          "subtitle": "",
-          "blocks": [
-            {
-              "name": "Rest / Active Recovery",
-              "pattern": "rest",
-              "prescription": "Full rest day",
-              "detail": "Full rest, or 20-30min easy walk + mobility. Protect sleep tonight.",
-              "cue": ""
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "weekNum": 31,
-      "phase": "Glasgow Block - Peak & Sharpen",
-      "dateRange": "Mar 1 - Mar 7",
-      "days": [
-        {
-          "date": "2027-03-01",
-          "dayName": "Monday",
+          "date": "2027-03-03",
+          "dayName": "Wednesday",
           "sessionType": "gym",
-          "title": "Lower Body + Race-Load Sleds (sharp)",
+          "title": "Lower Body (sharp)",
           "subtitle": "Glasgow block - Sharpen",
           "blocks": [
             {
@@ -17731,8 +18589,8 @@ const PROGRAM = {
             {
               "name": "Front Squat",
               "pattern": "squat",
-              "prescription": "3 x 4",
-              "detail": "RPE 7-8.",
+              "prescription": "3 x 3",
+              "detail": "RPE 7. Fast up.",
               "cue": "",
               "videoQuery": "front squat technique",
               "log": {
@@ -17750,8 +18608,8 @@ const PROGRAM = {
             {
               "name": "Romanian Deadlift",
               "pattern": "hinge",
-              "prescription": "3 x 6",
-              "detail": "RPE 7.",
+              "prescription": "2 x 6",
+              "detail": "RPE 6-7.",
               "cue": "",
               "videoQuery": "romanian deadlift technique",
               "log": {
@@ -17767,11 +18625,193 @@ const PROGRAM = {
               }
             },
             {
+              "name": "Sled Pull - clean resets",
+              "pattern": "sledpull",
+              "prescription": "3 x 12.5m at 60-80 kg",
+              "detail": "Set-up: mark a 2 m box with tape or chalk at the pulling end.\nBefore you grip: front foot 15-20 cm behind the front line. Look down and check it.\nOne deliberate reset per lane.",
+              "cue": "Light. This is footwork, not strength.",
+              "videoQuery": "hyrox sled pull technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "clean",
+                    "label": "Clean lanes",
+                    "placeholder": "e.g. 6",
+                    "inputmode": "numeric",
+                    "unit": " clean"
+                  },
+                  {
+                    "key": "time",
+                    "label": "Avg lane",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Sandbag Lunges - 50m repeats",
+              "pattern": "lunge",
+              "prescription": "2 x 50m (20 kg)",
+              "detail": "Race rhythm, not a test. 2 min rest.",
+              "cue": "London was your best at 3:55. Keep it there.",
+              "log": {
+                "fields": [
+                  {
+                    "key": "time",
+                    "label": "Time",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Standing Calf Raise",
+              "pattern": "calf",
+              "prescription": "3 x 10",
+              "detail": "2 s pause at the top.",
+              "cue": "",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Cool-Down + Mobility",
+              "pattern": "core",
+              "prescription": "8-10 min",
+              "detail": "Easy walk or spin, then static stretching - hips, hamstrings, shoulders.",
+              "cue": ""
+            }
+          ]
+        },
+        {
+          "date": "2027-03-04",
+          "dayName": "Thursday",
+          "sessionType": "run",
+          "title": "Easy + Strides",
+          "subtitle": "",
+          "blocks": [
+            {
+              "name": "Easy Aerobic Run",
+              "pattern": "run",
+              "prescription": "4.5 km (~26 min)",
+              "detail": "HR 135-150, usually 5:35-5:55/km for you. Heart rate wins: over 150, slow down or walk until it drops.\nTreadmill at 1% is fine. Log the treadmill's distance - your watch reads long on a treadmill.",
+              "cue": "You should be able to talk in full sentences.",
+              "km": 4.5,
+              "hardKm": 0,
+              "log": {
+                "fields": [
+                  {
+                    "key": "distance",
+                    "label": "Distance",
+                    "placeholder": "km",
+                    "inputmode": "decimal",
+                    "unit": "km"
+                  },
+                  {
+                    "key": "mins",
+                    "label": "Time",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min"
+                  },
+                  {
+                    "key": "hr",
+                    "label": "Avg HR",
+                    "placeholder": "bpm",
+                    "inputmode": "numeric",
+                    "unit": "bpm"
+                  },
+                  {
+                    "key": "z2",
+                    "label": "Mins in Zone 2",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min in Z2"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Strides",
+              "pattern": "run",
+              "prescription": "5 x 20 sec",
+              "detail": "At the end of the run. Quick but relaxed, full recovery between.",
+              "cue": "Leg speed, not effort."
+            }
+          ]
+        },
+        {
+          "date": "2027-03-05",
+          "dayName": "Friday",
+          "sessionType": "gym",
+          "title": "HYROX Tune-Up - Race Rehearsal",
+          "subtitle": "9 days out - last hard session, short and sharp",
+          "blocks": [
+            {
+              "name": "Warm-Up",
+              "pattern": "run",
+              "prescription": "8-10 min",
+              "detail": "Easy bike or row, then dynamic mobility - leg swings, hip openers, ankle rocks.",
+              "cue": ""
+            },
+            {
+              "name": "Race-Pace 500m",
+              "pattern": "run",
+              "prescription": "2 x 500m",
+              "detail": "4:35-4:45/km. One before the sleds, one before the wall balls.",
+              "cue": "",
+              "km": 1,
+              "hardKm": 1,
+              "log": {
+                "fields": [
+                  {
+                    "key": "time",
+                    "label": "Time",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  }
+                ]
+              }
+            },
+            {
+              "name": "SkiErg - race pace",
+              "pattern": "skierg",
+              "prescription": "1 x 1000m with Simon",
+              "detail": "Swap every 250 m, aim for 3:56-4:00. Solo: 4 x 250 m, 45 s rest.",
+              "cue": "Birmingham 3:56, London 4:22. Long pull from the hips, not the arms.",
+              "videoQuery": "skierg technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "time",
+                    "label": "Average /500m",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": "",
+                    "parts": "ms"
+                  }
+                ]
+              }
+            },
+            {
               "name": "Sled Push - race load",
               "pattern": "sledpush",
-              "prescription": "6 x 12.5m at 152 kg",
-              "detail": "One lane each with Simon (solo: 45 s rest). Time each lane.",
-              "cue": "Arms locked, hips low, short fast steps. A stopped sled costs more than a slow one.",
+              "prescription": "3 x 12.5m at 152 kg",
+              "detail": "Race speed, full rest.",
+              "cue": "Arms locked, hips low, short fast steps. London 2:14, 52 s quicker than Birmingham - keep it there.",
               "videoQuery": "hyrox sled push technique",
               "log": {
                 "fields": [
@@ -17793,24 +18833,24 @@ const PROGRAM = {
               }
             },
             {
-              "name": "Sled Pull - race load",
+              "name": "Sled Pull - clean resets under fatigue",
               "pattern": "sledpull",
-              "prescription": "6 x 12.5m at 103 kg",
-              "detail": "Same format. Time each lane.",
-              "cue": "Sit back, long hand-over-hand pulls, feet inside the box - Birmingham's 30 s penalty came from here.",
+              "prescription": "4 x 12.5m at 103 kg",
+              "detail": "Set-up: mark a 2 m box with tape or chalk at the pulling end.\nBefore every lane: a 200 m row, then straight to the rope.\nBefore you grip: front foot 15-20 cm behind the front line. Look down and check it.\nMid-lane: let go once, take one breath, reset the foot, re-grip, finish.\nIf your foot touches the line, the lane doesn't count - repeat it.",
+              "cue": "The faults happen when you're tired, so practise the reset tired.",
               "videoQuery": "hyrox sled pull technique",
               "log": {
                 "fields": [
                   {
-                    "key": "weight",
-                    "label": "Load",
-                    "placeholder": "kg",
-                    "inputmode": "decimal",
-                    "unit": "kg"
+                    "key": "clean",
+                    "label": "Clean lanes",
+                    "placeholder": "e.g. 6",
+                    "inputmode": "numeric",
+                    "unit": " clean"
                   },
                   {
                     "key": "time",
-                    "label": "Time",
+                    "label": "Avg lane",
                     "placeholder": "mm:ss",
                     "inputmode": "numeric",
                     "unit": ""
@@ -17819,11 +18859,31 @@ const PROGRAM = {
               }
             },
             {
-              "name": "Sandbag Lunges - 50m repeats",
+              "name": "Burpee Broad Jumps",
+              "pattern": "burpee",
+              "prescription": "3 x 20m, 60 s rest",
+              "detail": "Race rhythm.",
+              "cue": "Birmingham 3:24, London 3:35. Keep the rhythm, not the longest jump.",
+              "videoQuery": "hyrox burpee broad jump technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "time",
+                    "label": "Total time",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Sandbag Lunges",
               "pattern": "lunge",
-              "prescription": "2 x 50m (20 kg)",
-              "detail": "Unbroken, short steps. 2 min rest.",
-              "cue": "Log your faster 50 m.",
+              "prescription": "2 x 25m (20 kg)",
+              "detail": "Race rhythm. Short steps, knee kisses the floor, full rest.",
+              "cue": "",
+              "videoQuery": "hyrox sandbag lunges technique",
               "log": {
                 "fields": [
                   {
@@ -17837,174 +18897,24 @@ const PROGRAM = {
               }
             },
             {
-              "name": "Standing Calf Raise",
-              "pattern": "calf",
-              "prescription": "3 x 12",
-              "detail": "Heavy, 2 s pause at the top.",
-              "cue": "",
-              "log": {
-                "fields": [
-                  {
-                    "key": "weight",
-                    "label": "Weight",
-                    "placeholder": "kg",
-                    "inputmode": "decimal",
-                    "unit": "kg"
-                  }
-                ]
-              }
-            },
-            {
-              "name": "Cool-Down + Mobility",
-              "pattern": "core",
-              "prescription": "8-10 min",
-              "detail": "Easy walk or spin, then static stretching - hips, hamstrings, shoulders.",
-              "cue": ""
-            }
-          ]
-        },
-        {
-          "date": "2027-03-02",
-          "dayName": "Tuesday",
-          "sessionType": "run",
-          "title": "Aerobic Base",
-          "subtitle": "",
-          "blocks": [
-            {
-              "name": "Easy Aerobic Run",
-              "pattern": "run",
-              "prescription": "30 min",
-              "detail": "HR 130-150, ~5:30-6:30/km",
-              "cue": "Conversational effort - this run should feel easy.",
-              "log": {
-                "fields": [
-                  {
-                    "key": "distance",
-                    "label": "Distance",
-                    "placeholder": "km",
-                    "inputmode": "decimal",
-                    "unit": "km"
-                  },
-                  {
-                    "key": "hr",
-                    "label": "Avg HR",
-                    "placeholder": "bpm",
-                    "inputmode": "numeric",
-                    "unit": "bpm"
-                  }
-                ]
-              }
-            },
-            {
-              "name": "Strides",
-              "pattern": "run",
-              "prescription": "5 x 20 sec",
-              "detail": "Fast-start pace practice (~5:15-5:30/km), full recovery between.",
-              "cue": "Rehearsing a confident opening kilometre - not a Cardiff-style conservative start."
-            }
-          ]
-        },
-        {
-          "date": "2027-03-03",
-          "dayName": "Wednesday",
-          "sessionType": "gym",
-          "title": "Upper Body + Wall Balls + Row (sharp)",
-          "subtitle": "Glasgow block - Sharpen",
-          "blocks": [
-            {
-              "name": "Warm-Up",
-              "pattern": "run",
-              "prescription": "8-10 min",
-              "detail": "Easy bike or row, then dynamic mobility - leg swings, hip openers, ankle rocks.",
-              "cue": ""
-            },
-            {
-              "name": "Barbell Bench Press",
-              "pattern": "press",
-              "prescription": "3 x 5",
-              "detail": "RPE 7 - continue your established progression.",
-              "cue": "",
-              "videoQuery": "barbell bench press technique",
-              "log": {
-                "fields": [
-                  {
-                    "key": "weight",
-                    "label": "Weight",
-                    "placeholder": "kg",
-                    "inputmode": "decimal",
-                    "unit": "kg"
-                  }
-                ]
-              }
-            },
-            {
-              "name": "Weighted Pull-up",
-              "pattern": "pullup",
-              "prescription": "4 x 6-8",
-              "detail": "RPE 7.",
-              "cue": "",
-              "videoQuery": "weighted pull up technique",
-              "log": {
-                "fields": [
-                  {
-                    "key": "weight",
-                    "label": "Weight",
-                    "placeholder": "kg",
-                    "inputmode": "decimal",
-                    "unit": "kg"
-                  }
-                ]
-              }
-            },
-            {
-              "name": "Face Pull",
-              "pattern": "raise",
-              "prescription": "3 x 15",
-              "detail": "RPE 7.",
-              "cue": "",
-              "videoQuery": "face pull technique",
-              "log": {
-                "fields": [
-                  {
-                    "key": "weight",
-                    "label": "Weight",
-                    "placeholder": "kg",
-                    "inputmode": "decimal",
-                    "unit": "kg"
-                  }
-                ]
-              }
-            },
-            {
-              "name": "Wall Ball EMOM",
+              "name": "Wall Balls - big sets",
               "pattern": "wallball",
-              "prescription": "8 min: 15 reps every minute",
-              "detail": "6 kg to the 3 m target. Drop to 12 if 15 takes longer than 40 s.",
-              "cue": "Log how many full rounds of 15 you completed.",
+              "prescription": "2 x 30, 2 min rest",
+              "detail": "6 kg to the 3 m target. Unbroken, smooth.",
+              "cue": "Leave feeling you had more.",
               "videoQuery": "wall ball technique",
               "log": {
                 "fields": [
                   {
-                    "key": "rounds",
-                    "label": "Rounds done",
-                    "placeholder": "e.g. 10",
+                    "key": "bigset",
+                    "label": "Biggest unbroken set",
+                    "placeholder": "reps",
                     "inputmode": "numeric",
-                    "unit": ""
-                  }
-                ]
-              }
-            },
-            {
-              "name": "Row Intervals - race pace",
-              "pattern": "rowerg",
-              "prescription": "3 x 500m, 60 s rest",
-              "detail": "Aim ~1:55-2:00/500m.",
-              "cue": "Log your average split.",
-              "log": {
-                "fields": [
+                    "unit": " reps"
+                  },
                   {
                     "key": "time",
-                    "label": "Time",
+                    "label": "Total time",
                     "placeholder": "mm:ss",
                     "inputmode": "numeric",
                     "unit": ""
@@ -18018,296 +18928,12 @@ const PROGRAM = {
               "prescription": "8-10 min",
               "detail": "Easy walk or spin, then static stretching - hips, hamstrings, shoulders.",
               "cue": ""
-            }
-          ]
-        },
-        {
-          "date": "2027-03-04",
-          "dayName": "Thursday",
-          "sessionType": "run",
-          "title": "Race-Pace Compromised Kilometres",
-          "subtitle": "",
-          "blocks": [
-            {
-              "name": "Station + 1km at goal race pace",
-              "pattern": "wallball",
-              "prescription": "4 rounds",
-              "detail": "Rotate: 25 m sled push at 152 kg / 25 wall balls / 25 m sandbag lunges / 20 m burpee broad jumps, each straight into 1 km at 4:40. 2 min rest.",
-              "cue": "",
-              "log": {
-                "fields": [
-                  {
-                    "key": "time",
-                    "label": "Total Time",
-                    "placeholder": "mm:ss",
-                    "inputmode": "numeric",
-                    "unit": ""
-                  },
-                  {
-                    "key": "restTime",
-                    "label": "Rest Interval",
-                    "placeholder": "sec",
-                    "inputmode": "numeric",
-                    "unit": "s"
-                  },
-                  {
-                    "key": "restEvery",
-                    "label": "Per (reps)",
-                    "placeholder": "e.g. 20",
-                    "inputmode": "numeric",
-                    "unit": " reps"
-                  }
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "date": "2027-03-05",
-          "dayName": "Friday",
-          "sessionType": "gym",
-          "title": "HALF SIMULATION - Stations 1-4 at race pace",
-          "subtitle": "Glasgow block - Sharpen - 9 days out",
-          "blocks": [
-            {
-              "name": "Warm-Up",
-              "pattern": "run",
-              "prescription": "12-15 min",
-              "detail": "Easy bike or row, then full dynamic mobility (leg swings, hip openers, ankle rocks, band work), finishing with 2-3 short build-up efforts.",
-              "cue": "This is a maximal-effort day - don't rush this."
-            },
-            {
-              "name": "1km Run",
-              "pattern": "run",
-              "prescription": "1km",
-              "detail": "Hold 4:35-4:45 per lap; Run 1 no quicker than 4:50.",
-              "cue": "",
-              "log": {
-                "fields": [
-                  {
-                    "key": "time",
-                    "label": "Time",
-                    "placeholder": "mm:ss",
-                    "inputmode": "numeric",
-                    "unit": ""
-                  }
-                ]
-              }
-            },
-            {
-              "name": "SkiErg",
-              "pattern": "skierg",
-              "prescription": "1000m",
-              "detail": "Race best so far 3:56 (Birmingham). Swap every 250 m.",
-              "cue": "",
-              "log": {
-                "fields": [
-                  {
-                    "key": "power",
-                    "label": "Power Setting",
-                    "placeholder": "e.g. 8",
-                    "inputmode": "numeric",
-                    "unit": ""
-                  },
-                  {
-                    "key": "time",
-                    "label": "Time",
-                    "placeholder": "mm:ss",
-                    "inputmode": "numeric",
-                    "unit": ""
-                  }
-                ]
-              }
-            },
-            {
-              "name": "1km Run",
-              "pattern": "run",
-              "prescription": "1km",
-              "detail": "Hold 4:35-4:45 per lap; Run 1 no quicker than 4:50.",
-              "cue": "",
-              "log": {
-                "fields": [
-                  {
-                    "key": "time",
-                    "label": "Time",
-                    "placeholder": "mm:ss",
-                    "inputmode": "numeric",
-                    "unit": ""
-                  }
-                ]
-              }
-            },
-            {
-              "name": "Sled Push",
-              "pattern": "sledpush",
-              "prescription": "50m",
-              "detail": "Race best so far 3:06 (Birmingham) - check your London split. Swap every lane, keep it moving.",
-              "cue": "",
-              "log": {
-                "fields": [
-                  {
-                    "key": "weight",
-                    "label": "Load",
-                    "placeholder": "kg",
-                    "inputmode": "decimal",
-                    "unit": "kg"
-                  },
-                  {
-                    "key": "time",
-                    "label": "Time",
-                    "placeholder": "mm:ss",
-                    "inputmode": "numeric",
-                    "unit": ""
-                  }
-                ]
-              }
-            },
-            {
-              "name": "1km Run",
-              "pattern": "run",
-              "prescription": "1km",
-              "detail": "Hold 4:35-4:45 per lap; Run 1 no quicker than 4:50.",
-              "cue": "",
-              "log": {
-                "fields": [
-                  {
-                    "key": "time",
-                    "label": "Time",
-                    "placeholder": "mm:ss",
-                    "inputmode": "numeric",
-                    "unit": ""
-                  }
-                ]
-              }
-            },
-            {
-              "name": "Sled Pull",
-              "pattern": "sledpull",
-              "prescription": "50m",
-              "detail": "Race best so far 4:35 (Birmingham, incl. penalty). Feet inside the box, swap every lane.",
-              "cue": "",
-              "log": {
-                "fields": [
-                  {
-                    "key": "weight",
-                    "label": "Load",
-                    "placeholder": "kg",
-                    "inputmode": "decimal",
-                    "unit": "kg"
-                  },
-                  {
-                    "key": "time",
-                    "label": "Time",
-                    "placeholder": "mm:ss",
-                    "inputmode": "numeric",
-                    "unit": ""
-                  }
-                ]
-              }
-            },
-            {
-              "name": "1km Run",
-              "pattern": "run",
-              "prescription": "1km",
-              "detail": "Hold 4:35-4:45 per lap; Run 1 no quicker than 4:50.",
-              "cue": "",
-              "log": {
-                "fields": [
-                  {
-                    "key": "time",
-                    "label": "Time",
-                    "placeholder": "mm:ss",
-                    "inputmode": "numeric",
-                    "unit": ""
-                  }
-                ]
-              }
-            },
-            {
-              "name": "Burpee Broad Jump",
-              "pattern": "burpee",
-              "prescription": "80m",
-              "detail": "Race best so far 3:24 (Birmingham). Swap every 20 m.",
-              "cue": "",
-              "log": {
-                "fields": [
-                  {
-                    "key": "time",
-                    "label": "Total Time",
-                    "placeholder": "mm:ss",
-                    "inputmode": "numeric",
-                    "unit": ""
-                  },
-                  {
-                    "key": "restTime",
-                    "label": "Rest Interval",
-                    "placeholder": "sec",
-                    "inputmode": "numeric",
-                    "unit": "s"
-                  },
-                  {
-                    "key": "restEvery",
-                    "label": "Per (metres)",
-                    "placeholder": "e.g. 20",
-                    "inputmode": "numeric",
-                    "unit": "m"
-                  }
-                ]
-              }
-            },
-            {
-              "name": "Log every split",
-              "pattern": "rest",
-              "prescription": "",
-              "detail": "Full race intensity, half the volume. Last hard session before Glasgow.",
-              "cue": ""
-            },
-            {
-              "name": "Cool-Down + Mobility",
-              "pattern": "core",
-              "prescription": "10-12 min",
-              "detail": "Easy walk or spin, then extended stretching - hips, hamstrings, shoulders, calves.",
-              "cue": "Prioritise recovery after a maximal effort."
             }
           ]
         },
         {
           "date": "2027-03-06",
           "dayName": "Saturday",
-          "sessionType": "run",
-          "title": "Long Aerobic Run",
-          "subtitle": "Shorter - taper starts Monday",
-          "blocks": [
-            {
-              "name": "Long Aerobic Run",
-              "pattern": "run",
-              "prescription": "40-45 min easy",
-              "detail": "Easy, HR under 150.",
-              "cue": "",
-              "log": {
-                "fields": [
-                  {
-                    "key": "distance",
-                    "label": "Distance",
-                    "placeholder": "km",
-                    "inputmode": "decimal",
-                    "unit": "km"
-                  },
-                  {
-                    "key": "hr",
-                    "label": "Avg HR",
-                    "placeholder": "bpm",
-                    "inputmode": "numeric",
-                    "unit": "bpm"
-                  }
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "date": "2027-03-07",
-          "dayName": "Sunday",
           "sessionType": "rest",
           "title": "Rest / Active Recovery",
           "subtitle": "",
@@ -18316,8 +18942,59 @@ const PROGRAM = {
               "name": "Rest / Active Recovery",
               "pattern": "rest",
               "prescription": "Full rest day",
-              "detail": "Full rest, or an easy walk + the off-day mobility routine.",
+              "detail": "Full rest, or a 20-30 min easy walk plus the off-day mobility routine.",
               "cue": ""
+            }
+          ]
+        },
+        {
+          "date": "2027-03-07",
+          "dayName": "Sunday",
+          "sessionType": "run",
+          "title": "Easy Road Run",
+          "subtitle": "Taper starts tomorrow",
+          "blocks": [
+            {
+              "name": "Long Aerobic Run",
+              "pattern": "run",
+              "prescription": "8 km (~46 min)",
+              "detail": "HR 135-150, usually 5:35-5:55/km for you. Up to 155 is OK in the last 20 min only.\nOutdoors on the road today, to rebuild tarmac durability.",
+              "cue": "Time on feet. Finish feeling you could do 2 km more.",
+              "km": 8,
+              "hardKm": 0,
+              "road": true,
+              "log": {
+                "fields": [
+                  {
+                    "key": "distance",
+                    "label": "Distance",
+                    "placeholder": "km",
+                    "inputmode": "decimal",
+                    "unit": "km"
+                  },
+                  {
+                    "key": "mins",
+                    "label": "Time",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min"
+                  },
+                  {
+                    "key": "hr",
+                    "label": "Avg HR",
+                    "placeholder": "bpm",
+                    "inputmode": "numeric",
+                    "unit": "bpm"
+                  },
+                  {
+                    "key": "z2",
+                    "label": "Mins in Zone 2",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min in Z2"
+                  }
+                ]
+              }
             }
           ]
         }
@@ -18327,6 +19004,14 @@ const PROGRAM = {
       "weekNum": 32,
       "phase": "Taper & Race 4 - Glasgow",
       "dateRange": "Mar 8 - Mar 14",
+      "runTarget": {
+        "km": 8.5,
+        "hardKm": 0,
+        "longKm": 4,
+        "easyPct": 100,
+        "z2Min": 40,
+        "tag": "race"
+      },
       "days": [
         {
           "date": "2027-03-08",
@@ -18389,8 +19074,8 @@ const PROGRAM = {
               "name": "Sled Pull - race load",
               "pattern": "sledpull",
               "prescription": "2 x 12.5m at 103 kg",
-              "detail": "Crisp lanes, full rest.",
-              "cue": "Feet inside the box.",
+              "detail": "Before you grip: front foot 15-20 cm behind the front line. Look down and check it.\nCrisp lanes, full rest.",
+              "cue": "Same routine as race day: foot, look, grip.",
               "log": {
                 "fields": [
                   {
@@ -18406,6 +19091,13 @@ const PROGRAM = {
                     "placeholder": "mm:ss",
                     "inputmode": "numeric",
                     "unit": ""
+                  },
+                  {
+                    "key": "clean",
+                    "label": "Clean lanes",
+                    "placeholder": "e.g. 6",
+                    "inputmode": "numeric",
+                    "unit": " clean"
                   }
                 ]
               }
@@ -18443,6 +19135,44 @@ const PROGRAM = {
               }
             },
             {
+              "name": "Burpee Broad Jumps",
+              "pattern": "burpee",
+              "prescription": "2 x 10m",
+              "detail": "Rhythm only, full rest.",
+              "cue": "Birmingham 3:24, London 3:35. Keep the rhythm, not the longest jump.",
+              "videoQuery": "hyrox burpee broad jump technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "time",
+                    "label": "Total time",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Sandbag Lunges",
+              "pattern": "lunge",
+              "prescription": "2 x 12.5m (20 kg)",
+              "detail": "Rhythm only, full rest.",
+              "cue": "",
+              "videoQuery": "hyrox sandbag lunges technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "time",
+                    "label": "Time",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  }
+                ]
+              }
+            },
+            {
               "name": "Cool-Down",
               "pattern": "core",
               "prescription": "5 min",
@@ -18455,15 +19185,18 @@ const PROGRAM = {
           "date": "2027-03-09",
           "dayName": "Tuesday",
           "sessionType": "run",
-          "title": "Easy + Strides",
+          "title": "Easy Road Run + Strides",
           "subtitle": "",
           "blocks": [
             {
               "name": "Easy Aerobic Run",
               "pattern": "run",
-              "prescription": "25 min",
-              "detail": "HR 130-150, ~5:30-6:30/km",
-              "cue": "Conversational effort - this run should feel easy.",
+              "prescription": "4 km (~23 min)",
+              "detail": "HR 135-150, usually 5:35-5:55/km for you. Heart rate wins: over 150, slow down or walk until it drops.\nOutdoors on the road today, to rebuild tarmac durability.",
+              "cue": "You should be able to talk in full sentences.",
+              "km": 4,
+              "hardKm": 0,
+              "road": true,
               "log": {
                 "fields": [
                   {
@@ -18474,11 +19207,25 @@ const PROGRAM = {
                     "unit": "km"
                   },
                   {
+                    "key": "mins",
+                    "label": "Time",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min"
+                  },
+                  {
                     "key": "hr",
                     "label": "Avg HR",
                     "placeholder": "bpm",
                     "inputmode": "numeric",
                     "unit": "bpm"
+                  },
+                  {
+                    "key": "z2",
+                    "label": "Mins in Zone 2",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min in Z2"
                   }
                 ]
               }
@@ -18487,8 +19234,8 @@ const PROGRAM = {
               "name": "Strides",
               "pattern": "run",
               "prescription": "4 x 20 sec",
-              "detail": "Fast-start pace practice (~5:15-5:30/km), full recovery between.",
-              "cue": "Rehearsing a confident opening kilometre - not a Cardiff-style conservative start."
+              "detail": "At the end of the run. Quick but relaxed, full recovery between.",
+              "cue": "Leg speed, not effort."
             }
           ]
         },
@@ -18568,6 +19315,32 @@ const PROGRAM = {
               }
             },
             {
+              "name": "Sled Pull - clean resets",
+              "pattern": "sledpull",
+              "prescription": "2 x 12.5m at 60-80 kg",
+              "detail": "Set-up: mark a 2 m box with tape or chalk at the pulling end.\nBefore you grip: front foot 15-20 cm behind the front line. Look down and check it.\nOne deliberate reset per lane.",
+              "cue": "Light. This is footwork, not strength.",
+              "videoQuery": "hyrox sled pull technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "clean",
+                    "label": "Clean lanes",
+                    "placeholder": "e.g. 6",
+                    "inputmode": "numeric",
+                    "unit": " clean"
+                  },
+                  {
+                    "key": "time",
+                    "label": "Avg lane",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  }
+                ]
+              }
+            },
+            {
               "name": "Cool-Down",
               "pattern": "core",
               "prescription": "5 min",
@@ -18586,9 +19359,11 @@ const PROGRAM = {
             {
               "name": "Easy Aerobic Run",
               "pattern": "run",
-              "prescription": "20 min",
-              "detail": "HR 130-150, ~5:30-6:30/km",
-              "cue": "Conversational effort - this run should feel easy.",
+              "prescription": "3 km (~17 min)",
+              "detail": "HR 135-150, usually 5:35-5:55/km for you. Heart rate wins: over 150, slow down or walk until it drops.\nTreadmill at 1% is fine. Log the treadmill's distance - your watch reads long on a treadmill.",
+              "cue": "You should be able to talk in full sentences.",
+              "km": 3,
+              "hardKm": 0,
               "log": {
                 "fields": [
                   {
@@ -18599,11 +19374,25 @@ const PROGRAM = {
                     "unit": "km"
                   },
                   {
+                    "key": "mins",
+                    "label": "Time",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min"
+                  },
+                  {
                     "key": "hr",
                     "label": "Avg HR",
                     "placeholder": "bpm",
                     "inputmode": "numeric",
                     "unit": "bpm"
+                  },
+                  {
+                    "key": "z2",
+                    "label": "Mins in Zone 2",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min in Z2"
                   }
                 ]
               }
@@ -18612,8 +19401,8 @@ const PROGRAM = {
               "name": "Strides",
               "pattern": "run",
               "prescription": "3 x 20 sec",
-              "detail": "Fast-start pace practice (~5:15-5:30/km), full recovery between.",
-              "cue": "Rehearsing a confident opening kilometre - not a Cardiff-style conservative start."
+              "detail": "At the end of the run. Quick but relaxed, full recovery between.",
+              "cue": "Leg speed, not effort."
             }
           ]
         },
@@ -18646,6 +19435,8 @@ const PROGRAM = {
               "prescription": "10-15 min",
               "detail": "Very easy + 2-3 strides. Biggest carb meal at lunch.",
               "cue": "Early wave? Set your start time on the Fuel tab and an alarm for breakfast.",
+              "km": 1.5,
+              "hardKm": 0,
               "log": {
                 "fields": [
                   {
@@ -18656,11 +19447,25 @@ const PROGRAM = {
                     "unit": "km"
                   },
                   {
+                    "key": "mins",
+                    "label": "Time",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min"
+                  },
+                  {
                     "key": "hr",
                     "label": "Avg HR",
                     "placeholder": "bpm",
                     "inputmode": "numeric",
                     "unit": "bpm"
+                  },
+                  {
+                    "key": "z2",
+                    "label": "Mins in Zone 2",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min in Z2"
                   }
                 ]
               }
@@ -18672,14 +19477,108 @@ const PROGRAM = {
           "dayName": "Sunday",
           "sessionType": "race",
           "title": "RACE DAY - HYROX Glasgow",
-          "subtitle": "Race 4 of 4 - wave between 08:00 and 12:00",
+          "subtitle": "A-race - wave between 08:00 and 12:00",
           "blocks": [
             {
               "name": "HYROX Race 4 - Glasgow",
               "pattern": "run",
-              "prescription": "Beat your best",
-              "detail": "Runs: 4:35-4:45 laps, Run 1 no quicker than 4:50. Sleds: swap every lane and keep the sled moving; feet inside the box on the pull. Wall balls: swap every 10. Lunges: swap every 25 m.",
-              "cue": "Same plan that worked in Birmingham - the sleds are where the next minute is."
+              "prescription": "Sub-1:09",
+              "detail": "Goal: Sub-1:09.\nThe sums: runs 36:30 + stations 27:47 + Roxzone 4:35 = 1:08:52.\nRun 1: HR 172 or below, no quicker than 4:45/km.\nRuns 2-6: 4:30-4:40/km, HR 175-180.\nRuns 7-8: open up, 4:20-4:30/km.\nRoxzone: 4:35 in total, about 34 s per station. Jog in, jog out, know which side you exit.\nSkiErg: 3:56, swap every 250 m.\nSled push: swap every lane, never let it stop.\nSled pull: front foot 15-20 cm behind the line, look down before every grip.\nFarmers carry: unbroken.\nLunges: swap every 25 m.\nWall balls: sets of 15-20 before you swap.",
+              "cue": "This is the one. Even runs, clean feet, no penalties.",
+              "log": {
+                "fields": [
+                  {
+                    "key": "ski",
+                    "label": "SkiErg",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": "",
+                    "type": "duration",
+                    "parts": "ms"
+                  },
+                  {
+                    "key": "push",
+                    "label": "Sled Push",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": "",
+                    "type": "duration",
+                    "parts": "ms"
+                  },
+                  {
+                    "key": "pull",
+                    "label": "Sled Pull",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": "",
+                    "type": "duration",
+                    "parts": "ms"
+                  },
+                  {
+                    "key": "bbj",
+                    "label": "Burpee Broad Jump",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": "",
+                    "type": "duration",
+                    "parts": "ms"
+                  },
+                  {
+                    "key": "row",
+                    "label": "Row",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": "",
+                    "type": "duration",
+                    "parts": "ms"
+                  },
+                  {
+                    "key": "farmers",
+                    "label": "Farmers Carry",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": "",
+                    "type": "duration",
+                    "parts": "ms"
+                  },
+                  {
+                    "key": "lunges",
+                    "label": "Sandbag Lunges",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": "",
+                    "type": "duration",
+                    "parts": "ms"
+                  },
+                  {
+                    "key": "wallballs",
+                    "label": "Wall Balls",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": "",
+                    "type": "duration",
+                    "parts": "ms"
+                  },
+                  {
+                    "key": "runtotal",
+                    "label": "Run total",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": "",
+                    "type": "duration",
+                    "parts": "ms"
+                  },
+                  {
+                    "key": "roxzone",
+                    "label": "Roxzone",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": "",
+                    "type": "duration",
+                    "parts": "ms"
+                  }
+                ]
+              }
             }
           ]
         }
@@ -18687,8 +19586,16 @@ const PROGRAM = {
     },
     {
       "weekNum": 33,
-      "phase": "Season Recovery",
+      "phase": "Recovery & Reset",
       "dateRange": "Mar 15 - Mar 21",
+      "runTarget": {
+        "km": 12.5,
+        "hardKm": 0,
+        "longKm": 8,
+        "easyPct": 100,
+        "z2Min": 60,
+        "tag": ""
+      },
       "days": [
         {
           "date": "2027-03-15",
@@ -18701,7 +19608,7 @@ const PROGRAM = {
               "name": "Rest / Active Recovery",
               "pattern": "rest",
               "prescription": "Full rest day",
-              "detail": "Easy walk, eat well. Log your Glasgow splits.",
+              "detail": "Easy walk, eat well. Log your Glasgow splits on Sunday's page.",
               "cue": ""
             }
           ]
@@ -18740,7 +19647,7 @@ const PROGRAM = {
               "name": "Easy bike or row",
               "pattern": "rowerg",
               "prescription": "20 min",
-              "detail": "Conversational.",
+              "detail": "Conversational, HR under 130.",
               "cue": "",
               "log": {
                 "fields": [
@@ -18773,9 +19680,11 @@ const PROGRAM = {
             {
               "name": "Easy Aerobic Run",
               "pattern": "run",
-              "prescription": "25 min",
-              "detail": "Very easy.",
-              "cue": "Conversational effort - this run should feel easy.",
+              "prescription": "4.5 km (~26 min)",
+              "detail": "HR 135-150, usually 5:35-5:55/km for you. Heart rate wins: over 150, slow down or walk until it drops.\nVery easy, HR under 145.",
+              "cue": "You should be able to talk in full sentences.",
+              "km": 4.5,
+              "hardKm": 0,
               "log": {
                 "fields": [
                   {
@@ -18786,11 +19695,25 @@ const PROGRAM = {
                     "unit": "km"
                   },
                   {
+                    "key": "mins",
+                    "label": "Time",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min"
+                  },
+                  {
                     "key": "hr",
                     "label": "Avg HR",
                     "placeholder": "bpm",
                     "inputmode": "numeric",
                     "unit": "bpm"
+                  },
+                  {
+                    "key": "z2",
+                    "label": "Mins in Zone 2",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min in Z2"
                   }
                 ]
               }
@@ -18877,16 +19800,35 @@ const PROGRAM = {
         {
           "date": "2027-03-20",
           "dayName": "Saturday",
-          "sessionType": "run",
-          "title": "Easy Run",
-          "subtitle": "",
+          "sessionType": "rest",
+          "title": "Rest / Active Recovery",
+          "subtitle": "HYROX season done",
           "blocks": [
             {
-              "name": "Easy Aerobic Run",
+              "name": "Rest / Active Recovery",
+              "pattern": "rest",
+              "prescription": "Full rest day",
+              "detail": "Full rest, or a 20-30 min easy walk plus the off-day mobility routine.",
+              "cue": ""
+            }
+          ]
+        },
+        {
+          "date": "2027-03-21",
+          "dayName": "Sunday",
+          "sessionType": "run",
+          "title": "Easy Road Run",
+          "subtitle": "Half marathon block starts tomorrow",
+          "blocks": [
+            {
+              "name": "Long Aerobic Run",
               "pattern": "run",
-              "prescription": "30-40 min",
-              "detail": "Easy, no watch.",
-              "cue": "Conversational effort - this run should feel easy.",
+              "prescription": "8 km (~46 min)",
+              "detail": "HR 135-150, usually 5:35-5:55/km for you. Up to 155 is OK in the last 20 min only.\nOutdoors on the road today, to rebuild tarmac durability.",
+              "cue": "Time on feet. Finish feeling you could do 2 km more.",
+              "km": 8,
+              "hardKm": 0,
+              "road": true,
               "log": {
                 "fields": [
                   {
@@ -18895,6 +19837,2023 @@ const PROGRAM = {
                     "placeholder": "km",
                     "inputmode": "decimal",
                     "unit": "km"
+                  },
+                  {
+                    "key": "mins",
+                    "label": "Time",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min"
+                  },
+                  {
+                    "key": "hr",
+                    "label": "Avg HR",
+                    "placeholder": "bpm",
+                    "inputmode": "numeric",
+                    "unit": "bpm"
+                  },
+                  {
+                    "key": "z2",
+                    "label": "Mins in Zone 2",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min in Z2"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "weekNum": 34,
+      "phase": "Half Marathon - Build",
+      "dateRange": "Mar 22 - Mar 28",
+      "runTarget": {
+        "km": 17.5,
+        "hardKm": 0,
+        "longKm": 8.5,
+        "easyPct": 100,
+        "z2Min": 90,
+        "tag": ""
+      },
+      "days": [
+        {
+          "date": "2027-03-22",
+          "dayName": "Monday",
+          "sessionType": "rest",
+          "title": "Rest / Active Recovery",
+          "subtitle": "After the long run",
+          "blocks": [
+            {
+              "name": "Rest / Active Recovery",
+              "pattern": "rest",
+              "prescription": "Full rest day",
+              "detail": "Full rest, or a 20-30 min easy walk plus the off-day mobility routine.",
+              "cue": ""
+            }
+          ]
+        },
+        {
+          "date": "2027-03-23",
+          "dayName": "Tuesday",
+          "sessionType": "run",
+          "title": "Easy Run",
+          "subtitle": "All Zone 2 - road or treadmill",
+          "blocks": [
+            {
+              "name": "Easy Aerobic Run",
+              "pattern": "run",
+              "prescription": "5 km (~29 min)",
+              "detail": "HR 135-150, usually 5:35-5:55/km for you. Heart rate wins: over 150, slow down or walk until it drops.\nTreadmill at 1% is fine. Log the treadmill's distance - your watch reads long on a treadmill.",
+              "cue": "You should be able to talk in full sentences.",
+              "km": 5,
+              "hardKm": 0,
+              "log": {
+                "fields": [
+                  {
+                    "key": "distance",
+                    "label": "Distance",
+                    "placeholder": "km",
+                    "inputmode": "decimal",
+                    "unit": "km"
+                  },
+                  {
+                    "key": "mins",
+                    "label": "Time",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min"
+                  },
+                  {
+                    "key": "hr",
+                    "label": "Avg HR",
+                    "placeholder": "bpm",
+                    "inputmode": "numeric",
+                    "unit": "bpm"
+                  },
+                  {
+                    "key": "z2",
+                    "label": "Mins in Zone 2",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min in Z2"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Strides",
+              "pattern": "run",
+              "prescription": "5 x 20 sec",
+              "detail": "At the end of the run. Quick but relaxed, full recovery between.",
+              "cue": "Leg speed, not effort."
+            }
+          ]
+        },
+        {
+          "date": "2027-03-24",
+          "dayName": "Wednesday",
+          "sessionType": "gym",
+          "title": "Strength",
+          "subtitle": "Half marathon block",
+          "blocks": [
+            {
+              "name": "Warm-Up",
+              "pattern": "run",
+              "prescription": "8-10 min",
+              "detail": "Easy bike or row, then dynamic mobility - leg swings, hip openers, ankle rocks.",
+              "cue": ""
+            },
+            {
+              "name": "Back Squat",
+              "pattern": "squat",
+              "prescription": "3 x 5",
+              "detail": "RPE 7.",
+              "cue": "",
+              "videoQuery": "back squat technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Romanian Deadlift",
+              "pattern": "hinge",
+              "prescription": "3 x 6",
+              "detail": "RPE 7.",
+              "cue": "",
+              "videoQuery": "romanian deadlift technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Barbell Bench Press",
+              "pattern": "press",
+              "prescription": "3 x 6",
+              "detail": "RPE 7.",
+              "cue": "",
+              "videoQuery": "barbell bench press technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Weighted Pull-up",
+              "pattern": "pullup",
+              "prescription": "3 x 6",
+              "detail": "RPE 7.",
+              "cue": "",
+              "videoQuery": "weighted pull up technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Sled Pull - race load",
+              "pattern": "sledpull",
+              "prescription": "4 x 12.5m at 103 kg",
+              "detail": "Set-up: mark a 2 m box with tape or chalk at the pulling end.\nBefore you grip: front foot 15-20 cm behind the front line. Look down and check it.\nPull: sit back, long hand-over-hand. If you creep forward, stop, step back, re-grip.\nRest: one lane each with Simon, or 45 s solo.\nCount it: a lane is clean only if the front foot never touches the line.",
+              "cue": "Both race penalties (30 s and 15 s) were a front foot on the line. Clean beats fast.",
+              "videoQuery": "hyrox sled pull technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Load",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  },
+                  {
+                    "key": "time",
+                    "label": "Time",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  },
+                  {
+                    "key": "clean",
+                    "label": "Clean lanes",
+                    "placeholder": "e.g. 6",
+                    "inputmode": "numeric",
+                    "unit": " clean"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Standing Calf Raise",
+              "pattern": "calf",
+              "prescription": "3 x 12",
+              "detail": "Heavy, 2 s pause at the top. Your insurance for the road miles.",
+              "cue": "",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Cool-Down + Mobility",
+              "pattern": "core",
+              "prescription": "8-10 min",
+              "detail": "Easy walk or spin, then static stretching - hips, hamstrings, shoulders.",
+              "cue": ""
+            }
+          ]
+        },
+        {
+          "date": "2027-03-25",
+          "dayName": "Thursday",
+          "sessionType": "run",
+          "title": "Easy Run",
+          "subtitle": "All Zone 2 - road or treadmill",
+          "blocks": [
+            {
+              "name": "Easy Aerobic Run",
+              "pattern": "run",
+              "prescription": "4 km (~23 min)",
+              "detail": "HR 135-150, usually 5:35-5:55/km for you. Heart rate wins: over 150, slow down or walk until it drops.\nTreadmill at 1% is fine. Log the treadmill's distance - your watch reads long on a treadmill.",
+              "cue": "You should be able to talk in full sentences.",
+              "km": 4,
+              "hardKm": 0,
+              "log": {
+                "fields": [
+                  {
+                    "key": "distance",
+                    "label": "Distance",
+                    "placeholder": "km",
+                    "inputmode": "decimal",
+                    "unit": "km"
+                  },
+                  {
+                    "key": "mins",
+                    "label": "Time",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min"
+                  },
+                  {
+                    "key": "hr",
+                    "label": "Avg HR",
+                    "placeholder": "bpm",
+                    "inputmode": "numeric",
+                    "unit": "bpm"
+                  },
+                  {
+                    "key": "z2",
+                    "label": "Mins in Zone 2",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min in Z2"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "date": "2027-03-26",
+          "dayName": "Friday",
+          "sessionType": "gym",
+          "title": "HYROX Upkeep",
+          "subtitle": "Station skills, legs kept fresh for Sunday",
+          "blocks": [
+            {
+              "name": "Warm-Up",
+              "pattern": "run",
+              "prescription": "8-10 min",
+              "detail": "Easy bike or row, then dynamic mobility - leg swings, hip openers, ankle rocks.",
+              "cue": ""
+            },
+            {
+              "name": "SkiErg",
+              "pattern": "skierg",
+              "prescription": "4 x 250m, 60 s rest",
+              "detail": "Race pace.",
+              "cue": "",
+              "log": {
+                "fields": [
+                  {
+                    "key": "power",
+                    "label": "Power Setting",
+                    "placeholder": "e.g. 8",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  },
+                  {
+                    "key": "time",
+                    "label": "Time",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Sled Push - race load",
+              "pattern": "sledpush",
+              "prescription": "4 x 12.5m at 152 kg",
+              "detail": "Smooth, full rest.",
+              "cue": "Arms locked, hips low, short fast steps.",
+              "videoQuery": "hyrox sled push technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Load",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  },
+                  {
+                    "key": "time",
+                    "label": "Time",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Sled Pull - clean resets under fatigue",
+              "pattern": "sledpull",
+              "prescription": "4 x 12.5m at 103 kg",
+              "detail": "Set-up: mark a 2 m box with tape or chalk at the pulling end.\nBefore every lane: 200 m hard row, then straight to the rope.\nBefore you grip: front foot 15-20 cm behind the front line. Look down and check it.\nMid-lane: let go once, take one breath, reset the foot, re-grip, finish.\nIf your foot touches the line, the lane doesn't count - repeat it.",
+              "cue": "The faults happen when you're tired, so practise the reset tired.",
+              "videoQuery": "hyrox sled pull technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "clean",
+                    "label": "Clean lanes",
+                    "placeholder": "e.g. 6",
+                    "inputmode": "numeric",
+                    "unit": " clean"
+                  },
+                  {
+                    "key": "time",
+                    "label": "Avg lane",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Wall Balls - big sets",
+              "pattern": "wallball",
+              "prescription": "3 x 25, 75 s rest",
+              "detail": "6 kg to the 3 m target. Every set unbroken.\nIf you have to drop the ball, take 5 breaths, finish the set and note where it broke.",
+              "cue": "Three races between 4:46 and 4:50. Bigger sets are what moves it.",
+              "videoQuery": "wall ball technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "bigset",
+                    "label": "Biggest unbroken set",
+                    "placeholder": "reps",
+                    "inputmode": "numeric",
+                    "unit": " reps"
+                  },
+                  {
+                    "key": "time",
+                    "label": "Total time",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Row into Farmers Carry",
+              "pattern": "carry",
+              "prescription": "3 x (250m row + 50m carry)",
+              "detail": "Row: 250 m at race pace.\nCarry: straight off the rower, 2 x 28-32 kg - heavier than the 24 kg you race with. No putting them down.\nRest: 75 s.",
+              "cue": "Birmingham 1:34, London 1:59. Get the grip back.",
+              "videoQuery": "farmers carry technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Per hand",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  },
+                  {
+                    "key": "time",
+                    "label": "Avg 50 m",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Dead Bug",
+              "pattern": "deadbug",
+              "prescription": "3 x 8 /side",
+              "detail": "Lower back pressed into the floor.",
+              "cue": ""
+            },
+            {
+              "name": "Cool-Down + Mobility",
+              "pattern": "core",
+              "prescription": "8-10 min",
+              "detail": "Easy walk or spin, then static stretching - hips, hamstrings, shoulders.",
+              "cue": ""
+            }
+          ]
+        },
+        {
+          "date": "2027-03-27",
+          "dayName": "Saturday",
+          "sessionType": "rest",
+          "title": "Rest / Active Recovery",
+          "subtitle": "Fresh legs for the long run",
+          "blocks": [
+            {
+              "name": "Rest / Active Recovery",
+              "pattern": "rest",
+              "prescription": "Full rest day",
+              "detail": "Full rest, or a 20-30 min easy walk plus the off-day mobility routine.",
+              "cue": ""
+            }
+          ]
+        },
+        {
+          "date": "2027-03-28",
+          "dayName": "Sunday",
+          "sessionType": "run",
+          "title": "Long Road Run",
+          "subtitle": "Building back up after Glasgow",
+          "blocks": [
+            {
+              "name": "Long Aerobic Run",
+              "pattern": "run",
+              "prescription": "8.5 km (~49 min)",
+              "detail": "HR 135-150, usually 5:35-5:55/km for you. Up to 155 is OK in the last 20 min only.\nOutdoors on the road today, to rebuild tarmac durability.",
+              "cue": "Time on feet. Finish feeling you could do 2 km more.",
+              "km": 8.5,
+              "hardKm": 0,
+              "road": true,
+              "log": {
+                "fields": [
+                  {
+                    "key": "distance",
+                    "label": "Distance",
+                    "placeholder": "km",
+                    "inputmode": "decimal",
+                    "unit": "km"
+                  },
+                  {
+                    "key": "mins",
+                    "label": "Time",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min"
+                  },
+                  {
+                    "key": "hr",
+                    "label": "Avg HR",
+                    "placeholder": "bpm",
+                    "inputmode": "numeric",
+                    "unit": "bpm"
+                  },
+                  {
+                    "key": "z2",
+                    "label": "Mins in Zone 2",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min in Z2"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "weekNum": 35,
+      "phase": "Half Marathon - Build",
+      "dateRange": "Mar 29 - Apr 4",
+      "runTarget": {
+        "km": 22.0,
+        "hardKm": 3,
+        "longKm": 10.5,
+        "easyPct": 86,
+        "z2Min": 95,
+        "tag": ""
+      },
+      "days": [
+        {
+          "date": "2027-03-29",
+          "dayName": "Monday",
+          "sessionType": "rest",
+          "title": "Rest / Active Recovery",
+          "subtitle": "After the long run",
+          "blocks": [
+            {
+              "name": "Rest / Active Recovery",
+              "pattern": "rest",
+              "prescription": "Full rest day",
+              "detail": "Full rest, or a 20-30 min easy walk plus the off-day mobility routine.",
+              "cue": ""
+            }
+          ]
+        },
+        {
+          "date": "2027-03-30",
+          "dayName": "Tuesday",
+          "sessionType": "run",
+          "title": "Threshold Run",
+          "subtitle": "The one faster run this week",
+          "blocks": [
+            {
+              "name": "Threshold Intervals",
+              "pattern": "run",
+              "prescription": "3 x 1km",
+              "detail": "Warm-up and cool-down: 3 km in total, HR under 150.\nReps: 4:35-4:45/km, HR 168-176.\nRecovery: 90 s easy jog.\nWhere: treadmill at 1%, or a flat road or track.",
+              "cue": "Controlled, not a race. The old 4:25-4:35 target was your 5-10 km race pace.",
+              "km": 6,
+              "hardKm": 3,
+              "log": {
+                "fields": [
+                  {
+                    "key": "time",
+                    "label": "Average rep",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": "",
+                    "parts": "ms"
+                  },
+                  {
+                    "key": "distance",
+                    "label": "Distance",
+                    "placeholder": "km",
+                    "inputmode": "decimal",
+                    "unit": "km"
+                  },
+                  {
+                    "key": "mins",
+                    "label": "Time",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min"
+                  },
+                  {
+                    "key": "hr",
+                    "label": "Avg HR",
+                    "placeholder": "bpm",
+                    "inputmode": "numeric",
+                    "unit": "bpm"
+                  },
+                  {
+                    "key": "z2",
+                    "label": "Mins in Zone 2",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min in Z2"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "date": "2027-03-31",
+          "dayName": "Wednesday",
+          "sessionType": "gym",
+          "title": "Strength",
+          "subtitle": "Half marathon block",
+          "blocks": [
+            {
+              "name": "Warm-Up",
+              "pattern": "run",
+              "prescription": "8-10 min",
+              "detail": "Easy bike or row, then dynamic mobility - leg swings, hip openers, ankle rocks.",
+              "cue": ""
+            },
+            {
+              "name": "Back Squat",
+              "pattern": "squat",
+              "prescription": "3 x 5",
+              "detail": "RPE 7-8.",
+              "cue": "",
+              "videoQuery": "back squat technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Romanian Deadlift",
+              "pattern": "hinge",
+              "prescription": "3 x 6",
+              "detail": "RPE 7.",
+              "cue": "",
+              "videoQuery": "romanian deadlift technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Barbell Bench Press",
+              "pattern": "press",
+              "prescription": "3 x 6",
+              "detail": "RPE 7.",
+              "cue": "",
+              "videoQuery": "barbell bench press technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Weighted Pull-up",
+              "pattern": "pullup",
+              "prescription": "3 x 6",
+              "detail": "RPE 7.",
+              "cue": "",
+              "videoQuery": "weighted pull up technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Sled Pull - race load",
+              "pattern": "sledpull",
+              "prescription": "4 x 12.5m at 103 kg",
+              "detail": "Set-up: mark a 2 m box with tape or chalk at the pulling end.\nBefore you grip: front foot 15-20 cm behind the front line. Look down and check it.\nPull: sit back, long hand-over-hand. If you creep forward, stop, step back, re-grip.\nRest: one lane each with Simon, or 45 s solo.\nCount it: a lane is clean only if the front foot never touches the line.",
+              "cue": "Both race penalties (30 s and 15 s) were a front foot on the line. Clean beats fast.",
+              "videoQuery": "hyrox sled pull technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Load",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  },
+                  {
+                    "key": "time",
+                    "label": "Time",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  },
+                  {
+                    "key": "clean",
+                    "label": "Clean lanes",
+                    "placeholder": "e.g. 6",
+                    "inputmode": "numeric",
+                    "unit": " clean"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Standing Calf Raise",
+              "pattern": "calf",
+              "prescription": "3 x 12",
+              "detail": "Heavy, 2 s pause at the top. Your insurance for the road miles.",
+              "cue": "",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Cool-Down + Mobility",
+              "pattern": "core",
+              "prescription": "8-10 min",
+              "detail": "Easy walk or spin, then static stretching - hips, hamstrings, shoulders.",
+              "cue": ""
+            }
+          ]
+        },
+        {
+          "date": "2027-04-01",
+          "dayName": "Thursday",
+          "sessionType": "run",
+          "title": "Easy Run",
+          "subtitle": "All Zone 2 - road or treadmill",
+          "blocks": [
+            {
+              "name": "Easy Aerobic Run",
+              "pattern": "run",
+              "prescription": "5.5 km (~32 min)",
+              "detail": "HR 135-150, usually 5:35-5:55/km for you. Heart rate wins: over 150, slow down or walk until it drops.\nTreadmill at 1% is fine. Log the treadmill's distance - your watch reads long on a treadmill.",
+              "cue": "You should be able to talk in full sentences.",
+              "km": 5.5,
+              "hardKm": 0,
+              "log": {
+                "fields": [
+                  {
+                    "key": "distance",
+                    "label": "Distance",
+                    "placeholder": "km",
+                    "inputmode": "decimal",
+                    "unit": "km"
+                  },
+                  {
+                    "key": "mins",
+                    "label": "Time",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min"
+                  },
+                  {
+                    "key": "hr",
+                    "label": "Avg HR",
+                    "placeholder": "bpm",
+                    "inputmode": "numeric",
+                    "unit": "bpm"
+                  },
+                  {
+                    "key": "z2",
+                    "label": "Mins in Zone 2",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min in Z2"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "date": "2027-04-02",
+          "dayName": "Friday",
+          "sessionType": "gym",
+          "title": "HYROX Upkeep",
+          "subtitle": "Station skills, legs kept fresh for Sunday",
+          "blocks": [
+            {
+              "name": "Warm-Up",
+              "pattern": "run",
+              "prescription": "8-10 min",
+              "detail": "Easy bike or row, then dynamic mobility - leg swings, hip openers, ankle rocks.",
+              "cue": ""
+            },
+            {
+              "name": "SkiErg",
+              "pattern": "skierg",
+              "prescription": "4 x 250m, 60 s rest",
+              "detail": "Race pace.",
+              "cue": "",
+              "log": {
+                "fields": [
+                  {
+                    "key": "power",
+                    "label": "Power Setting",
+                    "placeholder": "e.g. 8",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  },
+                  {
+                    "key": "time",
+                    "label": "Time",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Sled Push - race load",
+              "pattern": "sledpush",
+              "prescription": "4 x 12.5m at 152 kg",
+              "detail": "Smooth, full rest.",
+              "cue": "Arms locked, hips low, short fast steps.",
+              "videoQuery": "hyrox sled push technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Load",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  },
+                  {
+                    "key": "time",
+                    "label": "Time",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Sled Pull - clean resets under fatigue",
+              "pattern": "sledpull",
+              "prescription": "4 x 12.5m at 103 kg",
+              "detail": "Set-up: mark a 2 m box with tape or chalk at the pulling end.\nBefore every lane: 200 m hard row, then straight to the rope.\nBefore you grip: front foot 15-20 cm behind the front line. Look down and check it.\nMid-lane: let go once, take one breath, reset the foot, re-grip, finish.\nIf your foot touches the line, the lane doesn't count - repeat it.",
+              "cue": "The faults happen when you're tired, so practise the reset tired.",
+              "videoQuery": "hyrox sled pull technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "clean",
+                    "label": "Clean lanes",
+                    "placeholder": "e.g. 6",
+                    "inputmode": "numeric",
+                    "unit": " clean"
+                  },
+                  {
+                    "key": "time",
+                    "label": "Avg lane",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Wall Balls - big sets",
+              "pattern": "wallball",
+              "prescription": "3 x 25, 75 s rest",
+              "detail": "6 kg to the 3 m target. Every set unbroken.\nIf you have to drop the ball, take 5 breaths, finish the set and note where it broke.",
+              "cue": "Three races between 4:46 and 4:50. Bigger sets are what moves it.",
+              "videoQuery": "wall ball technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "bigset",
+                    "label": "Biggest unbroken set",
+                    "placeholder": "reps",
+                    "inputmode": "numeric",
+                    "unit": " reps"
+                  },
+                  {
+                    "key": "time",
+                    "label": "Total time",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Row into Farmers Carry",
+              "pattern": "carry",
+              "prescription": "3 x (250m row + 50m carry)",
+              "detail": "Row: 250 m at race pace.\nCarry: straight off the rower, 2 x 28-32 kg - heavier than the 24 kg you race with. No putting them down.\nRest: 75 s.",
+              "cue": "Birmingham 1:34, London 1:59. Get the grip back.",
+              "videoQuery": "farmers carry technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Per hand",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  },
+                  {
+                    "key": "time",
+                    "label": "Avg 50 m",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Dead Bug",
+              "pattern": "deadbug",
+              "prescription": "3 x 8 /side",
+              "detail": "Lower back pressed into the floor.",
+              "cue": ""
+            },
+            {
+              "name": "Cool-Down + Mobility",
+              "pattern": "core",
+              "prescription": "8-10 min",
+              "detail": "Easy walk or spin, then static stretching - hips, hamstrings, shoulders.",
+              "cue": ""
+            }
+          ]
+        },
+        {
+          "date": "2027-04-03",
+          "dayName": "Saturday",
+          "sessionType": "rest",
+          "title": "Rest / Active Recovery",
+          "subtitle": "Fresh legs for the long run",
+          "blocks": [
+            {
+              "name": "Rest / Active Recovery",
+              "pattern": "rest",
+              "prescription": "Full rest day",
+              "detail": "Full rest, or a 20-30 min easy walk plus the off-day mobility routine.",
+              "cue": ""
+            }
+          ]
+        },
+        {
+          "date": "2027-04-04",
+          "dayName": "Sunday",
+          "sessionType": "run",
+          "title": "Long Road Run",
+          "subtitle": "",
+          "blocks": [
+            {
+              "name": "Long Aerobic Run",
+              "pattern": "run",
+              "prescription": "10.5 km (~60 min)",
+              "detail": "HR 135-150, usually 5:35-5:55/km for you. Up to 155 is OK in the last 20 min only.\nOutdoors on the road today, to rebuild tarmac durability.",
+              "cue": "Time on feet. Finish feeling you could do 2 km more.",
+              "km": 10.5,
+              "hardKm": 0,
+              "road": true,
+              "log": {
+                "fields": [
+                  {
+                    "key": "distance",
+                    "label": "Distance",
+                    "placeholder": "km",
+                    "inputmode": "decimal",
+                    "unit": "km"
+                  },
+                  {
+                    "key": "mins",
+                    "label": "Time",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min"
+                  },
+                  {
+                    "key": "hr",
+                    "label": "Avg HR",
+                    "placeholder": "bpm",
+                    "inputmode": "numeric",
+                    "unit": "bpm"
+                  },
+                  {
+                    "key": "z2",
+                    "label": "Mins in Zone 2",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min in Z2"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "weekNum": 36,
+      "phase": "Half Marathon - Build",
+      "dateRange": "Apr 5 - Apr 11",
+      "runTarget": {
+        "km": 28.0,
+        "hardKm": 4,
+        "longKm": 12.5,
+        "easyPct": 86,
+        "z2Min": 120,
+        "tag": ""
+      },
+      "days": [
+        {
+          "date": "2027-04-05",
+          "dayName": "Monday",
+          "sessionType": "rest",
+          "title": "Rest / Active Recovery",
+          "subtitle": "After the long run",
+          "blocks": [
+            {
+              "name": "Rest / Active Recovery",
+              "pattern": "rest",
+              "prescription": "Full rest day",
+              "detail": "Full rest, or a 20-30 min easy walk plus the off-day mobility routine.",
+              "cue": ""
+            }
+          ]
+        },
+        {
+          "date": "2027-04-06",
+          "dayName": "Tuesday",
+          "sessionType": "run",
+          "title": "Half Marathon Pace Run",
+          "subtitle": "The one faster run this week",
+          "blocks": [
+            {
+              "name": "Half Marathon Pace",
+              "pattern": "run",
+              "prescription": "2 x 2km",
+              "detail": "Warm-up and cool-down: 3 km in total, HR under 150.\nPace: 4:55-4:58/km, HR 165-172.\nRecovery: 2 min easy jog.\nWhere: on the road - you race on tarmac. Only use a treadmill (1%) if it's dark or icy.",
+              "cue": "Sub-1:45 needs 4:58/km. Learn what it feels like.",
+              "km": 7,
+              "hardKm": 4,
+              "road": true,
+              "log": {
+                "fields": [
+                  {
+                    "key": "time",
+                    "label": "Average rep",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": "",
+                    "parts": "ms"
+                  },
+                  {
+                    "key": "distance",
+                    "label": "Distance",
+                    "placeholder": "km",
+                    "inputmode": "decimal",
+                    "unit": "km"
+                  },
+                  {
+                    "key": "mins",
+                    "label": "Time",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min"
+                  },
+                  {
+                    "key": "hr",
+                    "label": "Avg HR",
+                    "placeholder": "bpm",
+                    "inputmode": "numeric",
+                    "unit": "bpm"
+                  },
+                  {
+                    "key": "z2",
+                    "label": "Mins in Zone 2",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min in Z2"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "date": "2027-04-07",
+          "dayName": "Wednesday",
+          "sessionType": "gym",
+          "title": "Strength + Easy Run",
+          "subtitle": "Half marathon block",
+          "blocks": [
+            {
+              "name": "Warm-Up",
+              "pattern": "run",
+              "prescription": "8-10 min",
+              "detail": "Easy bike or row, then dynamic mobility - leg swings, hip openers, ankle rocks.",
+              "cue": ""
+            },
+            {
+              "name": "Back Squat",
+              "pattern": "squat",
+              "prescription": "4 x 4",
+              "detail": "RPE 8.",
+              "cue": "",
+              "videoQuery": "back squat technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Romanian Deadlift",
+              "pattern": "hinge",
+              "prescription": "3 x 6",
+              "detail": "RPE 7.",
+              "cue": "",
+              "videoQuery": "romanian deadlift technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Barbell Bench Press",
+              "pattern": "press",
+              "prescription": "3 x 6",
+              "detail": "RPE 7.",
+              "cue": "",
+              "videoQuery": "barbell bench press technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Weighted Pull-up",
+              "pattern": "pullup",
+              "prescription": "3 x 6",
+              "detail": "RPE 7.",
+              "cue": "",
+              "videoQuery": "weighted pull up technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Sled Pull - race load",
+              "pattern": "sledpull",
+              "prescription": "4 x 12.5m at 103 kg",
+              "detail": "Set-up: mark a 2 m box with tape or chalk at the pulling end.\nBefore you grip: front foot 15-20 cm behind the front line. Look down and check it.\nPull: sit back, long hand-over-hand. If you creep forward, stop, step back, re-grip.\nRest: one lane each with Simon, or 45 s solo.\nCount it: a lane is clean only if the front foot never touches the line.",
+              "cue": "Both race penalties (30 s and 15 s) were a front foot on the line. Clean beats fast.",
+              "videoQuery": "hyrox sled pull technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Load",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  },
+                  {
+                    "key": "time",
+                    "label": "Time",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  },
+                  {
+                    "key": "clean",
+                    "label": "Clean lanes",
+                    "placeholder": "e.g. 6",
+                    "inputmode": "numeric",
+                    "unit": " clean"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Standing Calf Raise",
+              "pattern": "calf",
+              "prescription": "3 x 12",
+              "detail": "Heavy, 2 s pause at the top. Your insurance for the road miles.",
+              "cue": "",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Easy Aerobic Run",
+              "pattern": "run",
+              "prescription": "3 km (~17 min)",
+              "detail": "HR 135-150, usually 5:35-5:55/km for you. Heart rate wins: over 150, slow down or walk until it drops.\nStraight after the weights, on the treadmill at 1%. It spreads the week's running so Sunday doesn't carry it all.",
+              "cue": "You should be able to talk in full sentences.",
+              "km": 3,
+              "hardKm": 0,
+              "log": {
+                "fields": [
+                  {
+                    "key": "distance",
+                    "label": "Distance",
+                    "placeholder": "km",
+                    "inputmode": "decimal",
+                    "unit": "km"
+                  },
+                  {
+                    "key": "mins",
+                    "label": "Time",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min"
+                  },
+                  {
+                    "key": "hr",
+                    "label": "Avg HR",
+                    "placeholder": "bpm",
+                    "inputmode": "numeric",
+                    "unit": "bpm"
+                  },
+                  {
+                    "key": "z2",
+                    "label": "Mins in Zone 2",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min in Z2"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Cool-Down + Mobility",
+              "pattern": "core",
+              "prescription": "8-10 min",
+              "detail": "Easy walk or spin, then static stretching - hips, hamstrings, shoulders.",
+              "cue": ""
+            }
+          ]
+        },
+        {
+          "date": "2027-04-08",
+          "dayName": "Thursday",
+          "sessionType": "run",
+          "title": "Easy Run",
+          "subtitle": "All Zone 2 - road or treadmill",
+          "blocks": [
+            {
+              "name": "Easy Aerobic Run",
+              "pattern": "run",
+              "prescription": "5.5 km (~32 min)",
+              "detail": "HR 135-150, usually 5:35-5:55/km for you. Heart rate wins: over 150, slow down or walk until it drops.\nTreadmill at 1% is fine. Log the treadmill's distance - your watch reads long on a treadmill.",
+              "cue": "You should be able to talk in full sentences.",
+              "km": 5.5,
+              "hardKm": 0,
+              "log": {
+                "fields": [
+                  {
+                    "key": "distance",
+                    "label": "Distance",
+                    "placeholder": "km",
+                    "inputmode": "decimal",
+                    "unit": "km"
+                  },
+                  {
+                    "key": "mins",
+                    "label": "Time",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min"
+                  },
+                  {
+                    "key": "hr",
+                    "label": "Avg HR",
+                    "placeholder": "bpm",
+                    "inputmode": "numeric",
+                    "unit": "bpm"
+                  },
+                  {
+                    "key": "z2",
+                    "label": "Mins in Zone 2",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min in Z2"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "date": "2027-04-09",
+          "dayName": "Friday",
+          "sessionType": "gym",
+          "title": "HYROX Upkeep",
+          "subtitle": "Station skills, legs kept fresh for Sunday",
+          "blocks": [
+            {
+              "name": "Warm-Up",
+              "pattern": "run",
+              "prescription": "8-10 min",
+              "detail": "Easy bike or row, then dynamic mobility - leg swings, hip openers, ankle rocks.",
+              "cue": ""
+            },
+            {
+              "name": "SkiErg",
+              "pattern": "skierg",
+              "prescription": "4 x 250m, 60 s rest",
+              "detail": "Race pace.",
+              "cue": "",
+              "log": {
+                "fields": [
+                  {
+                    "key": "power",
+                    "label": "Power Setting",
+                    "placeholder": "e.g. 8",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  },
+                  {
+                    "key": "time",
+                    "label": "Time",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Sled Push - race load",
+              "pattern": "sledpush",
+              "prescription": "4 x 12.5m at 152 kg",
+              "detail": "Smooth, full rest.",
+              "cue": "Arms locked, hips low, short fast steps.",
+              "videoQuery": "hyrox sled push technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Load",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  },
+                  {
+                    "key": "time",
+                    "label": "Time",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Sled Pull - clean resets under fatigue",
+              "pattern": "sledpull",
+              "prescription": "4 x 12.5m at 103 kg",
+              "detail": "Set-up: mark a 2 m box with tape or chalk at the pulling end.\nBefore every lane: 200 m hard row, then straight to the rope.\nBefore you grip: front foot 15-20 cm behind the front line. Look down and check it.\nMid-lane: let go once, take one breath, reset the foot, re-grip, finish.\nIf your foot touches the line, the lane doesn't count - repeat it.",
+              "cue": "The faults happen when you're tired, so practise the reset tired.",
+              "videoQuery": "hyrox sled pull technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "clean",
+                    "label": "Clean lanes",
+                    "placeholder": "e.g. 6",
+                    "inputmode": "numeric",
+                    "unit": " clean"
+                  },
+                  {
+                    "key": "time",
+                    "label": "Avg lane",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Wall Balls - big sets",
+              "pattern": "wallball",
+              "prescription": "3 x 25, 75 s rest",
+              "detail": "6 kg to the 3 m target. Every set unbroken.\nIf you have to drop the ball, take 5 breaths, finish the set and note where it broke.",
+              "cue": "Three races between 4:46 and 4:50. Bigger sets are what moves it.",
+              "videoQuery": "wall ball technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "bigset",
+                    "label": "Biggest unbroken set",
+                    "placeholder": "reps",
+                    "inputmode": "numeric",
+                    "unit": " reps"
+                  },
+                  {
+                    "key": "time",
+                    "label": "Total time",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Row into Farmers Carry",
+              "pattern": "carry",
+              "prescription": "3 x (250m row + 50m carry)",
+              "detail": "Row: 250 m at race pace.\nCarry: straight off the rower, 2 x 28-32 kg - heavier than the 24 kg you race with. No putting them down.\nRest: 75 s.",
+              "cue": "Birmingham 1:34, London 1:59. Get the grip back.",
+              "videoQuery": "farmers carry technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Per hand",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  },
+                  {
+                    "key": "time",
+                    "label": "Avg 50 m",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Dead Bug",
+              "pattern": "deadbug",
+              "prescription": "3 x 8 /side",
+              "detail": "Lower back pressed into the floor.",
+              "cue": ""
+            },
+            {
+              "name": "Cool-Down + Mobility",
+              "pattern": "core",
+              "prescription": "8-10 min",
+              "detail": "Easy walk or spin, then static stretching - hips, hamstrings, shoulders.",
+              "cue": ""
+            }
+          ]
+        },
+        {
+          "date": "2027-04-10",
+          "dayName": "Saturday",
+          "sessionType": "rest",
+          "title": "Rest / Active Recovery",
+          "subtitle": "Fresh legs for the long run",
+          "blocks": [
+            {
+              "name": "Rest / Active Recovery",
+              "pattern": "rest",
+              "prescription": "Full rest day",
+              "detail": "Full rest, or a 20-30 min easy walk plus the off-day mobility routine.",
+              "cue": ""
+            }
+          ]
+        },
+        {
+          "date": "2027-04-11",
+          "dayName": "Sunday",
+          "sessionType": "run",
+          "title": "Long Road Run",
+          "subtitle": "",
+          "blocks": [
+            {
+              "name": "Long Aerobic Run",
+              "pattern": "run",
+              "prescription": "12.5 km (~72 min)",
+              "detail": "HR 135-150, usually 5:35-5:55/km for you. Up to 155 is OK in the last 20 min only.\nOutdoors on the road today, to rebuild tarmac durability.\nFuel practice: a gel (~25 g carbs) every 30-35 min with water - the same ones you'll race with.",
+              "cue": "Time on feet. Finish feeling you could do 2 km more.",
+              "km": 12.5,
+              "hardKm": 0,
+              "road": true,
+              "log": {
+                "fields": [
+                  {
+                    "key": "distance",
+                    "label": "Distance",
+                    "placeholder": "km",
+                    "inputmode": "decimal",
+                    "unit": "km"
+                  },
+                  {
+                    "key": "mins",
+                    "label": "Time",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min"
+                  },
+                  {
+                    "key": "hr",
+                    "label": "Avg HR",
+                    "placeholder": "bpm",
+                    "inputmode": "numeric",
+                    "unit": "bpm"
+                  },
+                  {
+                    "key": "z2",
+                    "label": "Mins in Zone 2",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min in Z2"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "weekNum": 37,
+      "phase": "Half Marathon - Build",
+      "dateRange": "Apr 12 - Apr 18",
+      "runTarget": {
+        "km": 23.0,
+        "hardKm": 10,
+        "longKm": 13.5,
+        "easyPct": 57,
+        "z2Min": 65,
+        "tag": "test"
+      },
+      "days": [
+        {
+          "date": "2027-04-12",
+          "dayName": "Monday",
+          "sessionType": "rest",
+          "title": "Rest / Active Recovery",
+          "subtitle": "After the long run",
+          "blocks": [
+            {
+              "name": "Rest / Active Recovery",
+              "pattern": "rest",
+              "prescription": "Full rest day",
+              "detail": "Full rest, or a 20-30 min easy walk plus the off-day mobility routine.",
+              "cue": ""
+            }
+          ]
+        },
+        {
+          "date": "2027-04-13",
+          "dayName": "Tuesday",
+          "sessionType": "run",
+          "title": "Easy Run",
+          "subtitle": "All Zone 2 - road or treadmill",
+          "blocks": [
+            {
+              "name": "Easy Aerobic Run",
+              "pattern": "run",
+              "prescription": "5 km (~29 min)",
+              "detail": "HR 135-150, usually 5:35-5:55/km for you. Heart rate wins: over 150, slow down or walk until it drops.\nTreadmill at 1% is fine. Log the treadmill's distance - your watch reads long on a treadmill.",
+              "cue": "You should be able to talk in full sentences.",
+              "km": 5,
+              "hardKm": 0,
+              "log": {
+                "fields": [
+                  {
+                    "key": "distance",
+                    "label": "Distance",
+                    "placeholder": "km",
+                    "inputmode": "decimal",
+                    "unit": "km"
+                  },
+                  {
+                    "key": "mins",
+                    "label": "Time",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min"
+                  },
+                  {
+                    "key": "hr",
+                    "label": "Avg HR",
+                    "placeholder": "bpm",
+                    "inputmode": "numeric",
+                    "unit": "bpm"
+                  },
+                  {
+                    "key": "z2",
+                    "label": "Mins in Zone 2",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min in Z2"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Strides",
+              "pattern": "run",
+              "prescription": "6 x 20 sec",
+              "detail": "At the end of the run. Quick but relaxed, full recovery between.",
+              "cue": "Leg speed, not effort."
+            }
+          ]
+        },
+        {
+          "date": "2027-04-14",
+          "dayName": "Wednesday",
+          "sessionType": "gym",
+          "title": "Strength (light)",
+          "subtitle": "Easier week, so you're fresh for Sunday",
+          "blocks": [
+            {
+              "name": "Warm-Up",
+              "pattern": "run",
+              "prescription": "8-10 min",
+              "detail": "Easy bike or row, then dynamic mobility - leg swings, hip openers, ankle rocks.",
+              "cue": ""
+            },
+            {
+              "name": "Back Squat",
+              "pattern": "squat",
+              "prescription": "2 x 5",
+              "detail": "RPE 6-7.",
+              "cue": "",
+              "videoQuery": "back squat technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Romanian Deadlift",
+              "pattern": "hinge",
+              "prescription": "2 x 6",
+              "detail": "RPE 7.",
+              "cue": "",
+              "videoQuery": "romanian deadlift technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Barbell Bench Press",
+              "pattern": "press",
+              "prescription": "2 x 5",
+              "detail": "RPE 7.",
+              "cue": "",
+              "videoQuery": "barbell bench press technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Weighted Pull-up",
+              "pattern": "pullup",
+              "prescription": "2 x 5",
+              "detail": "RPE 7.",
+              "cue": "",
+              "videoQuery": "weighted pull up technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Standing Calf Raise",
+              "pattern": "calf",
+              "prescription": "3 x 12",
+              "detail": "Heavy, 2 s pause at the top. Your insurance for the road miles.",
+              "cue": "",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Cool-Down + Mobility",
+              "pattern": "core",
+              "prescription": "8-10 min",
+              "detail": "Easy walk or spin, then static stretching - hips, hamstrings, shoulders.",
+              "cue": ""
+            }
+          ]
+        },
+        {
+          "date": "2027-04-15",
+          "dayName": "Thursday",
+          "sessionType": "run",
+          "title": "Easy Run",
+          "subtitle": "All Zone 2 - road or treadmill",
+          "blocks": [
+            {
+              "name": "Easy Aerobic Run",
+              "pattern": "run",
+              "prescription": "4.5 km (~26 min)",
+              "detail": "HR 135-150, usually 5:35-5:55/km for you. Heart rate wins: over 150, slow down or walk until it drops.\nTreadmill at 1% is fine. Log the treadmill's distance - your watch reads long on a treadmill.",
+              "cue": "You should be able to talk in full sentences.",
+              "km": 4.5,
+              "hardKm": 0,
+              "log": {
+                "fields": [
+                  {
+                    "key": "distance",
+                    "label": "Distance",
+                    "placeholder": "km",
+                    "inputmode": "decimal",
+                    "unit": "km"
+                  },
+                  {
+                    "key": "mins",
+                    "label": "Time",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min"
+                  },
+                  {
+                    "key": "hr",
+                    "label": "Avg HR",
+                    "placeholder": "bpm",
+                    "inputmode": "numeric",
+                    "unit": "bpm"
+                  },
+                  {
+                    "key": "z2",
+                    "label": "Mins in Zone 2",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min in Z2"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "date": "2027-04-16",
+          "dayName": "Friday",
+          "sessionType": "gym",
+          "title": "HYROX Upkeep (light)",
+          "subtitle": "Station skills, legs kept fresh for Sunday",
+          "blocks": [
+            {
+              "name": "Warm-Up",
+              "pattern": "run",
+              "prescription": "8-10 min",
+              "detail": "Easy bike or row, then dynamic mobility - leg swings, hip openers, ankle rocks.",
+              "cue": ""
+            },
+            {
+              "name": "SkiErg",
+              "pattern": "skierg",
+              "prescription": "2 x 250m, 60 s rest",
+              "detail": "Race pace.",
+              "cue": "",
+              "log": {
+                "fields": [
+                  {
+                    "key": "power",
+                    "label": "Power Setting",
+                    "placeholder": "e.g. 8",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  },
+                  {
+                    "key": "time",
+                    "label": "Time",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Sled Push - race load",
+              "pattern": "sledpush",
+              "prescription": "2 x 12.5m at 152 kg",
+              "detail": "Smooth, full rest.",
+              "cue": "Arms locked, hips low, short fast steps.",
+              "videoQuery": "hyrox sled push technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Load",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  },
+                  {
+                    "key": "time",
+                    "label": "Time",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Sled Pull - clean resets",
+              "pattern": "sledpull",
+              "prescription": "3 x 12.5m at 60-80 kg",
+              "detail": "Set-up: mark a 2 m box with tape or chalk at the pulling end.\nBefore you grip: front foot 15-20 cm behind the front line. Look down and check it.\nOne deliberate reset per lane.",
+              "cue": "Light. This is footwork, not strength.",
+              "videoQuery": "hyrox sled pull technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "clean",
+                    "label": "Clean lanes",
+                    "placeholder": "e.g. 6",
+                    "inputmode": "numeric",
+                    "unit": " clean"
+                  },
+                  {
+                    "key": "time",
+                    "label": "Avg lane",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Dead Bug",
+              "pattern": "deadbug",
+              "prescription": "3 x 8 /side",
+              "detail": "Lower back pressed into the floor.",
+              "cue": ""
+            },
+            {
+              "name": "Cool-Down + Mobility",
+              "pattern": "core",
+              "prescription": "8-10 min",
+              "detail": "Easy walk or spin, then static stretching - hips, hamstrings, shoulders.",
+              "cue": ""
+            }
+          ]
+        },
+        {
+          "date": "2027-04-17",
+          "dayName": "Saturday",
+          "sessionType": "rest",
+          "title": "Rest / Active Recovery",
+          "subtitle": "Fresh legs for the time trial",
+          "blocks": [
+            {
+              "name": "Rest / Active Recovery",
+              "pattern": "rest",
+              "prescription": "Full rest day",
+              "detail": "Full rest, or a 20-30 min easy walk plus the off-day mobility routine.",
+              "cue": ""
+            }
+          ]
+        },
+        {
+          "date": "2027-04-18",
+          "dayName": "Sunday",
+          "sessionType": "run",
+          "title": "10 km Time Trial",
+          "subtitle": "Is sub-1:45 on? Today tells you",
+          "blocks": [
+            {
+              "name": "10 km Time Trial",
+              "pattern": "run",
+              "prescription": "10 km, 47:30 or faster",
+              "detail": "Warm-up: 2 km easy, then 3 x 20 s strides.\nThe 10 km: flat road or track, 4:45/km. Hold back for the first 2 km, push the last 2.\nCool-down: 1.5 km easy.\n47:30 or faster: sub-1:45 is on.\n47:31-49:45: aim for 1:45-1:50, and run your pace sessions at 5:00-5:10/km.\nSlower than 49:45: aim for 1:50, which is 5:12/km.",
+              "cue": "This decides your half marathon goal, so run it honestly.",
+              "km": 13.5,
+              "hardKm": 10,
+              "road": true,
+              "log": {
+                "fields": [
+                  {
+                    "key": "time",
+                    "label": "10 km time",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": "",
+                    "type": "duration",
+                    "parts": "ms"
                   },
                   {
                     "key": "hr",
@@ -18907,19 +21866,2643 @@ const PROGRAM = {
               }
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "weekNum": 38,
+      "phase": "Half Marathon - Peak",
+      "dateRange": "Apr 19 - Apr 25",
+      "runTarget": {
+        "km": 31.5,
+        "hardKm": 4,
+        "longKm": 15,
+        "easyPct": 87,
+        "z2Min": 140,
+        "tag": ""
+      },
+      "days": [
         {
-          "date": "2027-03-21",
-          "dayName": "Sunday",
+          "date": "2027-04-19",
+          "dayName": "Monday",
           "sessionType": "rest",
-          "title": "Season Debrief",
-          "subtitle": "Four races done",
+          "title": "Rest / Active Recovery",
+          "subtitle": "After the time trial",
           "blocks": [
             {
               "name": "Rest / Active Recovery",
               "pattern": "rest",
               "prescription": "Full rest day",
-              "detail": "Compare Birmingham, London, Manchester and Glasgow side by side - what moved and what to build next.",
+              "detail": "Full rest, or a 20-30 min easy walk plus the off-day mobility routine.",
+              "cue": ""
+            }
+          ]
+        },
+        {
+          "date": "2027-04-20",
+          "dayName": "Tuesday",
+          "sessionType": "run",
+          "title": "Easy Run",
+          "subtitle": "All Zone 2 - road or treadmill",
+          "blocks": [
+            {
+              "name": "Easy Aerobic Run",
+              "pattern": "run",
+              "prescription": "6 km (~34 min)",
+              "detail": "HR 135-150, usually 5:35-5:55/km for you. Heart rate wins: over 150, slow down or walk until it drops.\nTreadmill at 1% is fine. Log the treadmill's distance - your watch reads long on a treadmill.",
+              "cue": "You should be able to talk in full sentences.",
+              "km": 6,
+              "hardKm": 0,
+              "log": {
+                "fields": [
+                  {
+                    "key": "distance",
+                    "label": "Distance",
+                    "placeholder": "km",
+                    "inputmode": "decimal",
+                    "unit": "km"
+                  },
+                  {
+                    "key": "mins",
+                    "label": "Time",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min"
+                  },
+                  {
+                    "key": "hr",
+                    "label": "Avg HR",
+                    "placeholder": "bpm",
+                    "inputmode": "numeric",
+                    "unit": "bpm"
+                  },
+                  {
+                    "key": "z2",
+                    "label": "Mins in Zone 2",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min in Z2"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Strides",
+              "pattern": "run",
+              "prescription": "4 x 20 sec",
+              "detail": "At the end of the run. Quick but relaxed, full recovery between.",
+              "cue": "Leg speed, not effort."
+            }
+          ]
+        },
+        {
+          "date": "2027-04-21",
+          "dayName": "Wednesday",
+          "sessionType": "gym",
+          "title": "Strength + Easy Run",
+          "subtitle": "Half marathon block",
+          "blocks": [
+            {
+              "name": "Warm-Up",
+              "pattern": "run",
+              "prescription": "8-10 min",
+              "detail": "Easy bike or row, then dynamic mobility - leg swings, hip openers, ankle rocks.",
+              "cue": ""
+            },
+            {
+              "name": "Back Squat",
+              "pattern": "squat",
+              "prescription": "3 x 4",
+              "detail": "RPE 8.",
+              "cue": "",
+              "videoQuery": "back squat technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Romanian Deadlift",
+              "pattern": "hinge",
+              "prescription": "3 x 6",
+              "detail": "RPE 7.",
+              "cue": "",
+              "videoQuery": "romanian deadlift technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Barbell Bench Press",
+              "pattern": "press",
+              "prescription": "3 x 6",
+              "detail": "RPE 7.",
+              "cue": "",
+              "videoQuery": "barbell bench press technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Weighted Pull-up",
+              "pattern": "pullup",
+              "prescription": "3 x 6",
+              "detail": "RPE 7.",
+              "cue": "",
+              "videoQuery": "weighted pull up technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Sled Pull - race load",
+              "pattern": "sledpull",
+              "prescription": "4 x 12.5m at 103 kg",
+              "detail": "Set-up: mark a 2 m box with tape or chalk at the pulling end.\nBefore you grip: front foot 15-20 cm behind the front line. Look down and check it.\nPull: sit back, long hand-over-hand. If you creep forward, stop, step back, re-grip.\nRest: one lane each with Simon, or 45 s solo.\nCount it: a lane is clean only if the front foot never touches the line.",
+              "cue": "Both race penalties (30 s and 15 s) were a front foot on the line. Clean beats fast.",
+              "videoQuery": "hyrox sled pull technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Load",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  },
+                  {
+                    "key": "time",
+                    "label": "Time",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  },
+                  {
+                    "key": "clean",
+                    "label": "Clean lanes",
+                    "placeholder": "e.g. 6",
+                    "inputmode": "numeric",
+                    "unit": " clean"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Standing Calf Raise",
+              "pattern": "calf",
+              "prescription": "3 x 12",
+              "detail": "Heavy, 2 s pause at the top. Your insurance for the road miles.",
+              "cue": "",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Easy Aerobic Run",
+              "pattern": "run",
+              "prescription": "3.5 km (~20 min)",
+              "detail": "HR 135-150, usually 5:35-5:55/km for you. Heart rate wins: over 150, slow down or walk until it drops.\nStraight after the weights, on the treadmill at 1%. It spreads the week's running so Sunday doesn't carry it all.",
+              "cue": "You should be able to talk in full sentences.",
+              "km": 3.5,
+              "hardKm": 0,
+              "log": {
+                "fields": [
+                  {
+                    "key": "distance",
+                    "label": "Distance",
+                    "placeholder": "km",
+                    "inputmode": "decimal",
+                    "unit": "km"
+                  },
+                  {
+                    "key": "mins",
+                    "label": "Time",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min"
+                  },
+                  {
+                    "key": "hr",
+                    "label": "Avg HR",
+                    "placeholder": "bpm",
+                    "inputmode": "numeric",
+                    "unit": "bpm"
+                  },
+                  {
+                    "key": "z2",
+                    "label": "Mins in Zone 2",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min in Z2"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Cool-Down + Mobility",
+              "pattern": "core",
+              "prescription": "8-10 min",
+              "detail": "Easy walk or spin, then static stretching - hips, hamstrings, shoulders.",
+              "cue": ""
+            }
+          ]
+        },
+        {
+          "date": "2027-04-22",
+          "dayName": "Thursday",
+          "sessionType": "run",
+          "title": "Threshold Run",
+          "subtitle": "The one faster run this week",
+          "blocks": [
+            {
+              "name": "Threshold Intervals",
+              "pattern": "run",
+              "prescription": "4 x 1km",
+              "detail": "Warm-up and cool-down: 3 km in total, HR under 150.\nReps: 4:35-4:45/km, HR 168-176.\nRecovery: 90 s easy jog.\nWhere: treadmill at 1%, or a flat road or track.",
+              "cue": "Controlled, not a race. The old 4:25-4:35 target was your 5-10 km race pace.",
+              "km": 7,
+              "hardKm": 4,
+              "log": {
+                "fields": [
+                  {
+                    "key": "time",
+                    "label": "Average rep",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": "",
+                    "parts": "ms"
+                  },
+                  {
+                    "key": "distance",
+                    "label": "Distance",
+                    "placeholder": "km",
+                    "inputmode": "decimal",
+                    "unit": "km"
+                  },
+                  {
+                    "key": "mins",
+                    "label": "Time",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min"
+                  },
+                  {
+                    "key": "hr",
+                    "label": "Avg HR",
+                    "placeholder": "bpm",
+                    "inputmode": "numeric",
+                    "unit": "bpm"
+                  },
+                  {
+                    "key": "z2",
+                    "label": "Mins in Zone 2",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min in Z2"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "date": "2027-04-23",
+          "dayName": "Friday",
+          "sessionType": "gym",
+          "title": "HYROX Upkeep",
+          "subtitle": "Station skills, legs kept fresh for Sunday",
+          "blocks": [
+            {
+              "name": "Warm-Up",
+              "pattern": "run",
+              "prescription": "8-10 min",
+              "detail": "Easy bike or row, then dynamic mobility - leg swings, hip openers, ankle rocks.",
+              "cue": ""
+            },
+            {
+              "name": "SkiErg",
+              "pattern": "skierg",
+              "prescription": "4 x 250m, 60 s rest",
+              "detail": "Race pace.",
+              "cue": "",
+              "log": {
+                "fields": [
+                  {
+                    "key": "power",
+                    "label": "Power Setting",
+                    "placeholder": "e.g. 8",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  },
+                  {
+                    "key": "time",
+                    "label": "Time",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Sled Push - race load",
+              "pattern": "sledpush",
+              "prescription": "4 x 12.5m at 152 kg",
+              "detail": "Smooth, full rest.",
+              "cue": "Arms locked, hips low, short fast steps.",
+              "videoQuery": "hyrox sled push technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Load",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  },
+                  {
+                    "key": "time",
+                    "label": "Time",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Sled Pull - clean resets under fatigue",
+              "pattern": "sledpull",
+              "prescription": "4 x 12.5m at 103 kg",
+              "detail": "Set-up: mark a 2 m box with tape or chalk at the pulling end.\nBefore every lane: 200 m hard row, then straight to the rope.\nBefore you grip: front foot 15-20 cm behind the front line. Look down and check it.\nMid-lane: let go once, take one breath, reset the foot, re-grip, finish.\nIf your foot touches the line, the lane doesn't count - repeat it.",
+              "cue": "The faults happen when you're tired, so practise the reset tired.",
+              "videoQuery": "hyrox sled pull technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "clean",
+                    "label": "Clean lanes",
+                    "placeholder": "e.g. 6",
+                    "inputmode": "numeric",
+                    "unit": " clean"
+                  },
+                  {
+                    "key": "time",
+                    "label": "Avg lane",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Wall Balls - big sets",
+              "pattern": "wallball",
+              "prescription": "3 x 25, 75 s rest",
+              "detail": "6 kg to the 3 m target. Every set unbroken.\nIf you have to drop the ball, take 5 breaths, finish the set and note where it broke.",
+              "cue": "Three races between 4:46 and 4:50. Bigger sets are what moves it.",
+              "videoQuery": "wall ball technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "bigset",
+                    "label": "Biggest unbroken set",
+                    "placeholder": "reps",
+                    "inputmode": "numeric",
+                    "unit": " reps"
+                  },
+                  {
+                    "key": "time",
+                    "label": "Total time",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Row into Farmers Carry",
+              "pattern": "carry",
+              "prescription": "3 x (250m row + 50m carry)",
+              "detail": "Row: 250 m at race pace.\nCarry: straight off the rower, 2 x 28-32 kg - heavier than the 24 kg you race with. No putting them down.\nRest: 75 s.",
+              "cue": "Birmingham 1:34, London 1:59. Get the grip back.",
+              "videoQuery": "farmers carry technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Per hand",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  },
+                  {
+                    "key": "time",
+                    "label": "Avg 50 m",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Dead Bug",
+              "pattern": "deadbug",
+              "prescription": "3 x 8 /side",
+              "detail": "Lower back pressed into the floor.",
+              "cue": ""
+            },
+            {
+              "name": "Cool-Down + Mobility",
+              "pattern": "core",
+              "prescription": "8-10 min",
+              "detail": "Easy walk or spin, then static stretching - hips, hamstrings, shoulders.",
+              "cue": ""
+            }
+          ]
+        },
+        {
+          "date": "2027-04-24",
+          "dayName": "Saturday",
+          "sessionType": "rest",
+          "title": "Rest / Active Recovery",
+          "subtitle": "Fresh legs for the long run",
+          "blocks": [
+            {
+              "name": "Rest / Active Recovery",
+              "pattern": "rest",
+              "prescription": "Full rest day",
+              "detail": "Full rest, or a 20-30 min easy walk plus the off-day mobility routine.",
+              "cue": ""
+            }
+          ]
+        },
+        {
+          "date": "2027-04-25",
+          "dayName": "Sunday",
+          "sessionType": "run",
+          "title": "Long Road Run",
+          "subtitle": "",
+          "blocks": [
+            {
+              "name": "Long Aerobic Run",
+              "pattern": "run",
+              "prescription": "15 km (~86 min)",
+              "detail": "HR 135-150, usually 5:35-5:55/km for you. Up to 155 is OK in the last 20 min only.\nOutdoors on the road today, to rebuild tarmac durability.\nFuel practice: a gel (~25 g carbs) every 30-35 min with water - the same ones you'll race with.",
+              "cue": "Time on feet. Finish feeling you could do 2 km more.",
+              "km": 15,
+              "hardKm": 0,
+              "road": true,
+              "log": {
+                "fields": [
+                  {
+                    "key": "distance",
+                    "label": "Distance",
+                    "placeholder": "km",
+                    "inputmode": "decimal",
+                    "unit": "km"
+                  },
+                  {
+                    "key": "mins",
+                    "label": "Time",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min"
+                  },
+                  {
+                    "key": "hr",
+                    "label": "Avg HR",
+                    "placeholder": "bpm",
+                    "inputmode": "numeric",
+                    "unit": "bpm"
+                  },
+                  {
+                    "key": "z2",
+                    "label": "Mins in Zone 2",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min in Z2"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "weekNum": 39,
+      "phase": "Half Marathon - Peak",
+      "dateRange": "Apr 26 - May 2",
+      "runTarget": {
+        "km": 35.0,
+        "hardKm": 6,
+        "longKm": 17,
+        "easyPct": 83,
+        "z2Min": 150,
+        "tag": ""
+      },
+      "days": [
+        {
+          "date": "2027-04-26",
+          "dayName": "Monday",
+          "sessionType": "rest",
+          "title": "Rest / Active Recovery",
+          "subtitle": "After the long run",
+          "blocks": [
+            {
+              "name": "Rest / Active Recovery",
+              "pattern": "rest",
+              "prescription": "Full rest day",
+              "detail": "Full rest, or a 20-30 min easy walk plus the off-day mobility routine.",
+              "cue": ""
+            }
+          ]
+        },
+        {
+          "date": "2027-04-27",
+          "dayName": "Tuesday",
+          "sessionType": "run",
+          "title": "Half Marathon Pace Run",
+          "subtitle": "The one faster run this week",
+          "blocks": [
+            {
+              "name": "Half Marathon Pace",
+              "pattern": "run",
+              "prescription": "3 x 2km",
+              "detail": "Warm-up and cool-down: 3 km in total, HR under 150.\nPace: 4:55-4:58/km, HR 165-172.\nRecovery: 2 min easy jog.\nWhere: on the road - you race on tarmac. Only use a treadmill (1%) if it's dark or icy.",
+              "cue": "Sub-1:45 needs 4:58/km. Learn what it feels like.",
+              "km": 9,
+              "hardKm": 6,
+              "road": true,
+              "log": {
+                "fields": [
+                  {
+                    "key": "time",
+                    "label": "Average rep",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": "",
+                    "parts": "ms"
+                  },
+                  {
+                    "key": "distance",
+                    "label": "Distance",
+                    "placeholder": "km",
+                    "inputmode": "decimal",
+                    "unit": "km"
+                  },
+                  {
+                    "key": "mins",
+                    "label": "Time",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min"
+                  },
+                  {
+                    "key": "hr",
+                    "label": "Avg HR",
+                    "placeholder": "bpm",
+                    "inputmode": "numeric",
+                    "unit": "bpm"
+                  },
+                  {
+                    "key": "z2",
+                    "label": "Mins in Zone 2",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min in Z2"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "date": "2027-04-28",
+          "dayName": "Wednesday",
+          "sessionType": "gym",
+          "title": "Strength + Easy Run",
+          "subtitle": "Half marathon block",
+          "blocks": [
+            {
+              "name": "Warm-Up",
+              "pattern": "run",
+              "prescription": "8-10 min",
+              "detail": "Easy bike or row, then dynamic mobility - leg swings, hip openers, ankle rocks.",
+              "cue": ""
+            },
+            {
+              "name": "Front Squat",
+              "pattern": "squat",
+              "prescription": "3 x 4",
+              "detail": "RPE 7-8.",
+              "cue": "",
+              "videoQuery": "front squat technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Romanian Deadlift",
+              "pattern": "hinge",
+              "prescription": "3 x 6",
+              "detail": "RPE 7.",
+              "cue": "",
+              "videoQuery": "romanian deadlift technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Barbell Bench Press",
+              "pattern": "press",
+              "prescription": "3 x 6",
+              "detail": "RPE 7.",
+              "cue": "",
+              "videoQuery": "barbell bench press technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Weighted Pull-up",
+              "pattern": "pullup",
+              "prescription": "3 x 6",
+              "detail": "RPE 7.",
+              "cue": "",
+              "videoQuery": "weighted pull up technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Sled Pull - race load",
+              "pattern": "sledpull",
+              "prescription": "4 x 12.5m at 103 kg",
+              "detail": "Set-up: mark a 2 m box with tape or chalk at the pulling end.\nBefore you grip: front foot 15-20 cm behind the front line. Look down and check it.\nPull: sit back, long hand-over-hand. If you creep forward, stop, step back, re-grip.\nRest: one lane each with Simon, or 45 s solo.\nCount it: a lane is clean only if the front foot never touches the line.",
+              "cue": "Both race penalties (30 s and 15 s) were a front foot on the line. Clean beats fast.",
+              "videoQuery": "hyrox sled pull technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Load",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  },
+                  {
+                    "key": "time",
+                    "label": "Time",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  },
+                  {
+                    "key": "clean",
+                    "label": "Clean lanes",
+                    "placeholder": "e.g. 6",
+                    "inputmode": "numeric",
+                    "unit": " clean"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Standing Calf Raise",
+              "pattern": "calf",
+              "prescription": "3 x 12",
+              "detail": "Heavy, 2 s pause at the top. Your insurance for the road miles.",
+              "cue": "",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Easy Aerobic Run",
+              "pattern": "run",
+              "prescription": "3.5 km (~20 min)",
+              "detail": "HR 135-150, usually 5:35-5:55/km for you. Heart rate wins: over 150, slow down or walk until it drops.\nStraight after the weights, on the treadmill at 1%. It spreads the week's running so Sunday doesn't carry it all.",
+              "cue": "You should be able to talk in full sentences.",
+              "km": 3.5,
+              "hardKm": 0,
+              "log": {
+                "fields": [
+                  {
+                    "key": "distance",
+                    "label": "Distance",
+                    "placeholder": "km",
+                    "inputmode": "decimal",
+                    "unit": "km"
+                  },
+                  {
+                    "key": "mins",
+                    "label": "Time",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min"
+                  },
+                  {
+                    "key": "hr",
+                    "label": "Avg HR",
+                    "placeholder": "bpm",
+                    "inputmode": "numeric",
+                    "unit": "bpm"
+                  },
+                  {
+                    "key": "z2",
+                    "label": "Mins in Zone 2",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min in Z2"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Cool-Down + Mobility",
+              "pattern": "core",
+              "prescription": "8-10 min",
+              "detail": "Easy walk or spin, then static stretching - hips, hamstrings, shoulders.",
+              "cue": ""
+            }
+          ]
+        },
+        {
+          "date": "2027-04-29",
+          "dayName": "Thursday",
+          "sessionType": "run",
+          "title": "Easy Run",
+          "subtitle": "All Zone 2 - road or treadmill",
+          "blocks": [
+            {
+              "name": "Easy Aerobic Run",
+              "pattern": "run",
+              "prescription": "5.5 km (~32 min)",
+              "detail": "HR 135-150, usually 5:35-5:55/km for you. Heart rate wins: over 150, slow down or walk until it drops.\nTreadmill at 1% is fine. Log the treadmill's distance - your watch reads long on a treadmill.",
+              "cue": "You should be able to talk in full sentences.",
+              "km": 5.5,
+              "hardKm": 0,
+              "log": {
+                "fields": [
+                  {
+                    "key": "distance",
+                    "label": "Distance",
+                    "placeholder": "km",
+                    "inputmode": "decimal",
+                    "unit": "km"
+                  },
+                  {
+                    "key": "mins",
+                    "label": "Time",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min"
+                  },
+                  {
+                    "key": "hr",
+                    "label": "Avg HR",
+                    "placeholder": "bpm",
+                    "inputmode": "numeric",
+                    "unit": "bpm"
+                  },
+                  {
+                    "key": "z2",
+                    "label": "Mins in Zone 2",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min in Z2"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "date": "2027-04-30",
+          "dayName": "Friday",
+          "sessionType": "gym",
+          "title": "HYROX Upkeep",
+          "subtitle": "Station skills, legs kept fresh for Sunday",
+          "blocks": [
+            {
+              "name": "Warm-Up",
+              "pattern": "run",
+              "prescription": "8-10 min",
+              "detail": "Easy bike or row, then dynamic mobility - leg swings, hip openers, ankle rocks.",
+              "cue": ""
+            },
+            {
+              "name": "SkiErg",
+              "pattern": "skierg",
+              "prescription": "4 x 250m, 60 s rest",
+              "detail": "Race pace.",
+              "cue": "",
+              "log": {
+                "fields": [
+                  {
+                    "key": "power",
+                    "label": "Power Setting",
+                    "placeholder": "e.g. 8",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  },
+                  {
+                    "key": "time",
+                    "label": "Time",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Sled Push - race load",
+              "pattern": "sledpush",
+              "prescription": "4 x 12.5m at 152 kg",
+              "detail": "Smooth, full rest.",
+              "cue": "Arms locked, hips low, short fast steps.",
+              "videoQuery": "hyrox sled push technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Load",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  },
+                  {
+                    "key": "time",
+                    "label": "Time",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Sled Pull - clean resets under fatigue",
+              "pattern": "sledpull",
+              "prescription": "4 x 12.5m at 103 kg",
+              "detail": "Set-up: mark a 2 m box with tape or chalk at the pulling end.\nBefore every lane: 200 m hard row, then straight to the rope.\nBefore you grip: front foot 15-20 cm behind the front line. Look down and check it.\nMid-lane: let go once, take one breath, reset the foot, re-grip, finish.\nIf your foot touches the line, the lane doesn't count - repeat it.",
+              "cue": "The faults happen when you're tired, so practise the reset tired.",
+              "videoQuery": "hyrox sled pull technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "clean",
+                    "label": "Clean lanes",
+                    "placeholder": "e.g. 6",
+                    "inputmode": "numeric",
+                    "unit": " clean"
+                  },
+                  {
+                    "key": "time",
+                    "label": "Avg lane",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Wall Balls - big sets",
+              "pattern": "wallball",
+              "prescription": "3 x 25, 75 s rest",
+              "detail": "6 kg to the 3 m target. Every set unbroken.\nIf you have to drop the ball, take 5 breaths, finish the set and note where it broke.",
+              "cue": "Three races between 4:46 and 4:50. Bigger sets are what moves it.",
+              "videoQuery": "wall ball technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "bigset",
+                    "label": "Biggest unbroken set",
+                    "placeholder": "reps",
+                    "inputmode": "numeric",
+                    "unit": " reps"
+                  },
+                  {
+                    "key": "time",
+                    "label": "Total time",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Row into Farmers Carry",
+              "pattern": "carry",
+              "prescription": "3 x (250m row + 50m carry)",
+              "detail": "Row: 250 m at race pace.\nCarry: straight off the rower, 2 x 28-32 kg - heavier than the 24 kg you race with. No putting them down.\nRest: 75 s.",
+              "cue": "Birmingham 1:34, London 1:59. Get the grip back.",
+              "videoQuery": "farmers carry technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Per hand",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  },
+                  {
+                    "key": "time",
+                    "label": "Avg 50 m",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Dead Bug",
+              "pattern": "deadbug",
+              "prescription": "3 x 8 /side",
+              "detail": "Lower back pressed into the floor.",
+              "cue": ""
+            },
+            {
+              "name": "Cool-Down + Mobility",
+              "pattern": "core",
+              "prescription": "8-10 min",
+              "detail": "Easy walk or spin, then static stretching - hips, hamstrings, shoulders.",
+              "cue": ""
+            }
+          ]
+        },
+        {
+          "date": "2027-05-01",
+          "dayName": "Saturday",
+          "sessionType": "rest",
+          "title": "Rest / Active Recovery",
+          "subtitle": "Fresh legs for the long run",
+          "blocks": [
+            {
+              "name": "Rest / Active Recovery",
+              "pattern": "rest",
+              "prescription": "Full rest day",
+              "detail": "Full rest, or a 20-30 min easy walk plus the off-day mobility routine.",
+              "cue": ""
+            }
+          ]
+        },
+        {
+          "date": "2027-05-02",
+          "dayName": "Sunday",
+          "sessionType": "run",
+          "title": "Long Road Run",
+          "subtitle": "",
+          "blocks": [
+            {
+              "name": "Long Aerobic Run",
+              "pattern": "run",
+              "prescription": "17 km (~98 min)",
+              "detail": "HR 135-150, usually 5:35-5:55/km for you. Up to 155 is OK in the last 20 min only.\nOutdoors on the road today, to rebuild tarmac durability.\nFuel practice: a gel (~25 g carbs) every 30-35 min with water - the same ones you'll race with.",
+              "cue": "Time on feet. Finish feeling you could do 2 km more.",
+              "km": 17,
+              "hardKm": 0,
+              "road": true,
+              "log": {
+                "fields": [
+                  {
+                    "key": "distance",
+                    "label": "Distance",
+                    "placeholder": "km",
+                    "inputmode": "decimal",
+                    "unit": "km"
+                  },
+                  {
+                    "key": "mins",
+                    "label": "Time",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min"
+                  },
+                  {
+                    "key": "hr",
+                    "label": "Avg HR",
+                    "placeholder": "bpm",
+                    "inputmode": "numeric",
+                    "unit": "bpm"
+                  },
+                  {
+                    "key": "z2",
+                    "label": "Mins in Zone 2",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min in Z2"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "weekNum": 40,
+      "phase": "Half Marathon - Peak",
+      "dateRange": "May 3 - May 9",
+      "runTarget": {
+        "km": 38.0,
+        "hardKm": 5,
+        "longKm": 19,
+        "easyPct": 87,
+        "z2Min": 170,
+        "tag": ""
+      },
+      "days": [
+        {
+          "date": "2027-05-03",
+          "dayName": "Monday",
+          "sessionType": "rest",
+          "title": "Rest / Active Recovery",
+          "subtitle": "After the long run",
+          "blocks": [
+            {
+              "name": "Rest / Active Recovery",
+              "pattern": "rest",
+              "prescription": "Full rest day",
+              "detail": "Full rest, or a 20-30 min easy walk plus the off-day mobility routine.",
+              "cue": ""
+            }
+          ]
+        },
+        {
+          "date": "2027-05-04",
+          "dayName": "Tuesday",
+          "sessionType": "run",
+          "title": "Easy Run",
+          "subtitle": "All Zone 2 - road or treadmill",
+          "blocks": [
+            {
+              "name": "Easy Aerobic Run",
+              "pattern": "run",
+              "prescription": "7.5 km (~43 min)",
+              "detail": "HR 135-150, usually 5:35-5:55/km for you. Heart rate wins: over 150, slow down or walk until it drops.\nTreadmill at 1% is fine. Log the treadmill's distance - your watch reads long on a treadmill.",
+              "cue": "You should be able to talk in full sentences.",
+              "km": 7.5,
+              "hardKm": 0,
+              "log": {
+                "fields": [
+                  {
+                    "key": "distance",
+                    "label": "Distance",
+                    "placeholder": "km",
+                    "inputmode": "decimal",
+                    "unit": "km"
+                  },
+                  {
+                    "key": "mins",
+                    "label": "Time",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min"
+                  },
+                  {
+                    "key": "hr",
+                    "label": "Avg HR",
+                    "placeholder": "bpm",
+                    "inputmode": "numeric",
+                    "unit": "bpm"
+                  },
+                  {
+                    "key": "z2",
+                    "label": "Mins in Zone 2",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min in Z2"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Strides",
+              "pattern": "run",
+              "prescription": "6 x 20 sec",
+              "detail": "At the end of the run. Quick but relaxed, full recovery between.",
+              "cue": "Leg speed, not effort."
+            }
+          ]
+        },
+        {
+          "date": "2027-05-05",
+          "dayName": "Wednesday",
+          "sessionType": "gym",
+          "title": "Strength + Easy Run",
+          "subtitle": "Half marathon block",
+          "blocks": [
+            {
+              "name": "Warm-Up",
+              "pattern": "run",
+              "prescription": "8-10 min",
+              "detail": "Easy bike or row, then dynamic mobility - leg swings, hip openers, ankle rocks.",
+              "cue": ""
+            },
+            {
+              "name": "Front Squat",
+              "pattern": "squat",
+              "prescription": "3 x 3",
+              "detail": "RPE 7.",
+              "cue": "",
+              "videoQuery": "front squat technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Romanian Deadlift",
+              "pattern": "hinge",
+              "prescription": "3 x 6",
+              "detail": "RPE 7.",
+              "cue": "",
+              "videoQuery": "romanian deadlift technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Barbell Bench Press",
+              "pattern": "press",
+              "prescription": "3 x 6",
+              "detail": "RPE 7.",
+              "cue": "",
+              "videoQuery": "barbell bench press technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Weighted Pull-up",
+              "pattern": "pullup",
+              "prescription": "3 x 6",
+              "detail": "RPE 7.",
+              "cue": "",
+              "videoQuery": "weighted pull up technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Sled Pull - race load",
+              "pattern": "sledpull",
+              "prescription": "4 x 12.5m at 103 kg",
+              "detail": "Set-up: mark a 2 m box with tape or chalk at the pulling end.\nBefore you grip: front foot 15-20 cm behind the front line. Look down and check it.\nPull: sit back, long hand-over-hand. If you creep forward, stop, step back, re-grip.\nRest: one lane each with Simon, or 45 s solo.\nCount it: a lane is clean only if the front foot never touches the line.",
+              "cue": "Both race penalties (30 s and 15 s) were a front foot on the line. Clean beats fast.",
+              "videoQuery": "hyrox sled pull technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Load",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  },
+                  {
+                    "key": "time",
+                    "label": "Time",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  },
+                  {
+                    "key": "clean",
+                    "label": "Clean lanes",
+                    "placeholder": "e.g. 6",
+                    "inputmode": "numeric",
+                    "unit": " clean"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Standing Calf Raise",
+              "pattern": "calf",
+              "prescription": "3 x 12",
+              "detail": "Heavy, 2 s pause at the top. Your insurance for the road miles.",
+              "cue": "",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Easy Aerobic Run",
+              "pattern": "run",
+              "prescription": "4.5 km (~26 min)",
+              "detail": "HR 135-150, usually 5:35-5:55/km for you. Heart rate wins: over 150, slow down or walk until it drops.\nStraight after the weights, on the treadmill at 1%. It spreads the week's running so Sunday doesn't carry it all.",
+              "cue": "You should be able to talk in full sentences.",
+              "km": 4.5,
+              "hardKm": 0,
+              "log": {
+                "fields": [
+                  {
+                    "key": "distance",
+                    "label": "Distance",
+                    "placeholder": "km",
+                    "inputmode": "decimal",
+                    "unit": "km"
+                  },
+                  {
+                    "key": "mins",
+                    "label": "Time",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min"
+                  },
+                  {
+                    "key": "hr",
+                    "label": "Avg HR",
+                    "placeholder": "bpm",
+                    "inputmode": "numeric",
+                    "unit": "bpm"
+                  },
+                  {
+                    "key": "z2",
+                    "label": "Mins in Zone 2",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min in Z2"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Cool-Down + Mobility",
+              "pattern": "core",
+              "prescription": "8-10 min",
+              "detail": "Easy walk or spin, then static stretching - hips, hamstrings, shoulders.",
+              "cue": ""
+            }
+          ]
+        },
+        {
+          "date": "2027-05-06",
+          "dayName": "Thursday",
+          "sessionType": "run",
+          "title": "Easy Run",
+          "subtitle": "All Zone 2 - road or treadmill",
+          "blocks": [
+            {
+              "name": "Easy Aerobic Run",
+              "pattern": "run",
+              "prescription": "7 km (~40 min)",
+              "detail": "HR 135-150, usually 5:35-5:55/km for you. Heart rate wins: over 150, slow down or walk until it drops.\nTreadmill at 1% is fine. Log the treadmill's distance - your watch reads long on a treadmill.",
+              "cue": "You should be able to talk in full sentences.",
+              "km": 7,
+              "hardKm": 0,
+              "log": {
+                "fields": [
+                  {
+                    "key": "distance",
+                    "label": "Distance",
+                    "placeholder": "km",
+                    "inputmode": "decimal",
+                    "unit": "km"
+                  },
+                  {
+                    "key": "mins",
+                    "label": "Time",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min"
+                  },
+                  {
+                    "key": "hr",
+                    "label": "Avg HR",
+                    "placeholder": "bpm",
+                    "inputmode": "numeric",
+                    "unit": "bpm"
+                  },
+                  {
+                    "key": "z2",
+                    "label": "Mins in Zone 2",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min in Z2"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "date": "2027-05-07",
+          "dayName": "Friday",
+          "sessionType": "gym",
+          "title": "HYROX Upkeep",
+          "subtitle": "Station skills, legs kept fresh for Sunday",
+          "blocks": [
+            {
+              "name": "Warm-Up",
+              "pattern": "run",
+              "prescription": "8-10 min",
+              "detail": "Easy bike or row, then dynamic mobility - leg swings, hip openers, ankle rocks.",
+              "cue": ""
+            },
+            {
+              "name": "SkiErg",
+              "pattern": "skierg",
+              "prescription": "4 x 250m, 60 s rest",
+              "detail": "Race pace.",
+              "cue": "",
+              "log": {
+                "fields": [
+                  {
+                    "key": "power",
+                    "label": "Power Setting",
+                    "placeholder": "e.g. 8",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  },
+                  {
+                    "key": "time",
+                    "label": "Time",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Sled Push - race load",
+              "pattern": "sledpush",
+              "prescription": "4 x 12.5m at 152 kg",
+              "detail": "Smooth, full rest.",
+              "cue": "Arms locked, hips low, short fast steps.",
+              "videoQuery": "hyrox sled push technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Load",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  },
+                  {
+                    "key": "time",
+                    "label": "Time",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Sled Pull - clean resets under fatigue",
+              "pattern": "sledpull",
+              "prescription": "4 x 12.5m at 103 kg",
+              "detail": "Set-up: mark a 2 m box with tape or chalk at the pulling end.\nBefore every lane: 200 m hard row, then straight to the rope.\nBefore you grip: front foot 15-20 cm behind the front line. Look down and check it.\nMid-lane: let go once, take one breath, reset the foot, re-grip, finish.\nIf your foot touches the line, the lane doesn't count - repeat it.",
+              "cue": "The faults happen when you're tired, so practise the reset tired.",
+              "videoQuery": "hyrox sled pull technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "clean",
+                    "label": "Clean lanes",
+                    "placeholder": "e.g. 6",
+                    "inputmode": "numeric",
+                    "unit": " clean"
+                  },
+                  {
+                    "key": "time",
+                    "label": "Avg lane",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Wall Balls - big sets",
+              "pattern": "wallball",
+              "prescription": "3 x 25, 75 s rest",
+              "detail": "6 kg to the 3 m target. Every set unbroken.\nIf you have to drop the ball, take 5 breaths, finish the set and note where it broke.",
+              "cue": "Three races between 4:46 and 4:50. Bigger sets are what moves it.",
+              "videoQuery": "wall ball technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "bigset",
+                    "label": "Biggest unbroken set",
+                    "placeholder": "reps",
+                    "inputmode": "numeric",
+                    "unit": " reps"
+                  },
+                  {
+                    "key": "time",
+                    "label": "Total time",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Row into Farmers Carry",
+              "pattern": "carry",
+              "prescription": "3 x (250m row + 50m carry)",
+              "detail": "Row: 250 m at race pace.\nCarry: straight off the rower, 2 x 28-32 kg - heavier than the 24 kg you race with. No putting them down.\nRest: 75 s.",
+              "cue": "Birmingham 1:34, London 1:59. Get the grip back.",
+              "videoQuery": "farmers carry technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Per hand",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  },
+                  {
+                    "key": "time",
+                    "label": "Avg 50 m",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Dead Bug",
+              "pattern": "deadbug",
+              "prescription": "3 x 8 /side",
+              "detail": "Lower back pressed into the floor.",
+              "cue": ""
+            },
+            {
+              "name": "Cool-Down + Mobility",
+              "pattern": "core",
+              "prescription": "8-10 min",
+              "detail": "Easy walk or spin, then static stretching - hips, hamstrings, shoulders.",
+              "cue": ""
+            }
+          ]
+        },
+        {
+          "date": "2027-05-08",
+          "dayName": "Saturday",
+          "sessionType": "rest",
+          "title": "Rest / Active Recovery",
+          "subtitle": "Fresh legs for the long run",
+          "blocks": [
+            {
+              "name": "Rest / Active Recovery",
+              "pattern": "rest",
+              "prescription": "Full rest day",
+              "detail": "Full rest, or a 20-30 min easy walk plus the off-day mobility routine.",
+              "cue": ""
+            }
+          ]
+        },
+        {
+          "date": "2027-05-09",
+          "dayName": "Sunday",
+          "sessionType": "run",
+          "title": "Long Road Run",
+          "subtitle": "Peak long run - 14 days out, last 5 km at race pace",
+          "blocks": [
+            {
+              "name": "Long Aerobic Run",
+              "pattern": "run",
+              "prescription": "19 km (~105 min)",
+              "detail": "First 14 km: HR 135-150, usually 5:35-5:55/km.\nLast 5 km: half marathon pace, 4:55-4:58/km, HR 165-172.\nOutdoors on the road today, to rebuild tarmac durability.\nFuel practice: a gel (~25 g carbs) every 30-35 min with water - the same ones you'll race with.\nFull race rehearsal: same shoes, breakfast and gels, same start time.",
+              "cue": "Time on feet. Finish feeling you could do 2 km more.",
+              "km": 19,
+              "hardKm": 5,
+              "road": true,
+              "log": {
+                "fields": [
+                  {
+                    "key": "distance",
+                    "label": "Distance",
+                    "placeholder": "km",
+                    "inputmode": "decimal",
+                    "unit": "km"
+                  },
+                  {
+                    "key": "mins",
+                    "label": "Time",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min"
+                  },
+                  {
+                    "key": "hr",
+                    "label": "Avg HR",
+                    "placeholder": "bpm",
+                    "inputmode": "numeric",
+                    "unit": "bpm"
+                  },
+                  {
+                    "key": "z2",
+                    "label": "Mins in Zone 2",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min in Z2"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "weekNum": 41,
+      "phase": "Half Marathon - Taper & Race",
+      "dateRange": "May 10 - May 16",
+      "runTarget": {
+        "km": 26,
+        "hardKm": 3,
+        "longKm": 12,
+        "easyPct": 88,
+        "z2Min": 115,
+        "tag": ""
+      },
+      "days": [
+        {
+          "date": "2027-05-10",
+          "dayName": "Monday",
+          "sessionType": "rest",
+          "title": "Rest / Active Recovery",
+          "subtitle": "After the long run",
+          "blocks": [
+            {
+              "name": "Rest / Active Recovery",
+              "pattern": "rest",
+              "prescription": "Full rest day",
+              "detail": "Full rest, or a 20-30 min easy walk plus the off-day mobility routine.",
+              "cue": ""
+            }
+          ]
+        },
+        {
+          "date": "2027-05-11",
+          "dayName": "Tuesday",
+          "sessionType": "run",
+          "title": "Half Marathon Pace Run",
+          "subtitle": "The one faster run this week",
+          "blocks": [
+            {
+              "name": "Half Marathon Pace",
+              "pattern": "run",
+              "prescription": "3 km steady",
+              "detail": "Warm-up and cool-down: 3 km in total, HR under 150.\nPace: 4:55-4:58/km, HR 165-172.\nRecovery: none - run it in one go.\nWhere: on the road - you race on tarmac. Only use a treadmill (1%) if it's dark or icy.",
+              "cue": "Sub-1:45 needs 4:58/km. Learn what it feels like.",
+              "km": 6,
+              "hardKm": 3,
+              "road": true,
+              "log": {
+                "fields": [
+                  {
+                    "key": "time",
+                    "label": "Average rep",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": "",
+                    "parts": "ms"
+                  },
+                  {
+                    "key": "distance",
+                    "label": "Distance",
+                    "placeholder": "km",
+                    "inputmode": "decimal",
+                    "unit": "km"
+                  },
+                  {
+                    "key": "mins",
+                    "label": "Time",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min"
+                  },
+                  {
+                    "key": "hr",
+                    "label": "Avg HR",
+                    "placeholder": "bpm",
+                    "inputmode": "numeric",
+                    "unit": "bpm"
+                  },
+                  {
+                    "key": "z2",
+                    "label": "Mins in Zone 2",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min in Z2"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "date": "2027-05-12",
+          "dayName": "Wednesday",
+          "sessionType": "gym",
+          "title": "Strength (light) + Easy Run",
+          "subtitle": "Taper",
+          "blocks": [
+            {
+              "name": "Warm-Up",
+              "pattern": "run",
+              "prescription": "5-8 min",
+              "detail": "Easy movement - just enough to feel ready.",
+              "cue": "Keep it light - this session is intentionally shorter this week."
+            },
+            {
+              "name": "Front Squat",
+              "pattern": "squat",
+              "prescription": "2 x 4",
+              "detail": "RPE 6-7.",
+              "cue": "",
+              "videoQuery": "front squat technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Romanian Deadlift",
+              "pattern": "hinge",
+              "prescription": "2 x 6",
+              "detail": "RPE 7.",
+              "cue": "",
+              "videoQuery": "romanian deadlift technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Barbell Bench Press",
+              "pattern": "press",
+              "prescription": "2 x 5",
+              "detail": "RPE 7.",
+              "cue": "",
+              "videoQuery": "barbell bench press technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Weighted Pull-up",
+              "pattern": "pullup",
+              "prescription": "2 x 5",
+              "detail": "RPE 7.",
+              "cue": "",
+              "videoQuery": "weighted pull up technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Standing Calf Raise",
+              "pattern": "calf",
+              "prescription": "3 x 12",
+              "detail": "Heavy, 2 s pause at the top. Your insurance for the road miles.",
+              "cue": "",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Easy Aerobic Run",
+              "pattern": "run",
+              "prescription": "3 km (~17 min)",
+              "detail": "HR 135-150, usually 5:35-5:55/km for you. Heart rate wins: over 150, slow down or walk until it drops.\nStraight after the weights, on the treadmill at 1%. It spreads the week's running so Sunday doesn't carry it all.",
+              "cue": "You should be able to talk in full sentences.",
+              "km": 3,
+              "hardKm": 0,
+              "log": {
+                "fields": [
+                  {
+                    "key": "distance",
+                    "label": "Distance",
+                    "placeholder": "km",
+                    "inputmode": "decimal",
+                    "unit": "km"
+                  },
+                  {
+                    "key": "mins",
+                    "label": "Time",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min"
+                  },
+                  {
+                    "key": "hr",
+                    "label": "Avg HR",
+                    "placeholder": "bpm",
+                    "inputmode": "numeric",
+                    "unit": "bpm"
+                  },
+                  {
+                    "key": "z2",
+                    "label": "Mins in Zone 2",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min in Z2"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Cool-Down",
+              "pattern": "core",
+              "prescription": "5 min",
+              "detail": "Easy movement + a brief stretch.",
+              "cue": ""
+            }
+          ]
+        },
+        {
+          "date": "2027-05-13",
+          "dayName": "Thursday",
+          "sessionType": "run",
+          "title": "Easy Run",
+          "subtitle": "All Zone 2 - road or treadmill",
+          "blocks": [
+            {
+              "name": "Easy Aerobic Run",
+              "pattern": "run",
+              "prescription": "5 km (~29 min)",
+              "detail": "HR 135-150, usually 5:35-5:55/km for you. Heart rate wins: over 150, slow down or walk until it drops.\nTreadmill at 1% is fine. Log the treadmill's distance - your watch reads long on a treadmill.",
+              "cue": "You should be able to talk in full sentences.",
+              "km": 5,
+              "hardKm": 0,
+              "log": {
+                "fields": [
+                  {
+                    "key": "distance",
+                    "label": "Distance",
+                    "placeholder": "km",
+                    "inputmode": "decimal",
+                    "unit": "km"
+                  },
+                  {
+                    "key": "mins",
+                    "label": "Time",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min"
+                  },
+                  {
+                    "key": "hr",
+                    "label": "Avg HR",
+                    "placeholder": "bpm",
+                    "inputmode": "numeric",
+                    "unit": "bpm"
+                  },
+                  {
+                    "key": "z2",
+                    "label": "Mins in Zone 2",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min in Z2"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "date": "2027-05-14",
+          "dayName": "Friday",
+          "sessionType": "gym",
+          "title": "HYROX Upkeep (light)",
+          "subtitle": "Station skills, legs kept fresh for Sunday",
+          "blocks": [
+            {
+              "name": "Warm-Up",
+              "pattern": "run",
+              "prescription": "5-8 min",
+              "detail": "Easy movement - just enough to feel ready.",
+              "cue": "Keep it light - this session is intentionally shorter this week."
+            },
+            {
+              "name": "SkiErg",
+              "pattern": "skierg",
+              "prescription": "2 x 250m, 60 s rest",
+              "detail": "Race pace.",
+              "cue": "",
+              "log": {
+                "fields": [
+                  {
+                    "key": "power",
+                    "label": "Power Setting",
+                    "placeholder": "e.g. 8",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  },
+                  {
+                    "key": "time",
+                    "label": "Time",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Sled Push - race load",
+              "pattern": "sledpush",
+              "prescription": "2 x 12.5m at 152 kg",
+              "detail": "Smooth, full rest.",
+              "cue": "Arms locked, hips low, short fast steps.",
+              "videoQuery": "hyrox sled push technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Load",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  },
+                  {
+                    "key": "time",
+                    "label": "Time",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Sled Pull - clean resets",
+              "pattern": "sledpull",
+              "prescription": "3 x 12.5m at 60-80 kg",
+              "detail": "Set-up: mark a 2 m box with tape or chalk at the pulling end.\nBefore you grip: front foot 15-20 cm behind the front line. Look down and check it.\nOne deliberate reset per lane.",
+              "cue": "Light. This is footwork, not strength.",
+              "videoQuery": "hyrox sled pull technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "clean",
+                    "label": "Clean lanes",
+                    "placeholder": "e.g. 6",
+                    "inputmode": "numeric",
+                    "unit": " clean"
+                  },
+                  {
+                    "key": "time",
+                    "label": "Avg lane",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Dead Bug",
+              "pattern": "deadbug",
+              "prescription": "3 x 8 /side",
+              "detail": "Lower back pressed into the floor.",
+              "cue": ""
+            },
+            {
+              "name": "Cool-Down",
+              "pattern": "core",
+              "prescription": "5 min",
+              "detail": "Easy movement + a brief stretch.",
+              "cue": ""
+            }
+          ]
+        },
+        {
+          "date": "2027-05-15",
+          "dayName": "Saturday",
+          "sessionType": "rest",
+          "title": "Rest / Active Recovery",
+          "subtitle": "Fresh legs for the long run",
+          "blocks": [
+            {
+              "name": "Rest / Active Recovery",
+              "pattern": "rest",
+              "prescription": "Full rest day",
+              "detail": "Full rest, or a 20-30 min easy walk plus the off-day mobility routine.",
+              "cue": ""
+            }
+          ]
+        },
+        {
+          "date": "2027-05-16",
+          "dayName": "Sunday",
+          "sessionType": "run",
+          "title": "Long Road Run",
+          "subtitle": "Taper - 7 days out",
+          "blocks": [
+            {
+              "name": "Long Aerobic Run",
+              "pattern": "run",
+              "prescription": "12 km (~69 min)",
+              "detail": "HR 135-150, usually 5:35-5:55/km for you. Up to 155 is OK in the last 20 min only.\nOutdoors on the road today, to rebuild tarmac durability.",
+              "cue": "Time on feet. Finish feeling you could do 2 km more.",
+              "km": 12,
+              "hardKm": 0,
+              "road": true,
+              "log": {
+                "fields": [
+                  {
+                    "key": "distance",
+                    "label": "Distance",
+                    "placeholder": "km",
+                    "inputmode": "decimal",
+                    "unit": "km"
+                  },
+                  {
+                    "key": "mins",
+                    "label": "Time",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min"
+                  },
+                  {
+                    "key": "hr",
+                    "label": "Avg HR",
+                    "placeholder": "bpm",
+                    "inputmode": "numeric",
+                    "unit": "bpm"
+                  },
+                  {
+                    "key": "z2",
+                    "label": "Mins in Zone 2",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min in Z2"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "weekNum": 42,
+      "phase": "Half Marathon - Taper & Race",
+      "dateRange": "May 17 - May 23",
+      "runTarget": {
+        "km": 11,
+        "hardKm": 2,
+        "longKm": 5,
+        "easyPct": 82,
+        "z2Min": 45,
+        "tag": "race"
+      },
+      "days": [
+        {
+          "date": "2027-05-17",
+          "dayName": "Monday",
+          "sessionType": "rest",
+          "title": "Rest / Active Recovery",
+          "subtitle": "Race week",
+          "blocks": [
+            {
+              "name": "Rest / Active Recovery",
+              "pattern": "rest",
+              "prescription": "Full rest day",
+              "detail": "Full rest, or a 20-30 min easy walk plus the off-day mobility routine.",
+              "cue": ""
+            }
+          ]
+        },
+        {
+          "date": "2027-05-18",
+          "dayName": "Tuesday",
+          "sessionType": "run",
+          "title": "Race-Pace Reminder",
+          "subtitle": "Short",
+          "blocks": [
+            {
+              "name": "Half Marathon Pace",
+              "pattern": "run",
+              "prescription": "2 km steady",
+              "detail": "Warm-up and cool-down: 3 km in total, HR under 150.\nPace: 4:55-4:58/km, HR 165-172.\nRecovery: none - run it in one go.\nWhere: on the road - you race on tarmac. Only use a treadmill (1%) if it's dark or icy.",
+              "cue": "Sub-1:45 needs 4:58/km. Learn what it feels like.",
+              "km": 5,
+              "hardKm": 2,
+              "road": true,
+              "log": {
+                "fields": [
+                  {
+                    "key": "time",
+                    "label": "Average rep",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": "",
+                    "parts": "ms"
+                  },
+                  {
+                    "key": "distance",
+                    "label": "Distance",
+                    "placeholder": "km",
+                    "inputmode": "decimal",
+                    "unit": "km"
+                  },
+                  {
+                    "key": "mins",
+                    "label": "Time",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min"
+                  },
+                  {
+                    "key": "hr",
+                    "label": "Avg HR",
+                    "placeholder": "bpm",
+                    "inputmode": "numeric",
+                    "unit": "bpm"
+                  },
+                  {
+                    "key": "z2",
+                    "label": "Mins in Zone 2",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min in Z2"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "date": "2027-05-19",
+          "dayName": "Wednesday",
+          "sessionType": "gym",
+          "title": "Opener: Full Body",
+          "subtitle": "Light activation only - last gym session",
+          "blocks": [
+            {
+              "name": "Warm-Up",
+              "pattern": "run",
+              "prescription": "5-8 min",
+              "detail": "Easy movement - just enough to feel ready.",
+              "cue": "Keep it light - this session is intentionally shorter this week."
+            },
+            {
+              "name": "Front Squat",
+              "pattern": "squat",
+              "prescription": "2 x 3",
+              "detail": "Light.",
+              "cue": "",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Bench Press",
+              "pattern": "press",
+              "prescription": "2 x 4",
+              "detail": "Light.",
+              "cue": "",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Weighted Pull-up",
+              "pattern": "pullup",
+              "prescription": "2 x 5",
+              "detail": "Bodyweight or light.",
+              "cue": "",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Cool-Down",
+              "pattern": "core",
+              "prescription": "5 min",
+              "detail": "Easy movement + a brief stretch.",
+              "cue": ""
+            }
+          ]
+        },
+        {
+          "date": "2027-05-20",
+          "dayName": "Thursday",
+          "sessionType": "run",
+          "title": "Easy Road Run + Strides",
+          "subtitle": "",
+          "blocks": [
+            {
+              "name": "Easy Aerobic Run",
+              "pattern": "run",
+              "prescription": "4 km (~23 min)",
+              "detail": "HR 135-150, usually 5:35-5:55/km for you. Heart rate wins: over 150, slow down or walk until it drops.\nOutdoors on the road today, to rebuild tarmac durability.",
+              "cue": "You should be able to talk in full sentences.",
+              "km": 4,
+              "hardKm": 0,
+              "road": true,
+              "log": {
+                "fields": [
+                  {
+                    "key": "distance",
+                    "label": "Distance",
+                    "placeholder": "km",
+                    "inputmode": "decimal",
+                    "unit": "km"
+                  },
+                  {
+                    "key": "mins",
+                    "label": "Time",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min"
+                  },
+                  {
+                    "key": "hr",
+                    "label": "Avg HR",
+                    "placeholder": "bpm",
+                    "inputmode": "numeric",
+                    "unit": "bpm"
+                  },
+                  {
+                    "key": "z2",
+                    "label": "Mins in Zone 2",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min in Z2"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Strides",
+              "pattern": "run",
+              "prescription": "4 x 20 sec",
+              "detail": "At the end of the run. Quick but relaxed, full recovery between.",
+              "cue": "Leg speed, not effort."
+            }
+          ]
+        },
+        {
+          "date": "2027-05-21",
+          "dayName": "Friday",
+          "sessionType": "rest",
+          "title": "Rest",
+          "subtitle": "Fuel-up starts - see the Fuel tab",
+          "blocks": [
+            {
+              "name": "Rest / Active Recovery",
+              "pattern": "rest",
+              "prescription": "Full rest day",
+              "detail": "Full rest. Carbs step up today.",
+              "cue": ""
+            }
+          ]
+        },
+        {
+          "date": "2027-05-22",
+          "dayName": "Saturday",
+          "sessionType": "run",
+          "title": "Pre-Race Shakeout",
+          "subtitle": "Fuel-up day",
+          "blocks": [
+            {
+              "name": "Easy Jog",
+              "pattern": "run",
+              "prescription": "10-15 min",
+              "detail": "Very easy + 2-3 strides. Biggest carb meal at lunch.",
+              "cue": "Lay out kit, number and gels tonight.",
+              "km": 2,
+              "hardKm": 0,
+              "log": {
+                "fields": [
+                  {
+                    "key": "distance",
+                    "label": "Distance",
+                    "placeholder": "km",
+                    "inputmode": "decimal",
+                    "unit": "km"
+                  },
+                  {
+                    "key": "mins",
+                    "label": "Time",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min"
+                  },
+                  {
+                    "key": "hr",
+                    "label": "Avg HR",
+                    "placeholder": "bpm",
+                    "inputmode": "numeric",
+                    "unit": "bpm"
+                  },
+                  {
+                    "key": "z2",
+                    "label": "Mins in Zone 2",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min in Z2"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "date": "2027-05-23",
+          "dayName": "Sunday",
+          "sessionType": "race",
+          "title": "RACE DAY - Great Manchester Half",
+          "subtitle": "A-race - your first half marathon",
+          "blocks": [
+            {
+              "name": "Great Manchester Half Marathon",
+              "pattern": "run",
+              "prescription": "21.1 km, sub-1:45",
+              "detail": "Goal: sub-1:45, which is 4:58/km.\nKm 1-3: 5:00/km. Let people go.\nKm 4-19: 4:55-4:58/km. HR 165-172 to km 15, then up to 178.\nKm 20-21: whatever you have left.\nCheckpoints, at the latest: 5 km in 24:55, 10 km in 49:45, 15 km in 1:14:35, 20 km in 1:39:25. Trust the km markers over your watch.\nGels: about 35 and 70 min, with water.\nBackup goals: 1:50 is 5:12/km. Finishing strong is still a win.",
+              "cue": "The first 5 km should feel too easy."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "weekNum": 43,
+      "phase": "Season Recovery",
+      "dateRange": "May 24 - May 30",
+      "runTarget": {
+        "km": 4,
+        "hardKm": 0,
+        "longKm": 4,
+        "easyPct": 100,
+        "z2Min": 20,
+        "tag": ""
+      },
+      "days": [
+        {
+          "date": "2027-05-24",
+          "dayName": "Monday",
+          "sessionType": "rest",
+          "title": "Recovery",
+          "subtitle": "The day after the half",
+          "blocks": [
+            {
+              "name": "Rest / Active Recovery",
+              "pattern": "rest",
+              "prescription": "Full rest day",
+              "detail": "Easy walk, eat well. Log your time on Sunday's page.",
+              "cue": ""
+            }
+          ]
+        },
+        {
+          "date": "2027-05-25",
+          "dayName": "Tuesday",
+          "sessionType": "rest",
+          "title": "Easy Walk",
+          "subtitle": "",
+          "blocks": [
+            {
+              "name": "Rest / Active Recovery",
+              "pattern": "rest",
+              "prescription": "Full rest day",
+              "detail": "20-30 min walk + the off-day mobility routine.",
+              "cue": ""
+            }
+          ]
+        },
+        {
+          "date": "2027-05-26",
+          "dayName": "Wednesday",
+          "sessionType": "rest",
+          "title": "Rest / Active Recovery",
+          "subtitle": "",
+          "blocks": [
+            {
+              "name": "Rest / Active Recovery",
+              "pattern": "rest",
+              "prescription": "Full rest day",
+              "detail": "Full rest, or a 20-30 min easy walk plus the off-day mobility routine.",
+              "cue": ""
+            }
+          ]
+        },
+        {
+          "date": "2027-05-27",
+          "dayName": "Thursday",
+          "sessionType": "gym",
+          "title": "Easy Flush",
+          "subtitle": "",
+          "blocks": [
+            {
+              "name": "Warm-Up",
+              "pattern": "run",
+              "prescription": "5-8 min",
+              "detail": "Easy movement - just enough to feel ready.",
+              "cue": "Keep it light - this session is intentionally shorter this week."
+            },
+            {
+              "name": "Easy bike or row",
+              "pattern": "rowerg",
+              "prescription": "20 min",
+              "detail": "Conversational, HR under 130.",
+              "cue": "",
+              "log": {
+                "fields": [
+                  {
+                    "key": "time",
+                    "label": "Time",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Cool-Down",
+              "pattern": "core",
+              "prescription": "5 min",
+              "detail": "Easy movement + a brief stretch.",
+              "cue": ""
+            }
+          ]
+        },
+        {
+          "date": "2027-05-28",
+          "dayName": "Friday",
+          "sessionType": "run",
+          "title": "Easy Run",
+          "subtitle": "Only if stairs feel normal",
+          "blocks": [
+            {
+              "name": "Easy Aerobic Run",
+              "pattern": "run",
+              "prescription": "4 km (~23 min)",
+              "detail": "HR 135-150, usually 5:35-5:55/km for you. Heart rate wins: over 150, slow down or walk until it drops.\nVery easy, HR under 145.",
+              "cue": "You should be able to talk in full sentences.",
+              "km": 4,
+              "hardKm": 0,
+              "log": {
+                "fields": [
+                  {
+                    "key": "distance",
+                    "label": "Distance",
+                    "placeholder": "km",
+                    "inputmode": "decimal",
+                    "unit": "km"
+                  },
+                  {
+                    "key": "mins",
+                    "label": "Time",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min"
+                  },
+                  {
+                    "key": "hr",
+                    "label": "Avg HR",
+                    "placeholder": "bpm",
+                    "inputmode": "numeric",
+                    "unit": "bpm"
+                  },
+                  {
+                    "key": "z2",
+                    "label": "Mins in Zone 2",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min in Z2"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "date": "2027-05-29",
+          "dayName": "Saturday",
+          "sessionType": "rest",
+          "title": "Rest / Active Recovery",
+          "subtitle": "",
+          "blocks": [
+            {
+              "name": "Rest / Active Recovery",
+              "pattern": "rest",
+              "prescription": "Full rest day",
+              "detail": "Full rest, or a 20-30 min easy walk plus the off-day mobility routine.",
+              "cue": ""
+            }
+          ]
+        },
+        {
+          "date": "2027-05-30",
+          "dayName": "Sunday",
+          "sessionType": "rest",
+          "title": "Season Debrief",
+          "subtitle": "All done",
+          "blocks": [
+            {
+              "name": "Rest / Active Recovery",
+              "pattern": "rest",
+              "prescription": "Full rest day",
+              "detail": "Compare all your races in the Targets tab, then decide what's next.",
               "cue": ""
             }
           ]
@@ -18928,3 +24511,5 @@ const PROGRAM = {
     }
   ]
 };
+
+(window.HYROX_FILES = window.HYROX_FILES || {})['program-data'] = 'v8'; /* end hyrox v8 */

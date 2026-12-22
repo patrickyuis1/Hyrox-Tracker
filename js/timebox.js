@@ -3,7 +3,8 @@
    has to type ":" on a phone keypad. Typing fills a box and jumps to the
    next; backspace on an empty box jumps back.
      TimeBox.html(name, secs, {parts:'hms'|'ms'|'hm', clock:false})
-     TimeBox.wire(root, (name, secs) => ...)   fires when a box changes
+     TimeBox.wire(root, (name, secs) => ..., onEdit)   fires when you leave the
+       box; onEdit fires on every keystroke, so callers can save as you type
      TimeBox.parse("1:02:30") -> 3750   TimeBox.format(3750) -> "1:02:30"
    ===================================================================== */
 const TimeBox = (function(){
@@ -74,7 +75,7 @@ const TimeBox = (function(){
     return !bad;
   }
 
-  function wire(root, onChange){
+  function wire(root, onChange, onEdit){
     root.querySelectorAll('.tbox').forEach(box => {
       const ins = [...box.querySelectorAll('.tb-in')];
       ins.forEach((inp, i) => {
@@ -82,8 +83,10 @@ const TimeBox = (function(){
         inp.addEventListener('input', () => {
           const clean = inp.value.replace(/\D/g, '').slice(0, +inp.getAttribute('maxlength'));
           if (clean !== inp.value) inp.value = clean;
+          box._dirty = true;
           if (clean.length >= +inp.getAttribute('maxlength') && ins[i + 1]) ins[i + 1].focus();
           valid(box);
+          if (onEdit) onEdit(box);
         });
         inp.addEventListener('keydown', e => {
           if (e.key === 'Backspace' && inp.value === '' && ins[i - 1]){ e.preventDefault(); ins[i - 1].focus(); }
@@ -92,7 +95,6 @@ const TimeBox = (function(){
         inp.addEventListener('change', () => {
           // tidy display: pad minutes / seconds once the box is left
           if (inp.value !== '' && inp.getAttribute('maxlength') === '2') inp.value = inp.value.padStart(2, '0');
-          box._dirty = true;
         });
       });
       // Report once focus leaves the whole h/m/s group, so moving from the
@@ -100,7 +102,7 @@ const TimeBox = (function(){
       const fire = () => {
         if (!box._dirty) return;
         box._dirty = false;
-        if (!valid(box)) return;
+        valid(box);
         if (onChange) onChange(box.getAttribute('data-tbox'), read(box), box);
       };
       box.addEventListener('focusout', e => {
@@ -112,3 +114,5 @@ const TimeBox = (function(){
 
   return { html, wire, read, parse, format, valid };
 })();
+
+(window.HYROX_FILES = window.HYROX_FILES || {})['timebox'] = 'v8'; /* end hyrox v8 */

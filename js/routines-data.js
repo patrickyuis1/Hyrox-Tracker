@@ -31,8 +31,8 @@ const ROUTINES = {
     ],
   },
   raceWarmup: {
-    name: "Race-Day Warm-Up",
-    tab: "Race day",
+    name: "HYROX Race Warm-Up",
+    tab: "HYROX race",
     duration: "15 min",
     when: "Finish 10-15 min before your start wave. Times are on the Fuel tab once you set your start time.",
     steps: [
@@ -42,7 +42,34 @@ const ROUTINES = {
       { name: "Ankle rocks", pattern: "anklerock", dose: "8 /side", cue: "" },
       { name: "A-skips", pattern: "askip", dose: "2 x 15 m", cue: "" },
       { name: "Band pull-aparts", pattern: "pullapart", dose: "15 reps", cue: "" },
-      { name: "Build-ups", pattern: "run", dose: "3 x 15 s", cue: "Build to Run 1 pace (4:50/km), walk back. Then stay warm - jacket on until the start." },
+      { name: "Build-ups", pattern: "run", dose: "3 x 15 s", cue: "Build to your Run 1 pace, walk back. Then stay warm - jacket on until the start." },
+    ],
+  },
+  raceWarmupMetrix: {
+    name: "METRIX Warm-Up",
+    tab: "METRIX",
+    duration: "15 min",
+    when: "Finish 5-10 min before your first station. Five hard 10-minute efforts, so arrive warm but not tired.",
+    steps: [
+      { name: "Easy erg", pattern: "run", dose: "5 min", cue: "Whichever machine you start on, or an easy jog if they're all taken." },
+      { name: "World's greatest stretch", pattern: "wgs", dose: "3 /side", cue: "" },
+      { name: "Leg swings", pattern: "legswing", dose: "10 + 10 /leg", cue: "" },
+      { name: "Band pull-aparts", pattern: "pullapart", dose: "15 reps", cue: "" },
+      { name: "Ankle rocks", pattern: "anklerock", dose: "8 /side", cue: "For the lateral burpees and shuttle turns." },
+      { name: "Pick-ups on your first machine", pattern: "run", dose: "3 x 20 s", cue: "Build to the pace you'll hold for 10 min. Practise two changeovers with your partner." },
+    ],
+  },
+  raceWarmupHalf: {
+    name: "Half Marathon Warm-Up",
+    tab: "Half marathon",
+    duration: "10 min",
+    when: "Finish about 10 min before the gun. Keep it short: 21 km is long enough, and the first 3 km are easy.",
+    steps: [
+      { name: "Easy jog", pattern: "run", dose: "5 min", cue: "Slower than your easy pace." },
+      { name: "Leg swings", pattern: "legswing", dose: "10 + 10 /leg", cue: "" },
+      { name: "Ankle rocks", pattern: "anklerock", dose: "8 /side", cue: "" },
+      { name: "A-skips", pattern: "askip", dose: "2 x 15 m", cue: "" },
+      { name: "Strides", pattern: "run", dose: "3 x 20 s", cue: "Build to race pace, about 4:58/km. No faster. Then keep a layer on until the start." },
     ],
   },
   cooldown: {
@@ -80,4 +107,6 @@ const ROUTINES = {
     ],
   },
 };
-const ROUTINE_ORDER = ["gymWarmup", "runWarmup", "raceWarmup", "cooldown", "offday"];
+const ROUTINE_ORDER = ["gymWarmup", "runWarmup", "raceWarmup", "raceWarmupMetrix", "raceWarmupHalf", "cooldown", "offday"];
+
+(window.HYROX_FILES = window.HYROX_FILES || {})['routines-data'] = 'v8'; /* end hyrox v8 */

@@ -16,13 +16,12 @@ const FuelUI = (function(){
 
   /* ---------------- settings ---------------- */
   function settings(){
-    let s = {};
-    try { s = JSON.parse(localStorage.getItem(ctx.nsKey(SETTINGS_KEY))) || {}; } catch(e){}
+    const s = ctx.readObj(SETTINGS_KEY);
     if (!s.starts || typeof s.starts !== 'object') s.starts = {};
     return s;
   }
   function saveSettings(s){
-    try { localStorage.setItem(ctx.nsKey(SETTINGS_KEY), JSON.stringify(s)); } catch(e){}
+    return ctx.writeObj(SETTINGS_KEY, s);
   }
   function weight(){
     const w = parseFloat(settings().weight);
@@ -53,6 +52,8 @@ const FuelUI = (function(){
     ]);
   }
   function raceName(r){ return r.city ? `${r.label} · ${r.city}` : r.label; }
+  function shortName(r){ return r.short || r.city || r.label; }
+  function kindOf(r){ return r.kind || 'hyrox'; }
   // The race whose week you're heading into (or just finished).
   function upcomingRace(){
     const t = ctx.todayISO();
@@ -87,6 +88,8 @@ const FuelUI = (function(){
       const kind = (s && s.sessionType === 'rest') ? 'rest' : 'training';
       d = Object.assign(d, FUEL_PLAN.dynamic[kind]);
     }
+    const special = (FUEL_PLAN.byKind[kindOf(race)] || {})[offset];
+    if (special) d = Object.assign(d, special);
     if (offset === -1 && variantFor(startFor(race)) === 'early'){
       d.focus = `${d.focus} ${FUEL_PLAN.earlyStartNote}`;
     }
@@ -114,9 +117,9 @@ const FuelUI = (function(){
     const d = dayFor(hit.race, hit.offset);
     if (!d) return '';
     const w = weight();
-    const city = hit.race.city || hit.race.label;
+    const city = shortName(hit.race);
     const line = d.race
-      ? `Race-day timeline for a ${ctx.escapeHtml(startFor(hit.race))} start: meals, drinks, caffeine and recovery.`
+      ? `Race-day timeline for ${hit.race.startWindow || settings().starts[hit.race.id] ? 'a' : 'an assumed'} ${ctx.escapeHtml(startFor(hit.race))} start: meals, drinks, caffeine and recovery.`
       : `<b>${round5(d.carbs * w)} g</b> carbs · <b>${round5(d.protein * w)} g</b> protein · <b>${ctx.escapeHtml(d.fluid)}</b> fluid${/^(none|optional)$/i.test(d.electrolytes) ? '' : ` · <b>${ctx.escapeHtml(d.electrolytes)}</b> electrolytes`}`;
     return `<button class="fuel-today" data-fuel-race="${hit.race.id}" data-fuel-offset="${hit.offset}">
       <span class="ft-off">${offLabel(hit.offset)}</span>
@@ -134,6 +137,27 @@ const FuelUI = (function(){
   function optionsHTML(opts){
     return `<ul class="meal-opts">${opts.map(o => `<li><span class="mo-text">${ctx.escapeHtml(o.text)}</span><span class="mo-macros">C ${o.c} · P ${o.p}</span></li>`).join('')}</ul>`;
   }
+  // How many snacks bring this menu closest to the target, what that adds up to,
+  // and how much to scale portions for a body weight other than the default.
+  function dayMenu(d, w){
+    const meals = FUEL_PLAN.meals[d.mealSet];
+    if (!meals) return null;
+    const avg = (list, k) => list.reduce((t, o) => t + o[k], 0) / list.length;
+    const mains = Object.keys(meals).filter(s => s !== 'Snacks');
+    const c0 = mains.reduce((t, s) => t + avg(meals[s], 'c'), 0), p0 = mains.reduce((t, s) => t + avg(meals[s], 'p'), 0);
+    const sc = avg(meals.Snacks, 'c'), sp = avg(meals.Snacks, 'p');
+    const base = d.carbs * DEFAULT_WEIGHT;
+    let n = 1;
+    for (let i = 1; i <= 4; i++) if (Math.abs(c0 + i * sc - base) < Math.abs(c0 + n * sc - base)) n = i;
+    const scale = w / DEFAULT_WEIGHT;
+    const scaled = Math.abs(scale - 1) >= 0.04;
+    return { snacks: n, scale, scaled, carbs: (c0 + n * sc) * (scaled ? scale : 1), protein: (p0 + n * sp) * (scaled ? scale : 1) };
+  }
+  function menuHintHTML(d, w){
+    const m = dayMenu(d, w);
+    if (!m) return '';
+    return `<p class="meal-hint">Pick one option per meal plus <b>${m.snacks} snack${m.snacks === 1 ? '' : 's'}</b>. ${m.scaled ? `At your weight, make every portion about <b>x${(Math.round(m.scale * 20) / 20)}</b>. ` : ''}That comes to about ${round5(m.carbs)} g carbs and ${round5(m.protein)} g protein.</p>`;
+  }
   function mealsHTML(set){
     const meals = FUEL_PLAN.meals[set];
     if (!meals) return '';
@@ -143,10 +167,10 @@ const FuelUI = (function(){
         ${optionsHTML(meals[slot])}
       </div>`).join('');
   }
-  function timelineHTML(start){
+  function timelineHTML(start, kind){
     const v = variantFor(start);
     const items = FUEL_PLAN.raceTimeline
-      .filter(t => !t.variants || t.variants.includes(v))
+      .filter(t => (!t.variants || t.variants.includes(v)) && (!t.kinds || t.kinds.includes(kind)))
       .slice().sort((a, b) => a.at - b.at);
     return `<ol class="timeline">${items.map(t => `
       <li class="tl-item ${t.at === 0 ? 'is-start' : ''}">
@@ -180,16 +204,19 @@ const FuelUI = (function(){
     const sub = daysToPlan > 0
       ? `Fuel plan starts ${shortDate(planStart)} - ${daysToPlan} day${daysToPlan === 1 ? '' : 's'} away.`
       : (offsetOf(today, race) > WINDOW.to ? 'Race done - here for reference.' : 'You are in race week.');
-    const windowNote = race.startWindow
-      ? `Wave window ${race.startWindow[0]}-${race.startWindow[1]}. Set your exact time once it's announced.`
-      : '';
+    const isSet = /^\d{1,2}:\d{2}$/.test(settings().starts[race.id] || '');
+    const windowNote = !race.startWindow && !isSet
+      ? `No start time announced yet, so this assumes ${start}. Change it when you know yours and the timeline moves with it.`
+      : race.startWindow
+      ? `${kindOf(race) === 'half' ? 'Listed start' : 'Wave window'} ${race.startWindow[0]}-${race.startWindow[1]}. Set your exact time once it's announced.`
+      : 'Set your heat time once it\'s announced - the timeline moves with it.';
 
     const d = dayFor(race, offset);
     const dateISO = ctx.addDays(race.date, offset);
     const session = sessionOn(dateISO);
 
     const raceChips = list.filter(r => ctx.addDays(r.date, WINDOW.to) >= today || r.id === race.id).map(r =>
-      `<button class="race-chip ${r.id === race.id ? 'is-on' : ''}" data-race="${r.id}">${ctx.escapeHtml(r.city || r.label)}<span>${ctx.fromISO(r.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}</span></button>`
+      `<button class="race-chip ${r.id === race.id ? 'is-on' : ''}" data-race="${r.id}">${ctx.escapeHtml(shortName(r))}<span>${ctx.fromISO(r.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}</span></button>`
     ).join('');
 
     const dayChips = FUEL_PLAN.days.map(x => {
@@ -210,7 +237,7 @@ const FuelUI = (function(){
           ${tile('Recovery', `${round5(1.1 * w)} g`, 'carbs + 30-40 g protein', 'is-carb')}
         </div>
         <h3 class="fuel-h3">Timeline for a ${ctx.escapeHtml(start)} start <span class="variant-tag">${{ early: 'early wave', mid: 'late-morning wave', late: 'afternoon wave' }[variant]}</span></h3>
-        ${timelineHTML(start)}`;
+        ${timelineHTML(start, kindOf(race))}`;
     } else {
       body = `
         <div class="tiles">
@@ -220,7 +247,7 @@ const FuelUI = (function(){
           ${tile('Electrolytes', ctx.escapeHtml(d.electrolytes), ctx.escapeHtml(d.electrolytesNote || ''), 'is-fluid')}
         </div>
         <p class="fibre-line"><span>Fibre</span>${ctx.escapeHtml(d.fibre)}</p>
-        <p class="meal-hint">Pick one option per meal. Numbers are for ~70 kg - scale portions to land near ${round5(d.carbs * w)} g carbs across 3 meals and 2-3 snacks.</p>
+        ${menuHintHTML(d, w)}
         ${mealsHTML(d.mealSet)}`;
     }
 
@@ -235,7 +262,7 @@ const FuelUI = (function(){
 
       <div class="fuel-settings">
         <label class="fs-field"><span>Body weight</span><span class="fs-input"><input id="fuelWeight" type="text" inputmode="decimal" value="${ctx.escapeHtml(String(s.weight || DEFAULT_WEIGHT))}" maxlength="5"><em>kg</em></span></label>
-        <div class="fs-field"><span>${ctx.escapeHtml(race.city || race.label)} start (24-hour)</span>${TimeBox.html('fuelStart', minutesOf(start) * 60, { parts: 'hm', clock: true, label: 'Race start' })}</div>
+        <div class="fs-field"><span>${ctx.escapeHtml(shortName(race))} start (24-hour)</span>${TimeBox.html('fuelStart', minutesOf(start) * 60, { parts: 'hm', clock: true, label: 'Race start' })}</div>
         ${windowNote ? `<p class="fs-note">${ctx.escapeHtml(windowNote)}</p>` : ''}
       </div>
 
@@ -258,6 +285,8 @@ const FuelUI = (function(){
         <dl class="supps">${FUEL_PLAN.supplements.map(x => `<dt>${ctx.escapeHtml(x.name)}</dt><dd>${ctx.escapeHtml(x.how)}</dd>`).join('')}</dl>
       </section>
 
+      ${kindOf(race) === 'half' ? `<section class="fuel-card"><h2 class="fc-title">Practise it first</h2><ul class="rules">${FUEL_PLAN.halfPractice.map(x => `<li>${ctx.escapeHtml(x)}</li>`).join('')}</ul></section>` : ''}
+
       <section class="fuel-card">
         <h2 class="fc-title">Ground rules</h2>
         <ul class="rules">${FUEL_PLAN.rules.map(r => `<li>${ctx.escapeHtml(r)}</li>`).join('')}</ul>
@@ -273,23 +302,28 @@ const FuelUI = (function(){
     }));
     const wIn = el.querySelector('#fuelWeight');
     wIn.addEventListener('change', () => {
-      const v = parseFloat(wIn.value);
+      const v = parseFloat(wIn.value.replace(',', '.'));
       const cur = settings();
       if (v >= 35 && v <= 160){ cur.weight = Math.round(v * 10) / 10; saveSettings(cur); }
+      else ctx.toast('Body weight should be between 35 and 160 kg.', { bad: true });
       select(race.id, offset);
       renderTab(el);
     });
     const sBox = el.querySelector('[data-tbox="fuelStart"]');
     TimeBox.wire(sBox.parentNode, (n, secs) => {
       if (secs === null) return;
+      if (!TimeBox.valid(sBox)) return ctx.toast('Start times run from 00:00 to 23:59.', { bad: true });
       const cur = settings();
       const mins = Math.round(secs / 60);
       cur.starts[race.id] = `${String(Math.floor(mins / 60)).padStart(2, '0')}:${String(mins % 60).padStart(2, '0')}`;
       saveSettings(cur);
+      if (!el.contains(sBox)) return;      // already moved on to another race or tab
       select(race.id, offset);
       renderTab(el);
     });
   }
 
-  return { init, renderTab, todayCardHTML, select, raceWindowFor, clockAt, variantFor };
+  return { init, renderTab, todayCardHTML, select, raceWindowFor, clockAt, variantFor, dayMenu, dayFor };
 })();
+
+(window.HYROX_FILES = window.HYROX_FILES || {})['fuel'] = 'v8'; /* end hyrox v8 */

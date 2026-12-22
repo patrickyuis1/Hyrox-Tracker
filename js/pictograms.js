@@ -328,4 +328,22 @@ const PICTOGRAMS = {
 
 };
 
+
+/* ---------- BIKE (BikeErg) ---------- */
+PICTOGRAMS.bike = svgWrap('bike', `
+    <circle class="p-head" cx="60" cy="18" r="8"/>
+    <line x1="58" y1="26" x2="44" y2="54"/>
+    <line x1="56" y1="32" x2="72" y2="46"/>
+    <line x1="44" y1="54" x2="62" y2="58"/>
+    <g class="p-leg"><line x1="62" y1="58" x2="56" y2="84"/><line x1="56" y1="84" x2="62" y2="96"/></g>
+    <line class="p-prop" x1="40" y1="54" x2="40" y2="100"/><line class="p-prop" x1="72" y1="46" x2="72" y2="100"/>
+    <line class="p-floor" x1="20" y1="104" x2="90" y2="104"/>`,
+    `${BASE_CSS}
+     .pictogram--bike .p-prop, .pictogram--bike .p-floor{ stroke-width:3; opacity:.35; }
+     .pictogram--bike .p-leg{ animation: bk 1.1s linear infinite; transform-origin: 62px 58px; }
+     @keyframes bk{ 0%{ transform:rotate(-20deg); } 50%{ transform:rotate(20deg); } 100%{ transform:rotate(-20deg); } }
+    `);
+
 if (typeof module !== 'undefined') { module.exports = { PICTOGRAMS }; }
+
+(window.HYROX_FILES = window.HYROX_FILES || {})['pictograms'] = 'v8'; /* end hyrox v8 */

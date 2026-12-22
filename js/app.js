@@ -16,6 +16,10 @@
   const PROFILES_KEY = 'hyroxProfiles_v1';
   const ACTIVE_PROFILE_KEY = 'hyroxActiveProfile_v1';
   const OWN_KEY = 'hyroxOwn_v1';
+  const RUNS_KEY = 'hyroxRunLog_v1';
+  const ORDER_SIG_KEY = 'hyroxOrderSig_v1';
+  const BACKUP_KEY = 'hyroxLastBackup_v1';
+  const BACKUP_SNOOZE_KEY = 'hyroxBackupSnooze_v1';
   // Race weeks are fixed to the real race date, so swapping is switched off for them.
   const RACES = PROGRAM.races || [{ id: 'race1', label: 'Race 1', date: PROGRAM.race1 }, { id: 'race2', label: 'Race 2', date: PROGRAM.race2 }];
   const LOCKED_WEEKS = PROGRAM.weeks.filter(w => w.days.some(d => RACES.some(r => r.date === d.date))).map(w => w.weekNum);
@@ -26,17 +30,23 @@
 
   /* ---------------- profiles (device-local — each browser has its own list) ---------------- */
   function loadProfiles(){
-    try { return JSON.parse(localStorage.getItem(PROFILES_KEY)) || []; }
-    catch(e){ return []; }
+    const list = Store.readList(PROFILES_KEY).filter(p => Store.isObj(p) && typeof p.id === 'string');
+    list.forEach(p => { p.name = String(p.name || 'Me'); });
+    if (list.length) return list;
+    // The profile list is missing or damaged but there is training data here:
+    // rebuild the list from it rather than showing an empty screen.
+    const ids = [...new Set(Store.keys().filter(k => /^hyrox(Progress|ExerciseLog)_v1::/.test(k)).map(k => k.split('::')[1]))];
+    if (!ids.length) return [];
+    const found = ids.map((id, i) => ({ id, name: ids.length === 1 ? 'My profile' : 'Profile ' + (i + 1) }));
+    saveProfiles(found);
+    return found;
   }
-  function saveProfiles(list){
-    try { localStorage.setItem(PROFILES_KEY, JSON.stringify(list)); } catch(e){}
-  }
+  function saveProfiles(list){ return Store.writeJSON(PROFILES_KEY, list); }
   function getActiveProfileId(){
     try { return localStorage.getItem(ACTIVE_PROFILE_KEY); } catch(e){ return null; }
   }
   function setActiveProfileId(id){
-    try { localStorage.setItem(ACTIVE_PROFILE_KEY, id); } catch(e){}
+    if (id) Store.write(ACTIVE_PROFILE_KEY, id); else Store.remove(ACTIVE_PROFILE_KEY);
   }
   function createProfile(name){
     const id = 'p_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2,7);
@@ -47,9 +57,7 @@
   }
   function deleteProfile(id){
     saveProfiles(loadProfiles().filter(p => p.id !== id));
-    [STORAGE_KEY, RACE_TIME_KEY, DAYORDER_KEY, EXLOG_KEY, HOLIDAY_KEY].forEach(base => {
-      try { localStorage.removeItem(nsKey(base, id)); } catch(e){}
-    });
+    [STORAGE_KEY, RACE_TIME_KEY, DAYORDER_KEY, EXLOG_KEY, HOLIDAY_KEY, OWN_KEY, RUNS_KEY, ORDER_SIG_KEY].forEach(base => Store.remove(nsKey(base, id)));
     if (getActiveProfileId() === id) setActiveProfileId(null);
   }
   function avatarColor(name){
@@ -76,7 +84,7 @@
 
   /* ---------------- flatten PROGRAM for lookups ---------------- */
   const DAY_INDEX = {};      // date -> { week, day }  ("day" = the fixed calendar slot: dayName etc.)
-  const FLAT_DATES = [];     // ordered list of all 126 dates
+  const FLAT_DATES = [];     // ordered list of every date in the plan
   PROGRAM.weeks.forEach(w => {
     w.days.forEach(d => {
       DAY_INDEX[d.date] = { week: w, day: d };
@@ -99,51 +107,62 @@
   function weekAllowsSwap(week){ return !LOCKED_WEEKS.includes(week.weekNum); }
 
   /* ---------------- persistence: progress ---------------- */
-  function loadProgress(){
-    try { return JSON.parse(localStorage.getItem(nsKey(STORAGE_KEY))) || {}; }
-    catch(e){ return {}; }
-  }
-  function saveProgress(p){
-    try { localStorage.setItem(nsKey(STORAGE_KEY), JSON.stringify(p)); } catch(e){ /* storage unavailable */ }
-  }
+  function loadProgress(){ return Store.readObj(nsKey(STORAGE_KEY)); }
+  function saveProgress(p){ return Store.writeJSON(nsKey(STORAGE_KEY), p); }
   function isChecked(date, idx){
     const p = loadProgress();
     return !!(p[date] && p[date][idx]);
   }
   function toggleChecked(date, idx){
     const p = loadProgress();
-    if (!p[date]) p[date] = {};
+    if (!Store.isObj(p[date])) p[date] = {};
     p[date][idx] = !p[date][idx];
-    saveProgress(p);
+    return saveProgress(p);
   }
-  function loadRaceTimes(){
-    try { return JSON.parse(localStorage.getItem(nsKey(RACE_TIME_KEY))) || {}; }
-    catch(e){ return {}; }
-  }
+  function loadRaceTimes(){ return Store.readObj(nsKey(RACE_TIME_KEY)); }
   function saveRaceTime(date, val){
     const t = loadRaceTimes();
-    t[date] = val;
-    try { localStorage.setItem(nsKey(RACE_TIME_KEY), JSON.stringify(t)); } catch(e){}
+    if (val) t[date] = val; else delete t[date];
+    return Store.writeJSON(nsKey(RACE_TIME_KEY), t);
   }
 
   /* ---------------- persistence: day-swap arrangement ---------------- */
   // Per week (keyed by that week's Monday date): a permutation of [0..6].
   // perm[i] = which ORIGINAL day-index's content is shown on calendar position i.
-  function loadDayOrder(){
-    try { return JSON.parse(localStorage.getItem(nsKey(DAYORDER_KEY))) || {}; }
-    catch(e){ return {}; }
-  }
-  function saveDayOrder(o){
-    try { localStorage.setItem(nsKey(DAYORDER_KEY), JSON.stringify(o)); } catch(e){}
-  }
+  function loadDayOrder(){ return Store.readObj(nsKey(DAYORDER_KEY)); }
+  function validOrder(o){ return Array.isArray(o) && o.length === 7 && [0,1,2,3,4,5,6].every(i => o.includes(i)); }
   function getWeekOrder(weekStartDate){
-    const o = loadDayOrder();
-    return o[weekStartDate] || [0,1,2,3,4,5,6];
+    const o = loadDayOrder()[weekStartDate];
+    return validOrder(o) ? o : [0,1,2,3,4,5,6];
   }
+  // Remembers which version of the week a move was made on (see dropStaleMoves).
+  function weekSig(week){ return week.days.map(d => `${d.sessionType}:${d.title}:${d.blocks.length}`).join('|'); }
   function setWeekOrder(weekStartDate, perm){
-    const o = loadDayOrder();
+    const o = loadDayOrder(), sigs = Store.readObj(nsKey(ORDER_SIG_KEY));
     o[weekStartDate] = perm;
-    saveDayOrder(o);
+    sigs[weekStartDate] = weekSig(PROGRAM.weeks.find(w => w.days[0].date === weekStartDate));
+    Store.writeJSON(nsKey(ORDER_SIG_KEY), sigs);
+    return Store.writeJSON(nsKey(DAYORDER_KEY), o);
+  }
+  // A plan update can change what's in a week you've already rearranged. Moves
+  // made on the old version are dropped, so a key session can't land on the
+  // wrong day. Weeks with anything ticked or logged, and all past weeks, are left alone.
+  function dropStaleMoves(){
+    const o = loadDayOrder(), sigs = Store.readObj(nsKey(ORDER_SIG_KEY)), prog = loadProgress(), log = loadExerciseLog(), own = loadOwn();
+    const today = todayISO(), dropped = [];
+    PROGRAM.weeks.forEach(w => {
+      const start = w.days[0].date, perm = o[start];
+      if (!perm || w.days[6].date < today || w.days[6].date <= PROGRAM.frozenThrough) return;
+      if (sigs[start] === weekSig(w)) return;
+      if (!sigs[start] && start < addDays(PROGRAM.frozenThrough, 1)) return;     // this week kept its sessions in the update
+      if (w.days.some(d => own[d.date] || (Store.isObj(prog[d.date]) && Object.values(prog[d.date]).some(Boolean)))) return;
+      if (Object.values(log).some(l => Array.isArray(l) && l.some(e => e && w.days.some(d => d.date === e.date)))) return;
+      if (validOrder(perm) && perm.every((v, i) => v === i)) return;
+      delete o[start]; delete sigs[start]; dropped.push(w);
+    });
+    if (!dropped.length) return '';
+    Store.writeJSON(nsKey(DAYORDER_KEY), o); Store.writeJSON(nsKey(ORDER_SIG_KEY), sigs);
+    return `The plan changed for the week of ${dropped.map(w => shortDay(w.days[0].date)).join(' and ')}, so the days you'd moved are back in their planned order.`;
   }
 
   // The content actually shown for a given calendar date (after any swap).
@@ -154,13 +173,8 @@
     return week.days[perm[pos]];
   }
   /* ---------------- persistence: "did my own session" ---------------- */
-  function loadOwn(){
-    try { return JSON.parse(localStorage.getItem(nsKey(OWN_KEY))) || {}; }
-    catch(e){ return {}; }
-  }
-  function saveOwn(o){
-    try { localStorage.setItem(nsKey(OWN_KEY), JSON.stringify(o)); } catch(e){}
-  }
+  function loadOwn(){ return Store.readObj(nsKey(OWN_KEY)); }
+  function saveOwn(o){ return Store.writeJSON(nsKey(OWN_KEY), o); }
   function ownSession(dateStr){ return loadOwn()[dateStr] || null; }
   function setOwnSession(dateStr, note){
     const o = loadOwn();
@@ -193,6 +207,32 @@
     if (ob === undefined) delete own[dateA]; else own[dateA] = ob;
     if (oa === undefined) delete own[dateB]; else own[dateB] = oa;
     saveOwn(own);
+
+    // ... and so do the weights, times and runs logged with it
+    const log = loadExerciseLog();
+    Object.keys(log).forEach(name => {
+      if (Array.isArray(log[name])) log[name].forEach(e => {
+        if (!e) return;
+        if (e.date === dateA) e.date = dateB; else if (e.date === dateB) e.date = dateA;
+      });
+    });
+    saveExerciseLog(log);
+  }
+  // One-off repair. Before v8, moving a session left its logs behind. Patrick moved
+  // Monday 23 November's sled session to Thursday 26th and confirmed that's when he did it,
+  // so entries still sitting on the 23rd go to the 26th. Safe to run every time: it only
+  // acts while that move is in place, and never replaces an entry already on the 26th.
+  function repairNovemberMove(){
+    const from = '2026-11-23', to = '2026-11-26';
+    if (!DAY_INDEX[from] || getWeekOrder(from)[3] !== 0) return 0;
+    const has = (d, name) => getContentFor(d).blocks.some(b => b.name === name);
+    const log = loadExerciseLog();
+    let n = 0;
+    Object.keys(log).forEach(name => {
+      if (!Array.isArray(log[name]) || has(from, name) || !has(to, name) || log[name].some(e => e && e.date === to)) return;
+      log[name].forEach(e => { if (e && e.date === from){ e.date = to; n++; } });
+    });
+    return n && saveExerciseLog(log) ? n : 0;
   }
   function resetWeekOrder(weekStart){
     // undo swaps one at a time so ticks travel back with their sessions
@@ -210,30 +250,67 @@
   // Keyed by exercise NAME (stable across the weeks it recurs), each an array
   // of {date, ...fields} entries, so "what did I do last time" is a simple
   // lookup regardless of which week/date that last occurrence was.
-  function loadExerciseLog(){
-    try { return JSON.parse(localStorage.getItem(nsKey(EXLOG_KEY))) || {}; }
-    catch(e){ return {}; }
+  // When a session has the same exercise more than once (the eight 1 km runs of a
+  // simulation), each has its own entry, numbered n: 1, 2, 3... An entry without
+  // a number counts as the first.
+  function loadExerciseLog(){ return Store.readObj(nsKey(EXLOG_KEY)); }
+  function saveExerciseLog(log){ return Store.writeJSON(nsKey(EXLOG_KEY), log); }
+  function occurrence(content, idx){
+    const name = content.blocks[idx].name;
+    const same = content.blocks.map((b, i) => i).filter(i => content.blocks[i].name === name && content.blocks[i].log);
+    return same.length > 1 ? same.indexOf(idx) + 1 : 0;
   }
-  function saveExerciseLog(log){
-    try { localStorage.setItem(nsKey(EXLOG_KEY), JSON.stringify(log)); } catch(e){}
-  }
+  const slotOf = e => e.n || 1;
   function getExerciseHistory(name){
-    const log = loadExerciseLog();
-    return (log[name] || []).slice().sort((a, b) => a.date < b.date ? -1 : (a.date > b.date ? 1 : 0));
+    const list = loadExerciseLog()[name];
+    return (Array.isArray(list) ? list : []).filter(e => e && typeof e.date === 'string')
+      .sort((a, b) => a.date < b.date ? -1 : (a.date > b.date ? 1 : slotOf(a) - slotOf(b)));
   }
-  function getEntryOn(name, dateStr){
-    return getExerciseHistory(name).find(e => e.date === dateStr) || null;
+  function getEntryOn(name, dateStr, n){
+    return getExerciseHistory(name).find(e => e.date === dateStr && slotOf(e) === (n || 1)) || null;
   }
-  function getMostRecentEntry(name, beforeDate){
+  function getMostRecentEntry(name, beforeDate, n){
     const hist = getExerciseHistory(name).filter(e => e.date < beforeDate);
-    return hist.length ? hist[hist.length - 1] : null;
+    const same = hist.filter(e => slotOf(e) === (n || 1));
+    return (same.length ? same : hist).pop() || null;
   }
-  function saveExerciseEntry(name, dateStr, values){
+  function putExerciseEntry(name, dateStr, n, entry){      // entry = null deletes it
     const log = loadExerciseLog();
-    if (!log[name]) log[name] = [];
-    log[name] = log[name].filter(e => e.date !== dateStr);
-    log[name].push({ date: dateStr, ...values });
-    saveExerciseLog(log);
+    if (log[name] !== undefined && !Array.isArray(log[name])){
+      if (!Store.write(Store.DAMAGED + name, JSON.stringify(log[name]))) return false;
+      log[name] = [];
+    }
+    log[name] = (log[name] || []).filter(e => !(e && e.date === dateStr && slotOf(e) === (n || 1)));
+    if (entry) log[name].push(Object.assign({ date: dateStr }, n ? { n } : {}, entry));
+    if (!log[name].length) delete log[name];
+    return saveExerciseLog(log);
+  }
+
+  /* ---------------- checking what's typed ---------------- */
+  // [lowest, highest, what to say]. Anything outside is flagged, not saved.
+  const LIMITS = {
+    weight: [0.5, 500, 'Weight should be 0.5-500 kg'], hr: [40, 220, 'Heart rate should be 40-220'],
+    distance: [0.1, 60, 'Distance should be 0.1-60 km'], mins: [0.5, 480, 'Time should be up to 480 min'],
+    z2: [0, 480, "Zone 2 minutes don't look right"], power: [1, 500, 'Power should be 1-500'],
+    rounds: [1, 100, 'Rounds should be 1-100'], clean: [0, 40, 'Clean lanes should be 0-40'], bigset: [1, 200, 'Biggest set should be 1-200'],
+    restTime: [0, 900, 'Rest should be 0-900 seconds'], restEvery: [1, 1000, "That rest interval doesn't look right"],
+    reps: [1, 1000, 'Reps should be 1-1000'], burpees: [1, 2000, 'Burpees should be 1-2000'], shuttle: [1, 2000, 'Lengths should be 1-2000'],
+    dist: [50, 5000, 'Metres should be 50-5000'], ski: [200, 6000, 'SkiErg metres should be 200-6000'], row: [200, 6000, 'RowErg metres should be 200-6000'], bike: [200, 12000, 'BikeErg metres should be 200-12,000'],
+  };
+  function toNumber(v){
+    const t = String(v === undefined || v === null ? '' : v).trim().replace(',', '.').replace(/\s*(kg|km|bpm|mins?|reps?|m|s)$/i, '');
+    return /^\d*\.?\d+$|^\d+\.$/.test(t) ? parseFloat(t) : NaN;
+  }
+  // -> { value } to save, or { error } to show
+  function checkField(key, typed){
+    let t = typed.trim();
+    if (!t) return { value: '' };
+    const lim = LIMITS[key];
+    if (!lim) return { value: t };
+    if (key === 'mins' && /^\d+:[0-5]\d$/.test(t)){ const [m, sec] = t.split(':').map(Number); t = String(Math.round((m + sec / 60) * 10) / 10); }
+    const n = toNumber(t);
+    if (!(n >= lim[0] && n <= lim[1])) return { error: lim[2] };
+    return { value: String(Math.round(n * 100) / 100) };
   }
   function formatEntryValue(field, entry){
     const v = entry ? entry[field.key] : null;
@@ -245,13 +322,8 @@
   /* ---------------- persistence: holiday mode ---------------- */
   // A day marked as holiday is excused: it's skipped in streak-breaking logic
   // and removed from the adherence denominator, instead of counting against you.
-  function loadHolidays(){
-    try { return JSON.parse(localStorage.getItem(nsKey(HOLIDAY_KEY))) || {}; }
-    catch(e){ return {}; }
-  }
-  function saveHolidays(h){
-    try { localStorage.setItem(nsKey(HOLIDAY_KEY), JSON.stringify(h)); } catch(e){}
-  }
+  function loadHolidays(){ return Store.readObj(nsKey(HOLIDAY_KEY)); }
+  function saveHolidays(h){ return Store.writeJSON(nsKey(HOLIDAY_KEY), h); }
   function isHoliday(dateStr){
     return !!loadHolidays()[dateStr];
   }
@@ -261,9 +333,9 @@
   }
   function setHoliday(dateStr, on, reason){
     const h = loadHolidays();
-    if (on) h[dateStr] = { reason: reason || (h[dateStr] ? h[dateStr].reason : '') || '' };
+    if (on) h[dateStr] = { reason: reason || '' };
     else delete h[dateStr];
-    saveHolidays(h);
+    return saveHolidays(h);
   }
 
 
@@ -299,16 +371,42 @@
   let currentTab = 'plan';
   let sheetOpener = null;
 
+  /* ---------------- short messages ---------------- */
+  function shortDay(iso){ return fromISO(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }); }
+  let toastTimer = null;
+  function toast(msg, opts){
+    opts = opts || {};
+    const el = document.getElementById('toast');
+    el.className = 'toast' + (opts.bad ? ' is-bad' : '');
+    el.innerHTML = `<span>${escapeHtml(msg)}</span>${opts.action ? `<button type="button" id="toastAct">${escapeHtml(opts.action)}</button>` : ''}`;
+    el.hidden = false;
+    if (opts.action) el.querySelector('#toastAct').addEventListener('click', () => { el.hidden = true; opts.run(); });
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { el.hidden = true; }, opts.ms || (opts.action ? 9000 : opts.bad ? 8000 : 3500));
+  }
+  Store.onFail(() => toast("That wasn't saved. This phone's storage for the app is full or blocked. Tap Switch, then Back up to a file.", { bad: true }));
+  Store.onDamage(() => toast("Some saved data couldn't be read. A copy has been kept. Restoring your latest backup should fix it.", { bad: true, ms: 15000 }));
+
+  /* ---------------- anything still being typed ---------------- */
+  // Each open log row registers a save here. It runs before the screen changes and
+  // when the app is hidden or closed, always against the day the row was drawn for.
+  const pending = new Set();
+  function flushPending(){ [...pending].forEach(fn => { pending.delete(fn); try { fn(); } catch(e){} }); }
+  function goTo(iso){ flushPending(); viewDate = clampISO(iso); swapPanelOpen = false; ownEditing = false; renderAll(); }
+
   /* ---------------- modules (Fuel, Mobility) share these helpers ---------------- */
-  const CTX = { nsKey, todayISO, fromISO, toISO, addDays, fmtShort, escapeHtml, getContentFor, loadExerciseLog, openSheet: (t, m, h) => openSheet(t, m, h) };
+  const CTX = { nsKey, todayISO, fromISO, toISO, addDays, fmtShort, escapeHtml, getContentFor, loadExerciseLog, occurrence, getEntryOn, toNumber, toast, races: () => RACES,
+    readObj: base => Store.readObj(nsKey(base)), readList: base => Store.readList(nsKey(base)), writeObj: (base, v) => Store.writeJSON(nsKey(base), v), openSheet: (t, m, h) => openSheet(t, m, h) };
   FuelUI.init(CTX);
   MobilityUI.init(CTX);
+  TargetsUI.init(Object.assign({ isChecked, loadRaceTimes, onChange: () => renderRunWeek() }, CTX));
   const T = str => str || '';
 
   /* ---------------- tabs ---------------- */
-  const VIEWS = { plan: 'planView', fuel: 'fuelView', mobility: 'mobilityView' };
+  const VIEWS = { plan: 'planView', fuel: 'fuelView', mobility: 'mobilityView', targets: 'targetsView' };
   function showTab(name, opts){
     opts = opts || {};
+    flushPending();
     currentTab = name;
     Object.keys(VIEWS).forEach(k => { document.getElementById(VIEWS[k]).hidden = (k !== name); });
     document.querySelectorAll('.tabbar .tab').forEach(b => {
@@ -322,12 +420,15 @@
       if (opts.raceId) FuelUI.select(opts.raceId, opts.offset);
       FuelUI.renderTab(document.getElementById('fuelView'));
     }
+    if (name === 'targets') TargetsUI.renderTab(document.getElementById('targetsView'));
     if (name === 'mobility'){
-      const pref = opts.routine || (opts.fromDay ? MobilityUI.routineForSession(getContentFor(viewDate).sessionType) : null);
+      const pref = opts.routine || (opts.fromDay ? MobilityUI.routineForSession(getContentFor(viewDate).sessionType, raceKind(viewDate)) : null);
       MobilityUI.renderTab(document.getElementById('mobilityView'), pref);
     }
     try { window.scrollTo(0, 0); } catch(e){}
+    syncBack();
   }
+  function raceKind(dateStr){ const race = RACES.find(x => x.date === dateStr); return race ? (race.kind || 'hyrox') : null; }
 
   /* ---------------- bottom sheet (routines, rearrange, progression) ---------------- */
   function openSheet(title, meta, html, opener){
@@ -338,6 +439,7 @@
     document.getElementById('sheet').hidden = false;
     document.body.classList.add('sheet-open');
     document.getElementById('sheetCloseBtn').focus();
+    syncBack();
   }
   function openRoutine(key, opener){
     const r = ROUTINES[key];
@@ -351,7 +453,34 @@
     document.body.classList.remove('sheet-open');
     if (sheetOpener && document.body.contains(sheetOpener)) sheetOpener.focus();
     sheetOpener = null;
+    syncBack();
   }
+
+  /* ---------------- the phone's Back button ---------------- */
+  // Back closes an open panel, then returns to Plan, then leaves the app. While
+  // there's something to step back from, one extra history entry is kept in place.
+  let guard = false, skipPop = false, backTimer = null;
+  function canStepBack(){
+    const profiles = !document.getElementById('profileScreen').hidden;
+    return !document.getElementById('sheet').hidden || (profiles ? !!getActiveProfileId() : currentTab !== 'plan');
+  }
+  function syncBack(){
+    clearTimeout(backTimer);
+    backTimer = setTimeout(() => {
+      if (skipPop) return;                    // still stepping back from last time; popstate will call again
+      const want = canStepBack();
+      if (want && !guard){ history.pushState({ hyrox: 1 }, ''); guard = true; }
+      else if (!want && guard){ guard = false; skipPop = true; history.back(); }
+    }, 30);
+  }
+  window.addEventListener('popstate', () => {
+    if (skipPop){ skipPop = false; syncBack(); return; }
+    guard = false;
+    if (!document.getElementById('sheet').hidden) closeSheet();
+    else if (!document.getElementById('profileScreen').hidden && getActiveProfileId()) enterApp();
+    else if (currentTab !== 'plan') showTab('plan');
+    syncBack();
+  });
 
   /* ---------------- profile screen + boot flow ---------------- */
   function renderProfileList(){
@@ -390,10 +519,13 @@
   }
 
   function showProfileScreen(){
+    flushPending();
     document.getElementById('mainApp').hidden = true;
     document.getElementById('profileScreen').hidden = false;
     renderProfileList();
     document.getElementById('newProfileName').value = '';
+    renderBackupAge();
+    syncBack();
   }
 
   function enterApp(){
@@ -402,8 +534,12 @@
     const profiles = loadProfiles();
     const active = profiles.find(p => p.id === getActiveProfileId());
     document.getElementById('activeProfileName').textContent = active ? active.name : '';
-    viewDate = clampISO(todayISO());
+    shownToday = todayISO();
+    viewDate = clampISO(shownToday);
     swapPanelOpen = false; ownEditing = false;
+    const moved = repairNovemberMove();
+    const news = [moved ? `${moved} logs from your sled session are now on Thursday 26 November, with their ticks.` : '', dropStaleMoves()].filter(Boolean);
+    if (news.length) toast(news.join(' '), { ms: 6000 + 5000 * news.length });
     closeSheet();
     showTab('plan');
   }
@@ -462,7 +598,7 @@
     const nextRace = RACES.find(r => real <= r.date);
     if (nextRace){
       const d = Math.round((fromISO(nextRace.date) - fromISO(real)) / 86400000);
-      const name = nextRace.city ? `${nextRace.city}` : nextRace.label;
+      const name = nextRace.short || nextRace.city || nextRace.label;
       countdown = d === 0 ? `${name.toUpperCase()} IS TODAY` : `${d} day${d===1?'':'s'} to ${name}`;
     } else {
       countdown = 'Season complete';
@@ -472,8 +608,10 @@
     // This week: training days done vs planned (rest days don't count).
     const trainDays = week.days.filter(d => getContentFor(d.date).sessionType !== 'rest' && !isHoliday(d.date));
     const doneDays = trainDays.filter(d => isDayComplete(d.date)).length;
-    document.getElementById('adherenceStat').textContent = `This week: ${doneDays} / ${trainDays.length} sessions`;
+    document.getElementById('adherenceStat').textContent = `${isThisWeek(week) ? 'This week' : 'Week of ' + shortDay(week.days[0].date)}: ${doneDays} / ${trainDays.length} sessions`;
   }
+
+  function isThisWeek(week){ const t = todayISO(); return week.days[0].date <= t && week.days[6].date >= t; }
 
   function renderWeekRail(){
     const week = weekOf(viewDate);
@@ -493,7 +631,7 @@
       btn.innerHTML = `<span class="wd-letter">${slot.dayName.slice(0,3)}</span><span class="wd-ring">${onHoliday ? '⛱' : fromISO(realDate).getDate()}</span><span class="wd-flag">${realDate===real ? 'Today' : ''}</span>`;
       if (realDate === viewDate) btn.setAttribute('aria-current', 'date');
       btn.setAttribute('aria-label', `${slot.dayName} ${fmtShort(realDate)}${onHoliday?' - holiday mode':(done?' - complete':'')}`);
-      btn.addEventListener('click', () => { viewDate = realDate; swapPanelOpen = false; ownEditing = false; renderAll(); });
+      btn.addEventListener('click', () => goTo(realDate));
       rail.appendChild(btn);
     });
   }
@@ -537,11 +675,13 @@
     return null;
   }
 
-  function logInputHTML(block, dateStr){
+  function logInputHTML(block, dateStr, n){
+    n = n || 0;
     if (!block.log || !block.log.fields || !block.log.fields.length) return '';
     const fields = block.log.fields;
-    const prev = getMostRecentEntry(block.name, dateStr);
-    const current = getEntryOn(block.name, dateStr) || {};
+    const prev = getMostRecentEntry(block.name, dateStr, n);
+    const saved = getEntryOn(block.name, dateStr, n);
+    const current = saved || {};
 
     const prevParts = fields.map(f => formatEntryValue(f, prev)).filter(Boolean);
     const prevText = prevParts.length
@@ -551,7 +691,7 @@
     const inputs = fields.filter(f => !isDuration(f)).map(f => `
       <span class="log-field">
         <input class="log-input" data-logfield="${f.key}" type="text" inputmode="${f.inputmode || 'text'}"
-               placeholder="${escapeHtml(f.placeholder || '')}" value="${escapeHtml(current[f.key] || '')}">
+               placeholder="${escapeHtml(f.placeholder || '')}" value="${escapeHtml(current[f.key] || '')}" aria-label="${escapeHtml(block.name + (n ? ' ' + n : '') + ' ' + f.label)}" autocomplete="off">
         <span class="log-field-label">${escapeHtml(f.label)}</span>
       </span>`).join('');
     const hasDistance = fields.some(f => f.key === 'distance');
@@ -560,17 +700,17 @@
       const secs = parseLooseTime(raw);
       const keepRaw = raw && !secs;
       return `
-      <div class="log-duration"><span class="log-dur-label">${escapeHtml(f.label)}</span>${TimeBox.html(f.key, secs, { parts: hasDistance ? 'hms' : 'ms', label: block.name + ' ' + f.label })
+      <div class="log-duration"><span class="log-dur-label">${escapeHtml(f.label)}</span>${TimeBox.html(f.key, secs, { parts: f.parts || (hasDistance ? 'hms' : 'ms'), label: block.name + ' ' + f.label })
         .replace('class="tbox', keepRaw ? `data-raw="${escapeHtml(raw)}" class="tbox` : 'class="tbox')}
         ${keepRaw ? `<span class="log-raw">Saved as "${escapeHtml(raw)}"</span>` : ''}</div>`;
     }).join('');
-    const histCount = getExerciseHistory(block.name).length;
+    const histCount = new Set(getExerciseHistory(block.name).map(e => e.date)).size;
 
-    return `<div class="log-row" data-logname="${escapeHtml(block.name)}">
+    return `<div class="log-row" data-logname="${escapeHtml(block.name)}" data-logn="${n}">
       <span class="log-prev">${prevText}</span>
       ${inputs ? `<span class="log-inputs">${inputs}</span>` : ''}
       ${durations}
-      <span class="log-foot"><span class="log-saved" aria-live="polite"></span>${histCount >= 2 ? `<button class="log-progress" data-progress="${escapeHtml(block.name)}">Progress ›</button>` : ''}</span>
+      <span class="log-foot"><span class="log-saved" aria-live="polite"></span><button class="log-clear" type="button" ${saved ? '' : 'hidden'}>Clear</button>${histCount >= 2 ? `<button class="log-progress" data-progress="${escapeHtml(block.name)}">Progress ›</button>` : ''}</span>
     </div>`;
   }
 
@@ -608,7 +748,7 @@
           ${b.cue ? `<div class="station-cue">${escapeHtml(T(b.cue))}</div>` : ''}
           ${videoLink}
           ${MobilityUI.routineForBlock(b.name) ? `<button class="routine-link" data-routine="${MobilityUI.routineForBlock(b.name)}">Show the moves ›</button>` : ''}
-          ${logInputHTML(b, dateStr)}
+          ${logInputHTML(b, dateStr, occurrence(content, idx))}
         </div>
       </div>`;
   }
@@ -640,11 +780,13 @@
     return `
       <div class="race-block">
         ${detailHTML(b.detail, 'race-lead')}
-        <div class="time-input-row">
+        ${b.noFinishTime ? '' : `<div class="time-input-row">
           <span class="tir-label">Finish time</span>
           ${TimeBox.html('raceTime', TimeBox.parse(savedTime), { label: 'Finish time' })}
-        </div>
+          <span class="log-saved" id="raceSaved" aria-live="polite"></span>
+        </div>`}
         <div class="race-cue">${escapeHtml(T(b.cue))}</div>
+        ${b.log ? `<div class="race-splits"><h3>${b.noFinishTime ? 'Your scores' : 'Your splits'}</h3>${logInputHTML(b, dateStr)}</div>` : ''}
         <button class="race-complete-btn ${checked?'done':''}" id="raceCompleteBtn" data-toggle="${idx}">
           ${checked ? '✓ Race Logged' : 'Mark Race Complete'}
         </button>
@@ -800,26 +942,29 @@
     return out;
   }
   function openProgress(name, opener){
-    const hist = getExerciseHistory(name);
+    const hist = getExerciseHistory(name), dates = [...new Set(hist.map(e => e.date))];
     const sd = iso => fromISO(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
     const charts = [], lines = [];
     fieldsForExercise(name).forEach(f => {
       const dur = isDuration(f);
-      const pts = hist.map(e => ({ e, v: dur ? parseLooseTime(e[f.key]) : parseFloat(e[f.key]) })).filter(p => p.v > 0);
+      const pts = dates.map(d => {
+        const day = hist.filter(e => e.date === d), vs = day.map(e => dur ? parseLooseTime(e[f.key]) : toNumber(e[f.key])).filter(v => v > 0);
+        return { e: day[0], count: vs.length, v: vs.length ? vs.reduce((a, b) => a + b, 0) / vs.length : 0 };
+      }).filter(p => p.v > 0);
       if (!pts.length) return;
       const fmt = v => dur ? TimeBox.format(v) : `${Math.round(v * 10) / 10}${f.unit || ''}`;
-      const lowerBetter = dur && f.key === 'time';
+      const lowerBetter = dur;
       const first = pts[0].v, last = pts[pts.length - 1].v;
       if (pts.length > 1 && first !== last){
         const better = lowerBetter ? last < first : last > first;
         const diff = Math.abs(last - first);
         lines.push(`<b>${escapeHtml(f.label)}:</b> ${fmt(first)} → ${fmt(last)} (${dur ? TimeBox.format(diff) : (Math.round(diff * 10) / 10) + (f.unit || '')} ${lowerBetter ? (better ? 'faster' : 'slower') : (better ? 'up' : 'down')})`);
       }
-      charts.push(chartSVG(pts.map(p => ({ x: sd(p.e.date), v: p.v, tip: `${sd(p.e.date)} · ${fieldsForExercise(name).map(g => formatEntryValue(g, p.e)).filter(Boolean).join(' / ')}` })),
+      charts.push(chartSVG(pts.map(p => ({ x: sd(p.e.date), v: p.v, tip: p.count > 1 ? `${sd(p.e.date)} · average of ${p.count}: ${fmt(p.v)}` : `${sd(p.e.date)} · ${fieldsForExercise(name).map(g => formatEntryValue(g, p.e)).filter(Boolean).join(' / ')}` })),
         { title: f.label, caption: lowerBetter ? 'lower is faster' : (f.unit ? f.unit.trim() : ''), fmt }));
     });
-    const html = `<p class="pg-verdict">${lines.length ? lines.join('<br>') : `${hist.length} sessions logged.`}</p>${charts.join('') || '<p class="pg-verdict">Nothing with numbers to chart yet.</p>'}`;
-    openSheet(`Progress · ${name}`, `${hist.length} logged sessions`, html, opener);
+    const html = `<p class="pg-verdict">${lines.length ? lines.join('<br>') : `${dates.length} sessions logged.`}</p>${charts.join('') || '<p class="pg-verdict">Nothing with numbers to chart yet.</p>'}`;
+    openSheet(`Progress · ${name}`, `${dates.length} logged sessions`, html, opener);
     document.querySelectorAll('#sheetBody .chart').forEach(ch => ch.querySelectorAll('.ch-pt').forEach(pt => {
       const show = () => { ch.querySelectorAll('.ch-pt').forEach(x => x.classList.remove('is-on')); pt.classList.add('is-on'); ch.querySelector('.ch-tip').textContent = pt.getAttribute('data-tip'); };
       pt.addEventListener('click', show); pt.addEventListener('focus', show); pt.addEventListener('mouseenter', show);
@@ -896,7 +1041,7 @@
     const links = document.getElementById('sessionLinks');
     const linkDefs = {
       run: [['runWarmup', 'Before: run warm-up · 6 min'], ['cooldown', 'After: cool-down · 10 min']],
-      race: [['raceWarmup', 'Race-day warm-up · 15 min']],
+      race: [{ metrix: ['raceWarmupMetrix', 'METRIX warm-up · 15 min'], half: ['raceWarmupHalf', 'Half marathon warm-up · 10 min'] }[raceKind(viewDate)] || ['raceWarmup', 'Race-day warm-up · 15 min']],
     }[content.sessionType] || [];
     links.innerHTML = linkDefs.map(([k, label]) => `<button class="routine-link pill" data-routine="${k}">${label} ›</button>`).join('')
       + (content.sessionType === 'race' ? `<button class="routine-link pill" data-open-fuel="1">Race-day fuel timeline ›</button>` : '');
@@ -914,39 +1059,30 @@
       rail.innerHTML = content.blocks.map((b,i) => stationHTML(content, viewDate, i)).join('');
     }
 
+    const day = viewDate;                        // everything below saves to the day it was drawn for
     rail.querySelectorAll('[data-toggle]').forEach(elm => {
       elm.addEventListener('click', () => {
-        const idx = Number(elm.getAttribute('data-toggle'));
-        toggleChecked(viewDate, idx);
+        flushPending();
+        toggleChecked(day, Number(elm.getAttribute('data-toggle')));
         renderAll();
       });
     });
-    rail.querySelectorAll('.log-row').forEach(row => {
-      const name = row.getAttribute('data-logname');
-      const inputs = row.querySelectorAll('.log-input');
-      const save = () => {
-        const values = {};
-        inputs.forEach(i2 => { values[i2.getAttribute('data-logfield')] = i2.value.trim(); });
-        row.querySelectorAll('.tbox').forEach(box => {
-          const secs = TimeBox.read(box);
-          const raw = box.getAttribute('data-raw');
-          values[box.getAttribute('data-tbox')] = secs ? TimeBox.format(secs) : (raw || '');
-        });
-        if (Object.values(values).some(v => v)){
-          saveExerciseEntry(name, viewDate, values);
-          const ok = row.querySelector('.log-saved');
-          if (ok){ ok.textContent = 'Saved ✓'; clearTimeout(ok._t); ok._t = setTimeout(() => { ok.textContent = ''; }, 1600); }
-        }
-      };
-      inputs.forEach(inp => inp.addEventListener('change', save));
-      TimeBox.wire(row, save);
-    });
+    rail.querySelectorAll('.log-row').forEach(row => wireLogRow(row, day));
     rail.querySelectorAll('[data-progress]').forEach(btn => btn.addEventListener('click', () => openProgress(btn.getAttribute('data-progress'), btn)));
     const raceBox = rail.querySelector('[data-tbox="raceTime"]');
     if (raceBox){
-      TimeBox.wire(raceBox.parentNode, (n, secs) => {
-        saveRaceTime(viewDate, secs ? TimeBox.format(secs) : '');
-      });
+      const note = rail.querySelector('#raceSaved');
+      const save = () => {
+        pending.delete(save);
+        const secs = TimeBox.read(raceBox);
+        if (!TimeBox.valid(raceBox)) return say(note, 'Minutes and seconds only go up to 59. Not saved.', true);
+        if (secs && (secs < 600 || secs > 21600)) return say(note, 'A finish time should be between 10 minutes and 6 hours. Not saved.', true);
+        const val = secs ? TimeBox.format(secs) : '';
+        if ((loadRaceTimes()[day] || '') === val) return say(note, '');
+        const ok = saveRaceTime(day, val);
+        say(note, ok ? (val ? 'Saved ✓' : 'Cleared') : 'Not saved', !ok);
+      };
+      TimeBox.wire(raceBox.parentNode, save, () => pending.add(save));
     }
     [rail, links].forEach(scope => scope.querySelectorAll('[data-routine]').forEach(btn => {
       btn.addEventListener('click', () => openRoutine(btn.getAttribute('data-routine'), btn));
@@ -962,56 +1098,163 @@
     renderHolidayUI();
   }
 
-  function renderFooter(){
-    const real = todayISO();
-    let cursor = real > PROGRAM_END ? PROGRAM_END : (real < PROGRAM_START ? null : real);
-    let streak = 0;
-    if (cursor){
-      if (!isDayComplete(cursor) && !isHoliday(cursor)) cursor = addDays(cursor, -1);
-      while (cursor >= PROGRAM_START && (isDayComplete(cursor) || isHoliday(cursor))){
-        if (!isHoliday(cursor)) streak++;
-        cursor = addDays(cursor, -1);
+  function say(el, msg, bad){
+    if (!el) return;
+    el.textContent = msg; el.classList.toggle('is-bad', !!bad);
+    clearTimeout(el._t);
+    if (msg && !bad) el._t = setTimeout(() => { el.textContent = ''; }, 1800);
+  }
+  // One exercise's boxes. Saves as you type (after a short pause), again when you
+  // leave a box, and again if the app is closed. Something out of range is
+  // flagged and left out; whatever was saved before stays.
+  function wireLogRow(row, day){
+    const name = row.getAttribute('data-logname'), n = +row.getAttribute('data-logn') || 0;
+    const inputs = [...row.querySelectorAll('.log-input')], boxes = [...row.querySelectorAll('.tbox')];
+    const status = row.querySelector('.log-saved'), clear = row.querySelector('.log-clear');
+    let timer = null, dead = false;
+    const commit = final => {
+      if (dead) return;
+      const old = getEntryOn(name, day, n), keep = k => (old && old[k]) || '';
+      const values = {}, errors = [];
+      inputs.forEach(inp => {
+        const k = inp.getAttribute('data-logfield');
+        if (inp.value.trim() === inp.defaultValue.trim()){ values[k] = inp.defaultValue.trim(); inp.classList.remove('is-bad'); return; }
+        const c = checkField(k, inp.value);
+        inp.classList.toggle('is-bad', !!c.error);
+        if (c.error){ errors.push(c.error); values[k] = keep(k); }
+        else { values[k] = c.value; if (final) inp.value = c.value; }
+      });
+      boxes.forEach(box => {
+        const k = box.getAttribute('data-tbox');
+        if (!TimeBox.valid(box)){ errors.push('Minutes and seconds only go up to 59'); values[k] = keep(k); return; }
+        const secs = TimeBox.read(box);
+        values[k] = secs ? TimeBox.format(secs) : (box.getAttribute('data-raw') || '');
+      });
+      if (toNumber(values.z2) > toNumber(values.mins)){
+        errors.push("Zone 2 minutes can't be more than the total time"); values.z2 = keep('z2');
+        const z = inputs.find(i => i.getAttribute('data-logfield') === 'z2'); if (z) z.classList.add('is-bad');
+        if (toNumber(values.z2) > toNumber(values.mins)) values.z2 = '';
       }
-    }
+      if (errors.length && !final) return;              // still typing - wait before complaining
+      const entry = Object.assign({}, old || {}, values);
+      const filled = Object.keys(entry).some(k => k !== 'date' && k !== 'n' && entry[k] !== '' && entry[k] !== undefined);
+      const same = old ? Object.keys(values).every(k => (old[k] || '') === values[k]) : !filled;
+      let ok = true;
+      if (!same){
+        if (!filled && !final) return;
+        ok = putExerciseEntry(name, day, n, filled ? entry : null);
+        clear.hidden = ok ? !filled : clear.hidden;
+        renderRunWeek();
+      }
+      if (!ok) say(status, 'Not saved', true);
+      else if (errors.length) say(status, errors[0] + '. Not saved.', true);
+      else if (!same) say(status, filled ? 'Saved ✓' : 'Cleared');
+      else if (status.classList.contains('is-bad')) say(status, '');
+    };
+    const finish = () => { clearTimeout(timer); pending.delete(finish); commit(true); };
+    const edit = () => { pending.add(finish); clearTimeout(timer); timer = setTimeout(() => commit(false), 600); };
+    inputs.forEach(inp => { inp.addEventListener('input', edit); inp.addEventListener('change', finish); });
+    TimeBox.wire(row, finish, edit);
+    clear.addEventListener('click', () => {
+      clearTimeout(timer); pending.delete(finish);
+      const old = getEntryOn(name, day, n);
+      dead = true;
+      if (old && !putExerciseEntry(name, day, n, null)){ dead = false; return; }
+      renderAll();
+      if (old) toast(`${name} entry cleared.`, { action: 'Undo', run: () => { putExerciseEntry(name, day, n, old); renderAll(); } });
+    });
+  }
+
+  function renderRunWeek(){
+    const el = document.getElementById('runWeek');
+    const week = weekOf(viewDate);
+    el.innerHTML = TargetsUI.weekCardHTML(week, isThisWeek(week));
+    const add = el.querySelector('[data-add-run]');
+    if (add) add.addEventListener('click', () => TargetsUI.openRunSheet(week, viewDate, add));
+  }
+
+  // Counted from the day this profile started (or its first tick or log, if that's
+  // earlier), training days only. Rest days and holidays never count against you,
+  // and today only counts once it's done.
+  function profileStart(){
+    const me = loadProfiles().find(p => p.id === getActiveProfileId());
+    const made = me && me.createdAt && !isNaN(new Date(me.createdAt)) ? [toISO(new Date(me.createdAt))] : [];
+    const prog = loadProgress(), log = loadExerciseLog();
+    const used = Object.keys(prog).filter(d => Store.isObj(prog[d]) && Object.values(prog[d]).some(Boolean))
+      .concat(...Object.values(log).filter(Array.isArray).map(l => l.filter(e => e && e.date).map(e => e.date))).filter(d => DAY_INDEX[d]);
+    const first = made.concat(used).sort()[0];
+    return clampISO(first || PROGRAM_START);
+  }
+  function renderFooter(){
+    const real = todayISO(), start = profileStart();
+    const isTraining = d => getContentFor(d).sessionType !== 'rest';
+    const days = FLAT_DATES.filter(d => d <= real && isTraining(d));
+    const counted = days.filter(d => d >= start && !isHoliday(d) && (d < real || isDayComplete(d)));
+    let streak = 0;
+    for (let i = counted.length - 1; i >= 0 && isDayComplete(counted[i]); i--) streak++;
+    const done = counted.filter(isDayComplete).length;
     document.getElementById('streakNum').textContent = streak;
+    document.getElementById('doneCount').textContent = days.filter(isDayComplete).length;
+    document.getElementById('pctNum').textContent = counted.length ? Math.round(done / counted.length * 100) + '%' : '-';
+    document.getElementById('statsNote').textContent = counted.length ? `${done} of ${counted.length} training days done since ${fmtShort(start)}` : '';
+  }
 
-    const totalDone = FLAT_DATES.filter(d => d <= (real > PROGRAM_END ? PROGRAM_END : real) && isDayComplete(d)).length;
-    document.getElementById('doneCount').textContent = totalDone;
-
-    const throughDate = real < PROGRAM_START ? null : (real > PROGRAM_END ? PROGRAM_END : real);
-    if (throughDate){
-      const elapsed = FLAT_DATES.filter(d => d <= throughDate && !isHoliday(d));
-      const done = elapsed.filter(d => isDayComplete(d)).length;
-      const pct = elapsed.length ? Math.round((done/elapsed.length)*100) : 0;
-      document.getElementById('pctNum').textContent = pct + '%';
-    } else {
-      document.getElementById('pctNum').textContent = '—';
-    }
+  /* ---------------- backup reminder ---------------- */
+  function lastBackup(){ const t = Store.raw(BACKUP_KEY); return t && !isNaN(new Date(t)) ? new Date(t) : null; }
+  function daysSince(d){ return Math.round((fromISO(todayISO()) - fromISO(toISO(d))) / 86400000); }
+  function renderBackupAge(){
+    const b = lastBackup();
+    document.getElementById('backupAge').textContent = b ? `Last backup from this phone: ${fmtShort(toISO(b))}.` : 'No backup made from this phone yet.';
+    document.getElementById('appVersion').textContent = `App version ${window.HYROX_BUILD}`;
+  }
+  function renderBackupNudge(){
+    const el = document.getElementById('backupNudge');
+    const b = lastBackup(), snooze = Store.raw(BACKUP_SNOOZE_KEY) || '';
+    const prog = loadProgress(), used = Object.keys(prog).filter(d => Store.isObj(prog[d]) && Object.values(prog[d]).some(Boolean)).length;
+    const due = used >= 3 && snooze <= todayISO() && (!b || daysSince(b) >= 14);
+    el.hidden = !due;
+    if (!due) return;
+    el.innerHTML = `<span><b>Back up your training</b>${b ? `Your last backup was ${daysSince(b)} days ago.` : 'Your log only lives on this phone.'} It takes one tap.</span>
+      <button class="install-btn" id="bnGo">Back up</button><button class="install-x" id="bnLater" aria-label="Remind me in a week">×</button>`;
+    el.querySelector('#bnGo').addEventListener('click', () => { downloadBackup(); renderBackupNudge(); });
+    el.querySelector('#bnLater').addEventListener('click', () => { Store.write(BACKUP_SNOOZE_KEY, addDays(todayISO(), 7)); renderBackupNudge(); });
   }
 
   function renderAll(){
+    flushPending();
+    renderBackupNudge();
     renderBanner();
     renderPhaseCard();
     renderWeekRail();
     renderDay();
+    renderRunWeek();
     renderFooter();
   }
 
   /* ---------------- events ---------------- */
-  document.getElementById('prevDayBtn').addEventListener('click', () => {
-    viewDate = clampISO(addDays(viewDate, -1));
-    swapPanelOpen = false; ownEditing = false;
-    renderAll();
-  });
-  document.getElementById('nextDayBtn').addEventListener('click', () => {
-    viewDate = clampISO(addDays(viewDate, 1));
-    swapPanelOpen = false; ownEditing = false;
-    renderAll();
-  });
-  document.getElementById('todayBtn').addEventListener('click', () => {
-    viewDate = clampISO(todayISO());
-    swapPanelOpen = false; ownEditing = false;
-    renderAll();
+  document.getElementById('prevDayBtn').addEventListener('click', () => goTo(addDays(viewDate, -1)));
+  document.getElementById('nextDayBtn').addEventListener('click', () => goTo(addDays(viewDate, 1)));
+  document.getElementById('todayBtn').addEventListener('click', () => goTo(todayISO()));
+
+  // Left open overnight: move on to the new day. Never while something is being typed.
+  let shownToday = todayISO();
+  function checkNewDay(){
+    const now = todayISO();
+    if (now === shownToday || document.getElementById('mainApp').hidden) return;
+    if (/^(INPUT|SELECT|TEXTAREA)$/.test((document.activeElement || {}).tagName || '') && !document.hidden && document.hasFocus()) return;
+    const wasToday = viewDate === clampISO(shownToday);
+    flushPending();
+    shownToday = now;
+    if (wasToday){ if (!document.getElementById('sheet').hidden) closeSheet(); viewDate = clampISO(now); ownEditing = false; }
+    if (currentTab === 'plan') renderAll(); else showTab(currentTab);
+  }
+  setInterval(checkNewDay, 30000);
+  window.addEventListener('focus', checkNewDay);
+  window.addEventListener('pageshow', checkNewDay);
+  window.addEventListener('pagehide', flushPending);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) flushPending();
+    else { if (document.activeElement && document.activeElement.blur && todayISO() !== shownToday) document.activeElement.blur(); checkNewDay(); checkForUpdate(); }
   });
   document.getElementById('swapToggleBtn').addEventListener('click', (e) => openRearrange(e.currentTarget));
   document.getElementById('switchProfileBtn').addEventListener('click', () => {
@@ -1022,9 +1265,15 @@
     setHoliday(viewDate, !isHoliday(viewDate), getHolidayReason(viewDate));
     renderAll();
   });
-  document.getElementById('holidayReasonInput').addEventListener('change', (e) => {
-    if (isHoliday(viewDate)) setHoliday(viewDate, true, e.target.value.trim());
+  document.getElementById('holidayReasonInput').addEventListener('input', (e) => {
+    const day = viewDate, box = e.target;
+    pending.forEach(fn => { if (fn.holiday) pending.delete(fn); });
+    const text = box.value.trim();
+    const save = () => { pending.delete(save); if (isHoliday(day)) setHoliday(day, true, text); };
+    save.holiday = true;
+    pending.add(save);
   });
+  document.getElementById('holidayReasonInput').addEventListener('change', flushPending);
   document.querySelectorAll('.tabbar .tab').forEach(b => b.addEventListener('click', () => {
     const t = b.getAttribute('data-tab');
     showTab(t, t === 'mobility' ? { fromDay: true } : {});
@@ -1034,65 +1283,52 @@
   document.getElementById('addProfileBtn').addEventListener('click', addProfileFromInput);
 
   /* ---------------- backup & restore (every profile on this device) ---------------- */
-  const BACKUP_APP = 'hyrox-daily';
   function dataStatus(msg, isError){
     const el = document.getElementById('dataStatus');
     el.textContent = msg;
     el.classList.toggle('is-error', !!isError);
   }
-  function collectBackup(){
-    const data = {};
-    for (let i = 0; i < localStorage.length; i++){
-      const k = localStorage.key(i);
-      if (k && k.startsWith('hyrox')) data[k] = localStorage.getItem(k);
-    }
-    return { app: BACKUP_APP, version: 1, exportedAt: new Date().toISOString(), data };
-  }
   function downloadBackup(){
+    flushPending();
     try {
-      const blob = new Blob([JSON.stringify(collectBackup(), null, 1)], { type: 'application/json' });
+      const blob = new Blob([JSON.stringify(Store.collect(), null, 1)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
       a.download = `hyrox-daily-backup-${todayISO()}.json`;
       document.body.appendChild(a);
       a.click();
       setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
-      dataStatus('Backup saved - look in your downloads for hyrox-daily-backup-' + todayISO() + '.json.');
+      Store.write(BACKUP_KEY, new Date().toISOString());
+      renderBackupAge();
+      dataStatus('Backup made. Look in your downloads for hyrox-daily-backup-' + todayISO() + '.json.');
+      toast('Backup made. It\'s in your downloads.');
     } catch(e){
       dataStatus('Could not create the backup file on this browser.', true);
+      toast('Could not create the backup file on this browser.', { bad: true });
     }
-  }
-  function parseBackup(text){
-    let obj;
-    try { obj = JSON.parse(text); } catch(e){ return { error: "That file isn't a HYROX Daily backup (it isn't valid JSON)." }; }
-    if (!obj || obj.app !== BACKUP_APP || !obj.data || typeof obj.data !== 'object') return { error: "That file isn't a HYROX Daily backup." };
-    const keys = Object.keys(obj.data);
-    if (!keys.length || keys.some(k => !k.startsWith('hyrox') || typeof obj.data[k] !== 'string')) return { error: 'That backup file looks damaged - nothing was changed.' };
-    let profiles = [];
-    try { profiles = JSON.parse(obj.data[PROFILES_KEY] || '[]'); } catch(e){ return { error: 'That backup file looks damaged - nothing was changed.' }; }
-    if (!Array.isArray(profiles)) return { error: 'That backup file looks damaged - nothing was changed.' };
-    return { obj, profiles };
   }
   function restoreFromText(text){
-    const parsed = parseBackup(text);
-    if (parsed.error){ dataStatus(parsed.error, true); return false; }
-    const names = parsed.profiles.map(p => p.name).join(', ') || 'no profiles';
-    const when = parsed.obj.exportedAt ? new Date(parsed.obj.exportedAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : 'an unknown date';
-    if (!window.confirm(`Replace everything on this device with the backup from ${when}? Profiles in it: ${names}.`)) {
-      dataStatus('Restore cancelled - nothing was changed.');
+    const c = Store.check(text);
+    if (c.error){ dataStatus(c.error, true); return false; }
+    const names = c.profiles.map(p => p.name).join(', ');
+    const when = c.obj.exportedAt && !isNaN(new Date(c.obj.exportedAt)) ? new Date(c.obj.exportedAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : 'an unknown date';
+    const size = `${c.days} day${c.days === 1 ? '' : 's'} ticked and ${c.logs} log entries`;
+    if (!window.confirm(`Replace everything on this device with the backup from ${when}?\n\nIt holds ${names}: ${size}.`)){
+      dataStatus('Restore cancelled. Nothing was changed.');
       return false;
     }
-    const existing = [];
-    for (let i = 0; i < localStorage.length; i++){ const k = localStorage.key(i); if (k && k.startsWith('hyrox')) existing.push(k); }
-    try {
-      existing.forEach(k => localStorage.removeItem(k));
-      Object.entries(parsed.obj.data).forEach(([k, v]) => localStorage.setItem(k, v));
-    } catch(e){
-      dataStatus('This browser would not save the restored data (storage full or blocked).', true);
+    const res = Store.replaceAll(c.obj.data);
+    if (!res.ok){
+      dataStatus(res.intact ? "The restore didn't fit in this browser's storage, so everything was put back as it was." : "The restore failed part-way. Keep your backup file and try again before training with the app.", true);
       return false;
     }
-    dataStatus(`Restored ${parsed.profiles.length} profile${parsed.profiles.length === 1 ? '' : 's'}: ${names}.`);
+    dataStatus(`Restored ${names}: ${size}.`);
     boot();
+    toast(`Backup from ${when} restored: ${size}.`, { ms: 15000, action: 'Undo', run: () => {
+      const back = Store.replaceAll(res.before);
+      boot();
+      toast(back.ok ? 'Restore undone. Everything is as it was before.' : "Couldn't undo the restore.", { bad: !back.ok });
+    } });
     return true;
   }
   document.getElementById('backupBtn').addEventListener('click', downloadBackup);
@@ -1113,7 +1349,7 @@
     e.preventDefault();
     installPrompt = e;
     let dismissed = false;
-    try { dismissed = localStorage.getItem(INSTALL_DISMISSED_KEY) === '1'; } catch(err){}
+    dismissed = Store.raw(INSTALL_DISMISSED_KEY) === '1';
     if (!dismissed) document.getElementById('installBanner').hidden = false;
   });
   window.addEventListener('appinstalled', () => { document.getElementById('installBanner').hidden = true; });
@@ -1125,15 +1361,58 @@
     document.getElementById('installBanner').hidden = true;
   });
   document.getElementById('installDismiss').addEventListener('click', () => {
-    try { localStorage.setItem(INSTALL_DISMISSED_KEY, '1'); } catch(err){}
+    Store.write(INSTALL_DISMISSED_KEY, '1');
     document.getElementById('installBanner').hidden = true;
   });
-  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
-    window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); });
+  // The saved copy opens straight away. A new version downloads in the background,
+  // is checked file by file, and then waits until "Update" is tapped.
+  let swReg = null, reloading = false, lastCheck = 0;
+  const build = window.HYROX_BUILD;
+  function askBuild(worker){
+    return new Promise(res => {
+      const ch = new MessageChannel();
+      ch.port1.onmessage = e => res(e.data);
+      setTimeout(() => res(null), 2000);
+      worker.postMessage({ type: 'build' }, [ch.port2]);
+    });
   }
+  async function onWaiting(worker){
+    if (!worker) return;
+    if (await askBuild(worker) === build){ worker.postMessage({ type: 'activate' }); return; }   // same version as this page: just switch over
+    const bar = document.getElementById('updateBar');
+    bar.hidden = false;
+    document.getElementById('updateBtn').onclick = () => {
+      flushPending();
+      reloading = true;
+      worker.postMessage({ type: 'activate' });
+      setTimeout(() => location.reload(), 4000);
+    };
+  }
+  function checkForUpdate(){
+    if (!swReg || Date.now() - lastCheck < 600000) return;
+    lastCheck = Date.now();
+    swReg.update().catch(() => {});
+  }
+  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
+    navigator.serviceWorker.addEventListener('controllerchange', () => { if (reloading) location.reload(); });
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(reg => {
+        swReg = reg; lastCheck = Date.now();
+        if (reg.waiting && navigator.serviceWorker.controller) onWaiting(reg.waiting);
+        reg.addEventListener('updatefound', () => {
+          const w = reg.installing;
+          if (w) w.addEventListener('statechange', () => { if (w.state === 'installed' && navigator.serviceWorker.controller) onWaiting(w); });
+        });
+      }).catch(() => {});
+    });
+  }
+  // Ask the browser not to clear this site's data when the phone runs low on space.
+  try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch(e){}
   document.getElementById('newProfileName').addEventListener('keydown', (e) => {
     if (e.key === 'Enter') addProfileFromInput();
   });
 
-  boot();
+  window.HYROX_BOOT = boot;      // started by index.html once every file has been checked
 })();
+
+(window.HYROX_FILES = window.HYROX_FILES || {})['app'] = 'v8'; /* end hyrox v8 */

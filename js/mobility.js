@@ -16,7 +16,9 @@ const MobilityUI = (function(){
     return null;
   }
   // A sensible default for the day being viewed.
-  function routineForSession(type){
+  function routineForSession(type, kind){
+    if (type === 'race' && kind === 'metrix') return 'raceWarmupMetrix';
+    if (type === 'race' && kind === 'half') return 'raceWarmupHalf';
     return { gym: 'gymWarmup', run: 'runWarmup', race: 'raceWarmup', rest: 'offday' }[type] || 'gymWarmup';
   }
 
@@ -63,3 +65,5 @@ const MobilityUI = (function(){
 
   return { init, renderTab, stepsHTML, routineForBlock, routineForSession };
 })();
+
+(window.HYROX_FILES = window.HYROX_FILES || {})['mobility'] = 'v8'; /* end hyrox v8 */

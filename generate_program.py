@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """
-Generates js/program-data.js — the full 18-week day-by-day program.
+Generates js/program-data.js — the full 43-week day-by-day season plan
+(3 Aug 2026 to 30 May 2027).
 
 Design:
 - The athlete's EXISTING heavy lift program (Back Squat, RDL, Bulgarian Split
@@ -17,18 +18,54 @@ Design:
 - Race weeks (13, 18) are hand-authored in full.
 """
 
+import hashlib
 import json
+import os
+import sys
 from datetime import date, timedelta
 
 PROGRAM_START = date(2026, 8, 3)  # Monday, Week 1 Day 1
 RACE1 = date(2026, 11, 1)
 RACE2 = date(2026, 12, 4)
 RACES = [
-    {"id": "race1", "label": "Race 1", "city": "Birmingham", "date": "2026-11-01", "result": "1:13:43"},
-    {"id": "race2", "label": "Race 2", "city": "London", "date": "2026-12-04", "startWindow": ["14:30", "15:10"]},
-    {"id": "race3", "label": "Race 3", "city": "Manchester", "date": "2027-01-24", "startWindow": ["08:00", "12:10"]},
-    {"id": "race4", "label": "Race 4", "city": "Glasgow", "date": "2027-03-14", "startWindow": ["08:00", "12:00"]},
+    {"id": "race1", "kind": "hyrox", "label": "Race 1", "city": "Birmingham", "date": "2026-11-01", "result": "1:13:43"},
+    {"id": "race2", "kind": "hyrox", "label": "Race 2", "city": "London", "date": "2026-12-04", "startWindow": ["14:30", "15:10"], "result": "1:11:21"},
+    {"id": "race3", "kind": "hyrox", "label": "Race 3", "city": "Manchester", "short": "HYROX Manchester", "date": "2027-01-24", "startWindow": ["08:00", "12:10"], "priority": "B", "goal": "1:09:45-1:10:30"},
+    {"id": "metrix1", "kind": "metrix", "label": "METRIX", "city": "Manchester", "short": "METRIX", "date": "2027-02-27", "priority": "B", "goal": "Steady output, no injuries"},
+    {"id": "race4", "kind": "hyrox", "label": "Race 4", "city": "Glasgow", "short": "HYROX Glasgow", "date": "2027-03-14", "startWindow": ["08:00", "12:00"], "priority": "A", "goal": "Sub-1:09"},
+    {"id": "half1", "kind": "half", "label": "Half marathon", "city": "Great Manchester", "short": "Half marathon", "date": "2027-05-23", "startWindow": ["08:00", "08:30"], "priority": "A", "goal": "Sub-1:45 (4:58/km)"},
 ]
+
+# Official splits. London's timing mats counted part of each run as Roxzone, so
+# only runs + Roxzone together compare fairly. Cardiff published no Roxzone time;
+# its figure is the overall time minus the stations.
+RESULTS = [
+    {"name": "Cardiff", "date": "2026", "overall": "1:22:32", "runrox": "51:04",
+     "stations": {"ski": "4:13", "push": "2:53", "pull": "4:10", "bbj": "3:53", "row": "4:55", "farmers": "2:24", "lunges": "4:10", "wallballs": "4:50"}},
+    {"name": "Birmingham", "date": "2026-11-01", "overall": "1:13:43", "runtotal": "37:54", "roxzone": "5:52", "runrox": "43:46", "penalty": "30 s", "avgHr": 177,
+     "stations": {"ski": "3:56", "push": "3:06", "pull": "4:35", "bbj": "3:24", "row": "4:36", "farmers": "1:34", "lunges": "4:05", "wallballs": "4:46"}},
+    {"name": "London", "date": "2026-12-04", "overall": "1:11:21", "runtotal": "28:30", "roxzone": "13:12", "runrox": "41:42", "penalty": "15 s", "avgHr": 177,
+     "stations": {"ski": "4:22", "push": "2:14", "pull": "4:08", "bbj": "3:35", "row": "4:43", "farmers": "1:59", "lunges": "3:55", "wallballs": "4:48"}},
+]
+
+ATHLETE = {
+    "restHr": 44, "maxHr": 196, "lthr": 175,
+    "zones": [
+        {"z": "Z1", "lo": 120, "hi": 135, "use": "Warm-ups, recovery"},
+        {"z": "Z2", "lo": 135, "hi": 150, "use": "Easy and long runs - about 80% of your running"},
+        {"z": "Z3", "lo": 150, "hi": 166, "use": "Grey zone - pass through it, don't live in it"},
+        {"z": "Z4", "lo": 166, "hi": 181, "use": "Threshold, half marathon and HYROX race effort"},
+        {"z": "Z5", "lo": 181, "hi": 196, "use": "The last part of a race"},
+    ],
+    "paces": [
+        {"name": "Easy", "pace": "5:35-5:55/km", "hr": "135-150"},
+        {"name": "Long", "pace": "5:35-5:55/km", "hr": "135-150, up to 155 in the last 20 min"},
+        {"name": "Threshold 1 km reps", "pace": "4:35-4:45/km", "hr": "168-176"},
+        {"name": "Half marathon", "pace": "4:55-4:58/km", "hr": "165-172"},
+        {"name": "HYROX laps, Manchester", "pace": "4:35-4:45/km", "hr": "172 or below on run 1, then 175-180"},
+        {"name": "HYROX laps, Glasgow", "pace": "4:30-4:40/km", "hr": "172 or below on run 1, then 175-180"},
+    ],
+}
 
 DAY_NAMES = ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"]
 
@@ -75,7 +112,7 @@ def gym_intensity_category(week_num, day):
     title = day["title"].upper()
     if "SIMULATION" in title or "BENCHMARK" in title:
         return "thorough"
-    if week_num in (12, 13, 14, 15, 18, 19, 25, 26, 32, 33):
+    if week_num in (12, 13, 14, 15, 18, 19, 25, 26, 30, 32, 33, 41, 42, 43):
         return "light"
     return "standard"
 
@@ -115,6 +152,7 @@ NON_LOGGABLE_NAMES = {
     "Note", "Log every split", "Log splits", "Log total time + every transition",
     "Total time vs Cardiff (1:22:32)", "Strides", "Roxzone Transition Drill",
     "Core", "Full-Body Mobility Flow", "Bodyweight Circuit",
+    "Great Manchester Half Marathon",
 }
 WEIGHT_PATTERNS = {"squat", "hinge", "lunge", "press", "pullup", "cablerow", "raise", "calf"}
 TIME_PATTERNS = {"rowerg"}  # patterns that stay simple time-only by default
@@ -164,6 +202,8 @@ def infer_log_fields(block):
 def attach_logging(days):
     for day in days:
         for b in day["blocks"]:
+            if "log" in b:
+                continue
             fields = infer_log_fields(b)
             if fields:
                 b["log"] = {"fields": fields}
@@ -776,14 +816,6 @@ def station_circuit(rounds):
     blocks.append(blk("Dead Bug", "deadbug", "3 x 8 /side", "Lower back pressed into the floor.", ""))
     return blocks
 
-def full_sim(cues, run_cue, note):
-    blocks = []
-    for i in range(8):
-        blocks.append(blk("1km Run", "run", "1km", run_cue))
-        blocks.append(blk(SIM_NAMES[i], SIM_PATTERNS[i], SIM_RX[i], cues[SIM_NAMES[i]]))
-    blocks.append(blk("Log every split", "rest", "", note))
-    return blocks
-
 def part_sim(n, cues, run_cue, note):
     blocks = []
     for i in range(n):
@@ -858,105 +890,555 @@ def christmas_week(w):
     days.append(make_day(d[6], "rest", "Rest / Active Recovery", "", rest_day()))
     return days
 
-def new_year_week(w, subtitle):
-    d = week_dates(w)
-    days = []
-    days.append(make_day(d[0], "gym", "Lower Body + Race-Load Sleds", subtitle, lower_session(
-        "Front Squat", "4 x 5", "RPE 7-8.", 6, overload=True)))
-    days.append(make_day(d[1], "run", "Tempo Run", "", tempo_run(25)))
-    days.append(make_day(d[2], "gym", "Upper Body + Wall Balls + Row", subtitle, upper_session("Spoto Press", "4 x 6", 10, 5)))
-    days.append(make_day(d[3], "run", "Race-Pace Compromised Kilometres", "New Year's Eve - done by lunchtime", compromised("race_km", 4)))
-    days.append(make_day(d[4], "rest", "New Year's Day", "", rest_day("Rest. Hydrate.")))
-    days.append(make_day(d[5], "gym", "Race-Pace Station Circuit", "Moved to Saturday for New Year", station_circuit(4)))
-    days.append(make_day(d[6], "run", "Long Aerobic Run", "Moved to Sunday", long_run("60 min")))
-    return days
-
-def peak_week(w, race_city, subtitle):
-    d = week_dates(w)
-    days = []
-    days.append(make_day(d[0], "gym", "Lower Body + Race-Load Sleds", subtitle, lower_session(
-        "Front Squat", "4 x 5", "RPE 7-8.", 6, overload=True)))
-    days.append(make_day(d[1], "run", "Threshold Intervals", "", threshold_run(6)))
-    days.append(make_day(d[2], "gym", "Upper Body + Wall Balls + Row", subtitle, upper_session("Barbell Bench Press", "4 x 6", 10, 4)))
-    days.append(make_day(d[3], "run", "Compromised Running - Lunges + Wall Balls", "", compromised("lunges_wb", 5)))
-    days.append(make_day(d[4], "gym", f"FULL SIMULATION - {race_city} dress rehearsal", f"{subtitle} - 16 days out",
-                         full_sim(LATER_CUES, LATER_RUN_CUE, f"Last full-length test before {race_city}. Compare every split with your best race and practise every partner switch.")))
-    days.append(make_day(d[5], "run", "Long Aerobic Run", "", long_run("50 min easy")))
-    days.append(make_day(d[6], "rest", "Rest / Active Recovery", "", rest_day()))
-    return days
-
-def sharpen_week(w, race_city, subtitle):
-    d = week_dates(w)
-    days = []
-    days.append(make_day(d[0], "gym", "Lower Body + Race-Load Sleds (sharp)", subtitle, lower_session(
-        "Front Squat", "3 x 4", "RPE 7-8.", 6, lunges=True, rdl_rx="3 x 6", bss=False)))
-    days.append(make_day(d[1], "run", "Aerobic Base", "", easy_run("30 min", strides="5 x 20 sec")))
-    days.append(make_day(d[2], "gym", "Upper Body + Wall Balls + Row (sharp)", subtitle, upper_session("Barbell Bench Press", "3 x 5", 8, 3, cable=False)))
-    days.append(make_day(d[3], "run", "Race-Pace Compromised Kilometres", "", compromised("race_km", 4)))
-    days.append(make_day(d[4], "gym", "HALF SIMULATION - Stations 1-4 at race pace", f"{subtitle} - 9 days out",
-                         part_sim(4, LATER_CUES, LATER_RUN_CUE, f"Full race intensity, half the volume. Last hard session before {race_city}.")))
-    days.append(make_day(d[5], "run", "Long Aerobic Run", "Shorter - taper starts Monday", long_run("40-45 min easy", "Easy, HR under 150.")))
-    days.append(make_day(d[6], "rest", "Rest / Active Recovery", "", rest_day("Full rest, or an easy walk + the off-day mobility routine.")))
-    return days
-
-def sunday_race_week(w, race_num, race_city, window):
-    d = week_dates(w)
-    days = []
-    days.append(make_day(d[0], "gym", "Opener: Lower Body + Sleds", f"Taper into {race_city} - crisp, not tiring", [
-        blk("Front Squat", "squat", "2 x 3", "Light - just wake the pattern up.", ""),
-        blk("Sled Push - race load", "sledpush", "2 x 12.5m at 152 kg", "Crisp lanes, full rest.", "Arms locked, hips low, short fast steps."),
-        blk("Sled Pull - race load", "sledpull", "2 x 12.5m at 103 kg", "Crisp lanes, full rest.", "Feet inside the box."),
-        blk("Wall Balls", "wallball", "2 x 10", "Smooth reps to the 3 m target.", ""),
-    ]))
-    days.append(make_day(d[1], "run", "Easy + Strides", "", easy_run("25 min", strides="4 x 20 sec")))
-    days.append(make_day(d[2], "gym", "Opener: Upper Body", "Taper - light activation only", [
-        blk("Bench Press", "press", "2 x 4", "Light.", ""),
-        blk("Weighted Pull-up", "pullup", "2 x 5", "Bodyweight or light.", ""),
-        blk("SkiErg", "skierg", "2 x 250m at race pace", "Full rest. A reminder of race rhythm.", ""),
-    ]))
-    days.append(make_day(d[3], "run", "Easy + Strides", "", easy_run("20 min", strides="3 x 20 sec")))
-    days.append(make_day(d[4], "rest", "Rest", "Fuel-up starts - see the Fuel tab", rest_day("Full rest. Carbs step up today.")))
-    days.append(make_day(d[5], "run", "Pre-Race Shakeout", "Fuel-up day", [
-        blk("Easy Jog", "run", "10-15 min", "Very easy + 2-3 strides. Biggest carb meal at lunch.", "Early wave? Set your start time on the Fuel tab and an alarm for breakfast."),
-    ]))
-    days.append(make_day(d[6], "race", f"RACE DAY - HYROX {race_city}", f"Race {race_num} of 4 - wave between {window}", [
-        blk(f"HYROX Race {race_num} - {race_city}", "run", "Beat your best",
-            "Runs: 4:35-4:45 laps, Run 1 no quicker than 4:50. Sleds: swap every lane and keep the sled moving; feet inside the box on the pull. Wall balls: swap every 10. Lunges: swap every 25 m.",
-            "Same plan that worked in Birmingham - the sleds are where the next minute is."),
-    ]))
-    return days
-
-def season_recovery_week(w):
-    d = week_dates(w)
-    days = []
-    days.append(make_day(d[0], "rest", "Recovery", "The day after Glasgow", rest_day("Easy walk, eat well. Log your Glasgow splits.")))
-    days.append(make_day(d[1], "rest", "Easy Walk", "", rest_day("20-30 min walk + the off-day mobility routine.")))
-    days.append(make_day(d[2], "gym", "Easy Flush", "", [blk("Easy bike or row", "rowerg", "20 min", "Conversational.", "")]))
-    days.append(make_day(d[3], "run", "Easy Run", "", easy_run("25 min", "Very easy.")))
-    days.append(make_day(d[4], "gym", "Strength (light)", "", [
-        blk("Back Squat", "squat", "3 x 5", "RPE 6.", ""),
-        blk("Bench Press", "press", "3 x 5", "RPE 6.", ""),
-        blk("Weighted Pull-up", "pullup", "3 x 5", "RPE 6.", ""),
-    ]))
-    days.append(make_day(d[5], "run", "Easy Run", "", easy_run("30-40 min", "Easy, no watch.")))
-    days.append(make_day(d[6], "rest", "Season Debrief", "Four races done", rest_day("Compare Birmingham, London, Manchester and Glasgow side by side - what moved and what to build next.")))
-    return days
-
 def build_week19(): return recovery_week(19, "London", after_is_monday=False)
 def build_week20(): return build_week(20, 1, "Manchester block - Build I")
-def build_week21(): return christmas_week(21)
-def build_week22(): return new_year_week(22, "Manchester block - Build II")
-def build_week23(): return peak_week(23, "Manchester", "Manchester block - Peak")
-def build_week24(): return sharpen_week(24, "Manchester", "Manchester block - Sharpen")
-def build_week25(): return sunday_race_week(25, 3, "Manchester", "08:00 and 12:10")
-def build_week26(): return recovery_week(26, "Manchester", after_is_monday=True)
-def build_week27(): return build_week(27, 1, "Glasgow block - Build I")
-def build_week28(): return build_week(28, 2, "Glasgow block - Build II")
-def build_week29(): return build_week(29, 3, "Glasgow block - Build III")
-def build_week30(): return peak_week(30, "Glasgow", "Glasgow block - Peak")
-def build_week31(): return sharpen_week(31, "Glasgow", "Glasgow block - Sharpen")
-def build_week32(): return sunday_race_week(32, 4, "Glasgow", "08:00 and 12:00")
-def build_week33(): return season_recovery_week(33)
+
+# ---------------------------------------------------------------------------
+# POST-LONDON REBUILD (from Tue 22 Dec 2026)
+# Everything up to and including Mon 21 Dec 2026 is frozen: weeks 1-20 and that
+# Monday come out exactly as before, so ticks and logs still line up.
+#
+# From the Birmingham v London audit (Dec 2026):
+#   - Sled pull is the weakest station and was penalised twice, both times for
+#     the front foot touching the front line of the box -> pull work twice a
+#     week, built around box discipline rather than load.
+#   - Farmers carry gave back 25 s -> heavier than race load, straight off the row.
+#   - Wall balls flat for three races -> big unbroken sets, not only EMOMs.
+#   - Sled push overload sets dropped to make room.
+#   - Running was ~23% Zone 2 -> about 80% of running easy in normal weeks.
+#   - Volume restarts from 15-18 km/week; one road run a week from January.
+#
+# Any block with running in it carries km / hardKm (hard = above Zone 2). Weekly
+# targets are added up from those, so they can't drift from the sessions.
+# HR: resting 44, max 196, LTHR ~175 (Karvonen zones).
+# ---------------------------------------------------------------------------
+
+FROZEN_THROUGH = date(2026, 12, 21)
+
+LOG_RUN = [field("distance", "Distance", "km", "decimal", "km"), field("mins", "Time", "min", "decimal", " min"),
+           field("hr", "Avg HR", "bpm", "numeric", "bpm"), field("z2", "Mins in Zone 2", "min", "decimal", " min in Z2")]
+LOG_REPS = [dict(field("time", "Average rep", "mm:ss", "numeric", ""), parts="ms")] + LOG_RUN
+LOG_PULL = LOG_WEIGHT_TIME + [field("clean", "Clean lanes", "e.g. 6", "numeric", " clean")]
+LOG_BOX = [field("clean", "Clean lanes", "e.g. 6", "numeric", " clean"), field("time", "Avg lane", "mm:ss", "numeric", "")]
+LOG_WB_SETS = [field("bigset", "Biggest unbroken set", "reps", "numeric", " reps"), field("time", "Total time", "mm:ss", "numeric", "")]
+LOG_CARRY = [field("weight", "Per hand", "kg", "decimal", "kg"), field("time", "Avg 50 m", "mm:ss", "numeric", "")]
+STATION_KEYS = ["ski", "push", "pull", "bbj", "row", "farmers", "lunges", "wallballs"]
+
+def dur(key, label):
+    return dict(field(key, label, "mm:ss", "numeric", ""), type="duration", parts="ms")
+
+LOG_RACE_SPLITS = [dur(k, n) for k, n in zip(STATION_KEYS, SIM_NAMES)] + [dur("runtotal", "Run total"), dur("roxzone", "Roxzone")]
+LOG_METRIX = [field("ski", "SkiErg", "metres", "numeric", " m"), field("burpees", "Lateral burpees", "reps", "numeric", " reps"),
+              field("row", "RowErg", "metres", "numeric", " m"), field("bike", "BikeErg", "metres", "numeric", " m"),
+              field("shuttle", "Shuttle lengths", "count", "numeric", " lengths")]
+
+def nb(name, pattern, rx, detail="", cue="", video=None, km=0, hard=0, road=False, log=None):
+    b = blk(name, pattern, rx, detail, cue, video)
+    if km:
+        b["km"] = km
+        b["hardKm"] = hard
+    if road:
+        b["road"] = True
+    if log:
+        b["log"] = {"fields": log}
+    return b
+
+# ---- running ----
+EASY_SEC = 345  # middle of 5:35-5:55/km, his real pace at 135-150 bpm
+EASY_PACE = "HR 135-150, usually 5:35-5:55/km for you. Heart rate wins: over 150, slow down or walk until it drops."
+
+def est_min(km, hard=0, hard_sec=297):
+    return round(((km - hard) * EASY_SEC + hard * hard_sec) / 60)
+TREAD = "Treadmill at 1% is fine. Log the treadmill's distance - your watch reads long on a treadmill."
+ROAD = "Outdoors on the road today, to rebuild tarmac durability."
+
+def z2_run(km, note=TREAD, road=False, strides=None):
+    blocks = [nb("Easy Aerobic Run", "run", f"{km:g} km (~{est_min(km)} min)", EASY_PACE + "\n" + note,
+                 "You should be able to talk in full sentences.", km=km, road=road, log=LOG_RUN)]
+    if strides:
+        blocks.append(nb("Strides", "run", strides, "At the end of the run. Quick but relaxed, full recovery between.",
+                         "Leg speed, not effort."))
+    return blocks
+
+def z2_long(km, note="", road=True, finish=0, fuel=False):
+    d = "HR 135-150, usually 5:35-5:55/km for you. Up to 155 is OK in the last 20 min only."
+    if finish:
+        d = (f"First {km - finish:g} km: HR 135-150, usually 5:35-5:55/km.\n"
+             f"Last {finish:g} km: half marathon pace, 4:55-4:58/km, HR 165-172.")
+    if road:
+        d += "\n" + ROAD
+    if fuel:
+        d += "\nFuel practice: a gel (~25 g carbs) every 30-35 min with water - the same ones you'll race with."
+    if note:
+        d += "\n" + note
+    return [nb("Long Aerobic Run", "run", f"{km:g} km (~{est_min(km, finish)} min)", d, "Time on feet. Finish feeling you could do 2 km more.",
+               km=km, hard=finish, road=road, log=LOG_RUN)]
+
+def z2_threshold(reps, easy):
+    return [nb("Threshold Intervals", "run", f"{reps} x 1km",
+               f"Warm-up and cool-down: {easy:g} km in total, HR under 150.\nReps: 4:35-4:45/km, HR 168-176.\nRecovery: 90 s easy jog.\nWhere: treadmill at 1%, or a flat road or track.",
+               "Controlled, not a race. The old 4:25-4:35 target was your 5-10 km race pace.",
+               km=reps + easy, hard=reps, log=LOG_REPS)]
+
+def hm_pace(rx, hard, easy, rest="2 min easy jog"):
+    return [nb("Half Marathon Pace", "run", rx,
+               f"Warm-up and cool-down: {easy:g} km in total, HR under 150.\nPace: 4:55-4:58/km, HR 165-172.\nRecovery: {rest}.\nWhere: on the road - you race on tarmac. Only use a treadmill (1%) if it's dark or icy.",
+               "Sub-1:45 needs 4:58/km. Learn what it feels like.", km=hard + easy, hard=hard, road=True, log=LOG_REPS)]
+
+def hybrid_run(kind, rounds, easy):
+    warm = nb("Easy Aerobic Run", "run", f"{easy:g} km warm-up and cool-down", EASY_PACE, "", km=easy, log=LOG_RUN)
+    if kind == "lunges_wb":
+        b = nb("Sandbag Lunges + Wall Balls + 400m", "lunge", f"{rounds} rounds",
+               "25 m sandbag lunges (20 kg)\n20 wall balls, unbroken\n400 m at race pace (4:35-4:45/km)\nRest 90 s between rounds",
+               "Log total time for all rounds.", km=rounds * 0.4, hard=rounds * 0.4)
+    elif kind == "bbj":
+        b = nb("Burpee Broad Jump + 400m", "burpee", f"{rounds} rounds",
+               "20 m burpee broad jumps\n400 m at race pace (4:35-4:45/km)\nRest 90 s between rounds", "", km=rounds * 0.4, hard=rounds * 0.4)
+    else:
+        b = nb("Station + 500m at race pace", "wallball", f"{rounds} rounds",
+               "Round 1: 25 m sled push at 152 kg\nRound 2: 25 wall balls, unbroken\nRound 3: 25 m sandbag lunges\nRound 4: 20 m burpee broad jumps\nEach goes straight into 500 m at 4:35-4:45/km. Rest 2 min.",
+               "", km=rounds * 0.5, hard=rounds * 0.5, log=LOG_TIME)
+    return [warm, b]
+
+# ---- sled pull: box discipline, twice a week ----
+BOX_SETUP = "Set-up: mark a 2 m box with tape or chalk at the pulling end."
+BOX_FOOT = "Before you grip: front foot 15-20 cm behind the front line. Look down and check it."
+
+def pull_primary(sets=6):
+    return nb("Sled Pull - race load", "sledpull", f"{sets} x 12.5m at 103 kg",
+              f"{BOX_SETUP}\n{BOX_FOOT}\nPull: sit back, long hand-over-hand. If you creep forward, stop, step back, re-grip.\nRest: one lane each with Simon, or 45 s solo.\nCount it: a lane is clean only if the front foot never touches the line.",
+              "Both race penalties (30 s and 15 s) were a front foot on the line. Clean beats fast.", "hyrox sled pull technique", log=LOG_PULL)
+
+def pull_fatigue(sets=5, primer="200 m hard row"):
+    return nb("Sled Pull - clean resets under fatigue", "sledpull", f"{sets} x 12.5m at 103 kg",
+              f"{BOX_SETUP}\nBefore every lane: {primer}, then straight to the rope.\n{BOX_FOOT}\nMid-lane: let go once, take one breath, reset the foot, re-grip, finish.\nIf your foot touches the line, the lane doesn't count - repeat it.",
+              "The faults happen when you're tired, so practise the reset tired.", "hyrox sled pull technique", log=LOG_BOX)
+
+def bbj(rx, note="Swap every 20 m with Simon, or rest 60 s solo. Land soft, straight into the next one."):
+    return nb("Burpee Broad Jumps", "burpee", rx, note, "Birmingham 3:24, London 3:35. Keep the rhythm, not the longest jump.", "hyrox burpee broad jump technique",
+              log=[field("time", "Total time", "mm:ss", "numeric", "")])
+
+def lunges_touch(rx="2 x 25m (20 kg)", note="Race rhythm. Short steps, knee kisses the floor, full rest."):
+    return nb("Sandbag Lunges", "lunge", rx, note, "", "hyrox sandbag lunges technique", log=LOG_TIME)
+
+# SkiErg: 26 s slower in London than Birmingham and the third-biggest gap to target,
+# but it was only getting ~1 km a week. One extra session a week until Glasgow. It
+# replaces the Wednesday row intervals (row is only 8 s off target, and every
+# station circuit still has 1 km of race-pace rowing).
+def ski_focus(rx, note):
+    return nb("SkiErg - race pace", "skierg", rx, note, "Birmingham 3:56, London 4:22. Long pull from the hips, not the arms.", "skierg technique",
+              log=[dict(field("time", "Average /500m", "mm:ss", "numeric", ""), parts="ms")])
+
+def pull_light(sets=3):
+    return nb("Sled Pull - clean resets", "sledpull", f"{sets} x 12.5m at 60-80 kg",
+              f"{BOX_SETUP}\n{BOX_FOOT}\nOne deliberate reset per lane.", "Light. This is footwork, not strength.", "hyrox sled pull technique", log=LOG_BOX)
+
+def push_race(sets=6, note="One lane each with Simon (solo: 45 s rest). Time each lane."):
+    return nb("Sled Push - race load", "sledpush", f"{sets} x 12.5m at 152 kg", note,
+              "Arms locked, hips low, short fast steps. London 2:14, 52 s quicker than Birmingham - keep it there.", "hyrox sled push technique")
+
+def wb_big(rx):
+    return nb("Wall Balls - big sets", "wallball", rx, "6 kg to the 3 m target. Every set unbroken.\nIf you have to drop the ball, take 5 breaths, finish the set and note where it broke.",
+              "Three races between 4:46 and 4:50. Bigger sets are what moves it.", "wall ball technique", log=LOG_WB_SETS)
+
+def heavy_carry(sets=4):
+    return nb("Row into Farmers Carry", "carry", f"{sets} x (250m row + 50m carry)",
+              "Row: 250 m at race pace.\nCarry: straight off the rower, 2 x 28-32 kg - heavier than the 24 kg you race with. No putting them down.\nRest: 75 s.",
+              "Birmingham 1:34, London 1:59. Get the grip back.", "farmers carry technique", log=LOG_CARRY)
+
+SHORT_CORE = ("Dead Bug", "deadbug", "3 x 8 /side", "Lower back pressed into the floor.", "")
+
+# ---- gym sessions ----
+def lower2(squat, rx, note, bss=True, lunges=False, rdl="3 x 8", push=6, pull=6):
+    out = [blk(squat, "squat", rx, note, "", f"{squat.lower()} technique"),
+           blk("Romanian Deadlift", "hinge", rdl, "RPE 7.", "", "romanian deadlift technique")]
+    if bss:
+        out.append(blk("Bulgarian Split Squat", "lunge", "3 x 8 /leg", "RPE 7.", "", "bulgarian split squat technique"))
+    out += [push_race(push), pull_primary(pull)]
+    if lunges:
+        out.append(blk("Sandbag Lunges - 50m repeats", "lunge", "2 x 50m (20 kg)", "Unbroken, short steps. 2 min rest.", "Log your faster 50 m."))
+    out.append(blk("Standing Calf Raise", "calf", "3 x 12", "Heavy, 2 s pause at the top. Protects the calves and Achilles as road running comes back.", ""))
+    return out
+
+def upper2(press, rx, wb, rows, cable=True, ski=None):
+    out = [blk(press, "press", rx, "RPE 7 - continue your established progression.", "", f"{press.lower()} technique"),
+           blk("Weighted Pull-up", "pullup", "4 x 6-8", "RPE 7.", "", "weighted pull up technique")]
+    if cable:
+        out.append(blk("Seated Cable Row", "cablerow", "3 x 10", "RPE 7.", "", "seated cable row technique"))
+    out.append(blk("Face Pull", "raise", "3 x 15", "RPE 7.", "", "face pull technique"))
+    if wb:
+        out.append(wb)
+    if rows:
+        out.append(blk("Row Intervals - race pace", "rowerg", f"{rows} x 500m, 60 s rest", "Aim ~1:55-2:00/500m.", "Log your average split."))
+    if ski:
+        out.append(ski)
+    return out
+
+def circuit2(rounds, ski=True, jumps=False):
+    out = [nb("Race-Pace Station Circuit", "sledpush", f"{rounds} rounds",
+              "500 m run at race pace\n25 m sled push (152 kg)\n" + ("20 m burpee broad jumps\n" if jumps else "") + "25 m sandbag lunges (20 kg)\n25 wall balls, unbroken\nRest 2 min between rounds. Practise every partner switch.",
+              "Log total time.", km=rounds * 0.5, hard=rounds * 0.5)]
+    out.append(pull_fatigue(5))
+    out.append(heavy_carry(4))
+    if ski:
+        out.append(blk("SkiErg", "skierg", "4 x 250m, 60 s rest", "Aim for 1:55-1:58 per 500 m. London was 26 s slower than Birmingham here.", ""))
+    out.append(blk(*SHORT_CORE))
+    return out
+
+NEXT_CUES = {
+    "SkiErg": "Birmingham 3:56, London 4:22. Swap every 250 m, aim for 4:00 or better.",
+    "Sled Push": "Birmingham 3:06, London 2:14. Swap every lane, keep it moving, hold 2:10-2:15.",
+    "Sled Pull": "Birmingham 4:35 (30 s penalty), London 4:08 (15 s penalty). Front foot 15-20 cm behind the line before every grip. Zero faults, aim for 3:45.",
+    "Burpee Broad Jump": "Birmingham 3:24, London 3:35. Swap every 20 m, keep the rhythm, aim for 3:24.",
+    "Row": "Birmingham 4:36, London 4:43. Swap every 250 m, aim for 4:35.",
+    "Farmers Carry": "Birmingham 1:34, London 1:59. Unbroken, aim for 1:35.",
+    "Sandbag Lunges": "Cardiff 4:10, Birmingham 4:05, London 3:55. Swap every 25 m, aim for 3:50.",
+    "Wall Balls": "Cardiff 4:50, Birmingham 4:46, London 4:48. Sets of 15-20 before you swap, aim for 4:30.",
+}
+NEXT_RUN = "4:35-4:45/km. Run 1: HR 172 or below. Then settle at 175-180. Open up from run 7."
+ROX_NOTE = "Roxzone: jog in and out of every station, about 35-40 s each time. The Manchester target is 5:00 in total, against 5:52 in Birmingham."
+
+# Every goal has to add up: runs + stations + Roxzone. Checked in race_sum().
+STATION_TARGETS = {"ski": "4:00", "push": "2:12", "pull": "3:45", "bbj": "3:24", "row": "4:35", "farmers": "1:35", "lunges": "3:50", "wallballs": "4:30"}
+RACE_TARGETS = {
+    "race3": {"stations": STATION_TARGETS, "runtotal": "37:20", "roxzone": "5:00"},
+    "race4": {"stations": {**STATION_TARGETS, "ski": "3:56"}, "runtotal": "36:30", "roxzone": "4:35"},
+}
+RACE_LIMITS = {"race3": ("1:09:45", "1:10:30"), "race4": ("1:08:00", "1:08:59")}
+
+def secs(t):
+    out = 0
+    for x in t.split(":"):
+        out = out * 60 + int(x)
+    return out
+
+def clock(n):
+    h, m = n // 3600, n % 3600 // 60
+    return f"{h}:{m:02d}:{n % 60:02d}" if h else f"{m}:{n % 60:02d}"
+
+def race_sum(rid):
+    t = RACE_TARGETS[rid]
+    st = sum(secs(v) for v in t["stations"].values())
+    total = st + secs(t["runtotal"]) + secs(t["roxzone"])
+    lo, hi = RACE_LIMITS[rid]
+    assert secs(lo) <= total <= secs(hi), f"{rid} targets add up to {clock(total)}, outside {lo}-{hi}"
+    return clock(st), clock(total)
+
+for _r in RACES:
+    if _r["id"] in RACE_TARGETS:
+        _st, _tot = race_sum(_r["id"])
+        _r["targets"] = {**RACE_TARGETS[_r["id"]], "stationtotal": _st, "total": _tot}
+
+def sim2(n, note):
+    out = []
+    for i in range(n):
+        out.append(nb("1km Run", "run", "1km", NEXT_RUN, km=1, hard=1))
+        out.append(blk(SIM_NAMES[i], SIM_PATTERNS[i], SIM_RX[i], NEXT_CUES[SIM_NAMES[i]]))
+    out.append(blk("Log every split", "rest", "", f"{note}\n{ROX_NOTE}"))
+    return out
+
+def rest2(d, title="Rest / Active Recovery", subtitle="", note="Full rest, or a 20-30 min easy walk plus the off-day mobility routine."):
+    return make_day(d, "rest", title, subtitle, rest_day(note))
+
+# ---- weeks ----
+def build_week21():
+    """Christmas. Monday is frozen. The other days keep the same blocks (only the
+    targets change), so a session already moved this week still lines up."""
+    d = week_dates(21)
+    days = christmas_week(21)
+    days[1] = make_day(d[1], "run", "Easy Run", "All Zone 2", z2_run(5.5, strides="5 x 20 sec"))
+    days[3]["blocks"][0].update({"detail": "Easy 2 km first, HR under 150.\n20 m burpee broad jumps straight into 400 m at race pace (4:35-4:45/km).\nRest 90 s.", "km": 3.6, "hardKm": 1.6})
+    days[5] = make_day(d[5], "run", "Boxing Day Run", "Easy - treadmill, or outside if the gym is shut", z2_long(6.5, "First run outside in a while? Keep it to 5 km on the flat.", road=False))
+    return days
+
+def build_week22():
+    d = week_dates(22); s = "Manchester block - Build"
+    return [
+        make_day(d[0], "gym", "Lower Body + Sleds", s, lower2("Front Squat", "4 x 5", "RPE 7-8.")),
+        make_day(d[1], "run", "Easy Run", "All Zone 2", z2_run(5.5)),
+        make_day(d[2], "gym", "Upper Body + Wall Balls + Row", s, upper2("Spoto Press", "4 x 6", wb_big("4 x 25, 75 s rest"), 4)),
+        make_day(d[3], "run", "Station-to-Run Practice", "New Year's Eve - done by lunchtime", hybrid_run("race_km", 4, 2.5)),
+        rest2(d[4], "New Year's Day", "", "Rest. Hydrate."),
+        make_day(d[5], "gym", "Race-Pace Station Circuit", "Moved to Saturday for New Year", circuit2(3)),
+        make_day(d[6], "run", "Easy Road Run", "First road run of the year - short on purpose", z2_long(5, "Flat route, cushioned shoes. Calves sore tomorrow is normal; sharp or one-sided pain is not.")),
+    ]
+
+def build_week23():
+    """The circuit is on Sat 2 Jan and the first road run on Sun 3 Jan, so Monday is
+    legs-off. Squats and sleds are a short primer on Wednesday, two days before the simulation."""
+    d = week_dates(23); s = "Manchester block - Peak"
+    return [
+        make_day(d[0], "gym", "Upper Body + SkiErg", "Legs off after the circuit and the road run", upper2(
+            "Barbell Bench Press", "4 x 6", None, 0, ski=ski_focus("6 x 250m, 45 s rest", "Aim for 1:55-1:58 per 500 m, every rep the same."))),
+        make_day(d[1], "run", "Easy Run", "All Zone 2", z2_run(4, strides="4 x 20 sec")),
+        make_day(d[2], "gym", "Lower Body + Sleds (short)", "Two days before the simulation - crisp, nothing to failure", [
+            blk("Front Squat", "squat", "3 x 3", "RPE 7. Fast up.", "", "front squat technique"),
+            blk("Romanian Deadlift", "hinge", "2 x 6", "RPE 6.", "", "romanian deadlift technique"),
+            push_race(3, "Race speed, full rest."), pull_primary(4), wb_big("2 x 25, 90 s rest")]),
+        rest2(d[3], subtitle="Fresh legs for tomorrow"),
+        make_day(d[4], "gym", "FULL SIMULATION - Manchester dress rehearsal", f"{s} - 16 days out",
+                 sim2(8, "Last full-length test before Manchester. Have someone watch your front foot on the sled pull. Compare with Birmingham and London in the Targets tab.")),
+        rest2(d[5], subtitle="No run the day after a full simulation"),
+        make_day(d[6], "run", "Easy Road Run", "", z2_long(6)),
+    ]
+
+def build_week24():
+    d = week_dates(24); s = "Manchester block - Sharpen"
+    return [
+        make_day(d[0], "gym", "Lower Body + Sleds (sharp)", s, lower2("Front Squat", "3 x 4", "RPE 7-8.", bss=False, lunges=True, rdl="3 x 6")),
+        make_day(d[1], "run", "Easy Run", "All Zone 2", z2_run(4.5, strides="5 x 20 sec")),
+        make_day(d[2], "gym", "Upper Body + Wall Balls (sharp)", s, upper2("Barbell Bench Press", "3 x 5", wb_big("3 x 25, 90 s rest"), 3, cable=False)),
+        make_day(d[3], "run", "Easy Run", "Short", z2_run(3.5)),
+        make_day(d[4], "gym", "HALF SIMULATION - Stations 1-4 at race pace", f"{s} - 9 days out",
+                 sim2(4, "Full race intensity, half the volume. Last hard session before Manchester. Target: zero foot faults on the pull.")),
+        rest2(d[5]),
+        make_day(d[6], "run", "Easy Road Run", "Taper starts tomorrow", z2_long(6)),
+    ]
+
+def hyrox_race_week(w, num, city, window, goal, rx, cue, laps, run1, last):
+    d = week_dates(w); t = RACE_TARGETS[f"race{num}"]; st, total = race_sum(f"race{num}")
+    return [
+        make_day(d[0], "gym", "Opener: Lower Body + Sleds", f"Taper into {city} - crisp, not tiring", [
+            blk("Front Squat", "squat", "2 x 3", "Light - just wake the pattern up.", ""),
+            blk("Sled Push - race load", "sledpush", "2 x 12.5m at 152 kg", "Crisp lanes, full rest.", "Arms locked, hips low, short fast steps."),
+            nb("Sled Pull - race load", "sledpull", "2 x 12.5m at 103 kg", f"{BOX_FOOT}\nCrisp lanes, full rest.", "Same routine as race day: foot, look, grip.", log=LOG_PULL),
+            blk("Wall Balls", "wallball", "2 x 10", "Smooth reps to the 3 m target.", ""),
+            bbj("2 x 10m", "Rhythm only, full rest."), lunges_touch("2 x 12.5m (20 kg)", "Rhythm only, full rest."),
+        ]),
+        make_day(d[1], "run", "Easy Road Run + Strides", "", z2_run(4, ROAD, road=True, strides="4 x 20 sec")),
+        make_day(d[2], "gym", "Opener: Upper Body", "Taper - light activation only", [
+            blk("Bench Press", "press", "2 x 4", "Light.", ""),
+            blk("Weighted Pull-up", "pullup", "2 x 5", "Bodyweight or light.", ""),
+            blk("SkiErg", "skierg", "2 x 250m at race pace", "Full rest. A reminder of race rhythm.", ""),
+            pull_light(2),
+        ]),
+        make_day(d[3], "run", "Easy + Strides", "", z2_run(3, strides="3 x 20 sec")),
+        rest2(d[4], "Rest", "Fuel-up starts - see the Fuel tab", "Full rest. Carbs step up today."),
+        make_day(d[5], "run", "Pre-Race Shakeout", "Fuel-up day", [
+            nb("Easy Jog", "run", "10-15 min", "Very easy + 2-3 strides. Biggest carb meal at lunch.",
+               "Early wave? Set your start time on the Fuel tab and an alarm for breakfast.", km=1.5, log=LOG_RUN)]),
+        make_day(d[6], "race", f"RACE DAY - HYROX {city}", f"{rx} - wave between {window}", [
+            nb(f"HYROX Race {num} - {city}", "run", goal,
+               f"Goal: {goal}.\nThe sums: runs {t['runtotal']} + stations {st} + Roxzone {t['roxzone']} = {total}.\nRun 1: HR 172 or below, no quicker than {run1}/km.\nRuns 2-6: {laps}/km, HR 175-180.\nRuns 7-8: open up, {last}/km.\nRoxzone: {t['roxzone']} in total, about {round(secs(t['roxzone']) / 8)} s per station. Jog in, jog out, know which side you exit.\nSkiErg: {t['stations']['ski']}, swap every 250 m.\nSled push: swap every lane, never let it stop.\nSled pull: front foot 15-20 cm behind the line, look down before every grip.\nFarmers carry: unbroken.\nLunges: swap every 25 m.\nWall balls: sets of 15-20 before you swap.",
+               cue, log=LOG_RACE_SPLITS)]),
+    ]
+
+def build_week25():
+    return hyrox_race_week(25, 3, "Manchester", "08:00 and 12:10", "1:09:45-1:10:30", "B-race",
+                           "Your best splits so far already add up to about 1:10. A clean sled pull gets you under it.",
+                           laps="4:35-4:45", run1="4:50", last="4:30-4:40")
+
+def build_week26():
+    d = week_dates(26)
+    return [
+        rest2(d[0], "Recovery", "The day after Manchester", "Easy walk, eat well, protein at every meal. Log your race splits on Sunday's page."),
+        make_day(d[1], "run", "Easy Run", "Loosen up", z2_run(3.5, "Very easy, HR under 145. " + TREAD)),
+        make_day(d[2], "gym", "Strength (moderate)", "Rebuilding - nothing heavy yet", [
+            blk("Back Squat", "squat", "3 x 6", "RPE 6.", ""), blk("Romanian Deadlift", "hinge", "3 x 8", "RPE 6.", ""),
+            blk("Bench Press", "press", "3 x 6", "RPE 6.", ""), blk("Weighted Pull-up", "pullup", "3 x 6", "RPE 6.", ""), pull_light(3)]),
+        make_day(d[3], "run", "Easy Run", "All Zone 2", z2_run(5, strides="4 x 20 sec")),
+        make_day(d[4], "gym", "Light Station Technique", "Short and crisp", [
+            blk("SkiErg", "skierg", "500m easy", ""),
+            blk("Sled Push - race load", "sledpush", "3 x 12.5m at 152 kg", "Technique only, full rest.", "Arms locked, hips low, short fast steps."),
+            pull_primary(3), bbj("2 x 20m"), lunges_touch(), blk("Wall Balls", "wallball", "3 x 15", "Smooth reps to the 3 m target.", "")]),
+        make_day(d[5], "run", "Easy Road Run", "", z2_long(7)),
+        rest2(d[6]),
+    ]
+
+def build_week27():
+    d = week_dates(27); s = "Glasgow block - Build I"
+    return [
+        make_day(d[0], "gym", "Lower Body + Sleds", s, lower2("Back Squat", "4 x 5", "RPE 7-8 - heavier strength block.")),
+        make_day(d[1], "run", "Easy Run", "All Zone 2", z2_run(5.5)),
+        make_day(d[2], "gym", "Upper Body + Wall Balls + SkiErg", s, upper2("Barbell Bench Press", "4 x 6", wb_big("4 x 25, 60 s rest"), 0, ski=ski_focus("8 x 250m, 45 s rest", "Aim for 1:55-1:58 per 500 m, every rep the same."))),
+        make_day(d[3], "run", "Station-to-Run Practice", "Lunges + wall balls", hybrid_run("lunges_wb", 5, 2.5)),
+        make_day(d[4], "gym", "Race-Pace Station Circuit", s, circuit2(3, jumps=True)),
+        make_day(d[5], "run", "Long Road Run", "", z2_long(8)),
+        rest2(d[6]),
+    ]
+
+def build_week28():
+    d = week_dates(28); s = "Glasgow block - Build II"
+    return [
+        make_day(d[0], "gym", "Lower Body + Sleds", s, lower2("Back Squat", "5 x 4", "RPE 7-8.")),
+        make_day(d[1], "run", "Easy Run", "All Zone 2", z2_run(6)),
+        make_day(d[2], "gym", "Upper Body + Wall Balls + SkiErg", s, upper2("Spoto Press", "4 x 6", wb_big("4 x 30, 75 s rest"), 0, ski=ski_focus("4 x 500m, 75 s rest", "Aim for 1:57-2:00 per 500 m. Hold it on the last one."))),
+        make_day(d[3], "run", "Threshold Run", "The one hard run this week", z2_threshold(3, 3)),
+        make_day(d[4], "gym", "Race-Pace Station Circuit", s, circuit2(3, jumps=True)),
+        make_day(d[5], "run", "Long Road Run", "", z2_long(9)),
+        rest2(d[6]),
+    ]
+
+def build_week29():
+    d = week_dates(29); s = "Glasgow block - Build III"
+    return [
+        make_day(d[0], "gym", "Lower Body + Sleds", s, lower2("Back Squat", "5 x 3", "RPE 8. Last heavy squat day before METRIX.", bss=False, lunges=True, push=6, pull=6)),
+        make_day(d[1], "run", "Easy Run", "All Zone 2", z2_run(6)),
+        make_day(d[2], "gym", "Upper Body + Wall Balls + SkiErg", s, upper2("Incline DB Press", "4 x 6", wb_big("3 x 35, 90 s rest"), 0, ski=ski_focus("2 x 1000m with Simon, 3 min rest", "Swap every 250 m, exactly as you will in Glasgow. Aim for 3:56-4:00.\nSolo: 6 x 250 m, 45 s rest."))),
+        make_day(d[3], "run", "Easy Run", "All Zone 2", z2_run(5)),
+        make_day(d[4], "gym", "HALF SIMULATION - Stations 1-4 at race pace", f"{s} - your last run-and-station test before Glasgow",
+                 sim2(4, "METRIX replaces the full simulation, so treat this as the HYROX pacing check. Target: zero foot faults on the pull.")),
+        rest2(d[5]),
+        make_day(d[6], "run", "Long Road Run", "", z2_long(10)),
+    ]
+
+def build_week30():
+    d = week_dates(30)
+    return [
+        make_day(d[0], "gym", "Lower Body + Sleds (moderate)", "METRIX week - nothing to failure", lower2(
+            "Front Squat", "3 x 4", "RPE 7.", bss=False, rdl="2 x 6", push=4, pull=4) + [lunges_touch()]),
+        make_day(d[1], "run", "Easy Road Run", "This week's longest - no run on Sunday", z2_long(7)),
+        make_day(d[2], "gym", "METRIX Rehearsal", "Short work-rest switches with Simon", [
+            nb("SkiErg, you-go-I-go", "skierg", "2 x 3 min, 90 s rest", "Swap every 20-30 s, or every 100-125 m.\nHold a pace you could repeat for 10 min.", "Decide your swap length today.", log=[field("dist", "Best 3 min", "m", "numeric", " m")]),
+            nb("Lateral Burpees, you-go-I-go", "burpee", "2 x 2 min, 90 s rest", "Swap every 6-8 reps. Low, quick hops over the line.", "Rhythm over speed.", "lateral burpee over line technique", log=[field("reps", "Best 2 min", "reps", "numeric", " reps")]),
+            nb("BikeErg, you-go-I-go", "bike", "2 x 3 min, 90 s rest", "Swap every 30-40 s. Set the seat height so you can both ride it, or practise the change.", "Seat changes cost metres.", "bikeerg technique", log=[field("dist", "Best 3 min", "m", "numeric", " m")]),
+            pull_light(3),
+        ]),
+        make_day(d[3], "run", "Easy + Strides", "", z2_run(4, strides="4 x 20 sec")),
+        rest2(d[4], "Rest", "Fuel-up day - see the Fuel tab"),
+        make_day(d[5], "race", "RACE DAY - METRIX Manchester", "B-race - pairs, replaces the final HYROX simulation", [
+            dict(nb("METRIX Manchester", "skierg", "5 x 10 min, 4 min rest",
+               "Format: 5 stations, 10 min each, 4 min rest between. One works, one rests.\nSkiErg: swap every 100-125 m, even pace from minute 1.\nLateral burpees: swap every 6-8 reps and never stop moving.\nRowErg: swap every 150-250 m, pull hard for the last 90 s.\nBikeErg: swap every 30-40 s, high cadence to spare your legs.\nShuttle runs: swap every 2-4 lengths, low on the turns.\nEffort: HR 170-180. Glasgow is 15 days away, so race hard but don't chase the last rep into a strain.",
+               "Go out at a pace you can repeat. The score is the total, not the first 2 minutes.", log=LOG_METRIX), noFinishTime=True)]),
+        rest2(d[6], "Recovery", "No long run today - this protects Glasgow", "Easy 20-30 min walk and the off-day mobility routine. No running."),
+    ]
+
+def build_week31():
+    d = week_dates(31); s = "Glasgow block - Sharpen"
+    return [
+        make_day(d[0], "gym", "Upper Body (moderate)", "Two days after METRIX - legs off", [
+            blk("Barbell Bench Press", "press", "3 x 5", "RPE 7.", "", "barbell bench press technique"),
+            blk("Weighted Pull-up", "pullup", "3 x 6", "RPE 7.", "", "weighted pull up technique"),
+            blk("Seated Cable Row", "cablerow", "3 x 10", "RPE 7.", "", "seated cable row technique"),
+            blk("Face Pull", "raise", "3 x 15", "RPE 7.", "", "face pull technique"), blk(*SHORT_CORE)]),
+        make_day(d[1], "run", "Easy Run", "All Zone 2", z2_run(6)),
+        make_day(d[2], "gym", "Lower Body (sharp)", s, [
+            blk("Front Squat", "squat", "3 x 3", "RPE 7. Fast up.", "", "front squat technique"),
+            blk("Romanian Deadlift", "hinge", "2 x 6", "RPE 6-7.", "", "romanian deadlift technique"),
+            pull_light(3),
+            blk("Sandbag Lunges - 50m repeats", "lunge", "2 x 50m (20 kg)", "Race rhythm, not a test. 2 min rest.", "London was your best at 3:55. Keep it there."),
+            blk("Standing Calf Raise", "calf", "3 x 10", "2 s pause at the top.", "")]),
+        make_day(d[3], "run", "Easy + Strides", "", z2_run(4.5, strides="5 x 20 sec")),
+        make_day(d[4], "gym", "HYROX Tune-Up - Race Rehearsal", "9 days out - last hard session, short and sharp", [
+            nb("Race-Pace 500m", "run", "2 x 500m", "4:35-4:45/km. One before the sleds, one before the wall balls.", "", km=1, hard=1, log=LOG_TIME),
+            ski_focus("1 x 1000m with Simon", "Swap every 250 m, aim for 3:56-4:00. Solo: 4 x 250 m, 45 s rest."),
+            push_race(3, "Race speed, full rest."),
+            pull_fatigue(4, "a 200 m row"),
+            bbj("3 x 20m, 60 s rest", "Race rhythm."), lunges_touch(),
+            nb("Wall Balls - big sets", "wallball", "2 x 30, 2 min rest", "6 kg to the 3 m target. Unbroken, smooth.", "Leave feeling you had more.", "wall ball technique", log=LOG_WB_SETS)]),
+        rest2(d[5]),
+        make_day(d[6], "run", "Easy Road Run", "Taper starts tomorrow", z2_long(8)),
+    ]
+
+def build_week32():
+    return hyrox_race_week(32, 4, "Glasgow", "08:00 and 12:00", "Sub-1:09", "A-race",
+                           "This is the one. Even runs, clean feet, no penalties.",
+                           laps="4:30-4:40", run1="4:45", last="4:20-4:30")
+
+def build_week33():
+    d = week_dates(33)
+    return [
+        rest2(d[0], "Recovery", "The day after Glasgow", "Easy walk, eat well. Log your Glasgow splits on Sunday's page."),
+        rest2(d[1], "Easy Walk", "", "20-30 min walk + the off-day mobility routine."),
+        make_day(d[2], "gym", "Easy Flush", "", [blk("Easy bike or row", "rowerg", "20 min", "Conversational, HR under 130.", "")]),
+        make_day(d[3], "run", "Easy Run", "", z2_run(4.5, "Very easy, HR under 145.")),
+        make_day(d[4], "gym", "Strength (light)", "", [
+            blk("Back Squat", "squat", "3 x 5", "RPE 6.", ""), blk("Bench Press", "press", "3 x 5", "RPE 6.", ""),
+            blk("Weighted Pull-up", "pullup", "3 x 5", "RPE 6.", "")]),
+        rest2(d[5], subtitle="HYROX season done"),
+        make_day(d[6], "run", "Easy Road Run", "Half marathon block starts tomorrow", z2_long(8)),
+    ]
+
+# ---- half marathon block: 3 runs, 2 gym sessions ----
+def hm_strength(squat, rx, note, heavy=True):
+    out = [blk(squat, "squat", rx, note, "", f"{squat.lower()} technique"),
+           blk("Romanian Deadlift", "hinge", "3 x 6" if heavy else "2 x 6", "RPE 7.", "", "romanian deadlift technique"),
+           blk("Barbell Bench Press", "press", "3 x 6" if heavy else "2 x 5", "RPE 7.", "", "barbell bench press technique"),
+           blk("Weighted Pull-up", "pullup", "3 x 6" if heavy else "2 x 5", "RPE 7.", "", "weighted pull up technique")]
+    if heavy:
+        out.append(pull_primary(4))
+    out.append(blk("Standing Calf Raise", "calf", "3 x 12", "Heavy, 2 s pause at the top. Your insurance for the road miles.", ""))
+    return out
+
+def hm_hyrox(level):
+    """HYROX upkeep: keeps the stations ticking over without tiring the legs for Sunday."""
+    out = [blk("SkiErg", "skierg", "4 x 250m, 60 s rest" if level else "2 x 250m, 60 s rest", "Race pace.", ""),
+           blk("Sled Push - race load", "sledpush", "4 x 12.5m at 152 kg" if level else "2 x 12.5m at 152 kg", "Smooth, full rest.", "Arms locked, hips low, short fast steps.", "hyrox sled push technique"),
+           pull_fatigue(4) if level else pull_light(3)]
+    if level:
+        out += [wb_big("3 x 25, 75 s rest"), heavy_carry(3)]
+    out.append(blk(*SHORT_CORE))
+    return out
+
+def hm_week(w, tue, thu, longrun, squat, after_gym=0, long_title="Long Road Run", long_sub="", heavy=True, sub="Half marathon block"):
+    """tue / thu are (title, subtitle, blocks). after_gym = easy treadmill km after Wednesday's
+    lifting, which keeps the long run to about half the week instead of 56%."""
+    d = week_dates(w)
+    gym = hm_strength(*squat, heavy=heavy)
+    if after_gym:
+        gym += z2_run(after_gym, "Straight after the weights, on the treadmill at 1%. It spreads the week's running so Sunday doesn't carry it all.")
+    return [
+        rest2(d[0], subtitle="After the time trial" if w == 38 else "After the long run"),
+        make_day(d[1], "run", *tue),
+        make_day(d[2], "gym", ("Strength" if heavy else "Strength (light)") + (" + Easy Run" if after_gym else ""), sub, gym),
+        make_day(d[3], "run", *thu),
+        make_day(d[4], "gym", "HYROX Upkeep" if heavy else "HYROX Upkeep (light)", "Station skills, legs kept fresh for Sunday", hm_hyrox(1 if heavy else 0)),
+        rest2(d[5], subtitle="Fresh legs for the time trial" if w == 37 else "Fresh legs for the long run"),
+        make_day(d[6], "run", long_title, long_sub, longrun),
+    ]
+
+FAST = "The one faster run this week"
+def easy_day(km, strides=None):
+    return ("Easy Run", "All Zone 2 - road or treadmill", z2_run(km, strides=strides))
+
+def time_trial():
+    return [nb("10 km Time Trial", "run", "10 km, 47:30 or faster",
+               "Warm-up: 2 km easy, then 3 x 20 s strides.\nThe 10 km: flat road or track, 4:45/km. Hold back for the first 2 km, push the last 2.\nCool-down: 1.5 km easy.\n"
+               "47:30 or faster: sub-1:45 is on.\n47:31-49:45: aim for 1:45-1:50, and run your pace sessions at 5:00-5:10/km.\nSlower than 49:45: aim for 1:50, which is 5:12/km.",
+               "This decides your half marathon goal, so run it honestly.", km=13.5, hard=10, road=True,
+               log=[dur("time", "10 km time"), field("hr", "Avg HR", "bpm", "numeric", "bpm")])]
+
+# Long run 8.5 > 10.5 > 12.5 > (time trial) > 15 > 17 > 19 > 12. Weekly km 17.5 > 22 > 28 > 23 > 31.5 > 35 > 38 > 26.
+def build_week34(): return hm_week(34, easy_day(5, "5 x 20 sec"), easy_day(4), z2_long(8.5), ("Back Squat", "3 x 5", "RPE 7."), long_sub="Building back up after Glasgow")
+def build_week35(): return hm_week(35, ("Threshold Run", FAST, z2_threshold(3, 3)), easy_day(5.5), z2_long(10.5), ("Back Squat", "3 x 5", "RPE 7-8."))
+def build_week36(): return hm_week(36, ("Half Marathon Pace Run", FAST, hm_pace("2 x 2km", 4, 3)), easy_day(5.5), z2_long(12.5, fuel=True), ("Back Squat", "4 x 4", "RPE 8."), after_gym=3)
+def build_week37(): return hm_week(37, easy_day(5, "6 x 20 sec"), easy_day(4.5), time_trial(), ("Back Squat", "2 x 5", "RPE 6-7."), long_title="10 km Time Trial", long_sub="Is sub-1:45 on? Today tells you", heavy=False, sub="Easier week, so you're fresh for Sunday")
+def build_week38(): return hm_week(38, easy_day(6, "4 x 20 sec"), ("Threshold Run", FAST, z2_threshold(4, 3)), z2_long(15, fuel=True), ("Back Squat", "3 x 4", "RPE 8."), after_gym=3.5)
+def build_week39(): return hm_week(39, ("Half Marathon Pace Run", FAST, hm_pace("3 x 2km", 6, 3)), easy_day(5.5), z2_long(17, fuel=True), ("Front Squat", "3 x 4", "RPE 7-8."), after_gym=3.5)
+def build_week40(): return hm_week(40, easy_day(7.5, "6 x 20 sec"), easy_day(7), z2_long(19, "Full race rehearsal: same shoes, breakfast and gels, same start time.", finish=5, fuel=True),
+                                   ("Front Squat", "3 x 3", "RPE 7."), after_gym=4.5, long_sub="Peak long run - 14 days out, last 5 km at race pace")
+def build_week41(): return hm_week(41, ("Half Marathon Pace Run", FAST, hm_pace("3 km steady", 3, 3, "none - run it in one go")), easy_day(5), z2_long(12),
+                                   ("Front Squat", "2 x 4", "RPE 6-7."), after_gym=3, long_sub="Taper - 7 days out", heavy=False, sub="Taper")
+
+def build_week42():
+    d = week_dates(42)
+    return [
+        rest2(d[0], subtitle="Race week"),
+        make_day(d[1], "run", "Race-Pace Reminder", "Short", hm_pace("2 km steady", 2, 3, "none - run it in one go")),
+        make_day(d[2], "gym", "Opener: Full Body", "Light activation only - last gym session", [
+            blk("Front Squat", "squat", "2 x 3", "Light.", ""), blk("Bench Press", "press", "2 x 4", "Light.", ""),
+            blk("Weighted Pull-up", "pullup", "2 x 5", "Bodyweight or light.", "")]),
+        make_day(d[3], "run", "Easy Road Run + Strides", "", z2_run(4, ROAD, road=True, strides="4 x 20 sec")),
+        rest2(d[4], "Rest", "Fuel-up starts - see the Fuel tab", "Full rest. Carbs step up today."),
+        make_day(d[5], "run", "Pre-Race Shakeout", "Fuel-up day", [
+            nb("Easy Jog", "run", "10-15 min", "Very easy + 2-3 strides. Biggest carb meal at lunch.", "Lay out kit, number and gels tonight.", km=2, log=LOG_RUN)]),
+        make_day(d[6], "race", "RACE DAY - Great Manchester Half", "A-race - your first half marathon", [
+            nb("Great Manchester Half Marathon", "run", "21.1 km, sub-1:45",
+               "Goal: sub-1:45, which is 4:58/km.\nKm 1-3: 5:00/km. Let people go.\nKm 4-19: 4:55-4:58/km. HR 165-172 to km 15, then up to 178.\nKm 20-21: whatever you have left.\nCheckpoints, at the latest: 5 km in 24:55, 10 km in 49:45, 15 km in 1:14:35, 20 km in 1:39:25. Trust the km markers over your watch.\nGels: about 35 and 70 min, with water.\nBackup goals: 1:50 is 5:12/km. Finishing strong is still a win.",
+               "The first 5 km should feel too easy.", log=None)]),
+    ]
+
+def build_week43():
+    d = week_dates(43)
+    return [
+        rest2(d[0], "Recovery", "The day after the half", "Easy walk, eat well. Log your time on Sunday's page."),
+        rest2(d[1], "Easy Walk", "", "20-30 min walk + the off-day mobility routine."),
+        rest2(d[2]),
+        make_day(d[3], "gym", "Easy Flush", "", [blk("Easy bike or row", "rowerg", "20 min", "Conversational, HR under 130.", "")]),
+        make_day(d[4], "run", "Easy Run", "Only if stairs feel normal", z2_run(4, "Very easy, HR under 145.")),
+        rest2(d[5]),
+        rest2(d[6], "Season Debrief", "All done", "Compare all your races in the Targets tab, then decide what's next."),
+    ]
 
 # ---------------------------------------------------------------------------
 # Assemble
@@ -979,9 +1461,14 @@ PHASES = [
     {"id": "race3", "name": "Taper & Race 3 - Manchester", "weeks": [25]},
     {"id": "g1", "name": "Glasgow Block - Recovery", "weeks": [26]},
     {"id": "g2", "name": "Glasgow Block - Build", "weeks": [27, 28, 29]},
-    {"id": "g3", "name": "Glasgow Block - Peak & Sharpen", "weeks": [30, 31]},
+    {"id": "metrix1", "name": "METRIX Week", "weeks": [30]},
+    {"id": "g3", "name": "Glasgow Block - Sharpen", "weeks": [31]},
     {"id": "race4", "name": "Taper & Race 4 - Glasgow", "weeks": [32]},
-    {"id": "off", "name": "Season Recovery", "weeks": [33]},
+    {"id": "h0", "name": "Recovery & Reset", "weeks": [33]},
+    {"id": "h1", "name": "Half Marathon - Build", "weeks": [34, 35, 36, 37]},
+    {"id": "h2", "name": "Half Marathon - Peak", "weeks": [38, 39, 40]},
+    {"id": "h3", "name": "Half Marathon - Taper & Race", "weeks": [41, 42]},
+    {"id": "off", "name": "Season Recovery", "weeks": [43]},
 ]
 
 def phase_for_week(w):
@@ -993,10 +1480,10 @@ def phase_for_week(w):
 weeks_out = []
 builders = {1: build_week1, 12: build_week12, 13: build_week13, 14: build_week14,
             15: build_week15, 16: build_week16, 17: build_week17, 18: build_week18}
-for _w in range(19, 34):
+for _w in range(19, 44):
     builders[_w] = globals()[f"build_week{_w}"]
 
-for w in range(1, 34):
+for w in range(1, 44):
     if w in builders:
         days = builders[w]()
     elif w in (2,3,4):
@@ -1016,27 +1503,78 @@ for w in range(1, 34):
     attach_logging(days)
 
     dates = week_dates(w)
+    target = None
+    if w >= 21:
+        bl = [b for day in days if day["sessionType"] != "race" for b in day["blocks"] if b.get("km")]
+        km, hard = sum(b["km"] for b in bl), sum(b["hardKm"] for b in bl)
+        easy_min = (km - hard) * EASY_SEC / 60
+        titles = " ".join(day["title"] for day in days)
+        target = {"km": round(km, 1), "hardKm": round(hard, 1), "longKm": max(b["km"] for b in bl if b["name"] != "Threshold Intervals"),
+                  "easyPct": round((km - hard) / km * 100), "z2Min": int(easy_min * 0.9 // 5 * 5),  # 90% of the easy minutes actually planned, so always reachable
+                  "tag": "race" if any(day["sessionType"] == "race" for day in days) else ("sim" if "FULL SIM" in titles else "test" if "Time Trial" in titles else "")}
+        for day in days:      # float noise
+            for b in day["blocks"]:
+                for k in ("km", "hardKm"):
+                    if k in b:
+                        b[k] = round(b[k], 1)
+
     weeks_out.append({
         "weekNum": w,
         "phase": phase_for_week(w),
         "dateRange": f"{dates[0].strftime('%b %-d')} - {dates[6].strftime('%b %-d')}",
+        **({"runTarget": target} if target else {}),
         "days": days,
     })
+
+# ---------------------------------------------------------------------------
+# Freeze check: every day up to FROZEN_THROUGH has a fingerprint in plan_lock.json.
+# If a change here would alter one of them, nothing is written.
+# To move the freeze forward: change FROZEN_THROUGH, then run with --extend-lock.
+# ---------------------------------------------------------------------------
+LOCK_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "plan_lock.json")
+
+def fingerprint(obj):
+    return hashlib.sha256(json.dumps(obj, sort_keys=True, ensure_ascii=True).encode()).hexdigest()[:16]
+
+def freeze_check():
+    limit = FROZEN_THROUGH.isoformat()
+    now = {day["date"]: fingerprint(day) for w in weeks_out for day in w["days"] if day["date"] <= limit}
+    with open(LOCK_FILE) as f:
+        lock = json.load(f)
+    changed = [d for d, h in lock.items() if now.get(d) != h]
+    if changed:
+        sys.exit(f"STOPPED - nothing was written. These past days would change: {', '.join(changed)}")
+    new = {d: h for d, h in now.items() if d not in lock}
+    if new and "--extend-lock" not in sys.argv:
+        sys.exit(f"STOPPED - {len(new)} days up to {limit} aren't in plan_lock.json yet. Run again with --extend-lock to add them.")
+    if new:
+        with open(LOCK_FILE, "w") as f:
+            json.dump({**lock, **new}, f, indent=0)
+    print(f"Freeze check passed: {len(now)} days up to {limit} are unchanged.")
+
+freeze_check()
 
 PROGRAM = {
     "startDate": PROGRAM_START.isoformat(),
     "race1": RACE1.isoformat(),
     "race2": RACE2.isoformat(),
     "races": RACES,
+    "results": RESULTS,
+    "athlete": ATHLETE,
     "phases": PHASES,
+    "frozenThrough": FROZEN_THROUGH.isoformat(),
     "weeks": weeks_out,
 }
 
-with open("js/program-data.js", "w") as f:
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "js", "program-data.js"), "w") as f:
     f.write("// Auto-generated by generate_program.py — edit that file and regenerate,\n")
     f.write("// or hand-edit the day objects below directly; both are plain data.\n")
     f.write("const PROGRAM = ")
     f.write(json.dumps(PROGRAM, indent=2))
     f.write(";\n")
+    # keep the same version stamp as the rest of the app (see stamp.py)
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sw.js")) as sw:
+        build = sw.read().split("const BUILD = '")[1].split("'")[0]
+    f.write(f"\n(window.HYROX_FILES = window.HYROX_FILES || {{}})['program-data'] = '{build}'; /* end hyrox {build} */\n")
 
 print(f"Generated {len(weeks_out)} weeks, {sum(len(w['days']) for w in weeks_out)} days.")

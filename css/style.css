@@ -691,3 +691,147 @@ ul.steps li b{ color:var(--text); font-weight:600; }
 .ch-line{ stroke:var(--session-accent, var(--gym)); }
 .ch-dot{ fill:var(--gym); }
 .ch-line{ stroke:var(--gym); }
+
+/* --- weekly running card + Targets tab --- */
+.tab[data-tab="targets"].is-active svg{ stroke:var(--run); }
+.runweek{ background:var(--surface); border:1px solid var(--border-soft); border-left:3px solid var(--run); border-radius:var(--radius); padding:14px 16px; margin:14px 0; }
+.rw-head{ display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:8px; }
+.rw-head h2{ font-size:14px; font-weight:700; }
+.rw-add{ background:none; border:1px solid var(--border); color:var(--text); border-radius:999px; font-size:12.5px; font-weight:600; padding:9px 14px; }
+.rw-line{ display:flex; align-items:baseline; gap:6px; flex-wrap:wrap; font-size:12.5px; color:var(--text-dim); margin-top:8px; }
+.rw-line b{ font-family:var(--font-mono); font-size:16px; color:var(--text); }
+.rw-bar{ flex:1 0 100%; height:6px; border-radius:6px; background:var(--surface-2); overflow:hidden; }
+.rw-bar span{ display:block; height:100%; border-radius:6px; background:var(--run); }
+.rw-meta{ font-size:12px; color:var(--text-dim); margin-top:10px; }
+.rw-note{ font-size:12.5px; color:var(--text); margin-top:8px; padding-left:10px; border-left:2px solid var(--run); }
+.ar-form{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px; }
+.ar-form label{ display:flex; flex-direction:column; gap:5px; font-size:12px; color:var(--text-dim); min-width:0; }
+.ar-form input, .ar-form select{ width:100%; background:var(--surface-2); border:1px solid var(--border); color:var(--text); border-radius:8px; padding:10px; font-size:16px; font-family:var(--font-body); color-scheme:dark; }
+.ar-form input:focus, .ar-form select:focus{ outline:none; border-color:var(--run); }
+.ar-list{ list-style:none; margin-top:14px; border-top:1px solid var(--border-soft); }
+.ar-list li{ display:flex; justify-content:space-between; align-items:center; gap:10px; font-size:13px; padding:6px 0; border-bottom:1px solid var(--border-soft); }
+.ar-list button{ background:none; border:none; color:var(--text-dim); font-size:20px; width:40px; height:40px; }
+.race-splits{ margin:16px 0; padding-top:12px; border-top:1px solid var(--border-soft); }
+.race-splits h3{ font-size:13px; font-weight:700; }
+.race-splits .log-dur-label{ min-width:112px; max-width:112px; }
+.fuel-card .fc-title{ margin-bottom:12px; }
+.tg-foot{ font-size:12px; color:var(--text-dim); margin-top:12px; line-height:1.5; }
+.tg-races{ list-style:none; }
+.tg-races li{ display:flex; align-items:center; gap:10px; padding:10px 0; border-bottom:1px solid var(--border-soft); }
+.tg-races li:last-child{ border-bottom:none; }
+.tg-races .is-done{ opacity:.65; }
+.tg-date{ width:52px; flex:none; font-family:var(--font-mono); font-size:12px; color:var(--text-dim); }
+.tg-name{ flex:1; min-width:0; display:flex; flex-direction:column; gap:1px; font-size:14px; }
+.tg-name span{ font-size:12px; color:var(--text-dim); }
+.tg-pri{ flex:none; font-size:11px; font-weight:700; border:1px solid var(--border); border-radius:999px; padding:3px 8px; color:var(--text-dim); }
+.tg-pri.is-A{ color:var(--text); border-color:var(--race); }
+.tg-days{ flex:none; width:46px; text-align:right; font-family:var(--font-mono); font-size:12.5px; }
+.tg-z{ display:flex; align-items:baseline; gap:10px; padding:8px 10px; border-radius:8px; font-size:13px; }
+.tg-z.is-key{ background:var(--surface-2); box-shadow:inset 3px 0 0 var(--run); }
+.tg-z b{ width:24px; flex:none; }
+.tg-bpm{ width:66px; flex:none; font-family:var(--font-mono); }
+.tg-use{ color:var(--text-dim); font-size:12.5px; }
+.tg-table{ width:100%; border-collapse:collapse; font-size:12.5px; }
+.tg-table th, .tg-table td{ text-align:left; padding:8px 8px 8px 0; border-bottom:1px solid var(--border-soft); vertical-align:top; font-weight:400; }
+.tg-table thead th{ font-size:11.5px; color:var(--text-dim); font-weight:600; }
+.tg-table tbody th{ font-weight:600; }
+.tg-table td{ font-family:var(--font-mono); font-size:12px; }
+.tg-scroll{ overflow-x:auto; }
+.tg-cmp td, .tg-cmp thead th{ white-space:nowrap; }
+.tg-cmp .is-top td{ font-size:12.5px; font-weight:600; }
+.tg-cmp .is-best{ color:var(--gym); }
+.tg-cmp i{ font-style:normal; font-size:10px; }
+.wk-key{ display:flex; align-items:center; gap:6px; font-size:11.5px; color:var(--text-dim); margin:2px 0 8px; }
+.k-plan, .k-done{ width:14px; height:8px; border-radius:3px; background:var(--border); }
+.k-done{ background:var(--run); margin-left:8px; }
+.tg-weeks{ list-style:none; }
+.tg-weeks li{ display:flex; align-items:center; gap:8px; font-size:11.5px; font-family:var(--font-mono); padding:4px 6px; border-radius:6px; color:var(--text-dim); }
+.tg-weeks li.is-now{ background:var(--surface-2); color:var(--text); }
+.wk-d{ width:46px; flex:none; }
+.wk-bar{ flex:1; position:relative; height:10px; }
+.wk-bar span{ position:absolute; left:0; top:0; height:100%; border-radius:0 4px 4px 0; }
+.wk-plan{ background:var(--border); }
+.wk-done{ background:var(--run); }
+.wk-km{ width:78px; flex:none; text-align:right; }
+.wk-long{ width:62px; flex:none; text-align:right; }
+
+/* ===================================================================
+   v8: readable text and gym-sized buttons, messages, update bar.
+   Faint text now has at least 4.5:1 contrast; nothing is under 11px;
+   anything you tap is at least 44px high.
+   =================================================================== */
+:root{ --text-dim:#AEB2BC; --text-faint:#90949E; }
+.today-btn, .ghost-btn, .install-btn, .rw-add{ min-height:44px; padding-left:16px; padding-right:16px; font-size:13px; }
+.day-nav-btn, .sheet-close, .install-x, .profile-delete{ width:44px; height:44px; }
+.install-x{ padding:0; }
+.swap-toggle-btn, .holiday-toggle-btn{ min-height:44px; padding:0 16px; font-size:13.5px; }
+.routine-link.pill, .routine-chip, .race-chip{ min-height:44px; font-size:13px; }
+.routine-link{ min-height:44px; font-size:13.5px; margin-top:0; border-bottom:none; text-decoration:underline; text-decoration-color:var(--mob-dim); text-underline-offset:4px; }
+.routine-link.pill{ text-decoration:none; border:1px solid var(--mob-dim); }
+.station-video{ min-height:44px; margin-top:0; margin-right:14px; font-size:13px; border-bottom:none; text-decoration:underline; text-decoration-color:var(--border); text-underline-offset:4px; color:var(--text-dim); }
+.data-btn, .own-btn, .race-complete-btn, .profile-add-row input, .profile-add-row button{ min-height:48px; }
+.profile-add-row input, #holidayReasonInput{ font-size:16px; }
+#holidayReasonInput{ min-height:46px; }
+.day-chip{ min-height:48px; }
+.log-input{ height:46px; width:78px; font-size:17px; }
+.tb-in{ height:46px; font-size:17px; }
+.log-field-label, .tb-lab, .log-dur-label{ font-size:11.5px; text-transform:none; letter-spacing:0; }
+.tb-sep{ padding-top:11px; }
+.log-dur-label{ padding-top:14px; }
+.log-prev, .log-raw{ font-size:12.5px; }
+.station-detail, .meal-opts li, .tl-detail, .supps dd, .move-cue{ font-size:13.5px; }
+.station-cue{ font-size:13px; color:var(--text-dim); }
+.week-dot .wd-ring{ color:var(--text-dim); font-size:12px; }
+.week-dot.is-viewing .wd-ring{ color:var(--text); }
+.week-dot .wd-letter, .week-dot .wd-flag, .rr-flag, .rr-tag, .tl-rel, .streak-label, .tile-label, .tile-sub, .fibre-line span, .variant-tag,
+.dc-date, .race-chip span, .swapped-badge, .fs-field, .eyebrow, .meal-slot, .session-tag, .tab{ font-size:11.5px; }
+.week-dot .wd-flag{ height:12px; line-height:12px; letter-spacing:0; text-transform:none; }
+.tl-time{ width:50px; }
+.tl-item::before{ left:56px; }
+.mo-macros, .meal-hint, .tg-weeks li, .wk-key, .ch-title span{ font-size:12px; }
+.meal-hint{ font-size:13.5px; color:var(--text-dim); line-height:1.5; }
+.meal-hint b{ color:var(--text); }
+.tg-pri{ font-size:11.5px; }
+.stats-note{ font-size:12.5px; color:var(--text-dim); text-align:center; margin-top:10px; }
+.data-age{ font-size:12.5px; color:var(--text-dim); margin-top:10px; }
+.wk-long{ width:66px; white-space:nowrap; }
+
+.log-saved{ font-size:12.5px; min-height:18px; flex:1; }
+.log-saved.is-bad, .rr-status.is-bad{ color:#FF8A8E; font-family:var(--font-body); }
+.log-input.is-bad{ border-color:var(--race); }
+.log-foot{ min-height:0; margin-top:-4px; }
+.log-saved:empty{ min-height:0; }
+.log-input::placeholder{ font-size:15px; }
+.log-clear, .log-progress{ background:none; border:none; color:var(--text-dim); font-size:13px; min-height:44px; padding:0 4px; margin-left:0; text-decoration:underline; text-underline-offset:4px; flex:none; }
+.time-input-row{ flex-wrap:wrap; }
+
+.session-tag.type-run{ color:#FFB49A; }
+.session-tag.type-gym{ color:#7FF0DF; }
+.session-tag.type-race, .race-complete-btn{ background:#CC343A; }
+.race-complete-btn.done{ background:var(--surface-2); color:#FF8A8E; }
+.day-chip.is-race .dc-off{ color:#FF7A7F; }
+.tg-races .is-done{ opacity:.85; }
+.tg-cmp i{ font-size:12px; }
+.ar-form input, .ar-form select, .fs-input input{ min-height:46px; }
+.week-dot{ padding-left:0; padding-right:0; }
+
+.toast{
+  position:fixed; left:50%; bottom:calc(var(--tabbar-h) + 18px + env(safe-area-inset-bottom)); transform:translateX(-50%); z-index:70;
+  width:max-content; max-width:min(calc(100vw - 32px), 480px); display:flex; align-items:center; gap:12px;
+  background:#2A2D33; color:var(--text); border:1px solid #3F434C; border-radius:12px; padding:12px 16px; font-size:14px; line-height:1.4;
+  box-shadow:0 14px 34px rgba(0,0,0,.5);
+}
+.toast.is-bad{ border-color:var(--race); }
+.toast button{ flex:none; min-height:44px; margin:-8px -8px -8px 0; padding:0 12px; background:none; border:none; color:var(--gym); font-size:14px; font-weight:700; }
+.update-bar{ display:flex; align-items:center; gap:12px; margin-bottom:14px; padding:8px 8px 8px 14px; background:var(--surface); border:1px solid var(--gym); border-radius:var(--radius-sm); font-size:13.5px; color:var(--text-dim); }
+.update-bar span{ flex:1; }
+.update-bar b, .nudge b{ color:var(--text); }
+.nudge{ font-size:13.5px; border-color:var(--border); }
+.nudge b{ display:block; }
+.brand{ white-space:nowrap; }
+.brand-row{ gap:8px; }
+.header-actions{ gap:6px; }
+.header-actions .today-btn, .header-actions .ghost-btn{ padding-left:13px; padding-right:13px; }
+@media (max-width:359px){ .brand-row .profile-chip{ display:none; } .today-btn, .ghost-btn{ padding-left:11px; padding-right:11px; } .brand{ font-size:24px; } .log-input{ width:68px; } }
+
+:root{ --build: "v8"; } /* end hyrox v8 */
