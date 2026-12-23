@@ -71,6 +71,7 @@ js/targets.js               the Targets tab, weekly running card and add-a-run s
 js/coach.js                 Key / Useful / Optional labels
 js/sim.js                   simulation timer and rest timer
 js/store.js                 every read, write, backup and restore of saved data
+js/hubsync.js               the optional one-way copy to Island Hub
 js/app.js                   Plan tab, profiles, dates, ticks, logging, tabs, backup, install
 js/timebox.js               minute / second input boxes
 sw.js                       service worker - keeps a copy on the phone so it works offline
@@ -201,8 +202,10 @@ counts the day as done, with an optional note of what you did. Undo any time.
 
 ## How your progress is stored
 
-Checkbox state lives in your browser's `localStorage` — nothing is sent
-anywhere, there's no login and no backend. That also means:
+Everything lives in your browser's `localStorage`, and the app works with no
+login. Nothing is sent anywhere unless you choose **⋯ → Link to Island Hub**,
+which sends a one-way copy of one profile's training to a private dashboard.
+That also means:
 
 - Progress is **per browser, per device**. Checking things off on your
   phone won't show up on your laptop unless you use the same browser
@@ -307,7 +310,7 @@ The plan is built by `generate_program.py`. After editing it:
 
 ```
 python3 generate_program.py     # rebuilds js/program-data.js
-python3 stamp.py v9             # next version number, on every file
+python3 stamp.py v10            # next version number, on every file
 ```
 
 **Freeze check.** Every day up to `FROZEN_THROUGH` has a fingerprint in

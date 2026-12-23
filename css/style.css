@@ -502,6 +502,8 @@ ul.steps li b{ color:var(--text); font-weight:600; }
 .own-panel input{ background:var(--surface); border:1px solid var(--border); color:var(--text); border-radius:7px; padding:10px; font-size:16px; font-family:var(--font-body); }
 .own-panel input:focus{ outline:none; border-color:var(--session-accent); }
 .own-actions{ display:flex; gap:8px; justify-content:flex-end; }
+.hub-btn{ background:var(--text); color:var(--bg, #0E1013); border:none; border-radius:999px; min-height:44px; padding:0 18px; font-size:14px; font-weight:700; }
+.hub-btn:disabled{ opacity:.5; }
 .own-banner{ display:flex; align-items:center; gap:12px; background:rgba(45,212,191,.08); border:1px solid var(--gym-dim); border-radius:var(--radius-sm); padding:11px 12px; }
 .own-banner div{ flex:1; display:flex; flex-direction:column; gap:2px; font-size:13.5px; }
 .own-banner span{ font-size:12px; color:var(--text-dim); }
@@ -1001,4 +1003,4 @@ body{ padding-bottom: calc(var(--tabbar-h) + 84px + env(safe-area-inset-bottom))
   .week-dot .wd-svg{ width:34px; height:34px; }
 }
 
-:root{ --build: "v9"; } /* end hyrox v9 */
+:root{ --build: "v10"; } /* end hyrox v10 */
