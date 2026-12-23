@@ -221,4 +221,4 @@ const FUEL_PLAN = {
   ],
 };
 
-(window.HYROX_FILES = window.HYROX_FILES || {})['fuel-data'] = 'v9'; /* end hyrox v9 */
+(window.HYROX_FILES = window.HYROX_FILES || {})['fuel-data'] = 'v10'; /* end hyrox v10 */

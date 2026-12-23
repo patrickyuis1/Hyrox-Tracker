@@ -13,8 +13,8 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/favicon-64.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="stylesheet" href="css/style.css?v=9">
-<script>window.HYROX_BUILD = "v9";</script>
+<link rel="stylesheet" href="css/style.css?v=10">
+<script>window.HYROX_BUILD = "v10";</script>
 </head>
 <body>
 
@@ -180,24 +180,25 @@
   </div>
 </div>
 
-<script src="js/pictograms.js?v=9"></script>
-<script src="js/pictograms-mobility.js?v=9"></script>
-<script src="js/program-data.js?v=9"></script>
-<script src="js/routines-data.js?v=9"></script>
-<script src="js/store.js?v=9"></script>
-<script src="js/timebox.js?v=9"></script>
-<script src="js/fuel-data.js?v=9"></script>
-<script src="js/fuel.js?v=9"></script>
-<script src="js/mobility.js?v=9"></script>
-<script src="js/coach.js?v=9"></script>
-<script src="js/sim.js?v=9"></script>
-<script src="js/targets.js?v=9"></script>
-<script src="js/app.js?v=9"></script>
+<script src="js/pictograms.js?v=10"></script>
+<script src="js/pictograms-mobility.js?v=10"></script>
+<script src="js/program-data.js?v=10"></script>
+<script src="js/routines-data.js?v=10"></script>
+<script src="js/store.js?v=10"></script>
+<script src="js/timebox.js?v=10"></script>
+<script src="js/fuel-data.js?v=10"></script>
+<script src="js/fuel.js?v=10"></script>
+<script src="js/mobility.js?v=10"></script>
+<script src="js/coach.js?v=10"></script>
+<script src="js/sim.js?v=10"></script>
+<script src="js/targets.js?v=10"></script>
+<script src="js/hubsync.js?v=10"></script>
+<script src="js/app.js?v=10"></script>
 <script>
 /* Start the app only when every file has arrived, complete and from the same version. */
 (function(){
   var build = window.HYROX_BUILD, files = window.HYROX_FILES || {};
-  var need = ['pictograms', 'pictograms-mobility', 'program-data', 'routines-data', 'store', 'timebox', 'fuel-data', 'fuel', 'mobility', 'coach', 'sim', 'targets', 'app'];
+  var need = ['pictograms', 'pictograms-mobility', 'program-data', 'routines-data', 'store', 'timebox', 'fuel-data', 'fuel', 'mobility', 'coach', 'sim', 'targets', 'hubsync', 'app'];
   var bad = need.filter(function(f){ return files[f] !== build; });
   if (getComputedStyle(document.documentElement).getPropertyValue('--build').indexOf(build) < 0) bad.push('style');
   function fail(why){
@@ -229,4 +230,4 @@
 </script>
 </body>
 </html>
-<!-- end hyrox v9 -->
+<!-- end hyrox v10 -->

@@ -24512,4 +24512,4 @@ const PROGRAM = {
   ]
 };
 
-(window.HYROX_FILES = window.HYROX_FILES || {})['program-data'] = 'v9'; /* end hyrox v9 */
+(window.HYROX_FILES = window.HYROX_FILES || {})['program-data'] = 'v10'; /* end hyrox v10 */

@@ -108,4 +108,4 @@ const Store = (function(){
     onFail: f => { failHandler = f; }, onDamage: f => { damageHandler = f; } };
 })();
 
-(window.HYROX_FILES = window.HYROX_FILES || {})['store'] = 'v9'; /* end hyrox v9 */
+(window.HYROX_FILES = window.HYROX_FILES || {})['store'] = 'v10'; /* end hyrox v10 */

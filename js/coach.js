@@ -24,4 +24,4 @@ const Coach = (function(){
   return { priority, LABEL };
 })();
 
-(window.HYROX_FILES = window.HYROX_FILES || {})['coach'] = 'v9'; /* end hyrox v9 */
+(window.HYROX_FILES = window.HYROX_FILES || {})['coach'] = 'v10'; /* end hyrox v10 */

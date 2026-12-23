@@ -393,6 +393,7 @@
   MobilityUI.init(CTX);
   TargetsUI.init(Object.assign({ isChecked, loadRaceTimes, isHoliday, onChange: () => renderRunWeek() }, CTX));
   SimUI.init(Object.assign({ isChecked, toggleChecked, putExerciseEntry, closeSheet, refresh: () => { if (currentTab === 'plan') renderAll(); } }, CTX));
+  HubSync.init(Object.assign({ profile: () => loadProfiles().find(p => p.id === getActiveProfileId()) }, CTX));
   const T = str => str || '';
 
   /* ---------------- tabs ---------------- */
@@ -1235,6 +1236,7 @@
       ${content.sessionType === 'race' ? '' : item('holidayToggleBtn', '⛱', isHoliday(viewDate) ? 'Undo Holiday Mode' : 'Mark as Holiday Mode', isHoliday(viewDate) ? 'Count this day again' : 'Excuses this day')}
       ${train ? item('ownBtn', '✓', ownSession(viewDate) ? 'Undo my own session' : 'I did my own session instead', ownSession(viewDate) ? 'Go back to the planned one' : 'Counts this day as done') : ''}
       ${item('menuBackup', '⤓', 'Back up to a file', backupAgeText())}
+      ${item('menuHub', '⇪', 'Link to Island Hub', HubSync.subtitle())}
       ${item('menuSwitch', '☺', 'Switch profile', 'Restore a backup, see the app version')}
     </div>`;
     openSheet(`${fromISO(viewDate).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}`, content.title, html, opener);
@@ -1247,6 +1249,7 @@
       else { ownEditing = true; renderOwnUI(content); const s = document.getElementById('ownSlot'); s.scrollIntoView({ block: 'center' }); document.getElementById('ownNote').focus(); }
     });
     q('menuBackup').addEventListener('click', () => { closeSheet(); downloadBackup(); renderBackupNudge(); });
+    q('menuHub').addEventListener('click', () => HubSync.open(document.getElementById('menuBtn')));
     q('menuSwitch').addEventListener('click', () => { closeSheet(); showProfileScreen(); });
   }
 
@@ -1866,4 +1869,4 @@
   window.HYROX_BOOT = boot;      // started by index.html once every file has been checked
 })();
 
-(window.HYROX_FILES = window.HYROX_FILES || {})['app'] = 'v9'; /* end hyrox v9 */
+(window.HYROX_FILES = window.HYROX_FILES || {})['app'] = 'v10'; /* end hyrox v10 */
