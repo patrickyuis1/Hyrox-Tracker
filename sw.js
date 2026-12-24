@@ -4,7 +4,7 @@
    from the same version), and only then can it take over. A half-finished
    upload is ignored and the working copy stays.
    VERSION is set by stamp.py along with the stamp at the end of every file. */
-const BUILD = 'v10';
+const BUILD = 'v12';
 const VERSION = 'hyrox-daily-' + BUILD;
 const TEXT = [
   'index.html',

@@ -10,6 +10,7 @@ today's session, tick things off. It opens on the right day every time.
 | Sun 24 Jan 2027 | HYROX Manchester | B | 1:09:45-1:10:30 |
 | Sat 27 Feb 2027 | METRIX Manchester (pairs) | B | replaces the last HYROX simulation |
 | Sun 14 Mar 2027 | HYROX Glasgow | A | sub-1:09 |
+| Sat 8 May 2027 | HYROX Kraków, Men's Pro Doubles | B | clean Pro lanes, no penalties |
 | Sun 23 May 2027 | Great Manchester Half | A | sub-1:45 (4:58/km) |
 
 Four tabs along the bottom:
@@ -17,22 +18,27 @@ Four tabs along the bottom:
 - **Plan** - days to the next race, the week, then the day's session one
   exercise at a time, and this week's running against target. The **⋯** button
   (top right) holds day swaps, holiday mode, "I did my own session" and backup.
-- **Fuel** - the race-week food plan for each event, scaled to your body
-  weight, with a race-day timeline that fits your start time (including
-  gels for the half marathon).
+- **Fuel** - everyday food (rest, training and big days) and the race-week plan
+  for each event, scaled to your body weight, with a race-day timeline that fits
+  your start time (including gels for the half marathon).
 - **Mobility** - warm-up, cool-down and off-day routines with looping demos.
-- **Targets** - where the next minutes are, the weekly distance ramp,
+- **Targets** - where the next minutes are, who does what at each station, the weekly distance ramp,
   easy/grey/hard running, planned v done, race calendar, heart rate zones,
   pace targets and the race comparison table.
 
 **Season structure:** 301 days, Mon 3 Aug 2026 to Sun 30 May 2027. The plan
-from 22 Dec 2026 was rebuilt after London. Every day up to 21 Dec is frozen.
+from 28 Dec 2026 was rebuilt on 24 Dec. Every day up to 27 Dec is frozen.
+
+**How the stations are shared:** you start and finish every station and do 60-65%
+of it (`SPLITS` in `generate_program.py`). Station relays on your own use the same
+turns, with rests the length of Simon's, so the total is a real race time.
 
 ## Logging
 
 - **Gym:** one exercise is open at a time. A dimmed weight comes from the plan
   or your last session and is **not saved** until you change it or tap the big
-  button. That button saves, ticks, opens the next one and starts the rest timer.
+  button. That button saves, ticks, opens the next one and starts the rest timer,
+  which counts down inside the open exercise.
 - **Runs:** enter distance, time and average heart rate; pace is worked out for
   you. For interval sessions the boxes say whether they mean one rep or the whole run.
 - **Simulations:** on the day, "Time this session" gives one button per split.
@@ -64,7 +70,7 @@ js/pictograms.js            animated exercise icons (SVG + CSS, no external imag
 js/pictograms-mobility.js   animated stretch / warm-up icons
 js/program-data.js          the 43-week program - plain, editable data
 js/routines-data.js         warm-up, cool-down and off-day routines
-js/fuel-data.js             race-week fuel plan: targets, meals, race-day timeline, supplements
+js/fuel-data.js             everyday and race-week food: targets, meals, race-day timeline, supplements
 js/fuel.js                  the Fuel tab
 js/mobility.js              the Mobility tab and routine sheet
 js/targets.js               the Targets tab, weekly running card and add-a-run sheet
@@ -96,7 +102,8 @@ with the start time:
 - **Before 10:00** — get up 3 h out, smaller breakfast 2.5 h before, and the
   day before has a bigger dinner plus a bedtime carb snack.
 - **10:00-12:59** — one pre-race meal 3-4 h before.
-- **13:00 or later** — normal breakfast, then a pre-race lunch 3-4 h before.
+- **13:00-16:59** — normal breakfast, then a pre-race lunch 3-4 h before.
+- **17:00 or later** — breakfast, a big lunch about 6 h before, then a snack 3 h before.
 
 D-6 to D-3 follow whatever session that day holds (rest day or training),
 so swapping days doesn't break the plan.
@@ -182,6 +189,10 @@ day you want it on. Ticks and logs move with the session, "Reset week" puts
 everything back, and a moved day shows a small **"⇄ moved"** badge.
 If a plan update changes a future week you'd already rearranged, that week goes
 back to its planned order and the app tells you. Swaps stay within the week (Monday-Sunday), and race weeks are locked.
+
+**Simulations** are the exception. Open one and tap **Move this simulation** to swap it
+with any day in its window, in any week. Each choice says how well it fits. The window
+closes early enough before the next race for you to be fresh.
 
 ## Doing your own session
 
