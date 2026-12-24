@@ -1,5 +1,5 @@
 /* =====================================================================
-   FUEL — race-week nutrition view. Reads FUEL_PLAN (fuel-data.js), scales
+   FUEL — everyday and race-week food. Reads FUEL_PLAN (fuel-data.js), scales
    it to the open profile's body weight and fits the race-day timeline to
    the start time. Body weight and each race's start time are saved per
    profile.
@@ -11,6 +11,7 @@ const FuelUI = (function(){
   const WINDOW = { from: -6, to: 1 };
   let ctx = null;
   let selected = null; // { raceId, offset }
+  let everyday = null;  // a date, when the everyday view is open
 
   function init(c){ ctx = c; }
 
@@ -40,6 +41,7 @@ const FuelUI = (function(){
     const m = minutesOf(hhmm);
     if (m === null) return 'mid';
     if (m < 600) return 'early';
+    if (m >= 1020) return 'evening';
     if (m >= 780) return 'late';
     return 'mid';
   }
@@ -113,7 +115,11 @@ const FuelUI = (function(){
   /* ---------------- compact card on the Plan view ---------------- */
   function todayCardHTML(dateISO){
     const hit = raceWindowFor(dateISO);
-    if (!hit) return '';
+    if (!hit){
+      if (!inPlan(dateISO) || dayType(dateISO) !== 'big') return '';
+      const d = FUEL_PLAN.everyday.big, w = weight();
+      return `<button class="fuel-today" data-fuel-day="${dateISO}"><span class="ft-off">Big</span><span class="ft-body"><span class="ft-title">Eat more today</span><span class="ft-line"><b>${round5(d.carbs * w)} g</b> carbs · <b>${round5(d.protein * w)} g</b> protein · full meal within an hour after</span></span><span class="ft-go" aria-hidden="true">›</span></button>`;
+    }
     const d = dayFor(hit.race, hit.offset);
     if (!d) return '';
     const w = weight();
@@ -132,7 +138,68 @@ const FuelUI = (function(){
   }
 
   /* ---------------- Fuel tab ---------------- */
-  function select(raceId, offset){ selected = { raceId, offset }; }
+  function select(raceId, offset){ selected = { raceId, offset }; everyday = null; }
+  // Opens the food for one date: everyday, or race week if it falls in one.
+  function selectDay(dateISO){
+    const hit = raceWindowFor(dateISO);
+    if (hit) select(hit.race.id, hit.offset); else { everyday = dateISO; selected = null; }
+  }
+
+  /* ---------------- everyday food ---------------- */
+  function dayType(dateISO){
+    const c = sessionOn(dateISO);
+    if (!c || c.sessionType === 'rest') return 'rest';
+    const km = c.blocks.reduce((t, b) => t + (b.km || 0), 0), hard = c.blocks.reduce((t, b) => t + (b.hardKm || 0), 0);
+    return c.sessionType === 'race' || /simulation|time trial/i.test(c.title) || km >= 9 || hard >= 3 ? 'big' : 'normal';
+  }
+  const inPlan = d => d >= PROGRAM.startDate && d <= PROGRAM.weeks[PROGRAM.weeks.length - 1].days[6].date;
+  function modeHTML(on){
+    return `<div class="seg fuel-mode" role="group" aria-label="Food plan"><button type="button" data-mode="day" class="${on === 'day' ? 'is-on' : ''}" aria-pressed="${on === 'day'}">Everyday</button><button type="button" data-mode="race" class="${on === 'race' ? 'is-on' : ''}" aria-pressed="${on === 'race'}">Race week</button></div>`;
+  }
+  function wireMode(el){
+    el.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => {
+      if (b.getAttribute('data-mode') === 'race') select(upcomingRace().id, null);
+      else { everyday = ctx.todayISO(); selected = null; }
+      renderTab(el);
+    }));
+  }
+  function renderDay(el, dateISO){
+    const w = weight(), today = ctx.todayISO(), type = dayType(dateISO), d = FUEL_PLAN.everyday[type], c = sessionOn(dateISO);
+    const monday = ctx.addDays(dateISO, -((ctx.fromISO(dateISO).getDay() + 6) % 7));
+    const chips = [0, 1, 2, 3, 4, 5, 6].map(n => ctx.addDays(monday, n)).filter(inPlan).map(iso => {
+      const hit = raceWindowFor(iso), label = hit && hit.offset === 0 ? 'Race' : FUEL_PLAN.everyday[dayType(iso)].off;
+      return `<button class="day-chip ${iso === dateISO ? 'is-on' : ''} ${iso === today ? 'is-today' : ''} ${label === 'Race' ? 'is-race' : ''}" data-day="${iso}" aria-pressed="${iso === dateISO}"><span class="dc-off">${label}</span><span class="dc-date">${ctx.fromISO(iso).toLocaleDateString('en-GB', { weekday: 'short' })} ${ctx.fromISO(iso).getDate()}</span></button>`;
+    }).join('');
+    const next = ctx.addDays(dateISO, 1), soon = inPlan(next) && type !== 'big' && dayType(next) === 'big';
+    el.innerHTML = `
+      <div class="view-head"><div class="eyebrow">Everyday food</div><h1 class="view-title">${ctx.escapeHtml(d.title)}</h1>
+        <p class="view-sub">${shortDate(dateISO)}${c ? ' · ' + ctx.escapeHtml(c.title) : ''}</p></div>
+      ${modeHTML('day')}
+      <div class="fuel-settings"><label class="fs-field"><span>Body weight</span><span class="fs-input"><input id="fuelWeight" type="text" inputmode="decimal" value="${ctx.escapeHtml(String(settings().weight || DEFAULT_WEIGHT))}" maxlength="5"><em>kg</em></span></label></div>
+      <div class="day-chips" aria-label="Day of the week">${chips}</div>
+      <section class="fuel-day">
+        <p class="fd-focus">${ctx.escapeHtml(d.focus)}</p>
+        ${soon ? `<p class="fd-soon">${ctx.escapeHtml(FUEL_PLAN.bigTomorrow)}</p>` : ''}
+        <div class="tiles">
+          ${tile('Carbs', `${round5(d.carbs * w)} g`, `${d.carbs} g/kg`, 'is-carb')}
+          ${tile('Protein', `${round5(d.protein * w)} g`, `${d.protein} g/kg`)}
+          ${tile('Fluid', ctx.escapeHtml(d.fluid), ctx.escapeHtml(d.fluidNote), 'is-fluid')}
+          ${tile('Timing', ctx.escapeHtml(d.when), ctx.escapeHtml(d.whenNote), 'is-words')}
+        </div>
+        ${menuHintHTML(d, w)}
+        ${mealsHTML(d.mealSet)}
+      </section>
+      <section class="fuel-card"><h2 class="fc-title">Keeping your muscle</h2><ul class="rules">${FUEL_PLAN.keepMuscle.map(r => `<li>${ctx.escapeHtml(r)}</li>`).join('')}</ul></section>`;
+    wireMode(el);
+    el.querySelectorAll('[data-day]').forEach(b => b.addEventListener('click', () => { selectDay(b.getAttribute('data-day')); renderTab(el); }));
+    const wIn = el.querySelector('#fuelWeight');
+    wIn.addEventListener('change', () => { saveWeight(wIn.value); everyday = dateISO; renderTab(el); });
+  }
+  function saveWeight(text){
+    const v = parseFloat(text.replace(',', '.')), cur = settings();
+    if (v >= 35 && v <= 160){ cur.weight = Math.round(v * 10) / 10; saveSettings(cur); }
+    else ctx.toast('Body weight should be between 35 and 160 kg.', { bad: true });
+  }
 
   function optionsHTML(opts){
     return `<ul class="meal-opts">${opts.map(o => `<li><span class="mo-text">${ctx.escapeHtml(o.text)}</span><span class="mo-macros">C ${o.c} · P ${o.p}</span></li>`).join('')}</ul>`;
@@ -187,9 +254,12 @@ const FuelUI = (function(){
   }
 
   function renderTab(el){
+    const today = ctx.todayISO();
+    // Outside race week the tab opens on today's food; inside it, on the race.
+    if (!everyday && !selected && !raceWindowFor(today) && inPlan(today)) everyday = today;
+    if (everyday) return renderDay(el, everyday);
     const s = settings();
     const w = weight();
-    const today = ctx.todayISO();
     const list = races();
     const race = (selected && list.find(r => r.id === selected.raceId)) || upcomingRace();
     let offset = (selected && selected.raceId === race.id && selected.offset !== null && selected.offset !== undefined) ? selected.offset : null;
@@ -231,12 +301,12 @@ const FuelUI = (function(){
       const early = variant === 'early';
       body = `
         <div class="tiles">
-          ${tile(early ? 'Breakfast' : 'Pre-race meal', `${round5((early ? 1.25 : 2) * w)} g`, early ? 'carbs, 2.5 h before' : 'carbs, 3-4 h before', 'is-carb')}
+          ${tile(early ? 'Breakfast' : variant === 'evening' ? 'Lunch' : 'Pre-race meal', `${round5((early ? 1.25 : 2) * w)} g`, early ? 'carbs, 2.5 h before' : variant === 'evening' ? 'carbs, about 6 h before' : 'carbs, 3-4 h before', 'is-carb')}
           ${tile('Pre-race fluid', `${round5(6 * w)} ml`, 'with 1 electrolyte serving', 'is-fluid')}
           ${tile('Caffeine', `${round5(3 * w)} mg`, 'optional, 1 h before')}
           ${tile('Recovery', `${round5(1.1 * w)} g`, 'carbs + 30-40 g protein', 'is-carb')}
         </div>
-        <h3 class="fuel-h3">Timeline for a ${ctx.escapeHtml(start)} start <span class="variant-tag">${{ early: 'early wave', mid: 'late-morning wave', late: 'afternoon wave' }[variant]}</span></h3>
+        <h3 class="fuel-h3">Timeline for a ${ctx.escapeHtml(start)} start <span class="variant-tag">${{ early: 'early wave', mid: 'late-morning wave', late: 'afternoon wave', evening: 'evening wave' }[variant]}</span></h3>
         ${timelineHTML(start, kindOf(race))}`;
     } else {
       body = `
@@ -258,6 +328,7 @@ const FuelUI = (function(){
         <p class="view-sub">${shortDate(race.date)} · ${sub}</p>
       </div>
 
+      ${modeHTML('race')}
       <div class="race-chips" aria-label="Race">${raceChips}</div>
 
       <div class="fuel-settings">
@@ -292,6 +363,7 @@ const FuelUI = (function(){
         <ul class="rules">${FUEL_PLAN.rules.map(r => `<li>${ctx.escapeHtml(r)}</li>`).join('')}</ul>
       </section>`;
 
+    wireMode(el);
     el.querySelectorAll('[data-race]').forEach(b => b.addEventListener('click', () => {
       select(b.getAttribute('data-race'), null);
       renderTab(el);
@@ -302,10 +374,7 @@ const FuelUI = (function(){
     }));
     const wIn = el.querySelector('#fuelWeight');
     wIn.addEventListener('change', () => {
-      const v = parseFloat(wIn.value.replace(',', '.'));
-      const cur = settings();
-      if (v >= 35 && v <= 160){ cur.weight = Math.round(v * 10) / 10; saveSettings(cur); }
-      else ctx.toast('Body weight should be between 35 and 160 kg.', { bad: true });
+      saveWeight(wIn.value);
       select(race.id, offset);
       renderTab(el);
     });
@@ -323,7 +392,7 @@ const FuelUI = (function(){
     });
   }
 
-  return { init, renderTab, todayCardHTML, select, raceWindowFor, clockAt, variantFor, dayMenu, dayFor };
+  return { init, renderTab, todayCardHTML, select, selectDay, reset: () => { everyday = null; selected = null; }, raceWindowFor, clockAt, variantFor, dayMenu, dayFor };
 })();
 
-(window.HYROX_FILES = window.HYROX_FILES || {})['fuel'] = 'v10'; /* end hyrox v10 */
+(window.HYROX_FILES = window.HYROX_FILES || {})['fuel'] = 'v12'; /* end hyrox v12 */

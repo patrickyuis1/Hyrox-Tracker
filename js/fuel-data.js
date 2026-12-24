@@ -70,6 +70,26 @@ const FUEL_PLAN = {
         { text: "Protein shake + a banana", c: 28, p: 25 },
       ],
     },
+    big: {
+      Breakfast: [
+        { text: "Porridge (60 g oats, 300 ml milk), banana, honey, scoop of whey + 300 ml orange juice", c: 123, p: 42 },
+        { text: "Bagel with jam, 2 scrambled eggs on toast, banana, 200 ml orange juice", c: 119, p: 27 },
+      ],
+      Lunch: [
+        { text: "Chicken and rice bowl: 320 g cooked white rice, 150 g chicken, veg + a low-fat yoghurt", c: 107, p: 57 },
+        { text: "2 large chicken or tuna wraps, 40 g pretzels + a piece of fruit", c: 109, p: 42 },
+      ],
+      Dinner: [
+        { text: "300 g cooked pasta, bolognese with 150 g lean mince + a slice of garlic bread", c: 115, p: 48 },
+        { text: "Salmon, 330 g cooked rice, green veg + a low-fat yoghurt", c: 113, p: 43 },
+      ],
+      Snacks: [
+        { text: "Greek yoghurt 200 g, honey, berries", c: 30, p: 20 },
+        { text: "2 crumpets with jam", c: 50, p: 4 },
+        { text: "Banana + 2 rice cakes with peanut butter", c: 40, p: 6 },
+        { text: "Malt loaf, 2 slices", c: 42, p: 5 },
+      ],
+    },
     load: {
       Breakfast: [
         { text: "3 Weetabix, 300 ml milk, banana, honey, 2 boiled eggs + 300 ml orange juice", c: 122, p: 28 },
@@ -132,9 +152,27 @@ const FUEL_PLAN = {
 
   // Training-day vs rest-day values for the "dynamic" days above.
   dynamic: {
-    training: { carbs: 5, protein: 1.8, fluid: "3.0 L", fluidNote: "+0.5 L per hour of training", electrolytes: "Optional", electrolytesNote: "1 serving after the session if you sweat heavily", fibre: "Normal", mealSet: "training" },
-    rest: { carbs: 4, protein: 1.8, fluid: "2.5-3.0 L", fluidNote: "through the day", electrolytes: "None", electrolytesNote: "not needed on a rest day", fibre: "Normal - plenty of veg", mealSet: "rest" },
+    training: { carbs: 5, protein: 2.0, fluid: "3.0 L", fluidNote: "+0.5 L per hour of training", electrolytes: "Optional", electrolytesNote: "1 serving after the session if you sweat heavily", fibre: "Normal", mealSet: "training" },
+    rest: { carbs: 4, protein: 2.0, fluid: "2.5-3.0 L", fluidNote: "through the day", electrolytes: "None", electrolytesNote: "not needed on a rest day", fibre: "Normal - plenty of veg", mealSet: "rest" },
   },
+
+  // Every day outside race week. The type of day comes from that day's session.
+  everyday: {
+    rest: { off: "Rest", title: "Rest day", carbs: 4, protein: 2.0, fluid: "2.5-3.0 L", fluidNote: "through the day", when: "Four meals or snacks", whenNote: "35 g protein in each", mealSet: "rest",
+      focus: "This is when muscle is repaired, so keep the protein as high as on a training day. A little less rice, pasta and bread is enough of a change." },
+    normal: { off: "Train", title: "Training day", carbs: 5, protein: 2.0, fluid: "3.0 L", fluidNote: "+0.5 L per hour of training", when: "Within an hour after", whenNote: "35 g protein + carbs", mealSet: "training",
+      focus: "Eat around the session: carbs 2-3 hours before, then protein and carbs within an hour after. Don't train hard on empty - a banana or toast and jam an hour before is enough." },
+    big: { off: "Big", title: "Big day", carbs: 6.5, protein: 2.0, fluid: "3.0-3.5 L", fluidNote: "+0.5 L per hour of training", when: "Full meal within an hour", whenNote: "35-40 g protein, 80 g carbs", mealSet: "big",
+      focus: "A simulation, a hard run or a long one. These are the days that cost you weight if you under-eat, so add food before, straight after and at dinner." },
+  },
+  bigTomorrow: "Tomorrow is a big day: have an extra fist of rice, pasta or potatoes tonight.",
+  keepMuscle: [
+    "Protein: about 2 g per kg of body weight a day, split over four meals or snacks of 30-40 g. Your menus already add up to that.",
+    "Weigh yourself 2-3 mornings a week before breakfast, and use the average. One reading means very little.",
+    "Down more than 0.5 kg over two weeks, outside race week? Add one snack and a bigger portion of rice, pasta or potatoes at dinner every day, then check again two weeks later.",
+    "Don't cut fat to make room for carbs on normal days: eggs, oily fish, nuts and olive oil are easy calories when you're running more.",
+    "Creatine, 3-5 g a day, helps you hold strength and size. It adds about 1 kg of water, so don't start it in a race week.",
+  ],
 
   // Per-event changes to the days above, by race kind and offset.
   byKind: {
@@ -143,22 +181,22 @@ const FUEL_PLAN = {
       "-1": { carbs: 6.5, title: "Top-up day", focus: "A bigger carb lunch and a normal, familiar dinner by ~7pm. Easy on fibre and fat." },
     },
     half: {
-      "-3": { title: "Gels bought, alcohol stops", focus: "No alcohol from today. Check you have the exact gels you trained with: 2 to use and 1 spare." },
+      "-3": { title: "Gels bought, alcohol stops", focus: "No alcohol from today. Check you have the exact gels you trained with: 3 to use and 1 spare." },
       "-1": { focus: "The big day. This is the longest race you've done, so full stores matter more than for HYROX. Biggest carb meal at LUNCH, a normal-sized familiar dinner by ~7pm. Keep fat low. Expect the scale to be up 1-2 kg - that's stored carbs and water." },
-      "0": { focus: "Nothing new today. Same breakfast, shoes and gels as your 19 km rehearsal on 9 May." },
+      "0": { focus: "Nothing new today. Same breakfast, shoes and gels as your 17.5 km rehearsal on 2 May." },
     },
   },
   halfPractice: [
-    "From the 12.5 km run on 11 April, take a gel every 30-35 min on every long run marked \"Fuel practice\".",
-    "Two gels in a 1:45 race is roughly 30 g of carbs an hour. If your stomach is happy with more by May, a third at about 20 min is fine.",
-    "Rehearse the whole morning on Sunday 9 May: wake-up time, breakfast, warm-up, gels.",
+    "From the 13 km run on 11 April, take a gel every 25 min on every long run marked \"Fuel practice\".",
+    "Three gels in a 1:45 race is about 43 g of carbs an hour, inside the 30-60 g recommended. If your stomach complains in practice, drop the last one.",
+    "Rehearse the whole morning on Sunday 2 May: wake-up time, breakfast, warm-up, gels.",
   ],
 
-  // Start-time variants: early = before 10:00, late = 13:00 or later, mid = in between.
+  // Start-time variants: early = before 10:00, late = 13:00-16:59, evening = 17:00 or later, mid = in between.
   earlyStartNote: "Early start tomorrow: dinner is your last big meal - make it as big as lunch, finish by ~7pm, and have a small carb snack before bed (rice pudding, or toast and jam). Set an alarm for breakfast 2.5 h before your start.",
 
   // Race day timeline, minutes relative to the start (negative = before).
-  // "variants" limits an item to early / mid / late starts; no variants = always shown.
+  // "variants" limits an item to early / mid / late / evening starts; no variants = always shown.
   raceTimeline: [
     { at: -390, variants: ["late"], title: "Breakfast", detail: "A normal carb-rich breakfast and a big glass of water. You'll eat again 3-4 h before the start.",
       options: [
@@ -170,6 +208,21 @@ const FUEL_PLAN = {
         { text: "300 g cooked white rice, 100 g chicken, banana, 300 ml orange juice", c: 136, p: 36 },
         { text: "300 g cooked white pasta, tomato sauce, 100 g chicken, banana, 300 ml orange juice", c: 141, p: 48 },
         { text: "2 bagels with jam, an apple + a rice pudding pot", c: 145, p: 20 },
+      ] },
+    { at: -630, variants: ["evening"], title: "Breakfast", detail: "A normal carb-rich breakfast and a big glass of water. It's a long day, so don't rush it.",
+      options: [
+        { text: "3 Weetabix, 300 ml milk, banana, honey", c: 95, p: 15 },
+        { text: "2 slices toast with jam, 2 eggs, 300 ml orange juice", c: 73, p: 21 },
+      ] },
+    { at: -390, variants: ["evening"], title: "Main meal (lunch)", detail: "Your biggest meal today: ~2 g/kg carbs, 20-25 g protein, low fat and fibre. Then stay off your feet.",
+      options: [
+        { text: "300 g cooked white rice, 100 g chicken, banana, 300 ml orange juice", c: 136, p: 36 },
+        { text: "300 g cooked white pasta, tomato sauce, 100 g chicken, banana, 300 ml orange juice", c: 141, p: 48 },
+      ] },
+    { at: -180, variants: ["evening"], title: "Pre-race snack + first drink", detail: "~1 g/kg carbs, very low fat and fibre. With it: 5-7 ml/kg of fluid (≈400-500 ml) containing 1 electrolyte serving.",
+      options: [
+        { text: "Bagel with jam + banana", c: 85, p: 10 },
+        { text: "2 slices white toast with honey + a rice pudding pot", c: 80, p: 10 },
       ] },
     { at: -225, variants: ["mid"], title: "Pre-race meal + first drink", detail: "~2 g/kg carbs, 20-25 g protein, low fat and fibre. With it: 5-7 ml/kg of fluid (≈400-500 ml) containing 1 electrolyte serving.",
       options: [
@@ -185,7 +238,8 @@ const FUEL_PLAN = {
       ] },
     { at: -150, title: "Beetroot shot (optional)", detail: "Only if you've used it in training." },
     { at: -120, title: "Check your urine", detail: "Still dark? Another 250 ml with a pinch of salt or half an electrolyte serving. Pale already? Just sip." },
-    { at: -60, title: "Caffeine (optional)", detail: "~3 mg/kg - about 210 mg at 71 kg, roughly two strong coffees or one 200 mg tablet. Only if you normally have caffeine before hard sessions." },
+    { at: -60, variants: ["evening"], title: "Caffeine (optional)", detail: "Up to ~3 mg/kg, about 210 mg at 71 kg. This late it will cost you sleep, so half that is a fair trade. Only if you normally have caffeine before hard sessions." },
+    { at: -60, variants: ["early", "mid", "late"], title: "Caffeine (optional)", detail: "~3 mg/kg - about 210 mg at 71 kg, roughly two strong coffees or one 200 mg tablet. Only if you normally have caffeine before hard sessions." },
     { at: -45, title: "Last proper drink", detail: "Stop big gulps now so you're not looking for a toilet once you start. Sips only from here." },
     { at: -35, kinds: ["hyrox"], title: "Start the race-day warm-up", detail: "15 min - on the Mobility tab." },
     { at: -35, kinds: ["metrix"], title: "Start the race-day warm-up", detail: "15 min - on the Mobility tab. Do the short pick-ups on whichever machine you start on." },
@@ -195,8 +249,9 @@ const FUEL_PLAN = {
     { at: 0, kinds: ["metrix"], title: "First station", detail: "Five 10-minute stations with 4 minutes between. Sip water or sports drink in every break, about 100-150 ml each time." },
     { at: 24, kinds: ["metrix"], title: "Top-up (optional)", detail: "In the break after station 2: a gel or a few jelly sweets (~20-25 g carbs) - only if you've tested it in training." },
     { at: 0, kinds: ["half"], title: "Start", detail: "Km 1-3 easy. Take a few sips at the water stations - walk two steps if it helps you actually drink it." },
-    { at: 35, kinds: ["half"], title: "Gel 1", detail: "~25 g carbs with water, around km 7. Take it on time, not when you feel you need it." },
-    { at: 70, kinds: ["half"], title: "Gel 2", detail: "~25 g carbs with water, around km 14. If you use caffeine gels and have tested them, this is the one." },
+    { at: 25, kinds: ["half"], title: "Gel 1", detail: "~25 g carbs with water, around km 5. Take it on time, not when you feel you need it." },
+    { at: 50, kinds: ["half"], title: "Gel 2", detail: "~25 g carbs with water, around km 10. If you use caffeine gels and have tested them, this is the one." },
+    { at: 75, kinds: ["half"], title: "Gel 3", detail: "~25 g carbs with water, around km 15. Skip it only if it upset your stomach in practice." },
     { at: 90, kinds: ["half"], title: "Last sips", detail: "Around km 18: a mouthful of water or sports drink, then race home." },
     { at: 135, kinds: ["half"], title: "Recovery window", detail: "Within 30-60 min of finishing: ~1-1.2 g/kg carbs (≈75-85 g) + 30-40 g protein + 500 ml with an electrolyte serving. Keep walking for 10 min first. Then a normal meal." },
     { at: 95, kinds: ["metrix"], title: "Recovery window", detail: "~1-1.2 g/kg carbs (≈75-85 g) + 30-40 g protein + 500 ml with an electrolyte serving. Glasgow is 15 days away, so recovery starts now." },
@@ -221,4 +276,4 @@ const FUEL_PLAN = {
   ],
 };
 
-(window.HYROX_FILES = window.HYROX_FILES || {})['fuel-data'] = 'v10'; /* end hyrox v10 */
+(window.HYROX_FILES = window.HYROX_FILES || {})['fuel-data'] = 'v12'; /* end hyrox v12 */

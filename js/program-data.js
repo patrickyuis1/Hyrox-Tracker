@@ -81,19 +81,34 @@ const PROGRAM = {
       "targets": {
         "stations": {
           "ski": "3:56",
-          "push": "2:12",
-          "pull": "3:45",
-          "bbj": "3:24",
-          "row": "4:35",
+          "push": "2:00",
+          "pull": "3:30",
+          "bbj": "3:15",
+          "row": "4:25",
           "farmers": "1:35",
-          "lunges": "3:50",
-          "wallballs": "4:30"
+          "lunges": "3:35",
+          "wallballs": "4:15"
         },
-        "runtotal": "36:30",
-        "roxzone": "4:35",
-        "stationtotal": "27:47",
-        "total": "1:08:52"
+        "runtotal": "37:15",
+        "roxzone": "4:50",
+        "stationtotal": "26:31",
+        "total": "1:08:36"
       }
+    },
+    {
+      "id": "race5",
+      "kind": "hyrox",
+      "label": "Race 5",
+      "city": "Krak\u00f3w",
+      "short": "Krak\u00f3w Pro Doubles",
+      "date": "2027-05-08",
+      "startWindow": [
+        "19:10",
+        "20:30"
+      ],
+      "priority": "B",
+      "goal": "Clean Pro lanes, no penalties",
+      "pro": true
     },
     {
       "id": "half1",
@@ -168,6 +183,64 @@ const PROGRAM = {
       }
     }
   ],
+  "share": [
+    {
+      "key": "ski",
+      "station": "SkiErg",
+      "pct": 60,
+      "turns": "You 200 m, Simon 200, you 200, Simon 200, you 200",
+      "pro": "You 200 m, your partner 200, you 200, your partner 200, you 200"
+    },
+    {
+      "key": "push",
+      "station": "Sled push",
+      "pct": 63,
+      "turns": "You lane 1, Simon lane 2, you lane 3. Simon starts lane 4, you finish it",
+      "pro": "You lane 1, your partner lane 2, you lane 3. your partner starts lane 4, you finish it"
+    },
+    {
+      "key": "pull",
+      "station": "Sled pull",
+      "pct": 63,
+      "turns": "You lane 1, Simon lane 2, you lane 3. Simon starts lane 4, you finish it",
+      "pro": "You lane 1, your partner lane 2, you lane 3. your partner starts lane 4, you finish it"
+    },
+    {
+      "key": "bbj",
+      "station": "Burpee broad jump",
+      "pct": 63,
+      "turns": "You 20 m, Simon 15, you 15, Simon 15, you 15",
+      "pro": "You 20 m, your partner 15, you 15, your partner 15, you 15"
+    },
+    {
+      "key": "row",
+      "station": "Row",
+      "pct": 60,
+      "turns": "You 300 m, Simon 400, you 300",
+      "pro": "You 300 m, your partner 400, you 300"
+    },
+    {
+      "key": "farmers",
+      "station": "Farmers carry",
+      "pct": 63,
+      "turns": "You 75 m, Simon 75, you 50",
+      "pro": "You 75 m, your partner 75, you 50"
+    },
+    {
+      "key": "lunges",
+      "station": "Sandbag lunges",
+      "pct": 60,
+      "turns": "You 25 m, Simon 20, you 20, Simon 20, you 15",
+      "pro": "You 25 m, your partner 20, you 20, your partner 20, you 15"
+    },
+    {
+      "key": "wallballs",
+      "station": "Wall balls",
+      "pct": 60,
+      "turns": "You 12, Simon 10, and repeat. You take the first 12 and the last 12",
+      "pro": "You 10, your partner 8, and repeat. You take the first 10 and the last 10"
+    }
+  ],
   "athlete": {
     "restHr": 44,
     "maxHr": 196,
@@ -216,9 +289,14 @@ const PROGRAM = {
         "hr": "135-150, up to 155 in the last 20 min"
       },
       {
-        "name": "Threshold 1 km reps",
-        "pace": "4:35-4:45/km",
-        "hr": "168-176"
+        "name": "800 m reps",
+        "pace": "4:20-4:30/km",
+        "hr": "170-182"
+      },
+      {
+        "name": "Steady tempo",
+        "pace": "4:45-4:50/km",
+        "hr": "165-173"
       },
       {
         "name": "Half marathon",
@@ -226,13 +304,13 @@ const PROGRAM = {
         "hr": "165-172"
       },
       {
-        "name": "HYROX laps, Manchester",
+        "name": "HYROX laps, Manchester and Glasgow",
         "pace": "4:35-4:45/km",
         "hr": "172 or below on run 1, then 175-180"
       },
       {
-        "name": "HYROX laps, Glasgow",
-        "pace": "4:30-4:40/km",
+        "name": "HYROX Pro laps, Krak\u00f3w",
+        "pace": "4:40-4:50/km",
         "hr": "172 or below on run 1, then 175-180"
       }
     ]
@@ -393,7 +471,7 @@ const PROGRAM = {
     },
     {
       "id": "h1",
-      "name": "Half Marathon - Build",
+      "name": "Half Marathon + Pro Build",
       "weeks": [
         34,
         35,
@@ -403,10 +481,16 @@ const PROGRAM = {
     },
     {
       "id": "h2",
-      "name": "Half Marathon - Peak",
+      "name": "Half Marathon + Pro Peak",
       "weeks": [
         38,
-        39,
+        39
+      ]
+    },
+    {
+      "id": "race5",
+      "name": "Taper & Race 5 - Krak\u00f3w",
+      "weeks": [
         40
       ]
     },
@@ -426,7 +510,7 @@ const PROGRAM = {
       ]
     }
   ],
-  "frozenThrough": "2026-12-21",
+  "frozenThrough": "2026-12-27",
   "weeks": [
     {
       "weekNum": 1,
@@ -12775,9 +12859,9 @@ const PROGRAM = {
       "dateRange": "Dec 28 - Jan 3",
       "runTarget": {
         "km": 16.5,
-        "hardKm": 3.5,
-        "longKm": 5.5,
-        "easyPct": 79,
+        "hardKm": 3.0,
+        "longKm": 6,
+        "easyPct": 82,
         "z2Min": 65,
         "tag": ""
       },
@@ -12795,6 +12879,14 @@ const PROGRAM = {
               "prescription": "8-10 min",
               "detail": "Easy bike or row, then dynamic mobility - leg swings, hip openers, ankle rocks.",
               "cue": ""
+            },
+            {
+              "name": "Small Jumps",
+              "pattern": "pogo",
+              "prescription": "3 rounds",
+              "detail": "20 pogo hops, then 4 box jumps to a knee-high box. Step down, don't jump down.\nRest 60 s between rounds.",
+              "cue": "Quick feet, soft landings. This is for running economy, not fitness.",
+              "videoQuery": "pogo hops box jump technique"
             },
             {
               "name": "Front Squat",
@@ -12837,7 +12929,7 @@ const PROGRAM = {
             {
               "name": "Bulgarian Split Squat",
               "pattern": "lunge",
-              "prescription": "3 x 8 /leg",
+              "prescription": "2 x 8 /leg",
               "detail": "RPE 7.",
               "cue": "",
               "videoQuery": "bulgarian split squat technique",
@@ -12857,8 +12949,8 @@ const PROGRAM = {
               "name": "Sled Push - race load",
               "pattern": "sledpush",
               "prescription": "6 x 12.5m at 152 kg",
-              "detail": "One lane each with Simon (solo: 45 s rest). Time each lane.",
-              "cue": "Arms locked, hips low, short fast steps. London 2:14, 52 s quicker than Birmingham - keep it there.",
+              "detail": "45 s rest between lanes. Time each lane.",
+              "cue": "Arms locked, hips low, short fast steps. London was 2:14, the aim is 2:00.",
               "videoQuery": "hyrox sled push technique",
               "log": {
                 "fields": [
@@ -12883,8 +12975,8 @@ const PROGRAM = {
               "name": "Sled Pull - race load",
               "pattern": "sledpull",
               "prescription": "6 x 12.5m at 103 kg",
-              "detail": "Set-up: mark a 2 m box with tape or chalk at the pulling end.\nBefore you grip: front foot 15-20 cm behind the front line. Look down and check it.\nPull: sit back, long hand-over-hand. If you creep forward, stop, step back, re-grip.\nRest: one lane each with Simon, or 45 s solo.\nCount it: a lane is clean only if the front foot never touches the line.",
-              "cue": "Both race penalties (30 s and 15 s) were a front foot on the line. Clean beats fast.",
+              "detail": "Set-up: mark a 2 m box with tape or chalk at the pulling end.\nBefore you grip: front foot 15-20 cm behind the front line. Look down and check it.\nPull: sit back, long hand-over-hand. If you creep forward, stop, step back, re-grip.\nRest: 45 s between lanes.\nCount it: a lane is clean only if the front foot never touches the line.",
+              "cue": "Both race penalties were a front foot on the line. Clean beats fast.",
               "videoQuery": "hyrox sled pull technique",
               "log": {
                 "fields": [
@@ -12916,7 +13008,7 @@ const PROGRAM = {
               "name": "Standing Calf Raise",
               "pattern": "calf",
               "prescription": "3 x 12",
-              "detail": "Heavy, 2 s pause at the top. Protects the calves and Achilles as road running comes back.",
+              "detail": "Heavy, 2 s pause at the top. Protects the calves and Achilles.",
               "cue": "",
               "log": {
                 "fields": [
@@ -12949,10 +13041,10 @@ const PROGRAM = {
             {
               "name": "Easy Aerobic Run",
               "pattern": "run",
-              "prescription": "5.5 km (~32 min)",
+              "prescription": "6 km (~34 min)",
               "detail": "HR 135-150, usually 5:35-5:55/km for you. Heart rate wins: over 150, slow down or walk until it drops.\nTreadmill at 1% is fine. Log the treadmill's distance - your watch reads long on a treadmill.",
               "cue": "You should be able to talk in full sentences.",
-              "km": 5.5,
+              "km": 6,
               "hardKm": 0,
               "log": {
                 "fields": [
@@ -12993,7 +13085,7 @@ const PROGRAM = {
           "date": "2026-12-30",
           "dayName": "Wednesday",
           "sessionType": "gym",
-          "title": "Upper Body + Wall Balls + Row",
+          "title": "Upper Body + Row",
           "subtitle": "Manchester block - Build",
           "blocks": [
             {
@@ -13004,12 +13096,12 @@ const PROGRAM = {
               "cue": ""
             },
             {
-              "name": "Spoto Press",
+              "name": "Barbell Bench Press",
               "pattern": "press",
               "prescription": "4 x 6",
-              "detail": "RPE 7 - continue your established progression.",
+              "detail": "RPE 7-8 - continue your established progression.\n2 min rest.",
               "cue": "",
-              "videoQuery": "spoto press technique",
+              "videoQuery": "barbell bench press technique",
               "log": {
                 "fields": [
                   {
@@ -13026,9 +13118,28 @@ const PROGRAM = {
               "name": "Weighted Pull-up",
               "pattern": "pullup",
               "prescription": "4 x 6-8",
-              "detail": "RPE 7.",
+              "detail": "RPE 7-8.\n2 min rest.",
               "cue": "",
               "videoQuery": "weighted pull up technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "DB Shoulder Press",
+              "pattern": "press",
+              "prescription": "3 x 8-10",
+              "detail": "Stop 1-2 reps short of failure. Top number on every set? Add weight next time.\n90 s rest.",
+              "cue": "",
+              "videoQuery": "db shoulder press technique",
               "log": {
                 "fields": [
                   {
@@ -13045,7 +13156,7 @@ const PROGRAM = {
               "name": "Seated Cable Row",
               "pattern": "cablerow",
               "prescription": "3 x 10",
-              "detail": "RPE 7.",
+              "detail": "Stop 1-2 reps short of failure. Top number on every set? Add weight next time.\n90 s rest.",
               "cue": "",
               "videoQuery": "seated cable row technique",
               "log": {
@@ -13061,12 +13172,12 @@ const PROGRAM = {
               }
             },
             {
-              "name": "Face Pull",
+              "name": "Lateral Raise",
               "pattern": "raise",
-              "prescription": "3 x 15",
-              "detail": "RPE 7.",
+              "prescription": "3 x 12-15",
+              "detail": "Alternate sets with the triceps pushdown. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
               "cue": "",
-              "videoQuery": "face pull technique",
+              "videoQuery": "lateral raise technique",
               "log": {
                 "fields": [
                   {
@@ -13080,42 +13191,74 @@ const PROGRAM = {
               }
             },
             {
-              "name": "Wall Balls - big sets",
-              "pattern": "wallball",
-              "prescription": "4 x 25, 75 s rest",
-              "detail": "6 kg to the 3 m target. Every set unbroken.\nIf you have to drop the ball, take 5 breaths, finish the set and note where it broke.",
-              "cue": "Three races between 4:46 and 4:50. Bigger sets are what moves it.",
-              "videoQuery": "wall ball technique",
+              "name": "Triceps Pushdown",
+              "pattern": "pushdown",
+              "prescription": "3 x 10-12",
+              "detail": "Alternate sets with the lateral raise. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "triceps pushdown technique",
               "log": {
                 "fields": [
                   {
-                    "key": "bigset",
-                    "label": "Biggest unbroken set",
-                    "placeholder": "reps",
-                    "inputmode": "numeric",
-                    "unit": " reps"
-                  },
-                  {
-                    "key": "time",
-                    "label": "Total time",
-                    "placeholder": "mm:ss",
-                    "inputmode": "numeric",
-                    "unit": ""
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
                   }
                 ]
               }
             },
             {
-              "name": "Row Intervals - race pace",
+              "name": "DB Shrug",
+              "pattern": "shrug",
+              "prescription": "3 x 12",
+              "detail": "Alternate sets with the incline DB curl. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "db shrug technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Incline DB Curl",
+              "pattern": "curl",
+              "prescription": "3 x 10-12",
+              "detail": "Alternate sets with the DB shrug. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "incline db curl technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Row Relay",
               "pattern": "rowerg",
-              "prescription": "4 x 500m, 60 s rest",
-              "detail": "Aim ~1:55-2:00/500m.",
-              "cue": "Log your average split.",
+              "prescription": "2 rounds of 2 x 300m, 110 s rest",
+              "detail": "This is your share of one full station. The rests are Simon's turns.\nClock: start to finish, rests included. Aim for 4:25 or better.\nTake 2 min between rounds and log the better one.",
+              "cue": "Get off the rower fast. That exit cost you 48 s in Cardiff.",
+              "videoQuery": "rowing machine technique",
               "log": {
                 "fields": [
                   {
                     "key": "time",
-                    "label": "Time",
+                    "label": "Total, with rests",
                     "placeholder": "mm:ss",
                     "inputmode": "numeric",
                     "unit": ""
@@ -13222,7 +13365,7 @@ const PROGRAM = {
           "date": "2027-01-02",
           "dayName": "Saturday",
           "sessionType": "gym",
-          "title": "Race-Pace Station Circuit",
+          "title": "Station Relays + Upper Body",
           "subtitle": "Moved to Saturday for New Year",
           "blocks": [
             {
@@ -13233,18 +13376,56 @@ const PROGRAM = {
               "cue": ""
             },
             {
-              "name": "Race-Pace Station Circuit",
-              "pattern": "sledpush",
-              "prescription": "3 rounds",
-              "detail": "500 m run at race pace\n25 m sled push (152 kg)\n25 m sandbag lunges (20 kg)\n25 wall balls, unbroken\nRest 2 min between rounds. Practise every partner switch.",
-              "cue": "Log total time.",
-              "km": 1.5,
-              "hardKm": 1.5,
+              "name": "Race-Pace Runs",
+              "pattern": "run",
+              "prescription": "2 x 500m",
+              "detail": "4:35-4:45/km.\nOne straight before each relay, so you start it breathing hard.",
+              "cue": "",
+              "km": 1.0,
+              "hardKm": 1.0,
               "log": {
                 "fields": [
                   {
                     "key": "time",
-                    "label": "Time",
+                    "label": "Average run",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Wall Ball Relay",
+              "pattern": "wallball",
+              "prescription": "5 x 12 reps, 25 s rest",
+              "detail": "This is your share of one full station. The rests are Simon's turns.\nKit: 6 kg, 3 m target.\nClock: start to finish, rests included. Aim for 4:15 or better.",
+              "cue": "Fast, clean sets. Never go near failure.",
+              "videoQuery": "wall ball technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "time",
+                    "label": "Total, with rests",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Lunge Relay",
+              "pattern": "lunge",
+              "prescription": "25m + 20m + 15m, 45 s rest",
+              "detail": "This is your share of one full station. The rests are Simon's turns.\nKit: 20 kg.\nClock: start to finish, rests included. Aim for 3:35 or better.",
+              "cue": "Steady rhythm, knee kisses the floor, stay tall.",
+              "videoQuery": "hyrox sandbag lunges technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "time",
+                    "label": "Total, with rests",
                     "placeholder": "mm:ss",
                     "inputmode": "numeric",
                     "unit": ""
@@ -13255,7 +13436,7 @@ const PROGRAM = {
             {
               "name": "Sled Pull - clean resets under fatigue",
               "pattern": "sledpull",
-              "prescription": "5 x 12.5m at 103 kg",
+              "prescription": "4 x 12.5m at 103 kg",
               "detail": "Set-up: mark a 2 m box with tape or chalk at the pulling end.\nBefore every lane: 200 m hard row, then straight to the rope.\nBefore you grip: front foot 15-20 cm behind the front line. Look down and check it.\nMid-lane: let go once, take one breath, reset the foot, re-grip, finish.\nIf your foot touches the line, the lane doesn't count - repeat it.",
               "cue": "The faults happen when you're tired, so practise the reset tired.",
               "videoQuery": "hyrox sled pull technique",
@@ -13281,9 +13462,9 @@ const PROGRAM = {
             {
               "name": "Row into Farmers Carry",
               "pattern": "carry",
-              "prescription": "4 x (250m row + 50m carry)",
+              "prescription": "3 x (250m row + 50m carry)",
               "detail": "Row: 250 m at race pace.\nCarry: straight off the rower, 2 x 28-32 kg - heavier than the 24 kg you race with. No putting them down.\nRest: 75 s.",
-              "cue": "Birmingham 1:34, London 1:59. Get the grip back.",
+              "cue": "Grip, traps and a fast exit from the rower in one.",
               "videoQuery": "farmers carry technique",
               "log": {
                 "fields": [
@@ -13305,36 +13486,80 @@ const PROGRAM = {
               }
             },
             {
-              "name": "SkiErg",
-              "pattern": "skierg",
-              "prescription": "4 x 250m, 60 s rest",
-              "detail": "Aim for 1:55-1:58 per 500 m. London was 26 s slower than Birmingham here.",
+              "name": "Incline DB Press",
+              "pattern": "press",
+              "prescription": "3 x 8-10",
+              "detail": "Alternate sets with the face pull. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
               "cue": "",
+              "videoQuery": "incline db press technique",
               "log": {
                 "fields": [
                   {
-                    "key": "power",
-                    "label": "Power Setting",
-                    "placeholder": "e.g. 8",
-                    "inputmode": "numeric",
-                    "unit": ""
-                  },
-                  {
-                    "key": "time",
-                    "label": "Time",
-                    "placeholder": "mm:ss",
-                    "inputmode": "numeric",
-                    "unit": ""
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
                   }
                 ]
               }
             },
             {
-              "name": "Dead Bug",
-              "pattern": "deadbug",
-              "prescription": "3 x 8 /side",
-              "detail": "Lower back pressed into the floor.",
-              "cue": ""
+              "name": "Face Pull",
+              "pattern": "raise",
+              "prescription": "3 x 15",
+              "detail": "Alternate sets with the incline DB press. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "face pull technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Overhead Triceps Extension",
+              "pattern": "pushdown",
+              "prescription": "3 x 10-12",
+              "detail": "Alternate sets with the hammer curl. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "overhead triceps extension technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Hammer Curl",
+              "pattern": "curl",
+              "prescription": "3 x 10-12",
+              "detail": "Alternate sets with the overhead triceps extension. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "hammer curl technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
             },
             {
               "name": "Cool-Down + Mobility",
@@ -13403,11 +13628,11 @@ const PROGRAM = {
       "phase": "Manchester Block - Peak & Sharpen",
       "dateRange": "Jan 4 - Jan 10",
       "runTarget": {
-        "km": 18,
+        "km": 19,
         "hardKm": 8,
         "longKm": 6,
-        "easyPct": 56,
-        "z2Min": 50,
+        "easyPct": 58,
+        "z2Min": 55,
         "tag": "sim"
       },
       "days": [
@@ -13416,7 +13641,7 @@ const PROGRAM = {
           "dayName": "Monday",
           "sessionType": "gym",
           "title": "Upper Body + SkiErg",
-          "subtitle": "Legs off after the circuit and the road run",
+          "subtitle": "Legs off after the relays and the road run",
           "blocks": [
             {
               "name": "Warm-Up",
@@ -13426,12 +13651,12 @@ const PROGRAM = {
               "cue": ""
             },
             {
-              "name": "Barbell Bench Press",
+              "name": "Incline DB Press",
               "pattern": "press",
-              "prescription": "4 x 6",
-              "detail": "RPE 7 - continue your established progression.",
+              "prescription": "4 x 8",
+              "detail": "RPE 7-8 - continue your established progression.\n2 min rest.",
               "cue": "",
-              "videoQuery": "barbell bench press technique",
+              "videoQuery": "incline db press technique",
               "log": {
                 "fields": [
                   {
@@ -13448,9 +13673,28 @@ const PROGRAM = {
               "name": "Weighted Pull-up",
               "pattern": "pullup",
               "prescription": "4 x 6-8",
-              "detail": "RPE 7.",
+              "detail": "RPE 7-8.\n2 min rest.",
               "cue": "",
               "videoQuery": "weighted pull up technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "DB Shoulder Press",
+              "pattern": "press",
+              "prescription": "3 x 8-10",
+              "detail": "Stop 1-2 reps short of failure. Top number on every set? Add weight next time.\n90 s rest.",
+              "cue": "",
+              "videoQuery": "db shoulder press technique",
               "log": {
                 "fields": [
                   {
@@ -13467,7 +13711,7 @@ const PROGRAM = {
               "name": "Seated Cable Row",
               "pattern": "cablerow",
               "prescription": "3 x 10",
-              "detail": "RPE 7.",
+              "detail": "Stop 1-2 reps short of failure. Top number on every set? Add weight next time.\n90 s rest.",
               "cue": "",
               "videoQuery": "seated cable row technique",
               "log": {
@@ -13483,12 +13727,12 @@ const PROGRAM = {
               }
             },
             {
-              "name": "Face Pull",
-              "pattern": "raise",
-              "prescription": "3 x 15",
-              "detail": "RPE 7.",
+              "name": "Weighted Dip",
+              "pattern": "dip",
+              "prescription": "3 x 8-10",
+              "detail": "Stop 1-2 reps short of failure. Top number on every set? Add weight next time.\n90 s rest.",
               "cue": "",
-              "videoQuery": "face pull technique",
+              "videoQuery": "weighted dip technique",
               "log": {
                 "fields": [
                   {
@@ -13502,21 +13746,96 @@ const PROGRAM = {
               }
             },
             {
-              "name": "SkiErg - race pace",
+              "name": "Lateral Raise",
+              "pattern": "raise",
+              "prescription": "3 x 12-15",
+              "detail": "Alternate sets with the triceps pushdown. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "lateral raise technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Triceps Pushdown",
+              "pattern": "pushdown",
+              "prescription": "3 x 10-12",
+              "detail": "Alternate sets with the lateral raise. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "triceps pushdown technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "DB Shrug",
+              "pattern": "shrug",
+              "prescription": "3 x 12",
+              "detail": "Alternate sets with the incline DB curl. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "db shrug technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Incline DB Curl",
+              "pattern": "curl",
+              "prescription": "3 x 10-12",
+              "detail": "Alternate sets with the DB shrug. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "incline db curl technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "SkiErg Relay",
               "pattern": "skierg",
-              "prescription": "6 x 250m, 45 s rest",
-              "detail": "Aim for 1:55-1:58 per 500 m, every rep the same.",
-              "cue": "Birmingham 3:56, London 4:22. Long pull from the hips, not the arms.",
+              "prescription": "2 rounds of 3 x 200m, 50 s rest",
+              "detail": "This is your share of one full station. The rests are Simon's turns.\nClock: start to finish, rests included. Aim for 3:56 or better.\nTake 2 min between rounds and log the better one.",
+              "cue": "Long pull from the hips, not the arms.",
               "videoQuery": "skierg technique",
               "log": {
                 "fields": [
                   {
                     "key": "time",
-                    "label": "Average /500m",
+                    "label": "Total, with rests",
                     "placeholder": "mm:ss",
                     "inputmode": "numeric",
-                    "unit": "",
-                    "parts": "ms"
+                    "unit": ""
                   }
                 ]
               }
@@ -13540,10 +13859,10 @@ const PROGRAM = {
             {
               "name": "Easy Aerobic Run",
               "pattern": "run",
-              "prescription": "4 km (~23 min)",
+              "prescription": "5 km (~29 min)",
               "detail": "HR 135-150, usually 5:35-5:55/km for you. Heart rate wins: over 150, slow down or walk until it drops.\nTreadmill at 1% is fine. Log the treadmill's distance - your watch reads long on a treadmill.",
               "cue": "You should be able to talk in full sentences.",
-              "km": 4,
+              "km": 5,
               "hardKm": 0,
               "log": {
                 "fields": [
@@ -13644,7 +13963,7 @@ const PROGRAM = {
               "pattern": "sledpush",
               "prescription": "3 x 12.5m at 152 kg",
               "detail": "Race speed, full rest.",
-              "cue": "Arms locked, hips low, short fast steps. London 2:14, 52 s quicker than Birmingham - keep it there.",
+              "cue": "Arms locked, hips low, short fast steps. London was 2:14, the aim is 2:00.",
               "videoQuery": "hyrox sled push technique",
               "log": {
                 "fields": [
@@ -13669,8 +13988,8 @@ const PROGRAM = {
               "name": "Sled Pull - race load",
               "pattern": "sledpull",
               "prescription": "4 x 12.5m at 103 kg",
-              "detail": "Set-up: mark a 2 m box with tape or chalk at the pulling end.\nBefore you grip: front foot 15-20 cm behind the front line. Look down and check it.\nPull: sit back, long hand-over-hand. If you creep forward, stop, step back, re-grip.\nRest: one lane each with Simon, or 45 s solo.\nCount it: a lane is clean only if the front foot never touches the line.",
-              "cue": "Both race penalties (30 s and 15 s) were a front foot on the line. Clean beats fast.",
+              "detail": "Set-up: mark a 2 m box with tape or chalk at the pulling end.\nBefore you grip: front foot 15-20 cm behind the front line. Look down and check it.\nPull: sit back, long hand-over-hand. If you creep forward, stop, step back, re-grip.\nRest: 45 s between lanes.\nCount it: a lane is clean only if the front foot never touches the line.",
+              "cue": "Both race penalties were a front foot on the line. Clean beats fast.",
               "videoQuery": "hyrox sled pull technique",
               "log": {
                 "fields": [
@@ -13699,30 +14018,31 @@ const PROGRAM = {
               }
             },
             {
-              "name": "Wall Balls - big sets",
+              "name": "Wall Ball Relay",
               "pattern": "wallball",
-              "prescription": "2 x 25, 90 s rest",
-              "detail": "6 kg to the 3 m target. Every set unbroken.\nIf you have to drop the ball, take 5 breaths, finish the set and note where it broke.",
-              "cue": "Three races between 4:46 and 4:50. Bigger sets are what moves it.",
+              "prescription": "5 x 12 reps, 25 s rest",
+              "detail": "This is your share of one full station. The rests are Simon's turns.\nKit: 6 kg, 3 m target.\nClock: start to finish, rests included. Aim for 4:30 or better.",
+              "cue": "Fast, clean sets. Never go near failure.",
               "videoQuery": "wall ball technique",
               "log": {
                 "fields": [
                   {
-                    "key": "bigset",
-                    "label": "Biggest unbroken set",
-                    "placeholder": "reps",
-                    "inputmode": "numeric",
-                    "unit": " reps"
-                  },
-                  {
                     "key": "time",
-                    "label": "Total time",
+                    "label": "Total, with rests",
                     "placeholder": "mm:ss",
                     "inputmode": "numeric",
                     "unit": ""
                   }
                 ]
               }
+            },
+            {
+              "name": "Side Plank",
+              "pattern": "plank",
+              "prescription": "3 x 30-40 s /side",
+              "detail": "Straight line from ear to ankle. 30 s rest.",
+              "cue": "",
+              "videoQuery": "side plank technique"
             },
             {
               "name": "Cool-Down + Mobility",
@@ -13754,7 +14074,7 @@ const PROGRAM = {
           "dayName": "Friday",
           "sessionType": "gym",
           "title": "FULL SIMULATION - Manchester dress rehearsal",
-          "subtitle": "Manchester block - Peak - 16 days out",
+          "subtitle": "Manchester block - Peak - with Simon if you can",
           "blocks": [
             {
               "name": "Warm-Up",
@@ -13767,7 +14087,7 @@ const PROGRAM = {
               "name": "1km Run",
               "pattern": "run",
               "prescription": "1km",
-              "detail": "4:35-4:45/km. Run 1: HR 172 or below. Then settle at 175-180. Open up from run 7.",
+              "detail": "4:35-4:45/km. Run 1: HR 172 or below.",
               "cue": "",
               "km": 1,
               "hardKm": 1,
@@ -13787,7 +14107,7 @@ const PROGRAM = {
               "name": "SkiErg",
               "pattern": "skierg",
               "prescription": "1000m",
-              "detail": "Birmingham 3:56, London 4:22. Swap every 250 m, aim for 4:00 or better.",
+              "detail": "With Simon: You 200 m, Simon 200, you 200, Simon 200, you 200.\nOn your own: 3 x 200m, resting 50 s for each of his turns.\nLondon 4:22. Aim for 4:00.",
               "cue": "",
               "log": {
                 "fields": [
@@ -13812,7 +14132,7 @@ const PROGRAM = {
               "name": "1km Run",
               "pattern": "run",
               "prescription": "1km",
-              "detail": "4:35-4:45/km. Run 1: HR 172 or below. Then settle at 175-180. Open up from run 7.",
+              "detail": "4:35-4:45/km. HR 175-180.",
               "cue": "",
               "km": 1,
               "hardKm": 1,
@@ -13832,7 +14152,7 @@ const PROGRAM = {
               "name": "Sled Push",
               "pattern": "sledpush",
               "prescription": "50m",
-              "detail": "Birmingham 3:06, London 2:14. Swap every lane, keep it moving, hold 2:10-2:15.",
+              "detail": "With Simon: You lane 1, Simon lane 2, you lane 3. Simon starts lane 4, you finish it.\nOn your own: 2 lanes, then half a lane, resting 25 s for each of his turns.\nLondon 2:14. Aim for 2:12.",
               "cue": "",
               "log": {
                 "fields": [
@@ -13857,7 +14177,7 @@ const PROGRAM = {
               "name": "1km Run",
               "pattern": "run",
               "prescription": "1km",
-              "detail": "4:35-4:45/km. Run 1: HR 172 or below. Then settle at 175-180. Open up from run 7.",
+              "detail": "4:35-4:45/km. HR 175-180.",
               "cue": "",
               "km": 1,
               "hardKm": 1,
@@ -13877,7 +14197,7 @@ const PROGRAM = {
               "name": "Sled Pull",
               "pattern": "sledpull",
               "prescription": "50m",
-              "detail": "Birmingham 4:35 (30 s penalty), London 4:08 (15 s penalty). Front foot 15-20 cm behind the line before every grip. Zero faults, aim for 3:45.",
+              "detail": "With Simon: You lane 1, Simon lane 2, you lane 3. Simon starts lane 4, you finish it.\nOn your own: 2 lanes, then half a lane, resting 45 s for each of his turns.\nBefore you grip: front foot 15-20 cm behind the front line. Look down and check it.\nLondon 4:08. Aim for 3:45.",
               "cue": "",
               "log": {
                 "fields": [
@@ -13902,7 +14222,7 @@ const PROGRAM = {
               "name": "1km Run",
               "pattern": "run",
               "prescription": "1km",
-              "detail": "4:35-4:45/km. Run 1: HR 172 or below. Then settle at 175-180. Open up from run 7.",
+              "detail": "4:35-4:45/km. HR 175-180.",
               "cue": "",
               "km": 1,
               "hardKm": 1,
@@ -13922,7 +14242,7 @@ const PROGRAM = {
               "name": "Burpee Broad Jump",
               "pattern": "burpee",
               "prescription": "80m",
-              "detail": "Birmingham 3:24, London 3:35. Swap every 20 m, keep the rhythm, aim for 3:24.",
+              "detail": "With Simon: You 20 m, Simon 15, you 15, Simon 15, you 15.\nOn your own: 20m + 15m + 15m, resting 35 s for each of his turns.\nLondon 3:35. Aim for 3:24.",
               "cue": "",
               "log": {
                 "fields": [
@@ -13954,7 +14274,7 @@ const PROGRAM = {
               "name": "1km Run",
               "pattern": "run",
               "prescription": "1km",
-              "detail": "4:35-4:45/km. Run 1: HR 172 or below. Then settle at 175-180. Open up from run 7.",
+              "detail": "4:35-4:45/km. HR 175-180.",
               "cue": "",
               "km": 1,
               "hardKm": 1,
@@ -13974,7 +14294,7 @@ const PROGRAM = {
               "name": "Row",
               "pattern": "rowerg",
               "prescription": "1000m",
-              "detail": "Birmingham 4:36, London 4:43. Swap every 250 m, aim for 4:35.",
+              "detail": "With Simon: You 300 m, Simon 400, you 300.\nOn your own: 2 x 300m, resting 110 s for each of his turns.\nLondon 4:43. Aim for 4:35.",
               "cue": "",
               "log": {
                 "fields": [
@@ -13992,7 +14312,7 @@ const PROGRAM = {
               "name": "1km Run",
               "pattern": "run",
               "prescription": "1km",
-              "detail": "4:35-4:45/km. Run 1: HR 172 or below. Then settle at 175-180. Open up from run 7.",
+              "detail": "4:35-4:45/km. HR 175-180.",
               "cue": "",
               "km": 1,
               "hardKm": 1,
@@ -14012,7 +14332,7 @@ const PROGRAM = {
               "name": "Farmers Carry",
               "pattern": "carry",
               "prescription": "200m",
-              "detail": "Birmingham 1:34, London 1:59. Unbroken, aim for 1:35.",
+              "detail": "With Simon: You 75 m, Simon 75, you 50.\nOn your own: 75m + 50m, resting 35 s for each of his turns.\nLondon 1:59. Aim for 1:35.",
               "cue": "",
               "log": {
                 "fields": [
@@ -14037,7 +14357,7 @@ const PROGRAM = {
               "name": "1km Run",
               "pattern": "run",
               "prescription": "1km",
-              "detail": "4:35-4:45/km. Run 1: HR 172 or below. Then settle at 175-180. Open up from run 7.",
+              "detail": "4:35-4:45/km. Open up if you have it.",
               "cue": "",
               "km": 1,
               "hardKm": 1,
@@ -14057,7 +14377,7 @@ const PROGRAM = {
               "name": "Sandbag Lunges",
               "pattern": "lunge",
               "prescription": "100m",
-              "detail": "Cardiff 4:10, Birmingham 4:05, London 3:55. Swap every 25 m, aim for 3:50.",
+              "detail": "With Simon: You 25 m, Simon 20, you 20, Simon 20, you 15.\nOn your own: 25m + 20m + 15m, resting 45 s for each of his turns.\nLondon 3:55. Aim for 3:50.",
               "cue": "",
               "log": {
                 "fields": [
@@ -14075,7 +14395,7 @@ const PROGRAM = {
               "name": "1km Run",
               "pattern": "run",
               "prescription": "1km",
-              "detail": "4:35-4:45/km. Run 1: HR 172 or below. Then settle at 175-180. Open up from run 7.",
+              "detail": "4:35-4:45/km. Open up if you have it.",
               "cue": "",
               "km": 1,
               "hardKm": 1,
@@ -14095,7 +14415,7 @@ const PROGRAM = {
               "name": "Wall Balls",
               "pattern": "wallball",
               "prescription": "100 reps",
-              "detail": "Cardiff 4:50, Birmingham 4:46, London 4:48. Sets of 15-20 before you swap, aim for 4:30.",
+              "detail": "With Simon: You 12, Simon 10, and repeat. You take the first 12 and the last 12.\nOn your own: 5 x 12 reps, resting 25 s for each of his turns.\nLondon 4:48. Aim for 4:30.",
               "cue": "",
               "log": {
                 "fields": [
@@ -14127,7 +14447,7 @@ const PROGRAM = {
               "name": "Log every split",
               "pattern": "rest",
               "prescription": "",
-              "detail": "Last full-length test before Manchester. Have someone watch your front foot on the sled pull. Compare with Birmingham and London in the Targets tab.\nRoxzone: jog in and out of every station, about 35-40 s each time. The Manchester target is 5:00 in total, against 5:52 in Birmingham.",
+              "detail": "Last full-length test before Manchester. Have someone watch your front foot on the sled pull.\nOn your own: do only your turns and rest for Simon's. The total still counts.\nRoxzone: jog in and out of every station, about 38 s each. The Manchester target is 5:00 in total.",
               "cue": ""
             },
             {
@@ -14137,7 +14457,12 @@ const PROGRAM = {
               "detail": "Easy walk or spin, then extended stretching - hips, hamstrings, shoulders, calves.",
               "cue": "Prioritise recovery after a maximal effort."
             }
-          ]
+          ],
+          "flex": {
+            "from": "2026-12-28",
+            "to": "2027-01-13",
+            "with": "Simon"
+          }
         },
         {
           "date": "2027-01-09",
@@ -14213,11 +14538,11 @@ const PROGRAM = {
       "phase": "Manchester Block - Peak & Sharpen",
       "dateRange": "Jan 11 - Jan 17",
       "runTarget": {
-        "km": 18.0,
+        "km": 19.5,
         "hardKm": 4,
-        "longKm": 6,
-        "easyPct": 78,
-        "z2Min": 70,
+        "longKm": 6.5,
+        "easyPct": 79,
+        "z2Min": 80,
         "tag": ""
       },
       "days": [
@@ -14234,6 +14559,14 @@ const PROGRAM = {
               "prescription": "8-10 min",
               "detail": "Easy bike or row, then dynamic mobility - leg swings, hip openers, ankle rocks.",
               "cue": ""
+            },
+            {
+              "name": "Small Jumps",
+              "pattern": "pogo",
+              "prescription": "3 rounds",
+              "detail": "20 pogo hops, then 4 box jumps to a knee-high box. Step down, don't jump down.\nRest 60 s between rounds.",
+              "cue": "Quick feet, soft landings. This is for running economy, not fitness.",
+              "videoQuery": "pogo hops box jump technique"
             },
             {
               "name": "Front Squat",
@@ -14276,9 +14609,9 @@ const PROGRAM = {
             {
               "name": "Sled Push - race load",
               "pattern": "sledpush",
-              "prescription": "6 x 12.5m at 152 kg",
-              "detail": "One lane each with Simon (solo: 45 s rest). Time each lane.",
-              "cue": "Arms locked, hips low, short fast steps. London 2:14, 52 s quicker than Birmingham - keep it there.",
+              "prescription": "5 x 12.5m at 152 kg",
+              "detail": "45 s rest between lanes. Time each lane.",
+              "cue": "Arms locked, hips low, short fast steps. London was 2:14, the aim is 2:00.",
               "videoQuery": "hyrox sled push technique",
               "log": {
                 "fields": [
@@ -14302,9 +14635,9 @@ const PROGRAM = {
             {
               "name": "Sled Pull - race load",
               "pattern": "sledpull",
-              "prescription": "6 x 12.5m at 103 kg",
-              "detail": "Set-up: mark a 2 m box with tape or chalk at the pulling end.\nBefore you grip: front foot 15-20 cm behind the front line. Look down and check it.\nPull: sit back, long hand-over-hand. If you creep forward, stop, step back, re-grip.\nRest: one lane each with Simon, or 45 s solo.\nCount it: a lane is clean only if the front foot never touches the line.",
-              "cue": "Both race penalties (30 s and 15 s) were a front foot on the line. Clean beats fast.",
+              "prescription": "5 x 12.5m at 103 kg",
+              "detail": "Set-up: mark a 2 m box with tape or chalk at the pulling end.\nBefore you grip: front foot 15-20 cm behind the front line. Look down and check it.\nPull: sit back, long hand-over-hand. If you creep forward, stop, step back, re-grip.\nRest: 45 s between lanes.\nCount it: a lane is clean only if the front foot never touches the line.",
+              "cue": "Both race penalties were a front foot on the line. Clean beats fast.",
               "videoQuery": "hyrox sled pull technique",
               "log": {
                 "fields": [
@@ -14336,7 +14669,7 @@ const PROGRAM = {
               "name": "Sandbag Lunges - 50m repeats",
               "pattern": "lunge",
               "prescription": "2 x 50m (20 kg)",
-              "detail": "Unbroken, short steps. 2 min rest.",
+              "detail": "Unbroken, steady rhythm. 2 min rest.",
               "cue": "Log your faster 50 m.",
               "log": {
                 "fields": [
@@ -14351,11 +14684,12 @@ const PROGRAM = {
               }
             },
             {
-              "name": "Standing Calf Raise",
+              "name": "Bent-Knee Calf Raise",
               "pattern": "calf",
-              "prescription": "3 x 12",
-              "detail": "Heavy, 2 s pause at the top. Protects the calves and Achilles as road running comes back.",
-              "cue": "",
+              "prescription": "3 x 12-15",
+              "detail": "Seated machine, or standing with soft knees. 2 s pause at the top.",
+              "cue": "Works the deep calf that takes the load when you run.",
+              "videoQuery": "seated calf raise technique",
               "log": {
                 "fields": [
                   {
@@ -14387,10 +14721,10 @@ const PROGRAM = {
             {
               "name": "Easy Aerobic Run",
               "pattern": "run",
-              "prescription": "4.5 km (~26 min)",
+              "prescription": "5 km (~29 min)",
               "detail": "HR 135-150, usually 5:35-5:55/km for you. Heart rate wins: over 150, slow down or walk until it drops.\nTreadmill at 1% is fine. Log the treadmill's distance - your watch reads long on a treadmill.",
               "cue": "You should be able to talk in full sentences.",
-              "km": 4.5,
+              "km": 5,
               "hardKm": 0,
               "log": {
                 "fields": [
@@ -14438,7 +14772,7 @@ const PROGRAM = {
           "date": "2027-01-13",
           "dayName": "Wednesday",
           "sessionType": "gym",
-          "title": "Upper Body + Wall Balls (sharp)",
+          "title": "Upper Body + Wall Balls",
           "subtitle": "Manchester block - Sharpen",
           "blocks": [
             {
@@ -14451,8 +14785,8 @@ const PROGRAM = {
             {
               "name": "Barbell Bench Press",
               "pattern": "press",
-              "prescription": "3 x 5",
-              "detail": "RPE 7 - continue your established progression.",
+              "prescription": "4 x 5",
+              "detail": "RPE 7-8 - continue your established progression.\n2 min rest.",
               "cue": "",
               "videoQuery": "barbell bench press technique",
               "log": {
@@ -14471,7 +14805,7 @@ const PROGRAM = {
               "name": "Weighted Pull-up",
               "pattern": "pullup",
               "prescription": "4 x 6-8",
-              "detail": "RPE 7.",
+              "detail": "RPE 7-8.\n2 min rest.",
               "cue": "",
               "videoQuery": "weighted pull up technique",
               "log": {
@@ -14487,12 +14821,12 @@ const PROGRAM = {
               }
             },
             {
-              "name": "Face Pull",
-              "pattern": "raise",
-              "prescription": "3 x 15",
-              "detail": "RPE 7.",
+              "name": "DB Shoulder Press",
+              "pattern": "press",
+              "prescription": "3 x 8-10",
+              "detail": "Stop 1-2 reps short of failure. Top number on every set? Add weight next time.\n90 s rest.",
               "cue": "",
-              "videoQuery": "face pull technique",
+              "videoQuery": "db shoulder press technique",
               "log": {
                 "fields": [
                   {
@@ -14506,42 +14840,131 @@ const PROGRAM = {
               }
             },
             {
-              "name": "Wall Balls - big sets",
-              "pattern": "wallball",
-              "prescription": "3 x 25, 90 s rest",
-              "detail": "6 kg to the 3 m target. Every set unbroken.\nIf you have to drop the ball, take 5 breaths, finish the set and note where it broke.",
-              "cue": "Three races between 4:46 and 4:50. Bigger sets are what moves it.",
-              "videoQuery": "wall ball technique",
+              "name": "Seated Cable Row",
+              "pattern": "cablerow",
+              "prescription": "3 x 10",
+              "detail": "Stop 1-2 reps short of failure. Top number on every set? Add weight next time.\n90 s rest.",
+              "cue": "",
+              "videoQuery": "seated cable row technique",
               "log": {
                 "fields": [
                   {
-                    "key": "bigset",
-                    "label": "Biggest unbroken set",
-                    "placeholder": "reps",
-                    "inputmode": "numeric",
-                    "unit": " reps"
-                  },
-                  {
-                    "key": "time",
-                    "label": "Total time",
-                    "placeholder": "mm:ss",
-                    "inputmode": "numeric",
-                    "unit": ""
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
                   }
                 ]
               }
             },
             {
-              "name": "Row Intervals - race pace",
-              "pattern": "rowerg",
-              "prescription": "3 x 500m, 60 s rest",
-              "detail": "Aim ~1:55-2:00/500m.",
-              "cue": "Log your average split.",
+              "name": "Weighted Dip",
+              "pattern": "dip",
+              "prescription": "3 x 8-10",
+              "detail": "Stop 1-2 reps short of failure. Top number on every set? Add weight next time.\n90 s rest.",
+              "cue": "",
+              "videoQuery": "weighted dip technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Lateral Raise",
+              "pattern": "raise",
+              "prescription": "3 x 12-15",
+              "detail": "Alternate sets with the triceps pushdown. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "lateral raise technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Triceps Pushdown",
+              "pattern": "pushdown",
+              "prescription": "3 x 10-12",
+              "detail": "Alternate sets with the lateral raise. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "triceps pushdown technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "DB Shrug",
+              "pattern": "shrug",
+              "prescription": "3 x 12",
+              "detail": "Alternate sets with the incline DB curl. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "db shrug technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Incline DB Curl",
+              "pattern": "curl",
+              "prescription": "3 x 10-12",
+              "detail": "Alternate sets with the DB shrug. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "incline db curl technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Wall Ball Relay",
+              "pattern": "wallball",
+              "prescription": "5 x 12 reps, 25 s rest",
+              "detail": "This is your share of one full station. The rests are Simon's turns.\nKit: 6 kg, 3 m target.\nClock: start to finish, rests included. Aim for 4:30 or better.",
+              "cue": "Fast, clean sets. Never go near failure.",
+              "videoQuery": "wall ball technique",
               "log": {
                 "fields": [
                   {
                     "key": "time",
-                    "label": "Time",
+                    "label": "Total, with rests",
                     "placeholder": "mm:ss",
                     "inputmode": "numeric",
                     "unit": ""
@@ -14568,10 +14991,10 @@ const PROGRAM = {
             {
               "name": "Easy Aerobic Run",
               "pattern": "run",
-              "prescription": "3.5 km (~20 min)",
+              "prescription": "4 km (~23 min)",
               "detail": "HR 135-150, usually 5:35-5:55/km for you. Heart rate wins: over 150, slow down or walk until it drops.\nTreadmill at 1% is fine. Log the treadmill's distance - your watch reads long on a treadmill.",
               "cue": "You should be able to talk in full sentences.",
-              "km": 3.5,
+              "km": 4,
               "hardKm": 0,
               "log": {
                 "fields": [
@@ -14613,7 +15036,7 @@ const PROGRAM = {
           "dayName": "Friday",
           "sessionType": "gym",
           "title": "HALF SIMULATION - Stations 1-4 at race pace",
-          "subtitle": "Manchester block - Sharpen - 9 days out",
+          "subtitle": "Manchester block - Sharpen - with Simon if you can",
           "blocks": [
             {
               "name": "Warm-Up",
@@ -14626,7 +15049,7 @@ const PROGRAM = {
               "name": "1km Run",
               "pattern": "run",
               "prescription": "1km",
-              "detail": "4:35-4:45/km. Run 1: HR 172 or below. Then settle at 175-180. Open up from run 7.",
+              "detail": "4:35-4:45/km. Run 1: HR 172 or below.",
               "cue": "",
               "km": 1,
               "hardKm": 1,
@@ -14646,7 +15069,7 @@ const PROGRAM = {
               "name": "SkiErg",
               "pattern": "skierg",
               "prescription": "1000m",
-              "detail": "Birmingham 3:56, London 4:22. Swap every 250 m, aim for 4:00 or better.",
+              "detail": "With Simon: You 200 m, Simon 200, you 200, Simon 200, you 200.\nOn your own: 3 x 200m, resting 50 s for each of his turns.\nLondon 4:22. Aim for 4:00.",
               "cue": "",
               "log": {
                 "fields": [
@@ -14671,7 +15094,7 @@ const PROGRAM = {
               "name": "1km Run",
               "pattern": "run",
               "prescription": "1km",
-              "detail": "4:35-4:45/km. Run 1: HR 172 or below. Then settle at 175-180. Open up from run 7.",
+              "detail": "4:35-4:45/km. HR 175-180.",
               "cue": "",
               "km": 1,
               "hardKm": 1,
@@ -14691,7 +15114,7 @@ const PROGRAM = {
               "name": "Sled Push",
               "pattern": "sledpush",
               "prescription": "50m",
-              "detail": "Birmingham 3:06, London 2:14. Swap every lane, keep it moving, hold 2:10-2:15.",
+              "detail": "With Simon: You lane 1, Simon lane 2, you lane 3. Simon starts lane 4, you finish it.\nOn your own: 2 lanes, then half a lane, resting 25 s for each of his turns.\nLondon 2:14. Aim for 2:12.",
               "cue": "",
               "log": {
                 "fields": [
@@ -14716,7 +15139,7 @@ const PROGRAM = {
               "name": "1km Run",
               "pattern": "run",
               "prescription": "1km",
-              "detail": "4:35-4:45/km. Run 1: HR 172 or below. Then settle at 175-180. Open up from run 7.",
+              "detail": "4:35-4:45/km. HR 175-180.",
               "cue": "",
               "km": 1,
               "hardKm": 1,
@@ -14736,7 +15159,7 @@ const PROGRAM = {
               "name": "Sled Pull",
               "pattern": "sledpull",
               "prescription": "50m",
-              "detail": "Birmingham 4:35 (30 s penalty), London 4:08 (15 s penalty). Front foot 15-20 cm behind the line before every grip. Zero faults, aim for 3:45.",
+              "detail": "With Simon: You lane 1, Simon lane 2, you lane 3. Simon starts lane 4, you finish it.\nOn your own: 2 lanes, then half a lane, resting 45 s for each of his turns.\nBefore you grip: front foot 15-20 cm behind the front line. Look down and check it.\nLondon 4:08. Aim for 3:45.",
               "cue": "",
               "log": {
                 "fields": [
@@ -14761,7 +15184,7 @@ const PROGRAM = {
               "name": "1km Run",
               "pattern": "run",
               "prescription": "1km",
-              "detail": "4:35-4:45/km. Run 1: HR 172 or below. Then settle at 175-180. Open up from run 7.",
+              "detail": "4:35-4:45/km. HR 175-180.",
               "cue": "",
               "km": 1,
               "hardKm": 1,
@@ -14781,7 +15204,7 @@ const PROGRAM = {
               "name": "Burpee Broad Jump",
               "pattern": "burpee",
               "prescription": "80m",
-              "detail": "Birmingham 3:24, London 3:35. Swap every 20 m, keep the rhythm, aim for 3:24.",
+              "detail": "With Simon: You 20 m, Simon 15, you 15, Simon 15, you 15.\nOn your own: 20m + 15m + 15m, resting 35 s for each of his turns.\nLondon 3:35. Aim for 3:24.",
               "cue": "",
               "log": {
                 "fields": [
@@ -14813,7 +15236,7 @@ const PROGRAM = {
               "name": "Log every split",
               "pattern": "rest",
               "prescription": "",
-              "detail": "Full race intensity, half the volume. Last hard session before Manchester. Target: zero foot faults on the pull.\nRoxzone: jog in and out of every station, about 35-40 s each time. The Manchester target is 5:00 in total, against 5:52 in Birmingham.",
+              "detail": "Full race intensity, half the volume. Last hard session before Manchester. Target: zero foot faults on the pull.\nOn your own: do only your turns and rest for Simon's. The total still counts.\nRoxzone: jog in and out of every station, about 38 s each. The Manchester target is 5:00 in total.",
               "cue": ""
             },
             {
@@ -14823,7 +15246,12 @@ const PROGRAM = {
               "detail": "Easy walk or spin, then extended stretching - hips, hamstrings, shoulders, calves.",
               "cue": "Prioritise recovery after a maximal effort."
             }
-          ]
+          ],
+          "flex": {
+            "from": "2026-12-28",
+            "to": "2027-01-16",
+            "with": "Simon"
+          }
         },
         {
           "date": "2027-01-16",
@@ -14851,10 +15279,10 @@ const PROGRAM = {
             {
               "name": "Long Aerobic Run",
               "pattern": "run",
-              "prescription": "6 km (~34 min)",
+              "prescription": "6.5 km (~37 min)",
               "detail": "HR 135-150, usually 5:35-5:55/km for you. Up to 155 is OK in the last 20 min only.\nOutdoors on the road today, to rebuild tarmac durability.",
               "cue": "Time on feet. Finish feeling you could do 2 km more.",
-              "km": 6,
+              "km": 6.5,
               "hardKm": 0,
               "road": true,
               "log": {
@@ -14899,11 +15327,11 @@ const PROGRAM = {
       "phase": "Taper & Race 3 - Manchester",
       "dateRange": "Jan 18 - Jan 24",
       "runTarget": {
-        "km": 8.5,
-        "hardKm": 0,
-        "longKm": 4,
-        "easyPct": 100,
-        "z2Min": 40,
+        "km": 8.7,
+        "hardKm": 1.2,
+        "longKm": 3,
+        "easyPct": 86,
+        "z2Min": 35,
         "tag": "race"
       },
       "days": [
@@ -14999,8 +15427,8 @@ const PROGRAM = {
             {
               "name": "Wall Balls",
               "pattern": "wallball",
-              "prescription": "2 x 10",
-              "detail": "Smooth reps to the 3 m target.",
+              "prescription": "2 x 12",
+              "detail": "Smooth reps to the 3 m target. 12 is your race set.",
               "cue": "",
               "log": {
                 "fields": [
@@ -15033,7 +15461,7 @@ const PROGRAM = {
               "pattern": "burpee",
               "prescription": "2 x 10m",
               "detail": "Rhythm only, full rest.",
-              "cue": "Birmingham 3:24, London 3:35. Keep the rhythm, not the longest jump.",
+              "cue": "Keep the rhythm, not the longest jump.",
               "videoQuery": "hyrox burpee broad jump technique",
               "log": {
                 "fields": [
@@ -15079,16 +15507,16 @@ const PROGRAM = {
           "date": "2027-01-19",
           "dayName": "Tuesday",
           "sessionType": "run",
-          "title": "Easy Road Run + Strides",
-          "subtitle": "",
+          "title": "Easy Run + Race-Pace Reminder",
+          "subtitle": "Volume is down, speed stays",
           "blocks": [
             {
               "name": "Easy Aerobic Run",
               "pattern": "run",
-              "prescription": "4 km (~23 min)",
+              "prescription": "3 km (~17 min)",
               "detail": "HR 135-150, usually 5:35-5:55/km for you. Heart rate wins: over 150, slow down or walk until it drops.\nOutdoors on the road today, to rebuild tarmac durability.",
               "cue": "You should be able to talk in full sentences.",
-              "km": 4,
+              "km": 3,
               "hardKm": 0,
               "road": true,
               "log": {
@@ -15125,11 +15553,24 @@ const PROGRAM = {
               }
             },
             {
-              "name": "Strides",
+              "name": "Race-Pace Reps",
               "pattern": "run",
-              "prescription": "4 x 20 sec",
-              "detail": "At the end of the run. Quick but relaxed, full recovery between.",
-              "cue": "Leg speed, not effort."
+              "prescription": "3 x 400m",
+              "detail": "After the easy km. 4:35-4:45/km, 90 s easy walk or jog between.",
+              "cue": "Smooth and quick. You should want more.",
+              "km": 1.2,
+              "hardKm": 1.2,
+              "log": {
+                "fields": [
+                  {
+                    "key": "time",
+                    "label": "Average rep",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  }
+                ]
+              }
             }
           ]
         },
@@ -15151,7 +15592,7 @@ const PROGRAM = {
               "name": "Bench Press",
               "pattern": "press",
               "prescription": "2 x 4",
-              "detail": "Light.",
+              "detail": "Light and quick.",
               "cue": "",
               "log": {
                 "fields": [
@@ -15186,9 +15627,10 @@ const PROGRAM = {
             {
               "name": "SkiErg",
               "pattern": "skierg",
-              "prescription": "2 x 250m at race pace",
-              "detail": "Full rest. A reminder of race rhythm.",
-              "cue": "",
+              "prescription": "3 x 200m at race pace",
+              "detail": "Your race turns: 200 m at a time. Full rest.",
+              "cue": "Long pull from the hips, not the arms.",
+              "videoQuery": "skierg technique",
               "log": {
                 "fields": [
                   {
@@ -15230,6 +15672,42 @@ const PROGRAM = {
                     "placeholder": "mm:ss",
                     "inputmode": "numeric",
                     "unit": ""
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Lateral Raise",
+              "pattern": "raise",
+              "prescription": "2 x 15",
+              "detail": "Light. Keeps the shoulders switched on without soreness.",
+              "cue": "",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Hammer Curl",
+              "pattern": "curl",
+              "prescription": "2 x 12",
+              "detail": "Light.",
+              "cue": "",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
                   }
                 ]
               }
@@ -15377,7 +15855,7 @@ const PROGRAM = {
               "name": "HYROX Race 3 - Manchester",
               "pattern": "run",
               "prescription": "1:09:45-1:10:30",
-              "detail": "Goal: 1:09:45-1:10:30.\nThe sums: runs 37:20 + stations 27:51 + Roxzone 5:00 = 1:10:11.\nRun 1: HR 172 or below, no quicker than 4:50/km.\nRuns 2-6: 4:35-4:45/km, HR 175-180.\nRuns 7-8: open up, 4:30-4:40/km.\nRoxzone: 5:00 in total, about 38 s per station. Jog in, jog out, know which side you exit.\nSkiErg: 4:00, swap every 250 m.\nSled push: swap every lane, never let it stop.\nSled pull: front foot 15-20 cm behind the line, look down before every grip.\nFarmers carry: unbroken.\nLunges: swap every 25 m.\nWall balls: sets of 15-20 before you swap.",
+              "detail": "Goal: 1:09:45-1:10:30.\nThe sums: runs 37:20 + stations 27:51 + Roxzone 5:00 = 1:10:11.\nRun 1: HR 172 or below, no quicker than 4:50/km.\nRuns 2-6: 4:35-4:45/km, HR 175-180.\nRuns 7-8: open up, 4:30-4:40/km.\nRoxzone: 5:00 in total, about 38 s per station. Jog in, jog out, know which side you exit.\nSkiErg: You 200 m, Simon 200, you 200, Simon 200, you 200. Target 4:00.\nSled push: You lane 1, Simon lane 2, you lane 3. Simon starts lane 4, you finish it. Target 2:12.\nSled pull: You lane 1, Simon lane 2, you lane 3. Simon starts lane 4, you finish it. Target 3:45. Foot, look, grip every time.\nBurpees: You 20 m, Simon 15, you 15, Simon 15, you 15. Target 3:24.\nRow: You 300 m, Simon 400, you 300. Target 4:35.\nFarmers carry: You 75 m, Simon 75, you 50. Target 1:35.\nLunges: You 25 m, Simon 20, you 20, Simon 20, you 15. Target 3:50.\nWall balls: You 12, Simon 10, and repeat. You take the first 12 and the last 12. Target 4:30.",
               "cue": "Your best splits so far already add up to about 1:10. A clean sled pull gets you under it.",
               "log": {
                 "fields": [
@@ -15483,11 +15961,11 @@ const PROGRAM = {
       "phase": "Glasgow Block - Recovery",
       "dateRange": "Jan 25 - Jan 31",
       "runTarget": {
-        "km": 15.5,
+        "km": 16.5,
         "hardKm": 0,
         "longKm": 7,
         "easyPct": 100,
-        "z2Min": 80,
+        "z2Min": 85,
         "tag": ""
       },
       "days": [
@@ -15517,10 +15995,10 @@ const PROGRAM = {
             {
               "name": "Easy Aerobic Run",
               "pattern": "run",
-              "prescription": "3.5 km (~20 min)",
+              "prescription": "4 km (~23 min)",
               "detail": "HR 135-150, usually 5:35-5:55/km for you. Heart rate wins: over 150, slow down or walk until it drops.\nVery easy, HR under 145. Treadmill at 1% is fine. Log the treadmill's distance - your watch reads long on a treadmill.",
               "cue": "You should be able to talk in full sentences.",
-              "km": 3.5,
+              "km": 4,
               "hardKm": 0,
               "log": {
                 "fields": [
@@ -15561,8 +16039,8 @@ const PROGRAM = {
           "date": "2027-01-27",
           "dayName": "Wednesday",
           "sessionType": "gym",
-          "title": "Strength (moderate)",
-          "subtitle": "Rebuilding - nothing heavy yet",
+          "title": "Upper Body + Easy Legs",
+          "subtitle": "Upper body works, legs just turn over",
           "blocks": [
             {
               "name": "Warm-Up",
@@ -15590,29 +16068,12 @@ const PROGRAM = {
               }
             },
             {
-              "name": "Romanian Deadlift",
-              "pattern": "hinge",
-              "prescription": "3 x 8",
-              "detail": "RPE 6.",
-              "cue": "",
-              "log": {
-                "fields": [
-                  {
-                    "key": "weight",
-                    "label": "Weight",
-                    "placeholder": "kg",
-                    "inputmode": "decimal",
-                    "unit": "kg"
-                  }
-                ]
-              }
-            },
-            {
-              "name": "Bench Press",
+              "name": "Barbell Bench Press",
               "pattern": "press",
               "prescription": "3 x 6",
-              "detail": "RPE 6.",
+              "detail": "RPE 7-8 - continue your established progression.\n2 min rest.",
               "cue": "",
+              "videoQuery": "barbell bench press technique",
               "log": {
                 "fields": [
                   {
@@ -15629,8 +16090,123 @@ const PROGRAM = {
               "name": "Weighted Pull-up",
               "pattern": "pullup",
               "prescription": "3 x 6",
-              "detail": "RPE 6.",
+              "detail": "RPE 7-8.\n2 min rest.",
               "cue": "",
+              "videoQuery": "weighted pull up technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "DB Shoulder Press",
+              "pattern": "press",
+              "prescription": "3 x 8-10",
+              "detail": "Stop 1-2 reps short of failure. Top number on every set? Add weight next time.\n90 s rest.",
+              "cue": "",
+              "videoQuery": "db shoulder press technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Seated Cable Row",
+              "pattern": "cablerow",
+              "prescription": "3 x 10",
+              "detail": "Stop 1-2 reps short of failure. Top number on every set? Add weight next time.\n90 s rest.",
+              "cue": "",
+              "videoQuery": "seated cable row technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Lateral Raise",
+              "pattern": "raise",
+              "prescription": "3 x 12-15",
+              "detail": "Alternate sets with the triceps pushdown. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "lateral raise technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Triceps Pushdown",
+              "pattern": "pushdown",
+              "prescription": "3 x 10-12",
+              "detail": "Alternate sets with the lateral raise. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "triceps pushdown technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "DB Shrug",
+              "pattern": "shrug",
+              "prescription": "3 x 12",
+              "detail": "Alternate sets with the incline DB curl. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "db shrug technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Incline DB Curl",
+              "pattern": "curl",
+              "prescription": "3 x 10-12",
+              "detail": "Alternate sets with the DB shrug. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "incline db curl technique",
               "log": {
                 "fields": [
                   {
@@ -15646,7 +16222,7 @@ const PROGRAM = {
             {
               "name": "Sled Pull - clean resets",
               "pattern": "sledpull",
-              "prescription": "3 x 12.5m at 60-80 kg",
+              "prescription": "2 x 12.5m at 60-80 kg",
               "detail": "Set-up: mark a 2 m box with tape or chalk at the pulling end.\nBefore you grip: front foot 15-20 cm behind the front line. Look down and check it.\nOne deliberate reset per lane.",
               "cue": "Light. This is footwork, not strength.",
               "videoQuery": "hyrox sled pull technique",
@@ -15688,10 +16264,10 @@ const PROGRAM = {
             {
               "name": "Easy Aerobic Run",
               "pattern": "run",
-              "prescription": "5 km (~29 min)",
+              "prescription": "5.5 km (~32 min)",
               "detail": "HR 135-150, usually 5:35-5:55/km for you. Heart rate wins: over 150, slow down or walk until it drops.\nTreadmill at 1% is fine. Log the treadmill's distance - your watch reads long on a treadmill.",
               "cue": "You should be able to talk in full sentences.",
-              "km": 5,
+              "km": 5.5,
               "hardKm": 0,
               "log": {
                 "fields": [
@@ -15739,7 +16315,7 @@ const PROGRAM = {
           "date": "2027-01-29",
           "dayName": "Friday",
           "sessionType": "gym",
-          "title": "Light Station Technique",
+          "title": "Light Station Technique + Upper Body",
           "subtitle": "Short and crisp",
           "blocks": [
             {
@@ -15752,9 +16328,10 @@ const PROGRAM = {
             {
               "name": "SkiErg",
               "pattern": "skierg",
-              "prescription": "500m easy",
-              "detail": "",
-              "cue": "",
+              "prescription": "3 x 200m at race pace",
+              "detail": "Your race turns: 200 m at a time. Full rest.",
+              "cue": "Long pull from the hips, not the arms.",
+              "videoQuery": "skierg technique",
               "log": {
                 "fields": [
                   {
@@ -15803,8 +16380,8 @@ const PROGRAM = {
               "name": "Sled Pull - race load",
               "pattern": "sledpull",
               "prescription": "3 x 12.5m at 103 kg",
-              "detail": "Set-up: mark a 2 m box with tape or chalk at the pulling end.\nBefore you grip: front foot 15-20 cm behind the front line. Look down and check it.\nPull: sit back, long hand-over-hand. If you creep forward, stop, step back, re-grip.\nRest: one lane each with Simon, or 45 s solo.\nCount it: a lane is clean only if the front foot never touches the line.",
-              "cue": "Both race penalties (30 s and 15 s) were a front foot on the line. Clean beats fast.",
+              "detail": "Set-up: mark a 2 m box with tape or chalk at the pulling end.\nBefore you grip: front foot 15-20 cm behind the front line. Look down and check it.\nPull: sit back, long hand-over-hand. If you creep forward, stop, step back, re-grip.\nRest: 45 s between lanes.\nCount it: a lane is clean only if the front foot never touches the line.",
+              "cue": "Both race penalties were a front foot on the line. Clean beats fast.",
               "videoQuery": "hyrox sled pull technique",
               "log": {
                 "fields": [
@@ -15835,9 +16412,9 @@ const PROGRAM = {
             {
               "name": "Burpee Broad Jumps",
               "pattern": "burpee",
-              "prescription": "2 x 20m",
-              "detail": "Swap every 20 m with Simon, or rest 60 s solo. Land soft, straight into the next one.",
-              "cue": "Birmingham 3:24, London 3:35. Keep the rhythm, not the longest jump.",
+              "prescription": "2 x 15m",
+              "detail": "60 s rest. Land soft, straight into the next one.",
+              "cue": "Keep the rhythm, not the longest jump.",
               "videoQuery": "hyrox burpee broad jump technique",
               "log": {
                 "fields": [
@@ -15855,7 +16432,7 @@ const PROGRAM = {
               "name": "Sandbag Lunges",
               "pattern": "lunge",
               "prescription": "2 x 25m (20 kg)",
-              "detail": "Race rhythm. Short steps, knee kisses the floor, full rest.",
+              "detail": "Race rhythm. Knee kisses the floor, full rest.",
               "cue": "",
               "videoQuery": "hyrox sandbag lunges technique",
               "log": {
@@ -15871,33 +16448,77 @@ const PROGRAM = {
               }
             },
             {
-              "name": "Wall Balls",
-              "pattern": "wallball",
-              "prescription": "3 x 15",
-              "detail": "Smooth reps to the 3 m target.",
+              "name": "Weighted Dip",
+              "pattern": "dip",
+              "prescription": "3 x 8-10",
+              "detail": "Alternate sets with the face pull. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
               "cue": "",
+              "videoQuery": "weighted dip technique",
               "log": {
                 "fields": [
                   {
-                    "key": "time",
-                    "label": "Total Time",
-                    "placeholder": "mm:ss",
-                    "inputmode": "numeric",
-                    "unit": ""
-                  },
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Face Pull",
+              "pattern": "raise",
+              "prescription": "3 x 15",
+              "detail": "Alternate sets with the weighted dip. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "face pull technique",
+              "log": {
+                "fields": [
                   {
-                    "key": "restTime",
-                    "label": "Rest Interval",
-                    "placeholder": "sec",
-                    "inputmode": "numeric",
-                    "unit": "s"
-                  },
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Lateral Raise",
+              "pattern": "raise",
+              "prescription": "3 x 12-15",
+              "detail": "Alternate sets with the EZ-Bar curl. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "lateral raise technique",
+              "log": {
+                "fields": [
                   {
-                    "key": "restEvery",
-                    "label": "Per (reps)",
-                    "placeholder": "e.g. 20",
-                    "inputmode": "numeric",
-                    "unit": " reps"
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "EZ-Bar Curl",
+              "pattern": "curl",
+              "prescription": "3 x 10-12",
+              "detail": "Alternate sets with the lateral raise. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "ez-bar curl technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
                   }
                 ]
               }
@@ -15985,11 +16606,11 @@ const PROGRAM = {
       "phase": "Glasgow Block - Build",
       "dateRange": "Feb 1 - Feb 7",
       "runTarget": {
-        "km": 19.5,
-        "hardKm": 3.5,
+        "km": 20.5,
+        "hardKm": 3.0,
         "longKm": 8,
-        "easyPct": 82,
-        "z2Min": 80,
+        "easyPct": 85,
+        "z2Min": 90,
         "tag": ""
       },
       "days": [
@@ -16006,6 +16627,14 @@ const PROGRAM = {
               "prescription": "8-10 min",
               "detail": "Easy bike or row, then dynamic mobility - leg swings, hip openers, ankle rocks.",
               "cue": ""
+            },
+            {
+              "name": "Small Jumps",
+              "pattern": "pogo",
+              "prescription": "3 rounds",
+              "detail": "20 pogo hops, then 4 box jumps to a knee-high box. Step down, don't jump down.\nRest 60 s between rounds.",
+              "cue": "Quick feet, soft landings. This is for running economy, not fitness.",
+              "videoQuery": "pogo hops box jump technique"
             },
             {
               "name": "Back Squat",
@@ -16048,7 +16677,7 @@ const PROGRAM = {
             {
               "name": "Bulgarian Split Squat",
               "pattern": "lunge",
-              "prescription": "3 x 8 /leg",
+              "prescription": "2 x 8 /leg",
               "detail": "RPE 7.",
               "cue": "",
               "videoQuery": "bulgarian split squat technique",
@@ -16067,9 +16696,9 @@ const PROGRAM = {
             {
               "name": "Sled Push - race load",
               "pattern": "sledpush",
-              "prescription": "6 x 12.5m at 152 kg",
-              "detail": "One lane each with Simon (solo: 45 s rest). Time each lane.",
-              "cue": "Arms locked, hips low, short fast steps. London 2:14, 52 s quicker than Birmingham - keep it there.",
+              "prescription": "4 x 12.5m at 152 kg",
+              "detail": "45 s rest between lanes. Time each lane.",
+              "cue": "Arms locked, hips low, short fast steps. London was 2:14, the aim is 2:00.",
               "videoQuery": "hyrox sled push technique",
               "log": {
                 "fields": [
@@ -16093,9 +16722,68 @@ const PROGRAM = {
             {
               "name": "Sled Pull - race load",
               "pattern": "sledpull",
-              "prescription": "6 x 12.5m at 103 kg",
-              "detail": "Set-up: mark a 2 m box with tape or chalk at the pulling end.\nBefore you grip: front foot 15-20 cm behind the front line. Look down and check it.\nPull: sit back, long hand-over-hand. If you creep forward, stop, step back, re-grip.\nRest: one lane each with Simon, or 45 s solo.\nCount it: a lane is clean only if the front foot never touches the line.",
-              "cue": "Both race penalties (30 s and 15 s) were a front foot on the line. Clean beats fast.",
+              "prescription": "4 x 12.5m at 103 kg",
+              "detail": "Set-up: mark a 2 m box with tape or chalk at the pulling end.\nBefore you grip: front foot 15-20 cm behind the front line. Look down and check it.\nPull: sit back, long hand-over-hand. If you creep forward, stop, step back, re-grip.\nRest: 45 s between lanes.\nCount it: a lane is clean only if the front foot never touches the line.",
+              "cue": "Both race penalties were a front foot on the line. Clean beats fast.",
+              "videoQuery": "hyrox sled pull technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Load",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  },
+                  {
+                    "key": "time",
+                    "label": "Time",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  },
+                  {
+                    "key": "clean",
+                    "label": "Clean lanes",
+                    "placeholder": "e.g. 6",
+                    "inputmode": "numeric",
+                    "unit": " clean"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Sled Push - Pro",
+              "pattern": "sledpush",
+              "prescription": "2 x 12.5m at 172 kg",
+              "detail": "After your race-load lanes. 2 min rest.\nGym sleds and floors differ. If it stops dead, take 10-20 kg off and keep it moving.",
+              "cue": "Arms locked, hips low, short fast steps. Krak\u00f3w is 202 kg.",
+              "videoQuery": "hyrox sled push technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Load",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  },
+                  {
+                    "key": "time",
+                    "label": "Time",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Sled Pull - Pro",
+              "pattern": "sledpull",
+              "prescription": "1 x 12.5m at 123 kg",
+              "detail": "Set-up: mark a 2 m box with tape or chalk at the pulling end.\nBefore you grip: front foot 15-20 cm behind the front line. Look down and check it.\nOne lane, after the race-load pulls.\nGym sleds and floors differ. If it stops dead, take 10-20 kg off and keep it moving.",
+              "cue": "Heavier rope, same feet. A lane only counts if it's clean.",
               "videoQuery": "hyrox sled pull technique",
               "log": {
                 "fields": [
@@ -16127,7 +16815,7 @@ const PROGRAM = {
               "name": "Standing Calf Raise",
               "pattern": "calf",
               "prescription": "3 x 12",
-              "detail": "Heavy, 2 s pause at the top. Protects the calves and Achilles as road running comes back.",
+              "detail": "Heavy, 2 s pause at the top. Protects the calves and Achilles.",
               "cue": "",
               "log": {
                 "fields": [
@@ -16154,16 +16842,16 @@ const PROGRAM = {
           "date": "2027-02-02",
           "dayName": "Tuesday",
           "sessionType": "run",
-          "title": "Easy Run",
-          "subtitle": "All Zone 2",
+          "title": "Easy Run + Hill Sprints",
+          "subtitle": "Easy, then six short hills",
           "blocks": [
             {
               "name": "Easy Aerobic Run",
               "pattern": "run",
-              "prescription": "5.5 km (~32 min)",
+              "prescription": "7 km (~40 min)",
               "detail": "HR 135-150, usually 5:35-5:55/km for you. Heart rate wins: over 150, slow down or walk until it drops.\nTreadmill at 1% is fine. Log the treadmill's distance - your watch reads long on a treadmill.",
               "cue": "You should be able to talk in full sentences.",
-              "km": 5.5,
+              "km": 7,
               "hardKm": 0,
               "log": {
                 "fields": [
@@ -16197,6 +16885,24 @@ const PROGRAM = {
                   }
                 ]
               }
+            },
+            {
+              "name": "Hill Sprints",
+              "pattern": "run",
+              "prescription": "6 x 20 sec",
+              "detail": "At the end of the run. A steep hill, or the treadmill at 8-10%.\nStrong, not flat out. Walk down, full recovery.",
+              "cue": "Leg drive for the sleds with very little pounding.",
+              "log": {
+                "fields": [
+                  {
+                    "key": "time",
+                    "label": "Time",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  }
+                ]
+              }
             }
           ]
         },
@@ -16204,7 +16910,7 @@ const PROGRAM = {
           "date": "2027-02-03",
           "dayName": "Wednesday",
           "sessionType": "gym",
-          "title": "Upper Body + Wall Balls + SkiErg",
+          "title": "Upper Body + SkiErg",
           "subtitle": "Glasgow block - Build I",
           "blocks": [
             {
@@ -16215,12 +16921,12 @@ const PROGRAM = {
               "cue": ""
             },
             {
-              "name": "Barbell Bench Press",
+              "name": "Push Press",
               "pattern": "press",
-              "prescription": "4 x 6",
-              "detail": "RPE 7 - continue your established progression.",
+              "prescription": "4 x 5",
+              "detail": "RPE 7-8 - continue your established progression.\n2 min rest.",
               "cue": "",
-              "videoQuery": "barbell bench press technique",
+              "videoQuery": "push press technique",
               "log": {
                 "fields": [
                   {
@@ -16237,9 +16943,28 @@ const PROGRAM = {
               "name": "Weighted Pull-up",
               "pattern": "pullup",
               "prescription": "4 x 6-8",
-              "detail": "RPE 7.",
+              "detail": "RPE 7-8.\n2 min rest.",
               "cue": "",
               "videoQuery": "weighted pull up technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "DB Bench Press",
+              "pattern": "press",
+              "prescription": "3 x 8-10",
+              "detail": "Stop 1-2 reps short of failure. Top number on every set? Add weight next time.\n90 s rest.",
+              "cue": "",
+              "videoQuery": "db bench press technique",
               "log": {
                 "fields": [
                   {
@@ -16256,7 +16981,7 @@ const PROGRAM = {
               "name": "Seated Cable Row",
               "pattern": "cablerow",
               "prescription": "3 x 10",
-              "detail": "RPE 7.",
+              "detail": "Stop 1-2 reps short of failure. Top number on every set? Add weight next time.\n90 s rest.",
               "cue": "",
               "videoQuery": "seated cable row technique",
               "log": {
@@ -16272,12 +16997,12 @@ const PROGRAM = {
               }
             },
             {
-              "name": "Face Pull",
+              "name": "Lateral Raise",
               "pattern": "raise",
-              "prescription": "3 x 15",
-              "detail": "RPE 7.",
+              "prescription": "3 x 12-15",
+              "detail": "Alternate sets with the triceps pushdown. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
               "cue": "",
-              "videoQuery": "face pull technique",
+              "videoQuery": "lateral raise technique",
               "log": {
                 "fields": [
                   {
@@ -16291,47 +17016,77 @@ const PROGRAM = {
               }
             },
             {
-              "name": "Wall Balls - big sets",
-              "pattern": "wallball",
-              "prescription": "4 x 25, 60 s rest",
-              "detail": "6 kg to the 3 m target. Every set unbroken.\nIf you have to drop the ball, take 5 breaths, finish the set and note where it broke.",
-              "cue": "Three races between 4:46 and 4:50. Bigger sets are what moves it.",
-              "videoQuery": "wall ball technique",
+              "name": "Triceps Pushdown",
+              "pattern": "pushdown",
+              "prescription": "3 x 10-12",
+              "detail": "Alternate sets with the lateral raise. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "triceps pushdown technique",
               "log": {
                 "fields": [
                   {
-                    "key": "bigset",
-                    "label": "Biggest unbroken set",
-                    "placeholder": "reps",
-                    "inputmode": "numeric",
-                    "unit": " reps"
-                  },
-                  {
-                    "key": "time",
-                    "label": "Total time",
-                    "placeholder": "mm:ss",
-                    "inputmode": "numeric",
-                    "unit": ""
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
                   }
                 ]
               }
             },
             {
-              "name": "SkiErg - race pace",
+              "name": "DB Shrug",
+              "pattern": "shrug",
+              "prescription": "3 x 12",
+              "detail": "Alternate sets with the incline DB curl. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "db shrug technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Incline DB Curl",
+              "pattern": "curl",
+              "prescription": "3 x 10-12",
+              "detail": "Alternate sets with the DB shrug. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "incline db curl technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "SkiErg Relay",
               "pattern": "skierg",
-              "prescription": "8 x 250m, 45 s rest",
-              "detail": "Aim for 1:55-1:58 per 500 m, every rep the same.",
-              "cue": "Birmingham 3:56, London 4:22. Long pull from the hips, not the arms.",
+              "prescription": "2 rounds of 3 x 200m, 50 s rest",
+              "detail": "This is your share of one full station. The rests are Simon's turns.\nClock: start to finish, rests included. Aim for 3:56 or better.\nTake 2 min between rounds and log the better one.",
+              "cue": "Long pull from the hips, not the arms.",
               "videoQuery": "skierg technique",
               "log": {
                 "fields": [
                   {
                     "key": "time",
-                    "label": "Average /500m",
+                    "label": "Total, with rests",
                     "placeholder": "mm:ss",
                     "inputmode": "numeric",
-                    "unit": "",
-                    "parts": "ms"
+                    "unit": ""
                   }
                 ]
               }
@@ -16419,7 +17174,7 @@ const PROGRAM = {
           "date": "2027-02-05",
           "dayName": "Friday",
           "sessionType": "gym",
-          "title": "Race-Pace Station Circuit",
+          "title": "Station Relays + Upper Body",
           "subtitle": "Glasgow block - Build I",
           "blocks": [
             {
@@ -16430,18 +17185,56 @@ const PROGRAM = {
               "cue": ""
             },
             {
-              "name": "Race-Pace Station Circuit",
-              "pattern": "sledpush",
-              "prescription": "3 rounds",
-              "detail": "500 m run at race pace\n25 m sled push (152 kg)\n20 m burpee broad jumps\n25 m sandbag lunges (20 kg)\n25 wall balls, unbroken\nRest 2 min between rounds. Practise every partner switch.",
-              "cue": "Log total time.",
-              "km": 1.5,
-              "hardKm": 1.5,
+              "name": "Race-Pace Runs",
+              "pattern": "run",
+              "prescription": "2 x 500m",
+              "detail": "4:35-4:45/km.\nOne straight before each relay, so you start it breathing hard.",
+              "cue": "",
+              "km": 1.0,
+              "hardKm": 1.0,
               "log": {
                 "fields": [
                   {
                     "key": "time",
-                    "label": "Time",
+                    "label": "Average run",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Burpee Relay",
+              "pattern": "burpee",
+              "prescription": "20m + 15m + 15m, 35 s rest",
+              "detail": "This is your share of one full station. The rests are Simon's turns.\nClock: start to finish, rests included. Aim for 3:15 or better.",
+              "cue": "Low and quick. Rhythm beats distance.",
+              "videoQuery": "hyrox burpee broad jump technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "time",
+                    "label": "Total, with rests",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Row Relay",
+              "pattern": "rowerg",
+              "prescription": "2 x 300m, 110 s rest",
+              "detail": "This is your share of one full station. The rests are Simon's turns.\nClock: start to finish, rests included. Aim for 4:25 or better.",
+              "cue": "Get off the rower fast. That exit cost you 48 s in Cardiff.",
+              "videoQuery": "rowing machine technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "time",
+                    "label": "Total, with rests",
                     "placeholder": "mm:ss",
                     "inputmode": "numeric",
                     "unit": ""
@@ -16452,7 +17245,7 @@ const PROGRAM = {
             {
               "name": "Sled Pull - clean resets under fatigue",
               "pattern": "sledpull",
-              "prescription": "5 x 12.5m at 103 kg",
+              "prescription": "4 x 12.5m at 103 kg",
               "detail": "Set-up: mark a 2 m box with tape or chalk at the pulling end.\nBefore every lane: 200 m hard row, then straight to the rope.\nBefore you grip: front foot 15-20 cm behind the front line. Look down and check it.\nMid-lane: let go once, take one breath, reset the foot, re-grip, finish.\nIf your foot touches the line, the lane doesn't count - repeat it.",
               "cue": "The faults happen when you're tired, so practise the reset tired.",
               "videoQuery": "hyrox sled pull technique",
@@ -16478,9 +17271,9 @@ const PROGRAM = {
             {
               "name": "Row into Farmers Carry",
               "pattern": "carry",
-              "prescription": "4 x (250m row + 50m carry)",
+              "prescription": "3 x (250m row + 50m carry)",
               "detail": "Row: 250 m at race pace.\nCarry: straight off the rower, 2 x 28-32 kg - heavier than the 24 kg you race with. No putting them down.\nRest: 75 s.",
-              "cue": "Birmingham 1:34, London 1:59. Get the grip back.",
+              "cue": "Grip, traps and a fast exit from the rower in one.",
               "videoQuery": "farmers carry technique",
               "log": {
                 "fields": [
@@ -16502,36 +17295,80 @@ const PROGRAM = {
               }
             },
             {
-              "name": "SkiErg",
-              "pattern": "skierg",
-              "prescription": "4 x 250m, 60 s rest",
-              "detail": "Aim for 1:55-1:58 per 500 m. London was 26 s slower than Birmingham here.",
+              "name": "Incline DB Press",
+              "pattern": "press",
+              "prescription": "3 x 8-10",
+              "detail": "Alternate sets with the face pull. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
               "cue": "",
+              "videoQuery": "incline db press technique",
               "log": {
                 "fields": [
                   {
-                    "key": "power",
-                    "label": "Power Setting",
-                    "placeholder": "e.g. 8",
-                    "inputmode": "numeric",
-                    "unit": ""
-                  },
-                  {
-                    "key": "time",
-                    "label": "Time",
-                    "placeholder": "mm:ss",
-                    "inputmode": "numeric",
-                    "unit": ""
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
                   }
                 ]
               }
             },
             {
-              "name": "Dead Bug",
-              "pattern": "deadbug",
-              "prescription": "3 x 8 /side",
-              "detail": "Lower back pressed into the floor.",
-              "cue": ""
+              "name": "Face Pull",
+              "pattern": "raise",
+              "prescription": "3 x 15",
+              "detail": "Alternate sets with the incline DB press. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "face pull technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Overhead Triceps Extension",
+              "pattern": "pushdown",
+              "prescription": "3 x 10-12",
+              "detail": "Alternate sets with the hammer curl. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "overhead triceps extension technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Hammer Curl",
+              "pattern": "curl",
+              "prescription": "3 x 10-12",
+              "detail": "Alternate sets with the overhead triceps extension. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "hammer curl technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
             },
             {
               "name": "Cool-Down + Mobility",
@@ -16616,11 +17453,11 @@ const PROGRAM = {
       "phase": "Glasgow Block - Build",
       "dateRange": "Feb 8 - Feb 14",
       "runTarget": {
-        "km": 22.5,
-        "hardKm": 4.5,
+        "km": 24.0,
+        "hardKm": 5.0,
         "longKm": 9,
-        "easyPct": 80,
-        "z2Min": 90,
+        "easyPct": 79,
+        "z2Min": 95,
         "tag": ""
       },
       "days": [
@@ -16637,6 +17474,14 @@ const PROGRAM = {
               "prescription": "8-10 min",
               "detail": "Easy bike or row, then dynamic mobility - leg swings, hip openers, ankle rocks.",
               "cue": ""
+            },
+            {
+              "name": "Small Jumps",
+              "pattern": "pogo",
+              "prescription": "3 rounds",
+              "detail": "20 pogo hops, then 4 box jumps to a knee-high box. Step down, don't jump down.\nRest 60 s between rounds.",
+              "cue": "Quick feet, soft landings. This is for running economy, not fitness.",
+              "videoQuery": "pogo hops box jump technique"
             },
             {
               "name": "Back Squat",
@@ -16679,7 +17524,7 @@ const PROGRAM = {
             {
               "name": "Bulgarian Split Squat",
               "pattern": "lunge",
-              "prescription": "3 x 8 /leg",
+              "prescription": "2 x 8 /leg",
               "detail": "RPE 7.",
               "cue": "",
               "videoQuery": "bulgarian split squat technique",
@@ -16698,9 +17543,9 @@ const PROGRAM = {
             {
               "name": "Sled Push - race load",
               "pattern": "sledpush",
-              "prescription": "6 x 12.5m at 152 kg",
-              "detail": "One lane each with Simon (solo: 45 s rest). Time each lane.",
-              "cue": "Arms locked, hips low, short fast steps. London 2:14, 52 s quicker than Birmingham - keep it there.",
+              "prescription": "4 x 12.5m at 152 kg",
+              "detail": "45 s rest between lanes. Time each lane.",
+              "cue": "Arms locked, hips low, short fast steps. London was 2:14, the aim is 2:00.",
               "videoQuery": "hyrox sled push technique",
               "log": {
                 "fields": [
@@ -16724,9 +17569,9 @@ const PROGRAM = {
             {
               "name": "Sled Pull - race load",
               "pattern": "sledpull",
-              "prescription": "6 x 12.5m at 103 kg",
-              "detail": "Set-up: mark a 2 m box with tape or chalk at the pulling end.\nBefore you grip: front foot 15-20 cm behind the front line. Look down and check it.\nPull: sit back, long hand-over-hand. If you creep forward, stop, step back, re-grip.\nRest: one lane each with Simon, or 45 s solo.\nCount it: a lane is clean only if the front foot never touches the line.",
-              "cue": "Both race penalties (30 s and 15 s) were a front foot on the line. Clean beats fast.",
+              "prescription": "4 x 12.5m at 103 kg",
+              "detail": "Set-up: mark a 2 m box with tape or chalk at the pulling end.\nBefore you grip: front foot 15-20 cm behind the front line. Look down and check it.\nPull: sit back, long hand-over-hand. If you creep forward, stop, step back, re-grip.\nRest: 45 s between lanes.\nCount it: a lane is clean only if the front foot never touches the line.",
+              "cue": "Both race penalties were a front foot on the line. Clean beats fast.",
               "videoQuery": "hyrox sled pull technique",
               "log": {
                 "fields": [
@@ -16755,11 +17600,71 @@ const PROGRAM = {
               }
             },
             {
-              "name": "Standing Calf Raise",
+              "name": "Sled Push - Pro",
+              "pattern": "sledpush",
+              "prescription": "2 x 12.5m at 177 kg",
+              "detail": "After your race-load lanes. 2 min rest.\nGym sleds and floors differ. If it stops dead, take 10-20 kg off and keep it moving.",
+              "cue": "Arms locked, hips low, short fast steps. Krak\u00f3w is 202 kg.",
+              "videoQuery": "hyrox sled push technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Load",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  },
+                  {
+                    "key": "time",
+                    "label": "Time",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Sled Pull - Pro",
+              "pattern": "sledpull",
+              "prescription": "1 x 12.5m at 128 kg",
+              "detail": "Set-up: mark a 2 m box with tape or chalk at the pulling end.\nBefore you grip: front foot 15-20 cm behind the front line. Look down and check it.\nOne lane, after the race-load pulls.\nGym sleds and floors differ. If it stops dead, take 10-20 kg off and keep it moving.",
+              "cue": "Heavier rope, same feet. A lane only counts if it's clean.",
+              "videoQuery": "hyrox sled pull technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Load",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  },
+                  {
+                    "key": "time",
+                    "label": "Time",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  },
+                  {
+                    "key": "clean",
+                    "label": "Clean lanes",
+                    "placeholder": "e.g. 6",
+                    "inputmode": "numeric",
+                    "unit": " clean"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Bent-Knee Calf Raise",
               "pattern": "calf",
-              "prescription": "3 x 12",
-              "detail": "Heavy, 2 s pause at the top. Protects the calves and Achilles as road running comes back.",
-              "cue": "",
+              "prescription": "3 x 12-15",
+              "detail": "Seated machine, or standing with soft knees. 2 s pause at the top.",
+              "cue": "Works the deep calf that takes the load when you run.",
+              "videoQuery": "seated calf raise technique",
               "log": {
                 "fields": [
                   {
@@ -16791,10 +17696,10 @@ const PROGRAM = {
             {
               "name": "Easy Aerobic Run",
               "pattern": "run",
-              "prescription": "6 km (~34 min)",
+              "prescription": "7 km (~40 min)",
               "detail": "HR 135-150, usually 5:35-5:55/km for you. Heart rate wins: over 150, slow down or walk until it drops.\nTreadmill at 1% is fine. Log the treadmill's distance - your watch reads long on a treadmill.",
               "cue": "You should be able to talk in full sentences.",
-              "km": 6,
+              "km": 7,
               "hardKm": 0,
               "log": {
                 "fields": [
@@ -16835,7 +17740,7 @@ const PROGRAM = {
           "date": "2027-02-10",
           "dayName": "Wednesday",
           "sessionType": "gym",
-          "title": "Upper Body + Wall Balls + SkiErg",
+          "title": "Upper Body + SkiErg",
           "subtitle": "Glasgow block - Build II",
           "blocks": [
             {
@@ -16846,12 +17751,12 @@ const PROGRAM = {
               "cue": ""
             },
             {
-              "name": "Spoto Press",
+              "name": "Barbell Bench Press",
               "pattern": "press",
               "prescription": "4 x 6",
-              "detail": "RPE 7 - continue your established progression.",
+              "detail": "RPE 7-8 - continue your established progression.\n2 min rest.",
               "cue": "",
-              "videoQuery": "spoto press technique",
+              "videoQuery": "barbell bench press technique",
               "log": {
                 "fields": [
                   {
@@ -16868,9 +17773,28 @@ const PROGRAM = {
               "name": "Weighted Pull-up",
               "pattern": "pullup",
               "prescription": "4 x 6-8",
-              "detail": "RPE 7.",
+              "detail": "RPE 7-8.\n2 min rest.",
               "cue": "",
               "videoQuery": "weighted pull up technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "DB Shoulder Press",
+              "pattern": "press",
+              "prescription": "3 x 8-10",
+              "detail": "Stop 1-2 reps short of failure. Top number on every set? Add weight next time.\n90 s rest.",
+              "cue": "",
+              "videoQuery": "db shoulder press technique",
               "log": {
                 "fields": [
                   {
@@ -16887,7 +17811,7 @@ const PROGRAM = {
               "name": "Seated Cable Row",
               "pattern": "cablerow",
               "prescription": "3 x 10",
-              "detail": "RPE 7.",
+              "detail": "Stop 1-2 reps short of failure. Top number on every set? Add weight next time.\n90 s rest.",
               "cue": "",
               "videoQuery": "seated cable row technique",
               "log": {
@@ -16903,12 +17827,12 @@ const PROGRAM = {
               }
             },
             {
-              "name": "Face Pull",
+              "name": "Lateral Raise",
               "pattern": "raise",
-              "prescription": "3 x 15",
-              "detail": "RPE 7.",
+              "prescription": "3 x 12-15",
+              "detail": "Alternate sets with the triceps pushdown. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
               "cue": "",
-              "videoQuery": "face pull technique",
+              "videoQuery": "lateral raise technique",
               "log": {
                 "fields": [
                   {
@@ -16922,47 +17846,77 @@ const PROGRAM = {
               }
             },
             {
-              "name": "Wall Balls - big sets",
-              "pattern": "wallball",
-              "prescription": "4 x 30, 75 s rest",
-              "detail": "6 kg to the 3 m target. Every set unbroken.\nIf you have to drop the ball, take 5 breaths, finish the set and note where it broke.",
-              "cue": "Three races between 4:46 and 4:50. Bigger sets are what moves it.",
-              "videoQuery": "wall ball technique",
+              "name": "Triceps Pushdown",
+              "pattern": "pushdown",
+              "prescription": "3 x 10-12",
+              "detail": "Alternate sets with the lateral raise. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "triceps pushdown technique",
               "log": {
                 "fields": [
                   {
-                    "key": "bigset",
-                    "label": "Biggest unbroken set",
-                    "placeholder": "reps",
-                    "inputmode": "numeric",
-                    "unit": " reps"
-                  },
-                  {
-                    "key": "time",
-                    "label": "Total time",
-                    "placeholder": "mm:ss",
-                    "inputmode": "numeric",
-                    "unit": ""
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
                   }
                 ]
               }
             },
             {
-              "name": "SkiErg - race pace",
+              "name": "DB Shrug",
+              "pattern": "shrug",
+              "prescription": "3 x 12",
+              "detail": "Alternate sets with the incline DB curl. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "db shrug technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Incline DB Curl",
+              "pattern": "curl",
+              "prescription": "3 x 10-12",
+              "detail": "Alternate sets with the DB shrug. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "incline db curl technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "SkiErg Relay",
               "pattern": "skierg",
-              "prescription": "4 x 500m, 75 s rest",
-              "detail": "Aim for 1:57-2:00 per 500 m. Hold it on the last one.",
-              "cue": "Birmingham 3:56, London 4:22. Long pull from the hips, not the arms.",
+              "prescription": "2 rounds of 3 x 200m, 50 s rest",
+              "detail": "This is your share of one full station. The rests are Simon's turns.\nClock: start to finish, rests included. Aim for 3:56 or better.\nTake 2 min between rounds and log the better one.",
+              "cue": "Long pull from the hips, not the arms.",
               "videoQuery": "skierg technique",
               "log": {
                 "fields": [
                   {
                     "key": "time",
-                    "label": "Average /500m",
+                    "label": "Total, with rests",
                     "placeholder": "mm:ss",
                     "inputmode": "numeric",
-                    "unit": "",
-                    "parts": "ms"
+                    "unit": ""
                   }
                 ]
               }
@@ -16980,17 +17934,17 @@ const PROGRAM = {
           "date": "2027-02-11",
           "dayName": "Thursday",
           "sessionType": "run",
-          "title": "Threshold Run",
+          "title": "Speed Reps",
           "subtitle": "The one hard run this week",
           "blocks": [
             {
-              "name": "Threshold Intervals",
+              "name": "800 m Reps",
               "pattern": "run",
-              "prescription": "3 x 1km",
-              "detail": "Warm-up and cool-down: 3 km in total, HR under 150.\nReps: 4:35-4:45/km, HR 168-176.\nRecovery: 90 s easy jog.\nWhere: treadmill at 1%, or a flat road or track.",
-              "cue": "Controlled, not a race. The old 4:25-4:35 target was your 5-10 km race pace.",
-              "km": 6,
-              "hardKm": 3,
+              "prescription": "5 x 800m",
+              "detail": "Warm-up and cool-down: 3 km in total, HR under 150.\nReps: 4:20-4:30/km, so 3:28-3:36 each.\nRecovery: 2 min easy jog.\nWhere: treadmill at 1%, or a flat road or track.",
+              "cue": "A bit quicker than race pace, so 4:40 feels easy in Glasgow.",
+              "km": 7,
+              "hardKm": 4,
               "log": {
                 "fields": [
                   {
@@ -17038,7 +17992,7 @@ const PROGRAM = {
           "date": "2027-02-12",
           "dayName": "Friday",
           "sessionType": "gym",
-          "title": "Race-Pace Station Circuit",
+          "title": "Station Relays + Upper Body",
           "subtitle": "Glasgow block - Build II",
           "blocks": [
             {
@@ -17049,18 +18003,56 @@ const PROGRAM = {
               "cue": ""
             },
             {
-              "name": "Race-Pace Station Circuit",
-              "pattern": "sledpush",
-              "prescription": "3 rounds",
-              "detail": "500 m run at race pace\n25 m sled push (152 kg)\n20 m burpee broad jumps\n25 m sandbag lunges (20 kg)\n25 wall balls, unbroken\nRest 2 min between rounds. Practise every partner switch.",
-              "cue": "Log total time.",
-              "km": 1.5,
-              "hardKm": 1.5,
+              "name": "Race-Pace Runs",
+              "pattern": "run",
+              "prescription": "2 x 500m",
+              "detail": "4:35-4:45/km.\nOne straight before each relay, so you start it breathing hard.",
+              "cue": "",
+              "km": 1.0,
+              "hardKm": 1.0,
               "log": {
                 "fields": [
                   {
                     "key": "time",
-                    "label": "Time",
+                    "label": "Average run",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Lunge Relay",
+              "pattern": "lunge",
+              "prescription": "25m + 20m + 15m, 45 s rest",
+              "detail": "This is your share of one full station. The rests are Simon's turns.\nKit: 20 kg.\nClock: start to finish, rests included. Aim for 3:35 or better.",
+              "cue": "Steady rhythm, knee kisses the floor, stay tall.",
+              "videoQuery": "hyrox sandbag lunges technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "time",
+                    "label": "Total, with rests",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Wall Ball Relay",
+              "pattern": "wallball",
+              "prescription": "5 x 12 reps, 25 s rest",
+              "detail": "This is your share of one full station. The rests are Simon's turns.\nKit: 6 kg, 3 m target.\nClock: start to finish, rests included. Aim for 4:15 or better.",
+              "cue": "Fast, clean sets. Never go near failure.",
+              "videoQuery": "wall ball technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "time",
+                    "label": "Total, with rests",
                     "placeholder": "mm:ss",
                     "inputmode": "numeric",
                     "unit": ""
@@ -17071,7 +18063,7 @@ const PROGRAM = {
             {
               "name": "Sled Pull - clean resets under fatigue",
               "pattern": "sledpull",
-              "prescription": "5 x 12.5m at 103 kg",
+              "prescription": "4 x 12.5m at 103 kg",
               "detail": "Set-up: mark a 2 m box with tape or chalk at the pulling end.\nBefore every lane: 200 m hard row, then straight to the rope.\nBefore you grip: front foot 15-20 cm behind the front line. Look down and check it.\nMid-lane: let go once, take one breath, reset the foot, re-grip, finish.\nIf your foot touches the line, the lane doesn't count - repeat it.",
               "cue": "The faults happen when you're tired, so practise the reset tired.",
               "videoQuery": "hyrox sled pull technique",
@@ -17097,9 +18089,9 @@ const PROGRAM = {
             {
               "name": "Row into Farmers Carry",
               "pattern": "carry",
-              "prescription": "4 x (250m row + 50m carry)",
+              "prescription": "3 x (250m row + 50m carry)",
               "detail": "Row: 250 m at race pace.\nCarry: straight off the rower, 2 x 28-32 kg - heavier than the 24 kg you race with. No putting them down.\nRest: 75 s.",
-              "cue": "Birmingham 1:34, London 1:59. Get the grip back.",
+              "cue": "Grip, traps and a fast exit from the rower in one.",
               "videoQuery": "farmers carry technique",
               "log": {
                 "fields": [
@@ -17121,36 +18113,80 @@ const PROGRAM = {
               }
             },
             {
-              "name": "SkiErg",
-              "pattern": "skierg",
-              "prescription": "4 x 250m, 60 s rest",
-              "detail": "Aim for 1:55-1:58 per 500 m. London was 26 s slower than Birmingham here.",
+              "name": "Weighted Dip",
+              "pattern": "dip",
+              "prescription": "3 x 8-10",
+              "detail": "Alternate sets with the face pull. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
               "cue": "",
+              "videoQuery": "weighted dip technique",
               "log": {
                 "fields": [
                   {
-                    "key": "power",
-                    "label": "Power Setting",
-                    "placeholder": "e.g. 8",
-                    "inputmode": "numeric",
-                    "unit": ""
-                  },
-                  {
-                    "key": "time",
-                    "label": "Time",
-                    "placeholder": "mm:ss",
-                    "inputmode": "numeric",
-                    "unit": ""
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
                   }
                 ]
               }
             },
             {
-              "name": "Dead Bug",
-              "pattern": "deadbug",
-              "prescription": "3 x 8 /side",
-              "detail": "Lower back pressed into the floor.",
-              "cue": ""
+              "name": "Face Pull",
+              "pattern": "raise",
+              "prescription": "3 x 15",
+              "detail": "Alternate sets with the weighted dip. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "face pull technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Lateral Raise",
+              "pattern": "raise",
+              "prescription": "3 x 12-15",
+              "detail": "Alternate sets with the EZ-Bar curl. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "lateral raise technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "EZ-Bar Curl",
+              "pattern": "curl",
+              "prescription": "3 x 10-12",
+              "detail": "Alternate sets with the lateral raise. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "ez-bar curl technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
             },
             {
               "name": "Cool-Down + Mobility",
@@ -17235,11 +18271,11 @@ const PROGRAM = {
       "phase": "Glasgow Block - Build",
       "dateRange": "Feb 15 - Feb 21",
       "runTarget": {
-        "km": 25,
+        "km": 26.5,
         "hardKm": 4,
         "longKm": 10,
-        "easyPct": 84,
-        "z2Min": 105,
+        "easyPct": 85,
+        "z2Min": 115,
         "tag": ""
       },
       "days": [
@@ -17256,6 +18292,14 @@ const PROGRAM = {
               "prescription": "8-10 min",
               "detail": "Easy bike or row, then dynamic mobility - leg swings, hip openers, ankle rocks.",
               "cue": ""
+            },
+            {
+              "name": "Small Jumps",
+              "pattern": "pogo",
+              "prescription": "3 rounds",
+              "detail": "20 pogo hops, then 4 box jumps to a knee-high box. Step down, don't jump down.\nRest 60 s between rounds.",
+              "cue": "Quick feet, soft landings. This is for running economy, not fitness.",
+              "videoQuery": "pogo hops box jump technique"
             },
             {
               "name": "Back Squat",
@@ -17298,9 +18342,9 @@ const PROGRAM = {
             {
               "name": "Sled Push - race load",
               "pattern": "sledpush",
-              "prescription": "6 x 12.5m at 152 kg",
-              "detail": "One lane each with Simon (solo: 45 s rest). Time each lane.",
-              "cue": "Arms locked, hips low, short fast steps. London 2:14, 52 s quicker than Birmingham - keep it there.",
+              "prescription": "4 x 12.5m at 152 kg",
+              "detail": "45 s rest between lanes. Time each lane.",
+              "cue": "Arms locked, hips low, short fast steps. London was 2:14, the aim is 2:00.",
               "videoQuery": "hyrox sled push technique",
               "log": {
                 "fields": [
@@ -17324,9 +18368,68 @@ const PROGRAM = {
             {
               "name": "Sled Pull - race load",
               "pattern": "sledpull",
-              "prescription": "6 x 12.5m at 103 kg",
-              "detail": "Set-up: mark a 2 m box with tape or chalk at the pulling end.\nBefore you grip: front foot 15-20 cm behind the front line. Look down and check it.\nPull: sit back, long hand-over-hand. If you creep forward, stop, step back, re-grip.\nRest: one lane each with Simon, or 45 s solo.\nCount it: a lane is clean only if the front foot never touches the line.",
-              "cue": "Both race penalties (30 s and 15 s) were a front foot on the line. Clean beats fast.",
+              "prescription": "4 x 12.5m at 103 kg",
+              "detail": "Set-up: mark a 2 m box with tape or chalk at the pulling end.\nBefore you grip: front foot 15-20 cm behind the front line. Look down and check it.\nPull: sit back, long hand-over-hand. If you creep forward, stop, step back, re-grip.\nRest: 45 s between lanes.\nCount it: a lane is clean only if the front foot never touches the line.",
+              "cue": "Both race penalties were a front foot on the line. Clean beats fast.",
+              "videoQuery": "hyrox sled pull technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Load",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  },
+                  {
+                    "key": "time",
+                    "label": "Time",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  },
+                  {
+                    "key": "clean",
+                    "label": "Clean lanes",
+                    "placeholder": "e.g. 6",
+                    "inputmode": "numeric",
+                    "unit": " clean"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Sled Push - Pro",
+              "pattern": "sledpush",
+              "prescription": "2 x 12.5m at 192 kg",
+              "detail": "After your race-load lanes. 2 min rest.\nGym sleds and floors differ. If it stops dead, take 10-20 kg off and keep it moving.",
+              "cue": "Arms locked, hips low, short fast steps. Krak\u00f3w is 202 kg.",
+              "videoQuery": "hyrox sled push technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Load",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  },
+                  {
+                    "key": "time",
+                    "label": "Time",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Sled Pull - Pro",
+              "pattern": "sledpull",
+              "prescription": "1 x 12.5m at 143 kg",
+              "detail": "Set-up: mark a 2 m box with tape or chalk at the pulling end.\nBefore you grip: front foot 15-20 cm behind the front line. Look down and check it.\nOne lane, after the race-load pulls.\nGym sleds and floors differ. If it stops dead, take 10-20 kg off and keep it moving.",
+              "cue": "Heavier rope, same feet. A lane only counts if it's clean.",
               "videoQuery": "hyrox sled pull technique",
               "log": {
                 "fields": [
@@ -17358,7 +18461,7 @@ const PROGRAM = {
               "name": "Sandbag Lunges - 50m repeats",
               "pattern": "lunge",
               "prescription": "2 x 50m (20 kg)",
-              "detail": "Unbroken, short steps. 2 min rest.",
+              "detail": "Unbroken, steady rhythm. 2 min rest.",
               "cue": "Log your faster 50 m.",
               "log": {
                 "fields": [
@@ -17376,7 +18479,7 @@ const PROGRAM = {
               "name": "Standing Calf Raise",
               "pattern": "calf",
               "prescription": "3 x 12",
-              "detail": "Heavy, 2 s pause at the top. Protects the calves and Achilles as road running comes back.",
+              "detail": "Heavy, 2 s pause at the top. Protects the calves and Achilles.",
               "cue": "",
               "log": {
                 "fields": [
@@ -17409,10 +18512,10 @@ const PROGRAM = {
             {
               "name": "Easy Aerobic Run",
               "pattern": "run",
-              "prescription": "6 km (~34 min)",
+              "prescription": "7 km (~40 min)",
               "detail": "HR 135-150, usually 5:35-5:55/km for you. Heart rate wins: over 150, slow down or walk until it drops.\nTreadmill at 1% is fine. Log the treadmill's distance - your watch reads long on a treadmill.",
               "cue": "You should be able to talk in full sentences.",
-              "km": 6,
+              "km": 7,
               "hardKm": 0,
               "log": {
                 "fields": [
@@ -17453,7 +18556,7 @@ const PROGRAM = {
           "date": "2027-02-17",
           "dayName": "Wednesday",
           "sessionType": "gym",
-          "title": "Upper Body + Wall Balls + SkiErg",
+          "title": "Upper Body + Relays",
           "subtitle": "Glasgow block - Build III",
           "blocks": [
             {
@@ -17464,12 +18567,12 @@ const PROGRAM = {
               "cue": ""
             },
             {
-              "name": "Incline DB Press",
+              "name": "Barbell Bench Press",
               "pattern": "press",
               "prescription": "4 x 6",
-              "detail": "RPE 7 - continue your established progression.",
+              "detail": "RPE 7-8 - continue your established progression.\n2 min rest.",
               "cue": "",
-              "videoQuery": "incline db press technique",
+              "videoQuery": "barbell bench press technique",
               "log": {
                 "fields": [
                   {
@@ -17486,9 +18589,28 @@ const PROGRAM = {
               "name": "Weighted Pull-up",
               "pattern": "pullup",
               "prescription": "4 x 6-8",
-              "detail": "RPE 7.",
+              "detail": "RPE 7-8.\n2 min rest.",
               "cue": "",
               "videoQuery": "weighted pull up technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "DB Shoulder Press",
+              "pattern": "press",
+              "prescription": "3 x 8-10",
+              "detail": "Stop 1-2 reps short of failure. Top number on every set? Add weight next time.\n90 s rest.",
+              "cue": "",
+              "videoQuery": "db shoulder press technique",
               "log": {
                 "fields": [
                   {
@@ -17505,7 +18627,7 @@ const PROGRAM = {
               "name": "Seated Cable Row",
               "pattern": "cablerow",
               "prescription": "3 x 10",
-              "detail": "RPE 7.",
+              "detail": "Stop 1-2 reps short of failure. Top number on every set? Add weight next time.\n90 s rest.",
               "cue": "",
               "videoQuery": "seated cable row technique",
               "log": {
@@ -17521,12 +18643,12 @@ const PROGRAM = {
               }
             },
             {
-              "name": "Face Pull",
-              "pattern": "raise",
-              "prescription": "3 x 15",
-              "detail": "RPE 7.",
+              "name": "Weighted Dip",
+              "pattern": "dip",
+              "prescription": "3 x 8-10",
+              "detail": "Stop 1-2 reps short of failure. Top number on every set? Add weight next time.\n90 s rest.",
               "cue": "",
-              "videoQuery": "face pull technique",
+              "videoQuery": "weighted dip technique",
               "log": {
                 "fields": [
                   {
@@ -17540,47 +18662,96 @@ const PROGRAM = {
               }
             },
             {
-              "name": "Wall Balls - big sets",
-              "pattern": "wallball",
-              "prescription": "3 x 35, 90 s rest",
-              "detail": "6 kg to the 3 m target. Every set unbroken.\nIf you have to drop the ball, take 5 breaths, finish the set and note where it broke.",
-              "cue": "Three races between 4:46 and 4:50. Bigger sets are what moves it.",
-              "videoQuery": "wall ball technique",
+              "name": "Lateral Raise",
+              "pattern": "raise",
+              "prescription": "3 x 12-15",
+              "detail": "Alternate sets with the triceps pushdown. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "lateral raise technique",
               "log": {
                 "fields": [
                   {
-                    "key": "bigset",
-                    "label": "Biggest unbroken set",
-                    "placeholder": "reps",
-                    "inputmode": "numeric",
-                    "unit": " reps"
-                  },
-                  {
-                    "key": "time",
-                    "label": "Total time",
-                    "placeholder": "mm:ss",
-                    "inputmode": "numeric",
-                    "unit": ""
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
                   }
                 ]
               }
             },
             {
-              "name": "SkiErg - race pace",
-              "pattern": "skierg",
-              "prescription": "2 x 1000m with Simon, 3 min rest",
-              "detail": "Swap every 250 m, exactly as you will in Glasgow. Aim for 3:56-4:00.\nSolo: 6 x 250 m, 45 s rest.",
-              "cue": "Birmingham 3:56, London 4:22. Long pull from the hips, not the arms.",
-              "videoQuery": "skierg technique",
+              "name": "Triceps Pushdown",
+              "pattern": "pushdown",
+              "prescription": "3 x 10-12",
+              "detail": "Alternate sets with the lateral raise. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "triceps pushdown technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "DB Shrug",
+              "pattern": "shrug",
+              "prescription": "3 x 12",
+              "detail": "Alternate sets with the incline DB curl. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "db shrug technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Incline DB Curl",
+              "pattern": "curl",
+              "prescription": "3 x 10-12",
+              "detail": "Alternate sets with the DB shrug. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "incline db curl technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Wall Ball Relay",
+              "pattern": "wallball",
+              "prescription": "5 x 12 reps, 25 s rest",
+              "detail": "This is your share of one full station. The rests are Simon's turns.\nKit: 6 kg, 3 m target.\nClock: start to finish, rests included. Aim for 4:15 or better.",
+              "cue": "Fast, clean sets. Never go near failure.",
+              "videoQuery": "wall ball technique",
               "log": {
                 "fields": [
                   {
                     "key": "time",
-                    "label": "Average /500m",
+                    "label": "Total, with rests",
                     "placeholder": "mm:ss",
                     "inputmode": "numeric",
-                    "unit": "",
-                    "parts": "ms"
+                    "unit": ""
                   }
                 ]
               }
@@ -17604,10 +18775,10 @@ const PROGRAM = {
             {
               "name": "Easy Aerobic Run",
               "pattern": "run",
-              "prescription": "5 km (~29 min)",
+              "prescription": "5.5 km (~32 min)",
               "detail": "HR 135-150, usually 5:35-5:55/km for you. Heart rate wins: over 150, slow down or walk until it drops.\nTreadmill at 1% is fine. Log the treadmill's distance - your watch reads long on a treadmill.",
               "cue": "You should be able to talk in full sentences.",
-              "km": 5,
+              "km": 5.5,
               "hardKm": 0,
               "log": {
                 "fields": [
@@ -17649,7 +18820,7 @@ const PROGRAM = {
           "dayName": "Friday",
           "sessionType": "gym",
           "title": "HALF SIMULATION - Stations 1-4 at race pace",
-          "subtitle": "Glasgow block - Build III - your last run-and-station test before Glasgow",
+          "subtitle": "Glasgow block - Build III - with Simon if you can",
           "blocks": [
             {
               "name": "Warm-Up",
@@ -17662,7 +18833,7 @@ const PROGRAM = {
               "name": "1km Run",
               "pattern": "run",
               "prescription": "1km",
-              "detail": "4:35-4:45/km. Run 1: HR 172 or below. Then settle at 175-180. Open up from run 7.",
+              "detail": "4:35-4:45/km. Run 1: HR 172 or below.",
               "cue": "",
               "km": 1,
               "hardKm": 1,
@@ -17682,7 +18853,7 @@ const PROGRAM = {
               "name": "SkiErg",
               "pattern": "skierg",
               "prescription": "1000m",
-              "detail": "Birmingham 3:56, London 4:22. Swap every 250 m, aim for 4:00 or better.",
+              "detail": "With Simon: You 200 m, Simon 200, you 200, Simon 200, you 200.\nOn your own: 3 x 200m, resting 50 s for each of his turns.\nLondon 4:22. Aim for 3:56.",
               "cue": "",
               "log": {
                 "fields": [
@@ -17707,7 +18878,7 @@ const PROGRAM = {
               "name": "1km Run",
               "pattern": "run",
               "prescription": "1km",
-              "detail": "4:35-4:45/km. Run 1: HR 172 or below. Then settle at 175-180. Open up from run 7.",
+              "detail": "4:35-4:45/km. HR 175-180.",
               "cue": "",
               "km": 1,
               "hardKm": 1,
@@ -17727,7 +18898,7 @@ const PROGRAM = {
               "name": "Sled Push",
               "pattern": "sledpush",
               "prescription": "50m",
-              "detail": "Birmingham 3:06, London 2:14. Swap every lane, keep it moving, hold 2:10-2:15.",
+              "detail": "With Simon: You lane 1, Simon lane 2, you lane 3. Simon starts lane 4, you finish it.\nOn your own: 2 lanes, then half a lane, resting 25 s for each of his turns.\nLondon 2:14. Aim for 2:00.",
               "cue": "",
               "log": {
                 "fields": [
@@ -17752,7 +18923,7 @@ const PROGRAM = {
               "name": "1km Run",
               "pattern": "run",
               "prescription": "1km",
-              "detail": "4:35-4:45/km. Run 1: HR 172 or below. Then settle at 175-180. Open up from run 7.",
+              "detail": "4:35-4:45/km. HR 175-180.",
               "cue": "",
               "km": 1,
               "hardKm": 1,
@@ -17772,7 +18943,7 @@ const PROGRAM = {
               "name": "Sled Pull",
               "pattern": "sledpull",
               "prescription": "50m",
-              "detail": "Birmingham 4:35 (30 s penalty), London 4:08 (15 s penalty). Front foot 15-20 cm behind the line before every grip. Zero faults, aim for 3:45.",
+              "detail": "With Simon: You lane 1, Simon lane 2, you lane 3. Simon starts lane 4, you finish it.\nOn your own: 2 lanes, then half a lane, resting 45 s for each of his turns.\nBefore you grip: front foot 15-20 cm behind the front line. Look down and check it.\nLondon 4:08. Aim for 3:30.",
               "cue": "",
               "log": {
                 "fields": [
@@ -17797,7 +18968,7 @@ const PROGRAM = {
               "name": "1km Run",
               "pattern": "run",
               "prescription": "1km",
-              "detail": "4:35-4:45/km. Run 1: HR 172 or below. Then settle at 175-180. Open up from run 7.",
+              "detail": "4:35-4:45/km. HR 175-180.",
               "cue": "",
               "km": 1,
               "hardKm": 1,
@@ -17817,7 +18988,7 @@ const PROGRAM = {
               "name": "Burpee Broad Jump",
               "pattern": "burpee",
               "prescription": "80m",
-              "detail": "Birmingham 3:24, London 3:35. Swap every 20 m, keep the rhythm, aim for 3:24.",
+              "detail": "With Simon: You 20 m, Simon 15, you 15, Simon 15, you 15.\nOn your own: 20m + 15m + 15m, resting 35 s for each of his turns.\nLondon 3:35. Aim for 3:15.",
               "cue": "",
               "log": {
                 "fields": [
@@ -17849,7 +19020,7 @@ const PROGRAM = {
               "name": "Log every split",
               "pattern": "rest",
               "prescription": "",
-              "detail": "METRIX replaces the full simulation, so treat this as the HYROX pacing check. Target: zero foot faults on the pull.\nRoxzone: jog in and out of every station, about 35-40 s each time. The Manchester target is 5:00 in total, against 5:52 in Birmingham.",
+              "detail": "METRIX replaces the full simulation, so treat this as the HYROX pacing check. Target: zero foot faults on the pull.\nOn your own: do only your turns and rest for Simon's. The total still counts.\nRoxzone: jog in and out of every station, about 36 s each. The Glasgow target is 4:50 in total.",
               "cue": ""
             },
             {
@@ -17859,7 +19030,12 @@ const PROGRAM = {
               "detail": "Easy walk or spin, then extended stretching - hips, hamstrings, shoulders, calves.",
               "cue": "Prioritise recovery after a maximal effort."
             }
-          ]
+          ],
+          "flex": {
+            "from": "2027-02-01",
+            "to": "2027-02-20",
+            "with": "Simon"
+          }
         },
         {
           "date": "2027-02-20",
@@ -17999,8 +19175,8 @@ const PROGRAM = {
               "name": "Sled Push - race load",
               "pattern": "sledpush",
               "prescription": "4 x 12.5m at 152 kg",
-              "detail": "One lane each with Simon (solo: 45 s rest). Time each lane.",
-              "cue": "Arms locked, hips low, short fast steps. London 2:14, 52 s quicker than Birmingham - keep it there.",
+              "detail": "45 s rest between lanes. Time each lane.",
+              "cue": "Arms locked, hips low, short fast steps. London was 2:14, the aim is 2:00.",
               "videoQuery": "hyrox sled push technique",
               "log": {
                 "fields": [
@@ -18025,8 +19201,8 @@ const PROGRAM = {
               "name": "Sled Pull - race load",
               "pattern": "sledpull",
               "prescription": "4 x 12.5m at 103 kg",
-              "detail": "Set-up: mark a 2 m box with tape or chalk at the pulling end.\nBefore you grip: front foot 15-20 cm behind the front line. Look down and check it.\nPull: sit back, long hand-over-hand. If you creep forward, stop, step back, re-grip.\nRest: one lane each with Simon, or 45 s solo.\nCount it: a lane is clean only if the front foot never touches the line.",
-              "cue": "Both race penalties (30 s and 15 s) were a front foot on the line. Clean beats fast.",
+              "detail": "Set-up: mark a 2 m box with tape or chalk at the pulling end.\nBefore you grip: front foot 15-20 cm behind the front line. Look down and check it.\nPull: sit back, long hand-over-hand. If you creep forward, stop, step back, re-grip.\nRest: 45 s between lanes.\nCount it: a lane is clean only if the front foot never touches the line.",
+              "cue": "Both race penalties were a front foot on the line. Clean beats fast.",
               "videoQuery": "hyrox sled pull technique",
               "log": {
                 "fields": [
@@ -18058,7 +19234,7 @@ const PROGRAM = {
               "name": "Standing Calf Raise",
               "pattern": "calf",
               "prescription": "3 x 12",
-              "detail": "Heavy, 2 s pause at the top. Protects the calves and Achilles as road running comes back.",
+              "detail": "Heavy, 2 s pause at the top. Protects the calves and Achilles.",
               "cue": "",
               "log": {
                 "fields": [
@@ -18076,7 +19252,7 @@ const PROGRAM = {
               "name": "Sandbag Lunges",
               "pattern": "lunge",
               "prescription": "2 x 25m (20 kg)",
-              "detail": "Race rhythm. Short steps, knee kisses the floor, full rest.",
+              "detail": "Race rhythm. Knee kisses the floor, full rest.",
               "cue": "",
               "videoQuery": "hyrox sandbag lunges technique",
               "log": {
@@ -18155,8 +19331,8 @@ const PROGRAM = {
           "date": "2027-02-24",
           "dayName": "Wednesday",
           "sessionType": "gym",
-          "title": "METRIX Rehearsal",
-          "subtitle": "Short work-rest switches with Simon",
+          "title": "METRIX Rehearsal + Upper Body",
+          "subtitle": "Short switches. With Simon or on your own",
           "blocks": [
             {
               "name": "Warm-Up",
@@ -18169,7 +19345,7 @@ const PROGRAM = {
               "name": "SkiErg, you-go-I-go",
               "pattern": "skierg",
               "prescription": "2 x 3 min, 90 s rest",
-              "detail": "Swap every 20-30 s, or every 100-125 m.\nHold a pace you could repeat for 10 min.",
+              "detail": "Swap every 20-30 s, or every 100-125 m. On your own: 25 s on, 25 s off.\nHold a pace you could repeat for 10 min.",
               "cue": "Decide your swap length today.",
               "log": {
                 "fields": [
@@ -18187,7 +19363,7 @@ const PROGRAM = {
               "name": "Lateral Burpees, you-go-I-go",
               "pattern": "burpee",
               "prescription": "2 x 2 min, 90 s rest",
-              "detail": "Swap every 6-8 reps. Low, quick hops over the line.",
+              "detail": "Swap every 6-8 reps. Chest to the floor, two-footed hop over the line.",
               "cue": "Rhythm over speed.",
               "videoQuery": "lateral burpee over line technique",
               "log": {
@@ -18222,27 +19398,96 @@ const PROGRAM = {
               }
             },
             {
-              "name": "Sled Pull - clean resets",
-              "pattern": "sledpull",
-              "prescription": "3 x 12.5m at 60-80 kg",
-              "detail": "Set-up: mark a 2 m box with tape or chalk at the pulling end.\nBefore you grip: front foot 15-20 cm behind the front line. Look down and check it.\nOne deliberate reset per lane.",
-              "cue": "Light. This is footwork, not strength.",
-              "videoQuery": "hyrox sled pull technique",
+              "name": "Light Sled into Shuttles",
+              "pattern": "sledpush",
+              "prescription": "4 x (12.5m push + 40m shuttle)",
+              "detail": "Sled: about 60 kg in total, fast.\nShuttle: straight off the sled, low on the turn. 45 s rest.\nWhy: some METRIX events split the last station into sled pushes, then shuttles. Check yours on the day.",
+              "cue": "",
+              "videoQuery": "sled push sprint technique",
               "log": {
                 "fields": [
                   {
-                    "key": "clean",
-                    "label": "Clean lanes",
-                    "placeholder": "e.g. 6",
-                    "inputmode": "numeric",
-                    "unit": " clean"
-                  },
-                  {
                     "key": "time",
-                    "label": "Avg lane",
+                    "label": "Time",
                     "placeholder": "mm:ss",
                     "inputmode": "numeric",
                     "unit": ""
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Barbell Bench Press",
+              "pattern": "press",
+              "prescription": "3 x 5",
+              "detail": "RPE 7.\n2 min rest.",
+              "cue": "",
+              "videoQuery": "barbell bench press technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Weighted Pull-up",
+              "pattern": "pullup",
+              "prescription": "3 x 5",
+              "detail": "RPE 7.\n2 min rest.",
+              "cue": "",
+              "videoQuery": "weighted pull up technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Lateral Raise",
+              "pattern": "raise",
+              "prescription": "2 x 12-15",
+              "detail": "Alternate sets with the hammer curl. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "lateral raise technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Hammer Curl",
+              "pattern": "curl",
+              "prescription": "2 x 10-12",
+              "detail": "Alternate sets with the lateral raise. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "hammer curl technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
                   }
                 ]
               }
@@ -18340,7 +19585,7 @@ const PROGRAM = {
               "name": "METRIX Manchester",
               "pattern": "skierg",
               "prescription": "5 x 10 min, 4 min rest",
-              "detail": "Format: 5 stations, 10 min each, 4 min rest between. One works, one rests.\nSkiErg: swap every 100-125 m, even pace from minute 1.\nLateral burpees: swap every 6-8 reps and never stop moving.\nRowErg: swap every 150-250 m, pull hard for the last 90 s.\nBikeErg: swap every 30-40 s, high cadence to spare your legs.\nShuttle runs: swap every 2-4 lengths, low on the turns.\nEffort: HR 170-180. Glasgow is 15 days away, so race hard but don't chase the last rep into a strain.",
+              "detail": "Format: 5 stations, 10 min each, 4 min rest between. One works, one rests.\nSkiErg: swap every 100-125 m, even pace from minute 1.\nLateral burpees: swap every 6-8 reps and never stop moving.\nRowErg: swap every 150-250 m, pull hard for the last 90 s.\nBikeErg: swap every 30-40 s, high cadence to spare your legs.\nShuttle runs: swap every 2-4 lengths, low on the turns. If it's sled then shuttles, swap every length on the sled.\nEffort: HR 170-180. Glasgow is 15 days away, so race hard but don't chase the last rep into a strain.",
               "cue": "Go out at a pace you can repeat. The score is the total, not the first 2 minutes.",
               "log": {
                 "fields": [
@@ -18408,10 +19653,10 @@ const PROGRAM = {
       "phase": "Glasgow Block - Sharpen",
       "dateRange": "Mar 1 - Mar 7",
       "runTarget": {
-        "km": 19.5,
-        "hardKm": 1,
+        "km": 21.5,
+        "hardKm": 3,
         "longKm": 8,
-        "easyPct": 95,
+        "easyPct": 86,
         "z2Min": 95,
         "tag": ""
       },
@@ -18420,7 +19665,7 @@ const PROGRAM = {
           "date": "2027-03-01",
           "dayName": "Monday",
           "sessionType": "gym",
-          "title": "Upper Body (moderate)",
+          "title": "Upper Body",
           "subtitle": "Two days after METRIX - legs off",
           "blocks": [
             {
@@ -18433,8 +19678,8 @@ const PROGRAM = {
             {
               "name": "Barbell Bench Press",
               "pattern": "press",
-              "prescription": "3 x 5",
-              "detail": "RPE 7.",
+              "prescription": "4 x 5",
+              "detail": "RPE 7-8 - continue your established progression.\n2 min rest.",
               "cue": "",
               "videoQuery": "barbell bench press technique",
               "log": {
@@ -18452,10 +19697,29 @@ const PROGRAM = {
             {
               "name": "Weighted Pull-up",
               "pattern": "pullup",
-              "prescription": "3 x 6",
-              "detail": "RPE 7.",
+              "prescription": "4 x 6-8",
+              "detail": "RPE 7-8.\n2 min rest.",
               "cue": "",
               "videoQuery": "weighted pull up technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "DB Shoulder Press",
+              "pattern": "press",
+              "prescription": "3 x 8-10",
+              "detail": "Stop 1-2 reps short of failure. Top number on every set? Add weight next time.\n90 s rest.",
+              "cue": "",
+              "videoQuery": "db shoulder press technique",
               "log": {
                 "fields": [
                   {
@@ -18472,7 +19736,7 @@ const PROGRAM = {
               "name": "Seated Cable Row",
               "pattern": "cablerow",
               "prescription": "3 x 10",
-              "detail": "RPE 7.",
+              "detail": "Stop 1-2 reps short of failure. Top number on every set? Add weight next time.\n90 s rest.",
               "cue": "",
               "videoQuery": "seated cable row technique",
               "log": {
@@ -18488,12 +19752,12 @@ const PROGRAM = {
               }
             },
             {
-              "name": "Face Pull",
+              "name": "Lateral Raise",
               "pattern": "raise",
-              "prescription": "3 x 15",
-              "detail": "RPE 7.",
+              "prescription": "3 x 12-15",
+              "detail": "Alternate sets with the triceps pushdown. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
               "cue": "",
-              "videoQuery": "face pull technique",
+              "videoQuery": "lateral raise technique",
               "log": {
                 "fields": [
                   {
@@ -18507,11 +19771,69 @@ const PROGRAM = {
               }
             },
             {
-              "name": "Dead Bug",
-              "pattern": "deadbug",
-              "prescription": "3 x 8 /side",
-              "detail": "Lower back pressed into the floor.",
-              "cue": ""
+              "name": "Triceps Pushdown",
+              "pattern": "pushdown",
+              "prescription": "3 x 10-12",
+              "detail": "Alternate sets with the lateral raise. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "triceps pushdown technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "DB Shrug",
+              "pattern": "shrug",
+              "prescription": "3 x 12",
+              "detail": "Alternate sets with the incline DB curl. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "db shrug technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Incline DB Curl",
+              "pattern": "curl",
+              "prescription": "3 x 10-12",
+              "detail": "Alternate sets with the DB shrug. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "incline db curl technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Side Plank",
+              "pattern": "plank",
+              "prescription": "3 x 30-40 s /side",
+              "detail": "Straight line from ear to ankle. 30 s rest.",
+              "cue": "",
+              "videoQuery": "side plank technique"
             },
             {
               "name": "Cool-Down + Mobility",
@@ -18651,16 +19973,17 @@ const PROGRAM = {
               }
             },
             {
-              "name": "Sandbag Lunges - 50m repeats",
+              "name": "Lunge Relay",
               "pattern": "lunge",
-              "prescription": "2 x 50m (20 kg)",
-              "detail": "Race rhythm, not a test. 2 min rest.",
-              "cue": "London was your best at 3:55. Keep it there.",
+              "prescription": "25m + 20m + 15m, 45 s rest",
+              "detail": "This is your share of one full station. The rests are Simon's turns.\nKit: 20 kg.\nClock: start to finish, rests included. Aim for 3:35 or better.",
+              "cue": "Steady rhythm, knee kisses the floor, stay tall.",
+              "videoQuery": "hyrox sandbag lunges technique",
               "log": {
                 "fields": [
                   {
                     "key": "time",
-                    "label": "Time",
+                    "label": "Total, with rests",
                     "placeholder": "mm:ss",
                     "inputmode": "numeric",
                     "unit": ""
@@ -18669,11 +19992,50 @@ const PROGRAM = {
               }
             },
             {
-              "name": "Standing Calf Raise",
+              "name": "Bent-Knee Calf Raise",
               "pattern": "calf",
-              "prescription": "3 x 10",
-              "detail": "2 s pause at the top.",
+              "prescription": "3 x 12-15",
+              "detail": "Seated machine, or standing with soft knees. 2 s pause at the top.",
+              "cue": "Works the deep calf that takes the load when you run.",
+              "videoQuery": "seated calf raise technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Lateral Raise",
+              "pattern": "raise",
+              "prescription": "3 x 12-15",
+              "detail": "Alternate sets with the hammer curl. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
               "cue": "",
+              "videoQuery": "lateral raise technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Hammer Curl",
+              "pattern": "curl",
+              "prescription": "3 x 10-12",
+              "detail": "Alternate sets with the lateral raise. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "hammer curl technique",
               "log": {
                 "fields": [
                   {
@@ -18757,7 +20119,7 @@ const PROGRAM = {
           "dayName": "Friday",
           "sessionType": "gym",
           "title": "HYROX Tune-Up - Race Rehearsal",
-          "subtitle": "9 days out - last hard session, short and sharp",
+          "subtitle": "Last hard session before Glasgow - with Simon if you can",
           "blocks": [
             {
               "name": "Warm-Up",
@@ -18767,18 +20129,18 @@ const PROGRAM = {
               "cue": ""
             },
             {
-              "name": "Race-Pace 500m",
+              "name": "Race-Pace 1 km",
               "pattern": "run",
-              "prescription": "2 x 500m",
-              "detail": "4:35-4:45/km. One before the sleds, one before the wall balls.",
-              "cue": "",
-              "km": 1,
-              "hardKm": 1,
+              "prescription": "3 x 1 km",
+              "detail": "4:35-4:45/km, HR up to 175.\nBefore each: one before the SkiErg, one before the sleds, one before the wall balls.",
+              "cue": "This is the race pace your legs need to remember.",
+              "km": 3,
+              "hardKm": 3,
               "log": {
                 "fields": [
                   {
                     "key": "time",
-                    "label": "Time",
+                    "label": "Average km",
                     "placeholder": "mm:ss",
                     "inputmode": "numeric",
                     "unit": ""
@@ -18787,21 +20149,20 @@ const PROGRAM = {
               }
             },
             {
-              "name": "SkiErg - race pace",
+              "name": "SkiErg Relay",
               "pattern": "skierg",
-              "prescription": "1 x 1000m with Simon",
-              "detail": "Swap every 250 m, aim for 3:56-4:00. Solo: 4 x 250 m, 45 s rest.",
-              "cue": "Birmingham 3:56, London 4:22. Long pull from the hips, not the arms.",
+              "prescription": "3 x 200m, 50 s rest",
+              "detail": "This is your share of one full station. The rests are Simon's turns.\nClock: start to finish, rests included. Aim for 3:56 or better.",
+              "cue": "Long pull from the hips, not the arms.",
               "videoQuery": "skierg technique",
               "log": {
                 "fields": [
                   {
                     "key": "time",
-                    "label": "Average /500m",
+                    "label": "Total, with rests",
                     "placeholder": "mm:ss",
                     "inputmode": "numeric",
-                    "unit": "",
-                    "parts": "ms"
+                    "unit": ""
                   }
                 ]
               }
@@ -18811,7 +20172,7 @@ const PROGRAM = {
               "pattern": "sledpush",
               "prescription": "3 x 12.5m at 152 kg",
               "detail": "Race speed, full rest.",
-              "cue": "Arms locked, hips low, short fast steps. London 2:14, 52 s quicker than Birmingham - keep it there.",
+              "cue": "Arms locked, hips low, short fast steps. London was 2:14, the aim is 2:00.",
               "videoQuery": "hyrox sled push technique",
               "log": {
                 "fields": [
@@ -18835,7 +20196,7 @@ const PROGRAM = {
             {
               "name": "Sled Pull - clean resets under fatigue",
               "pattern": "sledpull",
-              "prescription": "4 x 12.5m at 103 kg",
+              "prescription": "3 x 12.5m at 103 kg",
               "detail": "Set-up: mark a 2 m box with tape or chalk at the pulling end.\nBefore every lane: a 200 m row, then straight to the rope.\nBefore you grip: front foot 15-20 cm behind the front line. Look down and check it.\nMid-lane: let go once, take one breath, reset the foot, re-grip, finish.\nIf your foot touches the line, the lane doesn't count - repeat it.",
               "cue": "The faults happen when you're tired, so practise the reset tired.",
               "videoQuery": "hyrox sled pull technique",
@@ -18861,9 +20222,9 @@ const PROGRAM = {
             {
               "name": "Burpee Broad Jumps",
               "pattern": "burpee",
-              "prescription": "3 x 20m, 60 s rest",
-              "detail": "Race rhythm.",
-              "cue": "Birmingham 3:24, London 3:35. Keep the rhythm, not the longest jump.",
+              "prescription": "20m + 15m + 15m",
+              "detail": "Your race turns, 35 s rest between.",
+              "cue": "Keep the rhythm, not the longest jump.",
               "videoQuery": "hyrox burpee broad jump technique",
               "log": {
                 "fields": [
@@ -18878,17 +20239,17 @@ const PROGRAM = {
               }
             },
             {
-              "name": "Sandbag Lunges",
-              "pattern": "lunge",
-              "prescription": "2 x 25m (20 kg)",
-              "detail": "Race rhythm. Short steps, knee kisses the floor, full rest.",
-              "cue": "",
-              "videoQuery": "hyrox sandbag lunges technique",
+              "name": "Wall Ball Relay",
+              "pattern": "wallball",
+              "prescription": "5 x 12 reps, 25 s rest",
+              "detail": "This is your share of one full station. The rests are Simon's turns.\nKit: 6 kg, 3 m target.\nClock: start to finish, rests included. Aim for 4:15 or better.",
+              "cue": "Fast, clean sets. Never go near failure.",
+              "videoQuery": "wall ball technique",
               "log": {
                 "fields": [
                   {
                     "key": "time",
-                    "label": "Time",
+                    "label": "Total, with rests",
                     "placeholder": "mm:ss",
                     "inputmode": "numeric",
                     "unit": ""
@@ -18897,30 +20258,11 @@ const PROGRAM = {
               }
             },
             {
-              "name": "Wall Balls - big sets",
-              "pattern": "wallball",
-              "prescription": "2 x 30, 2 min rest",
-              "detail": "6 kg to the 3 m target. Unbroken, smooth.",
-              "cue": "Leave feeling you had more.",
-              "videoQuery": "wall ball technique",
-              "log": {
-                "fields": [
-                  {
-                    "key": "bigset",
-                    "label": "Biggest unbroken set",
-                    "placeholder": "reps",
-                    "inputmode": "numeric",
-                    "unit": " reps"
-                  },
-                  {
-                    "key": "time",
-                    "label": "Total time",
-                    "placeholder": "mm:ss",
-                    "inputmode": "numeric",
-                    "unit": ""
-                  }
-                ]
-              }
+              "name": "Log every split",
+              "pattern": "rest",
+              "prescription": "",
+              "detail": "With Simon: practise the turns exactly as you'll do them in Glasgow, starting and finishing every station.\nLeave feeling you had more.",
+              "cue": ""
             },
             {
               "name": "Cool-Down + Mobility",
@@ -18929,7 +20271,12 @@ const PROGRAM = {
               "detail": "Easy walk or spin, then static stretching - hips, hamstrings, shoulders.",
               "cue": ""
             }
-          ]
+          ],
+          "flex": {
+            "from": "2027-03-02",
+            "to": "2027-03-06",
+            "with": "Simon"
+          }
         },
         {
           "date": "2027-03-06",
@@ -19005,11 +20352,11 @@ const PROGRAM = {
       "phase": "Taper & Race 4 - Glasgow",
       "dateRange": "Mar 8 - Mar 14",
       "runTarget": {
-        "km": 8.5,
-        "hardKm": 0,
-        "longKm": 4,
-        "easyPct": 100,
-        "z2Min": 40,
+        "km": 8.7,
+        "hardKm": 1.2,
+        "longKm": 3,
+        "easyPct": 86,
+        "z2Min": 35,
         "tag": "race"
       },
       "days": [
@@ -19105,8 +20452,8 @@ const PROGRAM = {
             {
               "name": "Wall Balls",
               "pattern": "wallball",
-              "prescription": "2 x 10",
-              "detail": "Smooth reps to the 3 m target.",
+              "prescription": "2 x 12",
+              "detail": "Smooth reps to the 3 m target. 12 is your race set.",
               "cue": "",
               "log": {
                 "fields": [
@@ -19139,7 +20486,7 @@ const PROGRAM = {
               "pattern": "burpee",
               "prescription": "2 x 10m",
               "detail": "Rhythm only, full rest.",
-              "cue": "Birmingham 3:24, London 3:35. Keep the rhythm, not the longest jump.",
+              "cue": "Keep the rhythm, not the longest jump.",
               "videoQuery": "hyrox burpee broad jump technique",
               "log": {
                 "fields": [
@@ -19185,16 +20532,16 @@ const PROGRAM = {
           "date": "2027-03-09",
           "dayName": "Tuesday",
           "sessionType": "run",
-          "title": "Easy Road Run + Strides",
-          "subtitle": "",
+          "title": "Easy Run + Race-Pace Reminder",
+          "subtitle": "Volume is down, speed stays",
           "blocks": [
             {
               "name": "Easy Aerobic Run",
               "pattern": "run",
-              "prescription": "4 km (~23 min)",
+              "prescription": "3 km (~17 min)",
               "detail": "HR 135-150, usually 5:35-5:55/km for you. Heart rate wins: over 150, slow down or walk until it drops.\nOutdoors on the road today, to rebuild tarmac durability.",
               "cue": "You should be able to talk in full sentences.",
-              "km": 4,
+              "km": 3,
               "hardKm": 0,
               "road": true,
               "log": {
@@ -19231,11 +20578,24 @@ const PROGRAM = {
               }
             },
             {
-              "name": "Strides",
+              "name": "Race-Pace Reps",
               "pattern": "run",
-              "prescription": "4 x 20 sec",
-              "detail": "At the end of the run. Quick but relaxed, full recovery between.",
-              "cue": "Leg speed, not effort."
+              "prescription": "3 x 400m",
+              "detail": "After the easy km. 4:35-4:45/km, 90 s easy walk or jog between.",
+              "cue": "Smooth and quick. You should want more.",
+              "km": 1.2,
+              "hardKm": 1.2,
+              "log": {
+                "fields": [
+                  {
+                    "key": "time",
+                    "label": "Average rep",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  }
+                ]
+              }
             }
           ]
         },
@@ -19257,7 +20617,7 @@ const PROGRAM = {
               "name": "Bench Press",
               "pattern": "press",
               "prescription": "2 x 4",
-              "detail": "Light.",
+              "detail": "Light and quick.",
               "cue": "",
               "log": {
                 "fields": [
@@ -19292,9 +20652,10 @@ const PROGRAM = {
             {
               "name": "SkiErg",
               "pattern": "skierg",
-              "prescription": "2 x 250m at race pace",
-              "detail": "Full rest. A reminder of race rhythm.",
-              "cue": "",
+              "prescription": "3 x 200m at race pace",
+              "detail": "Your race turns: 200 m at a time. Full rest.",
+              "cue": "Long pull from the hips, not the arms.",
+              "videoQuery": "skierg technique",
               "log": {
                 "fields": [
                   {
@@ -19336,6 +20697,42 @@ const PROGRAM = {
                     "placeholder": "mm:ss",
                     "inputmode": "numeric",
                     "unit": ""
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Lateral Raise",
+              "pattern": "raise",
+              "prescription": "2 x 15",
+              "detail": "Light. Keeps the shoulders switched on without soreness.",
+              "cue": "",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Hammer Curl",
+              "pattern": "curl",
+              "prescription": "2 x 12",
+              "detail": "Light.",
+              "cue": "",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
                   }
                 ]
               }
@@ -19483,8 +20880,8 @@ const PROGRAM = {
               "name": "HYROX Race 4 - Glasgow",
               "pattern": "run",
               "prescription": "Sub-1:09",
-              "detail": "Goal: Sub-1:09.\nThe sums: runs 36:30 + stations 27:47 + Roxzone 4:35 = 1:08:52.\nRun 1: HR 172 or below, no quicker than 4:45/km.\nRuns 2-6: 4:30-4:40/km, HR 175-180.\nRuns 7-8: open up, 4:20-4:30/km.\nRoxzone: 4:35 in total, about 34 s per station. Jog in, jog out, know which side you exit.\nSkiErg: 3:56, swap every 250 m.\nSled push: swap every lane, never let it stop.\nSled pull: front foot 15-20 cm behind the line, look down before every grip.\nFarmers carry: unbroken.\nLunges: swap every 25 m.\nWall balls: sets of 15-20 before you swap.",
-              "cue": "This is the one. Even runs, clean feet, no penalties.",
+              "detail": "Goal: Sub-1:09.\nThe sums: runs 37:15 + stations 26:31 + Roxzone 4:50 = 1:08:36.\nRun 1: HR 172 or below, no quicker than 4:50/km.\nRuns 2-6: 4:35-4:45/km, HR 175-180.\nRuns 7-8: open up, 4:30-4:35/km.\nRoxzone: 4:50 in total, about 36 s per station. Jog in, jog out, know which side you exit.\nSkiErg: You 200 m, Simon 200, you 200, Simon 200, you 200. Target 3:56.\nSled push: You lane 1, Simon lane 2, you lane 3. Simon starts lane 4, you finish it. Target 2:00.\nSled pull: You lane 1, Simon lane 2, you lane 3. Simon starts lane 4, you finish it. Target 3:30. Foot, look, grip every time.\nBurpees: You 20 m, Simon 15, you 15, Simon 15, you 15. Target 3:15.\nRow: You 300 m, Simon 400, you 300. Target 4:25.\nFarmers carry: You 75 m, Simon 75, you 50. Target 1:35.\nLunges: You 25 m, Simon 20, you 20, Simon 20, you 15. Target 3:35.\nWall balls: You 12, Simon 10, and repeat. You take the first 12 and the last 12. Target 4:15.",
+              "cue": "This is the one. Even runs, clean feet, fast handovers.",
               "log": {
                 "fields": [
                   {
@@ -19589,11 +20986,11 @@ const PROGRAM = {
       "phase": "Recovery & Reset",
       "dateRange": "Mar 15 - Mar 21",
       "runTarget": {
-        "km": 12.5,
+        "km": 14,
         "hardKm": 0,
-        "longKm": 8,
+        "longKm": 9,
         "easyPct": 100,
-        "z2Min": 60,
+        "z2Min": 70,
         "tag": ""
       },
       "days": [
@@ -19633,8 +21030,8 @@ const PROGRAM = {
           "date": "2027-03-17",
           "dayName": "Wednesday",
           "sessionType": "gym",
-          "title": "Easy Flush",
-          "subtitle": "",
+          "title": "Upper Body",
+          "subtitle": "Legs still off",
           "blocks": [
             {
               "name": "Warm-Up",
@@ -19644,19 +21041,153 @@ const PROGRAM = {
               "cue": "Keep it light - this session is intentionally shorter this week."
             },
             {
-              "name": "Easy bike or row",
-              "pattern": "rowerg",
-              "prescription": "20 min",
-              "detail": "Conversational, HR under 130.",
+              "name": "Barbell Bench Press",
+              "pattern": "press",
+              "prescription": "3 x 6",
+              "detail": "RPE 7-8 - continue your established progression.\n2 min rest.",
               "cue": "",
+              "videoQuery": "barbell bench press technique",
               "log": {
                 "fields": [
                   {
-                    "key": "time",
-                    "label": "Time",
-                    "placeholder": "mm:ss",
-                    "inputmode": "numeric",
-                    "unit": ""
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Weighted Pull-up",
+              "pattern": "pullup",
+              "prescription": "3 x 6",
+              "detail": "RPE 7-8.\n2 min rest.",
+              "cue": "",
+              "videoQuery": "weighted pull up technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "DB Shoulder Press",
+              "pattern": "press",
+              "prescription": "3 x 8-10",
+              "detail": "Stop 1-2 reps short of failure. Top number on every set? Add weight next time.\n90 s rest.",
+              "cue": "",
+              "videoQuery": "db shoulder press technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Seated Cable Row",
+              "pattern": "cablerow",
+              "prescription": "3 x 10",
+              "detail": "Stop 1-2 reps short of failure. Top number on every set? Add weight next time.\n90 s rest.",
+              "cue": "",
+              "videoQuery": "seated cable row technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Lateral Raise",
+              "pattern": "raise",
+              "prescription": "3 x 12-15",
+              "detail": "Alternate sets with the triceps pushdown. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "lateral raise technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Triceps Pushdown",
+              "pattern": "pushdown",
+              "prescription": "3 x 10-12",
+              "detail": "Alternate sets with the lateral raise. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "triceps pushdown technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "DB Shrug",
+              "pattern": "shrug",
+              "prescription": "3 x 12",
+              "detail": "Alternate sets with the incline DB curl. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "db shrug technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Incline DB Curl",
+              "pattern": "curl",
+              "prescription": "3 x 10-12",
+              "detail": "Alternate sets with the DB shrug. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "incline db curl technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
                   }
                 ]
               }
@@ -19680,10 +21211,10 @@ const PROGRAM = {
             {
               "name": "Easy Aerobic Run",
               "pattern": "run",
-              "prescription": "4.5 km (~26 min)",
+              "prescription": "5 km (~29 min)",
               "detail": "HR 135-150, usually 5:35-5:55/km for you. Heart rate wins: over 150, slow down or walk until it drops.\nVery easy, HR under 145.",
               "cue": "You should be able to talk in full sentences.",
-              "km": 4.5,
+              "km": 5,
               "hardKm": 0,
               "log": {
                 "fields": [
@@ -19724,7 +21255,7 @@ const PROGRAM = {
           "date": "2027-03-19",
           "dayName": "Friday",
           "sessionType": "gym",
-          "title": "Strength (light)",
+          "title": "Strength (light) + Upper Body",
           "subtitle": "",
           "blocks": [
             {
@@ -19753,11 +21284,12 @@ const PROGRAM = {
               }
             },
             {
-              "name": "Bench Press",
-              "pattern": "press",
-              "prescription": "3 x 5",
+              "name": "Romanian Deadlift",
+              "pattern": "hinge",
+              "prescription": "2 x 8",
               "detail": "RPE 6.",
               "cue": "",
+              "videoQuery": "romanian deadlift technique",
               "log": {
                 "fields": [
                   {
@@ -19771,11 +21303,69 @@ const PROGRAM = {
               }
             },
             {
-              "name": "Weighted Pull-up",
-              "pattern": "pullup",
-              "prescription": "3 x 5",
-              "detail": "RPE 6.",
+              "name": "Incline DB Press",
+              "pattern": "press",
+              "prescription": "3 x 8-10",
+              "detail": "Alternate sets with the face pull. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
               "cue": "",
+              "videoQuery": "incline db press technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Face Pull",
+              "pattern": "raise",
+              "prescription": "3 x 15",
+              "detail": "Alternate sets with the incline DB press. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "face pull technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Overhead Triceps Extension",
+              "pattern": "pushdown",
+              "prescription": "3 x 10-12",
+              "detail": "Alternate sets with the hammer curl. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "overhead triceps extension technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Hammer Curl",
+              "pattern": "curl",
+              "prescription": "3 x 10-12",
+              "detail": "Alternate sets with the overhead triceps extension. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "hammer curl technique",
               "log": {
                 "fields": [
                   {
@@ -19802,7 +21392,7 @@ const PROGRAM = {
           "dayName": "Saturday",
           "sessionType": "rest",
           "title": "Rest / Active Recovery",
-          "subtitle": "HYROX season done",
+          "subtitle": "Glasgow done. Next: Krak\u00f3w and the half",
           "blocks": [
             {
               "name": "Rest / Active Recovery",
@@ -19818,15 +21408,15 @@ const PROGRAM = {
           "dayName": "Sunday",
           "sessionType": "run",
           "title": "Easy Road Run",
-          "subtitle": "Half marathon block starts tomorrow",
+          "subtitle": "Half marathon and Krak\u00f3w block starts tomorrow",
           "blocks": [
             {
               "name": "Long Aerobic Run",
               "pattern": "run",
-              "prescription": "8 km (~46 min)",
+              "prescription": "9 km (~52 min)",
               "detail": "HR 135-150, usually 5:35-5:55/km for you. Up to 155 is OK in the last 20 min only.\nOutdoors on the road today, to rebuild tarmac durability.",
               "cue": "Time on feet. Finish feeling you could do 2 km more.",
-              "km": 8,
+              "km": 9,
               "hardKm": 0,
               "road": true,
               "log": {
@@ -19868,29 +21458,196 @@ const PROGRAM = {
     },
     {
       "weekNum": 34,
-      "phase": "Half Marathon - Build",
+      "phase": "Half Marathon + Pro Build",
       "dateRange": "Mar 22 - Mar 28",
       "runTarget": {
-        "km": 17.5,
+        "km": 21.5,
         "hardKm": 0,
-        "longKm": 8.5,
+        "longKm": 10,
         "easyPct": 100,
-        "z2Min": 90,
+        "z2Min": 110,
         "tag": ""
       },
       "days": [
         {
           "date": "2027-03-22",
           "dayName": "Monday",
-          "sessionType": "rest",
-          "title": "Rest / Active Recovery",
-          "subtitle": "After the long run",
+          "sessionType": "gym",
+          "title": "Upper Body",
+          "subtitle": "Legs rest after the long run",
           "blocks": [
             {
-              "name": "Rest / Active Recovery",
-              "pattern": "rest",
-              "prescription": "Full rest day",
-              "detail": "Full rest, or a 20-30 min easy walk plus the off-day mobility routine.",
+              "name": "Warm-Up",
+              "pattern": "run",
+              "prescription": "8-10 min",
+              "detail": "Easy bike or row, then dynamic mobility - leg swings, hip openers, ankle rocks.",
+              "cue": ""
+            },
+            {
+              "name": "Barbell Bench Press",
+              "pattern": "press",
+              "prescription": "4 x 6",
+              "detail": "RPE 7-8 - continue your established progression.\n2 min rest.",
+              "cue": "",
+              "videoQuery": "barbell bench press technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Weighted Pull-up",
+              "pattern": "pullup",
+              "prescription": "4 x 6-8",
+              "detail": "RPE 7-8.\n2 min rest.",
+              "cue": "",
+              "videoQuery": "weighted pull up technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "DB Shoulder Press",
+              "pattern": "press",
+              "prescription": "3 x 8-10",
+              "detail": "Stop 1-2 reps short of failure. Top number on every set? Add weight next time.\n90 s rest.",
+              "cue": "",
+              "videoQuery": "db shoulder press technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Seated Cable Row",
+              "pattern": "cablerow",
+              "prescription": "3 x 10",
+              "detail": "Stop 1-2 reps short of failure. Top number on every set? Add weight next time.\n90 s rest.",
+              "cue": "",
+              "videoQuery": "seated cable row technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Lateral Raise",
+              "pattern": "raise",
+              "prescription": "3 x 12-15",
+              "detail": "Alternate sets with the triceps pushdown. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "lateral raise technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Triceps Pushdown",
+              "pattern": "pushdown",
+              "prescription": "3 x 10-12",
+              "detail": "Alternate sets with the lateral raise. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "triceps pushdown technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "DB Shrug",
+              "pattern": "shrug",
+              "prescription": "3 x 12",
+              "detail": "Alternate sets with the incline DB curl. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "db shrug technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Incline DB Curl",
+              "pattern": "curl",
+              "prescription": "3 x 10-12",
+              "detail": "Alternate sets with the DB shrug. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "incline db curl technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Side Plank",
+              "pattern": "plank",
+              "prescription": "3 x 30-40 s /side",
+              "detail": "Straight line from ear to ankle. 30 s rest.",
+              "cue": "",
+              "videoQuery": "side plank technique"
+            },
+            {
+              "name": "Cool-Down + Mobility",
+              "pattern": "core",
+              "prescription": "8-10 min",
+              "detail": "Easy walk or spin, then static stretching - hips, hamstrings, shoulders.",
               "cue": ""
             }
           ]
@@ -19899,730 +21656,8 @@ const PROGRAM = {
           "date": "2027-03-23",
           "dayName": "Tuesday",
           "sessionType": "run",
-          "title": "Easy Run",
-          "subtitle": "All Zone 2 - road or treadmill",
-          "blocks": [
-            {
-              "name": "Easy Aerobic Run",
-              "pattern": "run",
-              "prescription": "5 km (~29 min)",
-              "detail": "HR 135-150, usually 5:35-5:55/km for you. Heart rate wins: over 150, slow down or walk until it drops.\nTreadmill at 1% is fine. Log the treadmill's distance - your watch reads long on a treadmill.",
-              "cue": "You should be able to talk in full sentences.",
-              "km": 5,
-              "hardKm": 0,
-              "log": {
-                "fields": [
-                  {
-                    "key": "distance",
-                    "label": "Distance",
-                    "placeholder": "km",
-                    "inputmode": "decimal",
-                    "unit": "km"
-                  },
-                  {
-                    "key": "mins",
-                    "label": "Time",
-                    "placeholder": "min",
-                    "inputmode": "decimal",
-                    "unit": " min"
-                  },
-                  {
-                    "key": "hr",
-                    "label": "Avg HR",
-                    "placeholder": "bpm",
-                    "inputmode": "numeric",
-                    "unit": "bpm"
-                  },
-                  {
-                    "key": "z2",
-                    "label": "Mins in Zone 2",
-                    "placeholder": "min",
-                    "inputmode": "decimal",
-                    "unit": " min in Z2"
-                  }
-                ]
-              }
-            },
-            {
-              "name": "Strides",
-              "pattern": "run",
-              "prescription": "5 x 20 sec",
-              "detail": "At the end of the run. Quick but relaxed, full recovery between.",
-              "cue": "Leg speed, not effort."
-            }
-          ]
-        },
-        {
-          "date": "2027-03-24",
-          "dayName": "Wednesday",
-          "sessionType": "gym",
-          "title": "Strength",
-          "subtitle": "Half marathon block",
-          "blocks": [
-            {
-              "name": "Warm-Up",
-              "pattern": "run",
-              "prescription": "8-10 min",
-              "detail": "Easy bike or row, then dynamic mobility - leg swings, hip openers, ankle rocks.",
-              "cue": ""
-            },
-            {
-              "name": "Back Squat",
-              "pattern": "squat",
-              "prescription": "3 x 5",
-              "detail": "RPE 7.",
-              "cue": "",
-              "videoQuery": "back squat technique",
-              "log": {
-                "fields": [
-                  {
-                    "key": "weight",
-                    "label": "Weight",
-                    "placeholder": "kg",
-                    "inputmode": "decimal",
-                    "unit": "kg"
-                  }
-                ]
-              }
-            },
-            {
-              "name": "Romanian Deadlift",
-              "pattern": "hinge",
-              "prescription": "3 x 6",
-              "detail": "RPE 7.",
-              "cue": "",
-              "videoQuery": "romanian deadlift technique",
-              "log": {
-                "fields": [
-                  {
-                    "key": "weight",
-                    "label": "Weight",
-                    "placeholder": "kg",
-                    "inputmode": "decimal",
-                    "unit": "kg"
-                  }
-                ]
-              }
-            },
-            {
-              "name": "Barbell Bench Press",
-              "pattern": "press",
-              "prescription": "3 x 6",
-              "detail": "RPE 7.",
-              "cue": "",
-              "videoQuery": "barbell bench press technique",
-              "log": {
-                "fields": [
-                  {
-                    "key": "weight",
-                    "label": "Weight",
-                    "placeholder": "kg",
-                    "inputmode": "decimal",
-                    "unit": "kg"
-                  }
-                ]
-              }
-            },
-            {
-              "name": "Weighted Pull-up",
-              "pattern": "pullup",
-              "prescription": "3 x 6",
-              "detail": "RPE 7.",
-              "cue": "",
-              "videoQuery": "weighted pull up technique",
-              "log": {
-                "fields": [
-                  {
-                    "key": "weight",
-                    "label": "Weight",
-                    "placeholder": "kg",
-                    "inputmode": "decimal",
-                    "unit": "kg"
-                  }
-                ]
-              }
-            },
-            {
-              "name": "Sled Pull - race load",
-              "pattern": "sledpull",
-              "prescription": "4 x 12.5m at 103 kg",
-              "detail": "Set-up: mark a 2 m box with tape or chalk at the pulling end.\nBefore you grip: front foot 15-20 cm behind the front line. Look down and check it.\nPull: sit back, long hand-over-hand. If you creep forward, stop, step back, re-grip.\nRest: one lane each with Simon, or 45 s solo.\nCount it: a lane is clean only if the front foot never touches the line.",
-              "cue": "Both race penalties (30 s and 15 s) were a front foot on the line. Clean beats fast.",
-              "videoQuery": "hyrox sled pull technique",
-              "log": {
-                "fields": [
-                  {
-                    "key": "weight",
-                    "label": "Load",
-                    "placeholder": "kg",
-                    "inputmode": "decimal",
-                    "unit": "kg"
-                  },
-                  {
-                    "key": "time",
-                    "label": "Time",
-                    "placeholder": "mm:ss",
-                    "inputmode": "numeric",
-                    "unit": ""
-                  },
-                  {
-                    "key": "clean",
-                    "label": "Clean lanes",
-                    "placeholder": "e.g. 6",
-                    "inputmode": "numeric",
-                    "unit": " clean"
-                  }
-                ]
-              }
-            },
-            {
-              "name": "Standing Calf Raise",
-              "pattern": "calf",
-              "prescription": "3 x 12",
-              "detail": "Heavy, 2 s pause at the top. Your insurance for the road miles.",
-              "cue": "",
-              "log": {
-                "fields": [
-                  {
-                    "key": "weight",
-                    "label": "Weight",
-                    "placeholder": "kg",
-                    "inputmode": "decimal",
-                    "unit": "kg"
-                  }
-                ]
-              }
-            },
-            {
-              "name": "Cool-Down + Mobility",
-              "pattern": "core",
-              "prescription": "8-10 min",
-              "detail": "Easy walk or spin, then static stretching - hips, hamstrings, shoulders.",
-              "cue": ""
-            }
-          ]
-        },
-        {
-          "date": "2027-03-25",
-          "dayName": "Thursday",
-          "sessionType": "run",
-          "title": "Easy Run",
-          "subtitle": "All Zone 2 - road or treadmill",
-          "blocks": [
-            {
-              "name": "Easy Aerobic Run",
-              "pattern": "run",
-              "prescription": "4 km (~23 min)",
-              "detail": "HR 135-150, usually 5:35-5:55/km for you. Heart rate wins: over 150, slow down or walk until it drops.\nTreadmill at 1% is fine. Log the treadmill's distance - your watch reads long on a treadmill.",
-              "cue": "You should be able to talk in full sentences.",
-              "km": 4,
-              "hardKm": 0,
-              "log": {
-                "fields": [
-                  {
-                    "key": "distance",
-                    "label": "Distance",
-                    "placeholder": "km",
-                    "inputmode": "decimal",
-                    "unit": "km"
-                  },
-                  {
-                    "key": "mins",
-                    "label": "Time",
-                    "placeholder": "min",
-                    "inputmode": "decimal",
-                    "unit": " min"
-                  },
-                  {
-                    "key": "hr",
-                    "label": "Avg HR",
-                    "placeholder": "bpm",
-                    "inputmode": "numeric",
-                    "unit": "bpm"
-                  },
-                  {
-                    "key": "z2",
-                    "label": "Mins in Zone 2",
-                    "placeholder": "min",
-                    "inputmode": "decimal",
-                    "unit": " min in Z2"
-                  }
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "date": "2027-03-26",
-          "dayName": "Friday",
-          "sessionType": "gym",
-          "title": "HYROX Upkeep",
-          "subtitle": "Station skills, legs kept fresh for Sunday",
-          "blocks": [
-            {
-              "name": "Warm-Up",
-              "pattern": "run",
-              "prescription": "8-10 min",
-              "detail": "Easy bike or row, then dynamic mobility - leg swings, hip openers, ankle rocks.",
-              "cue": ""
-            },
-            {
-              "name": "SkiErg",
-              "pattern": "skierg",
-              "prescription": "4 x 250m, 60 s rest",
-              "detail": "Race pace.",
-              "cue": "",
-              "log": {
-                "fields": [
-                  {
-                    "key": "power",
-                    "label": "Power Setting",
-                    "placeholder": "e.g. 8",
-                    "inputmode": "numeric",
-                    "unit": ""
-                  },
-                  {
-                    "key": "time",
-                    "label": "Time",
-                    "placeholder": "mm:ss",
-                    "inputmode": "numeric",
-                    "unit": ""
-                  }
-                ]
-              }
-            },
-            {
-              "name": "Sled Push - race load",
-              "pattern": "sledpush",
-              "prescription": "4 x 12.5m at 152 kg",
-              "detail": "Smooth, full rest.",
-              "cue": "Arms locked, hips low, short fast steps.",
-              "videoQuery": "hyrox sled push technique",
-              "log": {
-                "fields": [
-                  {
-                    "key": "weight",
-                    "label": "Load",
-                    "placeholder": "kg",
-                    "inputmode": "decimal",
-                    "unit": "kg"
-                  },
-                  {
-                    "key": "time",
-                    "label": "Time",
-                    "placeholder": "mm:ss",
-                    "inputmode": "numeric",
-                    "unit": ""
-                  }
-                ]
-              }
-            },
-            {
-              "name": "Sled Pull - clean resets under fatigue",
-              "pattern": "sledpull",
-              "prescription": "4 x 12.5m at 103 kg",
-              "detail": "Set-up: mark a 2 m box with tape or chalk at the pulling end.\nBefore every lane: 200 m hard row, then straight to the rope.\nBefore you grip: front foot 15-20 cm behind the front line. Look down and check it.\nMid-lane: let go once, take one breath, reset the foot, re-grip, finish.\nIf your foot touches the line, the lane doesn't count - repeat it.",
-              "cue": "The faults happen when you're tired, so practise the reset tired.",
-              "videoQuery": "hyrox sled pull technique",
-              "log": {
-                "fields": [
-                  {
-                    "key": "clean",
-                    "label": "Clean lanes",
-                    "placeholder": "e.g. 6",
-                    "inputmode": "numeric",
-                    "unit": " clean"
-                  },
-                  {
-                    "key": "time",
-                    "label": "Avg lane",
-                    "placeholder": "mm:ss",
-                    "inputmode": "numeric",
-                    "unit": ""
-                  }
-                ]
-              }
-            },
-            {
-              "name": "Wall Balls - big sets",
-              "pattern": "wallball",
-              "prescription": "3 x 25, 75 s rest",
-              "detail": "6 kg to the 3 m target. Every set unbroken.\nIf you have to drop the ball, take 5 breaths, finish the set and note where it broke.",
-              "cue": "Three races between 4:46 and 4:50. Bigger sets are what moves it.",
-              "videoQuery": "wall ball technique",
-              "log": {
-                "fields": [
-                  {
-                    "key": "bigset",
-                    "label": "Biggest unbroken set",
-                    "placeholder": "reps",
-                    "inputmode": "numeric",
-                    "unit": " reps"
-                  },
-                  {
-                    "key": "time",
-                    "label": "Total time",
-                    "placeholder": "mm:ss",
-                    "inputmode": "numeric",
-                    "unit": ""
-                  }
-                ]
-              }
-            },
-            {
-              "name": "Row into Farmers Carry",
-              "pattern": "carry",
-              "prescription": "3 x (250m row + 50m carry)",
-              "detail": "Row: 250 m at race pace.\nCarry: straight off the rower, 2 x 28-32 kg - heavier than the 24 kg you race with. No putting them down.\nRest: 75 s.",
-              "cue": "Birmingham 1:34, London 1:59. Get the grip back.",
-              "videoQuery": "farmers carry technique",
-              "log": {
-                "fields": [
-                  {
-                    "key": "weight",
-                    "label": "Per hand",
-                    "placeholder": "kg",
-                    "inputmode": "decimal",
-                    "unit": "kg"
-                  },
-                  {
-                    "key": "time",
-                    "label": "Avg 50 m",
-                    "placeholder": "mm:ss",
-                    "inputmode": "numeric",
-                    "unit": ""
-                  }
-                ]
-              }
-            },
-            {
-              "name": "Dead Bug",
-              "pattern": "deadbug",
-              "prescription": "3 x 8 /side",
-              "detail": "Lower back pressed into the floor.",
-              "cue": ""
-            },
-            {
-              "name": "Cool-Down + Mobility",
-              "pattern": "core",
-              "prescription": "8-10 min",
-              "detail": "Easy walk or spin, then static stretching - hips, hamstrings, shoulders.",
-              "cue": ""
-            }
-          ]
-        },
-        {
-          "date": "2027-03-27",
-          "dayName": "Saturday",
-          "sessionType": "rest",
-          "title": "Rest / Active Recovery",
-          "subtitle": "Fresh legs for the long run",
-          "blocks": [
-            {
-              "name": "Rest / Active Recovery",
-              "pattern": "rest",
-              "prescription": "Full rest day",
-              "detail": "Full rest, or a 20-30 min easy walk plus the off-day mobility routine.",
-              "cue": ""
-            }
-          ]
-        },
-        {
-          "date": "2027-03-28",
-          "dayName": "Sunday",
-          "sessionType": "run",
-          "title": "Long Road Run",
-          "subtitle": "Building back up after Glasgow",
-          "blocks": [
-            {
-              "name": "Long Aerobic Run",
-              "pattern": "run",
-              "prescription": "8.5 km (~49 min)",
-              "detail": "HR 135-150, usually 5:35-5:55/km for you. Up to 155 is OK in the last 20 min only.\nOutdoors on the road today, to rebuild tarmac durability.",
-              "cue": "Time on feet. Finish feeling you could do 2 km more.",
-              "km": 8.5,
-              "hardKm": 0,
-              "road": true,
-              "log": {
-                "fields": [
-                  {
-                    "key": "distance",
-                    "label": "Distance",
-                    "placeholder": "km",
-                    "inputmode": "decimal",
-                    "unit": "km"
-                  },
-                  {
-                    "key": "mins",
-                    "label": "Time",
-                    "placeholder": "min",
-                    "inputmode": "decimal",
-                    "unit": " min"
-                  },
-                  {
-                    "key": "hr",
-                    "label": "Avg HR",
-                    "placeholder": "bpm",
-                    "inputmode": "numeric",
-                    "unit": "bpm"
-                  },
-                  {
-                    "key": "z2",
-                    "label": "Mins in Zone 2",
-                    "placeholder": "min",
-                    "inputmode": "decimal",
-                    "unit": " min in Z2"
-                  }
-                ]
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "weekNum": 35,
-      "phase": "Half Marathon - Build",
-      "dateRange": "Mar 29 - Apr 4",
-      "runTarget": {
-        "km": 22.0,
-        "hardKm": 3,
-        "longKm": 10.5,
-        "easyPct": 86,
-        "z2Min": 95,
-        "tag": ""
-      },
-      "days": [
-        {
-          "date": "2027-03-29",
-          "dayName": "Monday",
-          "sessionType": "rest",
-          "title": "Rest / Active Recovery",
-          "subtitle": "After the long run",
-          "blocks": [
-            {
-              "name": "Rest / Active Recovery",
-              "pattern": "rest",
-              "prescription": "Full rest day",
-              "detail": "Full rest, or a 20-30 min easy walk plus the off-day mobility routine.",
-              "cue": ""
-            }
-          ]
-        },
-        {
-          "date": "2027-03-30",
-          "dayName": "Tuesday",
-          "sessionType": "run",
-          "title": "Threshold Run",
-          "subtitle": "The one faster run this week",
-          "blocks": [
-            {
-              "name": "Threshold Intervals",
-              "pattern": "run",
-              "prescription": "3 x 1km",
-              "detail": "Warm-up and cool-down: 3 km in total, HR under 150.\nReps: 4:35-4:45/km, HR 168-176.\nRecovery: 90 s easy jog.\nWhere: treadmill at 1%, or a flat road or track.",
-              "cue": "Controlled, not a race. The old 4:25-4:35 target was your 5-10 km race pace.",
-              "km": 6,
-              "hardKm": 3,
-              "log": {
-                "fields": [
-                  {
-                    "key": "time",
-                    "label": "Average rep",
-                    "placeholder": "mm:ss",
-                    "inputmode": "numeric",
-                    "unit": "",
-                    "parts": "ms"
-                  },
-                  {
-                    "key": "distance",
-                    "label": "Distance",
-                    "placeholder": "km",
-                    "inputmode": "decimal",
-                    "unit": "km"
-                  },
-                  {
-                    "key": "mins",
-                    "label": "Time",
-                    "placeholder": "min",
-                    "inputmode": "decimal",
-                    "unit": " min"
-                  },
-                  {
-                    "key": "hr",
-                    "label": "Avg HR",
-                    "placeholder": "bpm",
-                    "inputmode": "numeric",
-                    "unit": "bpm"
-                  },
-                  {
-                    "key": "z2",
-                    "label": "Mins in Zone 2",
-                    "placeholder": "min",
-                    "inputmode": "decimal",
-                    "unit": " min in Z2"
-                  }
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "date": "2027-03-31",
-          "dayName": "Wednesday",
-          "sessionType": "gym",
-          "title": "Strength",
-          "subtitle": "Half marathon block",
-          "blocks": [
-            {
-              "name": "Warm-Up",
-              "pattern": "run",
-              "prescription": "8-10 min",
-              "detail": "Easy bike or row, then dynamic mobility - leg swings, hip openers, ankle rocks.",
-              "cue": ""
-            },
-            {
-              "name": "Back Squat",
-              "pattern": "squat",
-              "prescription": "3 x 5",
-              "detail": "RPE 7-8.",
-              "cue": "",
-              "videoQuery": "back squat technique",
-              "log": {
-                "fields": [
-                  {
-                    "key": "weight",
-                    "label": "Weight",
-                    "placeholder": "kg",
-                    "inputmode": "decimal",
-                    "unit": "kg"
-                  }
-                ]
-              }
-            },
-            {
-              "name": "Romanian Deadlift",
-              "pattern": "hinge",
-              "prescription": "3 x 6",
-              "detail": "RPE 7.",
-              "cue": "",
-              "videoQuery": "romanian deadlift technique",
-              "log": {
-                "fields": [
-                  {
-                    "key": "weight",
-                    "label": "Weight",
-                    "placeholder": "kg",
-                    "inputmode": "decimal",
-                    "unit": "kg"
-                  }
-                ]
-              }
-            },
-            {
-              "name": "Barbell Bench Press",
-              "pattern": "press",
-              "prescription": "3 x 6",
-              "detail": "RPE 7.",
-              "cue": "",
-              "videoQuery": "barbell bench press technique",
-              "log": {
-                "fields": [
-                  {
-                    "key": "weight",
-                    "label": "Weight",
-                    "placeholder": "kg",
-                    "inputmode": "decimal",
-                    "unit": "kg"
-                  }
-                ]
-              }
-            },
-            {
-              "name": "Weighted Pull-up",
-              "pattern": "pullup",
-              "prescription": "3 x 6",
-              "detail": "RPE 7.",
-              "cue": "",
-              "videoQuery": "weighted pull up technique",
-              "log": {
-                "fields": [
-                  {
-                    "key": "weight",
-                    "label": "Weight",
-                    "placeholder": "kg",
-                    "inputmode": "decimal",
-                    "unit": "kg"
-                  }
-                ]
-              }
-            },
-            {
-              "name": "Sled Pull - race load",
-              "pattern": "sledpull",
-              "prescription": "4 x 12.5m at 103 kg",
-              "detail": "Set-up: mark a 2 m box with tape or chalk at the pulling end.\nBefore you grip: front foot 15-20 cm behind the front line. Look down and check it.\nPull: sit back, long hand-over-hand. If you creep forward, stop, step back, re-grip.\nRest: one lane each with Simon, or 45 s solo.\nCount it: a lane is clean only if the front foot never touches the line.",
-              "cue": "Both race penalties (30 s and 15 s) were a front foot on the line. Clean beats fast.",
-              "videoQuery": "hyrox sled pull technique",
-              "log": {
-                "fields": [
-                  {
-                    "key": "weight",
-                    "label": "Load",
-                    "placeholder": "kg",
-                    "inputmode": "decimal",
-                    "unit": "kg"
-                  },
-                  {
-                    "key": "time",
-                    "label": "Time",
-                    "placeholder": "mm:ss",
-                    "inputmode": "numeric",
-                    "unit": ""
-                  },
-                  {
-                    "key": "clean",
-                    "label": "Clean lanes",
-                    "placeholder": "e.g. 6",
-                    "inputmode": "numeric",
-                    "unit": " clean"
-                  }
-                ]
-              }
-            },
-            {
-              "name": "Standing Calf Raise",
-              "pattern": "calf",
-              "prescription": "3 x 12",
-              "detail": "Heavy, 2 s pause at the top. Your insurance for the road miles.",
-              "cue": "",
-              "log": {
-                "fields": [
-                  {
-                    "key": "weight",
-                    "label": "Weight",
-                    "placeholder": "kg",
-                    "inputmode": "decimal",
-                    "unit": "kg"
-                  }
-                ]
-              }
-            },
-            {
-              "name": "Cool-Down + Mobility",
-              "pattern": "core",
-              "prescription": "8-10 min",
-              "detail": "Easy walk or spin, then static stretching - hips, hamstrings, shoulders.",
-              "cue": ""
-            }
-          ]
-        },
-        {
-          "date": "2027-04-01",
-          "dayName": "Thursday",
-          "sessionType": "run",
-          "title": "Easy Run",
-          "subtitle": "All Zone 2 - road or treadmill",
+          "title": "Easy Run + Hill Sprints",
+          "subtitle": "Easy, then six short hills",
           "blocks": [
             {
               "name": "Easy Aerobic Run",
@@ -20664,38 +21699,15 @@ const PROGRAM = {
                   }
                 ]
               }
-            }
-          ]
-        },
-        {
-          "date": "2027-04-02",
-          "dayName": "Friday",
-          "sessionType": "gym",
-          "title": "HYROX Upkeep",
-          "subtitle": "Station skills, legs kept fresh for Sunday",
-          "blocks": [
-            {
-              "name": "Warm-Up",
-              "pattern": "run",
-              "prescription": "8-10 min",
-              "detail": "Easy bike or row, then dynamic mobility - leg swings, hip openers, ankle rocks.",
-              "cue": ""
             },
             {
-              "name": "SkiErg",
-              "pattern": "skierg",
-              "prescription": "4 x 250m, 60 s rest",
-              "detail": "Race pace.",
-              "cue": "",
+              "name": "Hill Sprints",
+              "pattern": "run",
+              "prescription": "6 x 20 sec",
+              "detail": "At the end of the run. A steep hill, or the treadmill at 8-10%.\nStrong, not flat out. Walk down, full recovery.",
+              "cue": "Leg drive for the sleds with very little pounding.",
               "log": {
                 "fields": [
-                  {
-                    "key": "power",
-                    "label": "Power Setting",
-                    "placeholder": "e.g. 8",
-                    "inputmode": "numeric",
-                    "unit": ""
-                  },
                   {
                     "key": "time",
                     "label": "Time",
@@ -20705,13 +21717,56 @@ const PROGRAM = {
                   }
                 ]
               }
+            }
+          ]
+        },
+        {
+          "date": "2027-03-24",
+          "dayName": "Wednesday",
+          "sessionType": "gym",
+          "title": "Pro Sleds + Legs",
+          "subtitle": "Krak\u00f3w build - Pro weights",
+          "blocks": [
+            {
+              "name": "Warm-Up",
+              "pattern": "run",
+              "prescription": "8-10 min",
+              "detail": "Easy bike or row, then dynamic mobility - leg swings, hip openers, ankle rocks.",
+              "cue": ""
             },
             {
-              "name": "Sled Push - race load",
+              "name": "Small Jumps",
+              "pattern": "pogo",
+              "prescription": "3 rounds",
+              "detail": "20 pogo hops, then 4 box jumps to a knee-high box. Step down, don't jump down.\nRest 60 s between rounds.",
+              "cue": "Quick feet, soft landings. This is for running economy, not fitness.",
+              "videoQuery": "pogo hops box jump technique"
+            },
+            {
+              "name": "Back Squat",
+              "pattern": "squat",
+              "prescription": "3 x 5",
+              "detail": "RPE 7.\n2 min rest.",
+              "cue": "",
+              "videoQuery": "back squat technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Sled Push - Pro",
               "pattern": "sledpush",
-              "prescription": "4 x 12.5m at 152 kg",
-              "detail": "Smooth, full rest.",
-              "cue": "Arms locked, hips low, short fast steps.",
+              "prescription": "4 x 12.5m at 177 kg",
+              "detail": "2 min rest.\nGym sleds and floors differ. If it stops dead, take 10-20 kg off and keep it moving.",
+              "cue": "Arms locked, hips low, short fast steps. Krak\u00f3w is 202 kg.",
               "videoQuery": "hyrox sled push technique",
               "log": {
                 "fields": [
@@ -20733,9 +21788,217 @@ const PROGRAM = {
               }
             },
             {
+              "name": "Sled Pull - Pro",
+              "pattern": "sledpull",
+              "prescription": "4 x 12.5m at 128 kg",
+              "detail": "Set-up: mark a 2 m box with tape or chalk at the pulling end.\nBefore you grip: front foot 15-20 cm behind the front line. Look down and check it.\n2 min rest.\nGym sleds and floors differ. If it stops dead, take 10-20 kg off and keep it moving.",
+              "cue": "Heavier rope, same feet. A lane only counts if it's clean.",
+              "videoQuery": "hyrox sled pull technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Load",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  },
+                  {
+                    "key": "time",
+                    "label": "Time",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  },
+                  {
+                    "key": "clean",
+                    "label": "Clean lanes",
+                    "placeholder": "e.g. 6",
+                    "inputmode": "numeric",
+                    "unit": " clean"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Sandbag Lunges - Pro",
+              "pattern": "lunge",
+              "prescription": "3 x 25m at 30 kg",
+              "detail": "Steady rhythm, knee kisses the floor. 2 min rest.",
+              "cue": "30 kg, up from 20. Stay tall.",
+              "videoQuery": "hyrox sandbag lunges technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Load",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  },
+                  {
+                    "key": "time",
+                    "label": "Time",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Trap-Bar Deadlift",
+              "pattern": "hinge",
+              "prescription": "3 x 4",
+              "detail": "RPE 7-8. Push the floor away.\n2 min rest.",
+              "cue": "Hip drive for the 153 kg sled pull.",
+              "videoQuery": "trap bar deadlift technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Bent-Knee Calf Raise",
+              "pattern": "calf",
+              "prescription": "3 x 12-15",
+              "detail": "Seated machine, or standing with soft knees. 2 s pause at the top.",
+              "cue": "Works the deep calf that takes the load when you run.",
+              "videoQuery": "seated calf raise technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Cool-Down + Mobility",
+              "pattern": "core",
+              "prescription": "8-10 min",
+              "detail": "Easy walk or spin, then static stretching - hips, hamstrings, shoulders.",
+              "cue": ""
+            }
+          ]
+        },
+        {
+          "date": "2027-03-25",
+          "dayName": "Thursday",
+          "sessionType": "run",
+          "title": "Easy Run",
+          "subtitle": "All Zone 2 - road or treadmill",
+          "blocks": [
+            {
+              "name": "Easy Aerobic Run",
+              "pattern": "run",
+              "prescription": "6 km (~34 min)",
+              "detail": "HR 135-150, usually 5:35-5:55/km for you. Heart rate wins: over 150, slow down or walk until it drops.\nTreadmill at 1% is fine. Log the treadmill's distance - your watch reads long on a treadmill.",
+              "cue": "You should be able to talk in full sentences.",
+              "km": 6,
+              "hardKm": 0,
+              "log": {
+                "fields": [
+                  {
+                    "key": "distance",
+                    "label": "Distance",
+                    "placeholder": "km",
+                    "inputmode": "decimal",
+                    "unit": "km"
+                  },
+                  {
+                    "key": "mins",
+                    "label": "Time",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min"
+                  },
+                  {
+                    "key": "hr",
+                    "label": "Avg HR",
+                    "placeholder": "bpm",
+                    "inputmode": "numeric",
+                    "unit": "bpm"
+                  },
+                  {
+                    "key": "z2",
+                    "label": "Mins in Zone 2",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min in Z2"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "date": "2027-03-26",
+          "dayName": "Friday",
+          "sessionType": "gym",
+          "title": "Pro Station Relays + Upper Body",
+          "subtitle": "Pro weights, short and fast",
+          "blocks": [
+            {
+              "name": "Warm-Up",
+              "pattern": "run",
+              "prescription": "8-10 min",
+              "detail": "Easy bike or row, then dynamic mobility - leg swings, hip openers, ankle rocks.",
+              "cue": ""
+            },
+            {
+              "name": "SkiErg Relay - Pro",
+              "pattern": "skierg",
+              "prescription": "3 x 200m, 50 s rest",
+              "detail": "This is your share of one full station. The rests are your partner's turns.\nClock: start to finish, rests included. No target yet, so log it and beat it next time.",
+              "cue": "Long pull from the hips, not the arms.",
+              "videoQuery": "skierg technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "time",
+                    "label": "Total, with rests",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Burpee Relay - Pro",
+              "pattern": "burpee",
+              "prescription": "20m + 15m + 15m, 35 s rest",
+              "detail": "This is your share of one full station. The rests are your partner's turns.\nClock: start to finish, rests included. No target yet, so log it and beat it next time.",
+              "cue": "Low and quick. Rhythm beats distance.",
+              "videoQuery": "hyrox burpee broad jump technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "time",
+                    "label": "Total, with rests",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  }
+                ]
+              }
+            },
+            {
               "name": "Sled Pull - clean resets under fatigue",
               "pattern": "sledpull",
-              "prescription": "4 x 12.5m at 103 kg",
+              "prescription": "3 x 12.5m at 103 kg",
               "detail": "Set-up: mark a 2 m box with tape or chalk at the pulling end.\nBefore every lane: 200 m hard row, then straight to the rope.\nBefore you grip: front foot 15-20 cm behind the front line. Look down and check it.\nMid-lane: let go once, take one breath, reset the foot, re-grip, finish.\nIf your foot touches the line, the lane doesn't count - repeat it.",
               "cue": "The faults happen when you're tired, so practise the reset tired.",
               "videoQuery": "hyrox sled pull technique",
@@ -20759,53 +22022,334 @@ const PROGRAM = {
               }
             },
             {
-              "name": "Wall Balls - big sets",
-              "pattern": "wallball",
-              "prescription": "3 x 25, 75 s rest",
-              "detail": "6 kg to the 3 m target. Every set unbroken.\nIf you have to drop the ball, take 5 breaths, finish the set and note where it broke.",
-              "cue": "Three races between 4:46 and 4:50. Bigger sets are what moves it.",
-              "videoQuery": "wall ball technique",
+              "name": "Incline DB Press",
+              "pattern": "press",
+              "prescription": "3 x 8-10",
+              "detail": "Alternate sets with the face pull. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "incline db press technique",
               "log": {
                 "fields": [
                   {
-                    "key": "bigset",
-                    "label": "Biggest unbroken set",
-                    "placeholder": "reps",
-                    "inputmode": "numeric",
-                    "unit": " reps"
-                  },
-                  {
-                    "key": "time",
-                    "label": "Total time",
-                    "placeholder": "mm:ss",
-                    "inputmode": "numeric",
-                    "unit": ""
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
                   }
                 ]
               }
             },
             {
-              "name": "Row into Farmers Carry",
-              "pattern": "carry",
-              "prescription": "3 x (250m row + 50m carry)",
-              "detail": "Row: 250 m at race pace.\nCarry: straight off the rower, 2 x 28-32 kg - heavier than the 24 kg you race with. No putting them down.\nRest: 75 s.",
-              "cue": "Birmingham 1:34, London 1:59. Get the grip back.",
-              "videoQuery": "farmers carry technique",
+              "name": "Face Pull",
+              "pattern": "raise",
+              "prescription": "3 x 15",
+              "detail": "Alternate sets with the incline DB press. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "face pull technique",
               "log": {
                 "fields": [
                   {
                     "key": "weight",
-                    "label": "Per hand",
+                    "label": "Weight",
                     "placeholder": "kg",
                     "inputmode": "decimal",
                     "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Overhead Triceps Extension",
+              "pattern": "pushdown",
+              "prescription": "3 x 10-12",
+              "detail": "Alternate sets with the hammer curl. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "overhead triceps extension technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Hammer Curl",
+              "pattern": "curl",
+              "prescription": "3 x 10-12",
+              "detail": "Alternate sets with the overhead triceps extension. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "hammer curl technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Cool-Down + Mobility",
+              "pattern": "core",
+              "prescription": "8-10 min",
+              "detail": "Easy walk or spin, then static stretching - hips, hamstrings, shoulders.",
+              "cue": ""
+            }
+          ]
+        },
+        {
+          "date": "2027-03-27",
+          "dayName": "Saturday",
+          "sessionType": "rest",
+          "title": "Rest / Active Recovery",
+          "subtitle": "Fresh legs for the long run",
+          "blocks": [
+            {
+              "name": "Rest / Active Recovery",
+              "pattern": "rest",
+              "prescription": "Full rest day",
+              "detail": "Full rest, or a 20-30 min easy walk plus the off-day mobility routine.",
+              "cue": ""
+            }
+          ]
+        },
+        {
+          "date": "2027-03-28",
+          "dayName": "Sunday",
+          "sessionType": "run",
+          "title": "Long Road Run",
+          "subtitle": "Building back up after Glasgow",
+          "blocks": [
+            {
+              "name": "Long Aerobic Run",
+              "pattern": "run",
+              "prescription": "10 km (~58 min)",
+              "detail": "HR 135-150, usually 5:35-5:55/km for you. Up to 155 is OK in the last 20 min only.\nOutdoors on the road today, to rebuild tarmac durability.",
+              "cue": "Time on feet. Finish feeling you could do 2 km more.",
+              "km": 10,
+              "hardKm": 0,
+              "road": true,
+              "log": {
+                "fields": [
+                  {
+                    "key": "distance",
+                    "label": "Distance",
+                    "placeholder": "km",
+                    "inputmode": "decimal",
+                    "unit": "km"
                   },
                   {
-                    "key": "time",
-                    "label": "Avg 50 m",
-                    "placeholder": "mm:ss",
+                    "key": "mins",
+                    "label": "Time",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min"
+                  },
+                  {
+                    "key": "hr",
+                    "label": "Avg HR",
+                    "placeholder": "bpm",
                     "inputmode": "numeric",
-                    "unit": ""
+                    "unit": "bpm"
+                  },
+                  {
+                    "key": "z2",
+                    "label": "Mins in Zone 2",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min in Z2"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "weekNum": 35,
+      "phase": "Half Marathon + Pro Build",
+      "dateRange": "Mar 29 - Apr 4",
+      "runTarget": {
+        "km": 25.7,
+        "hardKm": 4.2,
+        "longKm": 11.5,
+        "easyPct": 84,
+        "z2Min": 110,
+        "tag": ""
+      },
+      "days": [
+        {
+          "date": "2027-03-29",
+          "dayName": "Monday",
+          "sessionType": "gym",
+          "title": "Upper Body",
+          "subtitle": "Legs rest after the long run",
+          "blocks": [
+            {
+              "name": "Warm-Up",
+              "pattern": "run",
+              "prescription": "8-10 min",
+              "detail": "Easy bike or row, then dynamic mobility - leg swings, hip openers, ankle rocks.",
+              "cue": ""
+            },
+            {
+              "name": "Push Press",
+              "pattern": "press",
+              "prescription": "4 x 5",
+              "detail": "RPE 7-8 - continue your established progression.\n2 min rest.",
+              "cue": "",
+              "videoQuery": "push press technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Weighted Pull-up",
+              "pattern": "pullup",
+              "prescription": "4 x 6-8",
+              "detail": "RPE 7-8.\n2 min rest.",
+              "cue": "",
+              "videoQuery": "weighted pull up technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "DB Bench Press",
+              "pattern": "press",
+              "prescription": "3 x 8-10",
+              "detail": "Stop 1-2 reps short of failure. Top number on every set? Add weight next time.\n90 s rest.",
+              "cue": "",
+              "videoQuery": "db bench press technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Seated Cable Row",
+              "pattern": "cablerow",
+              "prescription": "3 x 10",
+              "detail": "Stop 1-2 reps short of failure. Top number on every set? Add weight next time.\n90 s rest.",
+              "cue": "",
+              "videoQuery": "seated cable row technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Lateral Raise",
+              "pattern": "raise",
+              "prescription": "3 x 12-15",
+              "detail": "Alternate sets with the triceps pushdown. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "lateral raise technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Triceps Pushdown",
+              "pattern": "pushdown",
+              "prescription": "3 x 10-12",
+              "detail": "Alternate sets with the lateral raise. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "triceps pushdown technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "DB Shrug",
+              "pattern": "shrug",
+              "prescription": "3 x 12",
+              "detail": "Alternate sets with the incline DB curl. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "db shrug technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Incline DB Curl",
+              "pattern": "curl",
+              "prescription": "3 x 10-12",
+              "detail": "Alternate sets with the DB shrug. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "incline db curl technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
                   }
                 ]
               }
@@ -20816,6 +22360,441 @@ const PROGRAM = {
               "prescription": "3 x 8 /side",
               "detail": "Lower back pressed into the floor.",
               "cue": ""
+            },
+            {
+              "name": "Cool-Down + Mobility",
+              "pattern": "core",
+              "prescription": "8-10 min",
+              "detail": "Easy walk or spin, then static stretching - hips, hamstrings, shoulders.",
+              "cue": ""
+            }
+          ]
+        },
+        {
+          "date": "2027-03-30",
+          "dayName": "Tuesday",
+          "sessionType": "run",
+          "title": "Steady Tempo Run",
+          "subtitle": "The one faster run this week",
+          "blocks": [
+            {
+              "name": "Steady Tempo",
+              "pattern": "run",
+              "prescription": "20 min at 4:45-4:50/km",
+              "detail": "Warm-up and cool-down: 3 km in total, HR under 150.\nThe 20 min: 4:45-4:50/km without stopping, HR 165-173. That's about 4.2 km.\nWhere: on the road if you can.",
+              "cue": "Hard but steady. You should finish knowing you had 5 more minutes.",
+              "km": 7.2,
+              "hardKm": 4.2,
+              "log": {
+                "fields": [
+                  {
+                    "key": "distance",
+                    "label": "Distance",
+                    "placeholder": "km",
+                    "inputmode": "decimal",
+                    "unit": "km"
+                  },
+                  {
+                    "key": "mins",
+                    "label": "Time",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min"
+                  },
+                  {
+                    "key": "hr",
+                    "label": "Avg HR",
+                    "placeholder": "bpm",
+                    "inputmode": "numeric",
+                    "unit": "bpm"
+                  },
+                  {
+                    "key": "z2",
+                    "label": "Mins in Zone 2",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min in Z2"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "date": "2027-03-31",
+          "dayName": "Wednesday",
+          "sessionType": "gym",
+          "title": "Pro Sleds + Legs",
+          "subtitle": "Krak\u00f3w build - Pro weights",
+          "blocks": [
+            {
+              "name": "Warm-Up",
+              "pattern": "run",
+              "prescription": "8-10 min",
+              "detail": "Easy bike or row, then dynamic mobility - leg swings, hip openers, ankle rocks.",
+              "cue": ""
+            },
+            {
+              "name": "Small Jumps",
+              "pattern": "pogo",
+              "prescription": "3 rounds",
+              "detail": "20 pogo hops, then 4 box jumps to a knee-high box. Step down, don't jump down.\nRest 60 s between rounds.",
+              "cue": "Quick feet, soft landings. This is for running economy, not fitness.",
+              "videoQuery": "pogo hops box jump technique"
+            },
+            {
+              "name": "Back Squat",
+              "pattern": "squat",
+              "prescription": "3 x 5",
+              "detail": "RPE 7-8.\n2 min rest.",
+              "cue": "",
+              "videoQuery": "back squat technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Sled Push - Pro",
+              "pattern": "sledpush",
+              "prescription": "4 x 12.5m at 192 kg",
+              "detail": "2 min rest.\nGym sleds and floors differ. If it stops dead, take 10-20 kg off and keep it moving.",
+              "cue": "Arms locked, hips low, short fast steps. Krak\u00f3w is 202 kg.",
+              "videoQuery": "hyrox sled push technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Load",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  },
+                  {
+                    "key": "time",
+                    "label": "Time",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Sled Pull - Pro",
+              "pattern": "sledpull",
+              "prescription": "4 x 12.5m at 143 kg",
+              "detail": "Set-up: mark a 2 m box with tape or chalk at the pulling end.\nBefore you grip: front foot 15-20 cm behind the front line. Look down and check it.\n2 min rest.\nGym sleds and floors differ. If it stops dead, take 10-20 kg off and keep it moving.",
+              "cue": "Heavier rope, same feet. A lane only counts if it's clean.",
+              "videoQuery": "hyrox sled pull technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Load",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  },
+                  {
+                    "key": "time",
+                    "label": "Time",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  },
+                  {
+                    "key": "clean",
+                    "label": "Clean lanes",
+                    "placeholder": "e.g. 6",
+                    "inputmode": "numeric",
+                    "unit": " clean"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Sandbag Lunges - Pro",
+              "pattern": "lunge",
+              "prescription": "3 x 25m at 30 kg",
+              "detail": "Steady rhythm, knee kisses the floor. 2 min rest.",
+              "cue": "30 kg, up from 20. Stay tall.",
+              "videoQuery": "hyrox sandbag lunges technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Load",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  },
+                  {
+                    "key": "time",
+                    "label": "Time",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Trap-Bar Deadlift",
+              "pattern": "hinge",
+              "prescription": "3 x 4",
+              "detail": "RPE 7-8. Push the floor away.\n2 min rest.",
+              "cue": "Hip drive for the 153 kg sled pull.",
+              "videoQuery": "trap bar deadlift technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Standing Calf Raise",
+              "pattern": "calf",
+              "prescription": "3 x 12",
+              "detail": "Heavy, 2 s pause at the top. Protects the calves and Achilles.",
+              "cue": "",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Cool-Down + Mobility",
+              "pattern": "core",
+              "prescription": "8-10 min",
+              "detail": "Easy walk or spin, then static stretching - hips, hamstrings, shoulders.",
+              "cue": ""
+            }
+          ]
+        },
+        {
+          "date": "2027-04-01",
+          "dayName": "Thursday",
+          "sessionType": "run",
+          "title": "Easy Run",
+          "subtitle": "All Zone 2 - road or treadmill",
+          "blocks": [
+            {
+              "name": "Easy Aerobic Run",
+              "pattern": "run",
+              "prescription": "7 km (~40 min)",
+              "detail": "HR 135-150, usually 5:35-5:55/km for you. Heart rate wins: over 150, slow down or walk until it drops.\nTreadmill at 1% is fine. Log the treadmill's distance - your watch reads long on a treadmill.",
+              "cue": "You should be able to talk in full sentences.",
+              "km": 7,
+              "hardKm": 0,
+              "log": {
+                "fields": [
+                  {
+                    "key": "distance",
+                    "label": "Distance",
+                    "placeholder": "km",
+                    "inputmode": "decimal",
+                    "unit": "km"
+                  },
+                  {
+                    "key": "mins",
+                    "label": "Time",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min"
+                  },
+                  {
+                    "key": "hr",
+                    "label": "Avg HR",
+                    "placeholder": "bpm",
+                    "inputmode": "numeric",
+                    "unit": "bpm"
+                  },
+                  {
+                    "key": "z2",
+                    "label": "Mins in Zone 2",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min in Z2"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "date": "2027-04-02",
+          "dayName": "Friday",
+          "sessionType": "gym",
+          "title": "Pro Station Relays + Upper Body",
+          "subtitle": "Pro weights, short and fast",
+          "blocks": [
+            {
+              "name": "Warm-Up",
+              "pattern": "run",
+              "prescription": "8-10 min",
+              "detail": "Easy bike or row, then dynamic mobility - leg swings, hip openers, ankle rocks.",
+              "cue": ""
+            },
+            {
+              "name": "Row Relay - Pro",
+              "pattern": "rowerg",
+              "prescription": "2 x 300m, 110 s rest",
+              "detail": "This is your share of one full station. The rests are your partner's turns.\nClock: start to finish, rests included. No target yet, so log it and beat it next time.",
+              "cue": "Get off the rower fast. That exit cost you 48 s in Cardiff.",
+              "videoQuery": "rowing machine technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "time",
+                    "label": "Total, with rests",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Wall Ball Relay - Pro",
+              "pattern": "wallball",
+              "prescription": "6 x 10 reps, 22 s rest",
+              "detail": "This is your share of one full station. The rests are your partner's turns.\nKit: 9 kg, 3 m target.\nClock: start to finish, rests included. No target yet, so log it and beat it next time.",
+              "cue": "Fast, clean sets. Never go near failure.",
+              "videoQuery": "wall ball technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "time",
+                    "label": "Total, with rests",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Sled Pull - clean resets under fatigue",
+              "pattern": "sledpull",
+              "prescription": "3 x 12.5m at 103 kg",
+              "detail": "Set-up: mark a 2 m box with tape or chalk at the pulling end.\nBefore every lane: 200 m hard row, then straight to the rope.\nBefore you grip: front foot 15-20 cm behind the front line. Look down and check it.\nMid-lane: let go once, take one breath, reset the foot, re-grip, finish.\nIf your foot touches the line, the lane doesn't count - repeat it.",
+              "cue": "The faults happen when you're tired, so practise the reset tired.",
+              "videoQuery": "hyrox sled pull technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "clean",
+                    "label": "Clean lanes",
+                    "placeholder": "e.g. 6",
+                    "inputmode": "numeric",
+                    "unit": " clean"
+                  },
+                  {
+                    "key": "time",
+                    "label": "Avg lane",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Weighted Dip",
+              "pattern": "dip",
+              "prescription": "3 x 8-10",
+              "detail": "Alternate sets with the face pull. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "weighted dip technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Face Pull",
+              "pattern": "raise",
+              "prescription": "3 x 15",
+              "detail": "Alternate sets with the weighted dip. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "face pull technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Lateral Raise",
+              "pattern": "raise",
+              "prescription": "3 x 12-15",
+              "detail": "Alternate sets with the EZ-Bar curl. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "lateral raise technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "EZ-Bar Curl",
+              "pattern": "curl",
+              "prescription": "3 x 10-12",
+              "detail": "Alternate sets with the lateral raise. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "ez-bar curl technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
             },
             {
               "name": "Cool-Down + Mobility",
@@ -20852,10 +22831,10 @@ const PROGRAM = {
             {
               "name": "Long Aerobic Run",
               "pattern": "run",
-              "prescription": "10.5 km (~60 min)",
+              "prescription": "11.5 km (~66 min)",
               "detail": "HR 135-150, usually 5:35-5:55/km for you. Up to 155 is OK in the last 20 min only.\nOutdoors on the road today, to rebuild tarmac durability.",
               "cue": "Time on feet. Finish feeling you could do 2 km more.",
-              "km": 10.5,
+              "km": 11.5,
               "hardKm": 0,
               "road": true,
               "log": {
@@ -20897,29 +22876,207 @@ const PROGRAM = {
     },
     {
       "weekNum": 36,
-      "phase": "Half Marathon - Build",
+      "phase": "Half Marathon + Pro Build",
       "dateRange": "Apr 5 - Apr 11",
       "runTarget": {
-        "km": 28.0,
+        "km": 29,
         "hardKm": 4,
-        "longKm": 12.5,
+        "longKm": 13,
         "easyPct": 86,
-        "z2Min": 120,
+        "z2Min": 125,
         "tag": ""
       },
       "days": [
         {
           "date": "2027-04-05",
           "dayName": "Monday",
-          "sessionType": "rest",
-          "title": "Rest / Active Recovery",
-          "subtitle": "After the long run",
+          "sessionType": "gym",
+          "title": "Upper Body",
+          "subtitle": "Legs rest after the long run",
           "blocks": [
             {
-              "name": "Rest / Active Recovery",
-              "pattern": "rest",
-              "prescription": "Full rest day",
-              "detail": "Full rest, or a 20-30 min easy walk plus the off-day mobility routine.",
+              "name": "Warm-Up",
+              "pattern": "run",
+              "prescription": "8-10 min",
+              "detail": "Easy bike or row, then dynamic mobility - leg swings, hip openers, ankle rocks.",
+              "cue": ""
+            },
+            {
+              "name": "Barbell Bench Press",
+              "pattern": "press",
+              "prescription": "4 x 6",
+              "detail": "RPE 7-8 - continue your established progression.\n2 min rest.",
+              "cue": "",
+              "videoQuery": "barbell bench press technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Weighted Pull-up",
+              "pattern": "pullup",
+              "prescription": "4 x 6-8",
+              "detail": "RPE 7-8.\n2 min rest.",
+              "cue": "",
+              "videoQuery": "weighted pull up technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "DB Shoulder Press",
+              "pattern": "press",
+              "prescription": "3 x 8-10",
+              "detail": "Stop 1-2 reps short of failure. Top number on every set? Add weight next time.\n90 s rest.",
+              "cue": "",
+              "videoQuery": "db shoulder press technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Seated Cable Row",
+              "pattern": "cablerow",
+              "prescription": "3 x 10",
+              "detail": "Stop 1-2 reps short of failure. Top number on every set? Add weight next time.\n90 s rest.",
+              "cue": "",
+              "videoQuery": "seated cable row technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Lateral Raise",
+              "pattern": "raise",
+              "prescription": "3 x 12-15",
+              "detail": "Alternate sets with the triceps pushdown. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "lateral raise technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Triceps Pushdown",
+              "pattern": "pushdown",
+              "prescription": "3 x 10-12",
+              "detail": "Alternate sets with the lateral raise. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "triceps pushdown technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "DB Shrug",
+              "pattern": "shrug",
+              "prescription": "3 x 12",
+              "detail": "Alternate sets with the incline DB curl. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "db shrug technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Incline DB Curl",
+              "pattern": "curl",
+              "prescription": "3 x 10-12",
+              "detail": "Alternate sets with the DB shrug. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "incline db curl technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Suitcase Carry",
+              "pattern": "carry",
+              "prescription": "3 x 40m /side",
+              "detail": "One heavy kettlebell, stand dead straight. 45 s rest.",
+              "cue": "Don't lean. Your side does the work.",
+              "videoQuery": "suitcase carry technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Cool-Down + Mobility",
+              "pattern": "core",
+              "prescription": "8-10 min",
+              "detail": "Easy walk or spin, then static stretching - hips, hamstrings, shoulders.",
               "cue": ""
             }
           ]
@@ -20935,9 +23092,9 @@ const PROGRAM = {
               "name": "Half Marathon Pace",
               "pattern": "run",
               "prescription": "2 x 2km",
-              "detail": "Warm-up and cool-down: 3 km in total, HR under 150.\nPace: 4:55-4:58/km, HR 165-172.\nRecovery: 2 min easy jog.\nWhere: on the road - you race on tarmac. Only use a treadmill (1%) if it's dark or icy.",
+              "detail": "Warm-up and cool-down: 4 km in total, HR under 150.\nPace: 4:55-4:58/km, HR 165-172.\nRecovery: 2 min easy jog.\nWhere: on the road - you race on tarmac. Only use a treadmill (1%) if it's dark or icy.",
               "cue": "Sub-1:45 needs 4:58/km. Learn what it feels like.",
-              "km": 7,
+              "km": 8,
               "hardKm": 4,
               "road": true,
               "log": {
@@ -20987,8 +23144,8 @@ const PROGRAM = {
           "date": "2027-04-07",
           "dayName": "Wednesday",
           "sessionType": "gym",
-          "title": "Strength + Easy Run",
-          "subtitle": "Half marathon block",
+          "title": "Pro Sleds + Legs",
+          "subtitle": "Krak\u00f3w build - Pro weights",
           "blocks": [
             {
               "name": "Warm-Up",
@@ -20998,10 +23155,18 @@ const PROGRAM = {
               "cue": ""
             },
             {
+              "name": "Small Jumps",
+              "pattern": "pogo",
+              "prescription": "3 rounds",
+              "detail": "20 pogo hops, then 4 box jumps to a knee-high box. Step down, don't jump down.\nRest 60 s between rounds.",
+              "cue": "Quick feet, soft landings. This is for running economy, not fitness.",
+              "videoQuery": "pogo hops box jump technique"
+            },
+            {
               "name": "Back Squat",
               "pattern": "squat",
-              "prescription": "4 x 4",
-              "detail": "RPE 8.",
+              "prescription": "3 x 4",
+              "detail": "RPE 7-8.\n2 min rest.",
               "cue": "",
               "videoQuery": "back squat technique",
               "log": {
@@ -21017,68 +23182,37 @@ const PROGRAM = {
               }
             },
             {
-              "name": "Romanian Deadlift",
-              "pattern": "hinge",
-              "prescription": "3 x 6",
-              "detail": "RPE 7.",
-              "cue": "",
-              "videoQuery": "romanian deadlift technique",
+              "name": "Sled Push - Pro",
+              "pattern": "sledpush",
+              "prescription": "4 x 12.5m at 202 kg",
+              "detail": "2 min rest.\nGym sleds and floors differ. If it stops dead, take 10-20 kg off and keep it moving.",
+              "cue": "Arms locked, hips low, short fast steps. Krak\u00f3w is 202 kg.",
+              "videoQuery": "hyrox sled push technique",
               "log": {
                 "fields": [
                   {
                     "key": "weight",
-                    "label": "Weight",
+                    "label": "Load",
                     "placeholder": "kg",
                     "inputmode": "decimal",
                     "unit": "kg"
+                  },
+                  {
+                    "key": "time",
+                    "label": "Time",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
                   }
                 ]
               }
             },
             {
-              "name": "Barbell Bench Press",
-              "pattern": "press",
-              "prescription": "3 x 6",
-              "detail": "RPE 7.",
-              "cue": "",
-              "videoQuery": "barbell bench press technique",
-              "log": {
-                "fields": [
-                  {
-                    "key": "weight",
-                    "label": "Weight",
-                    "placeholder": "kg",
-                    "inputmode": "decimal",
-                    "unit": "kg"
-                  }
-                ]
-              }
-            },
-            {
-              "name": "Weighted Pull-up",
-              "pattern": "pullup",
-              "prescription": "3 x 6",
-              "detail": "RPE 7.",
-              "cue": "",
-              "videoQuery": "weighted pull up technique",
-              "log": {
-                "fields": [
-                  {
-                    "key": "weight",
-                    "label": "Weight",
-                    "placeholder": "kg",
-                    "inputmode": "decimal",
-                    "unit": "kg"
-                  }
-                ]
-              }
-            },
-            {
-              "name": "Sled Pull - race load",
+              "name": "Sled Pull - Pro",
               "pattern": "sledpull",
-              "prescription": "4 x 12.5m at 103 kg",
-              "detail": "Set-up: mark a 2 m box with tape or chalk at the pulling end.\nBefore you grip: front foot 15-20 cm behind the front line. Look down and check it.\nPull: sit back, long hand-over-hand. If you creep forward, stop, step back, re-grip.\nRest: one lane each with Simon, or 45 s solo.\nCount it: a lane is clean only if the front foot never touches the line.",
-              "cue": "Both race penalties (30 s and 15 s) were a front foot on the line. Clean beats fast.",
+              "prescription": "4 x 12.5m at 153 kg",
+              "detail": "Set-up: mark a 2 m box with tape or chalk at the pulling end.\nBefore you grip: front foot 15-20 cm behind the front line. Look down and check it.\n2 min rest.\nGym sleds and floors differ. If it stops dead, take 10-20 kg off and keep it moving.",
+              "cue": "Heavier rope, same feet. A lane only counts if it's clean.",
               "videoQuery": "hyrox sled pull technique",
               "log": {
                 "fields": [
@@ -21107,11 +23241,38 @@ const PROGRAM = {
               }
             },
             {
-              "name": "Standing Calf Raise",
-              "pattern": "calf",
-              "prescription": "3 x 12",
-              "detail": "Heavy, 2 s pause at the top. Your insurance for the road miles.",
-              "cue": "",
+              "name": "Sandbag Lunges - Pro",
+              "pattern": "lunge",
+              "prescription": "3 x 25m at 30 kg",
+              "detail": "Steady rhythm, knee kisses the floor. 2 min rest.",
+              "cue": "30 kg, up from 20. Stay tall.",
+              "videoQuery": "hyrox sandbag lunges technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Load",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  },
+                  {
+                    "key": "time",
+                    "label": "Time",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Trap-Bar Deadlift",
+              "pattern": "hinge",
+              "prescription": "3 x 4",
+              "detail": "RPE 7-8. Push the floor away.\n2 min rest.",
+              "cue": "Hip drive for the 153 kg sled pull.",
+              "videoQuery": "trap bar deadlift technique",
               "log": {
                 "fields": [
                   {
@@ -21125,42 +23286,20 @@ const PROGRAM = {
               }
             },
             {
-              "name": "Easy Aerobic Run",
-              "pattern": "run",
-              "prescription": "3 km (~17 min)",
-              "detail": "HR 135-150, usually 5:35-5:55/km for you. Heart rate wins: over 150, slow down or walk until it drops.\nStraight after the weights, on the treadmill at 1%. It spreads the week's running so Sunday doesn't carry it all.",
-              "cue": "You should be able to talk in full sentences.",
-              "km": 3,
-              "hardKm": 0,
+              "name": "Bent-Knee Calf Raise",
+              "pattern": "calf",
+              "prescription": "3 x 12-15",
+              "detail": "Seated machine, or standing with soft knees. 2 s pause at the top.",
+              "cue": "Works the deep calf that takes the load when you run.",
+              "videoQuery": "seated calf raise technique",
               "log": {
                 "fields": [
                   {
-                    "key": "distance",
-                    "label": "Distance",
-                    "placeholder": "km",
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
                     "inputmode": "decimal",
-                    "unit": "km"
-                  },
-                  {
-                    "key": "mins",
-                    "label": "Time",
-                    "placeholder": "min",
-                    "inputmode": "decimal",
-                    "unit": " min"
-                  },
-                  {
-                    "key": "hr",
-                    "label": "Avg HR",
-                    "placeholder": "bpm",
-                    "inputmode": "numeric",
-                    "unit": "bpm"
-                  },
-                  {
-                    "key": "z2",
-                    "label": "Mins in Zone 2",
-                    "placeholder": "min",
-                    "inputmode": "decimal",
-                    "unit": " min in Z2"
+                    "unit": "kg"
                   }
                 ]
               }
@@ -21184,10 +23323,10 @@ const PROGRAM = {
             {
               "name": "Easy Aerobic Run",
               "pattern": "run",
-              "prescription": "5.5 km (~32 min)",
+              "prescription": "8 km (~46 min)",
               "detail": "HR 135-150, usually 5:35-5:55/km for you. Heart rate wins: over 150, slow down or walk until it drops.\nTreadmill at 1% is fine. Log the treadmill's distance - your watch reads long on a treadmill.",
               "cue": "You should be able to talk in full sentences.",
-              "km": 5.5,
+              "km": 8,
               "hardKm": 0,
               "log": {
                 "fields": [
@@ -21228,8 +23367,8 @@ const PROGRAM = {
           "date": "2027-04-09",
           "dayName": "Friday",
           "sessionType": "gym",
-          "title": "HYROX Upkeep",
-          "subtitle": "Station skills, legs kept fresh for Sunday",
+          "title": "Pro Station Relays + Upper Body",
+          "subtitle": "Pro weights, short and fast",
           "blocks": [
             {
               "name": "Warm-Up",
@@ -21239,23 +23378,17 @@ const PROGRAM = {
               "cue": ""
             },
             {
-              "name": "SkiErg",
-              "pattern": "skierg",
-              "prescription": "4 x 250m, 60 s rest",
-              "detail": "Race pace.",
-              "cue": "",
+              "name": "Burpee Relay - Pro",
+              "pattern": "burpee",
+              "prescription": "20m + 15m + 15m, 35 s rest",
+              "detail": "This is your share of one full station. The rests are your partner's turns.\nClock: start to finish, rests included. No target yet, so log it and beat it next time.",
+              "cue": "Low and quick. Rhythm beats distance.",
+              "videoQuery": "hyrox burpee broad jump technique",
               "log": {
                 "fields": [
                   {
-                    "key": "power",
-                    "label": "Power Setting",
-                    "placeholder": "e.g. 8",
-                    "inputmode": "numeric",
-                    "unit": ""
-                  },
-                  {
                     "key": "time",
-                    "label": "Time",
+                    "label": "Total, with rests",
                     "placeholder": "mm:ss",
                     "inputmode": "numeric",
                     "unit": ""
@@ -21264,24 +23397,36 @@ const PROGRAM = {
               }
             },
             {
-              "name": "Sled Push - race load",
-              "pattern": "sledpush",
-              "prescription": "4 x 12.5m at 152 kg",
-              "detail": "Smooth, full rest.",
-              "cue": "Arms locked, hips low, short fast steps.",
-              "videoQuery": "hyrox sled push technique",
+              "name": "Wall Ball Relay - Pro",
+              "pattern": "wallball",
+              "prescription": "6 x 10 reps, 22 s rest",
+              "detail": "This is your share of one full station. The rests are your partner's turns.\nKit: 9 kg, 3 m target.\nClock: start to finish, rests included. No target yet, so log it and beat it next time.",
+              "cue": "Fast, clean sets. Never go near failure.",
+              "videoQuery": "wall ball technique",
               "log": {
                 "fields": [
                   {
-                    "key": "weight",
-                    "label": "Load",
-                    "placeholder": "kg",
-                    "inputmode": "decimal",
-                    "unit": "kg"
-                  },
+                    "key": "time",
+                    "label": "Total, with rests",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Row Relay - Pro",
+              "pattern": "rowerg",
+              "prescription": "2 x 300m, 110 s rest",
+              "detail": "This is your share of one full station. The rests are your partner's turns.\nClock: start to finish, rests included. No target yet, so log it and beat it next time.",
+              "cue": "Get off the rower fast. That exit cost you 48 s in Cardiff.",
+              "videoQuery": "rowing machine technique",
+              "log": {
+                "fields": [
                   {
                     "key": "time",
-                    "label": "Time",
+                    "label": "Total, with rests",
                     "placeholder": "mm:ss",
                     "inputmode": "numeric",
                     "unit": ""
@@ -21292,7 +23437,7 @@ const PROGRAM = {
             {
               "name": "Sled Pull - clean resets under fatigue",
               "pattern": "sledpull",
-              "prescription": "4 x 12.5m at 103 kg",
+              "prescription": "3 x 12.5m at 103 kg",
               "detail": "Set-up: mark a 2 m box with tape or chalk at the pulling end.\nBefore every lane: 200 m hard row, then straight to the rope.\nBefore you grip: front foot 15-20 cm behind the front line. Look down and check it.\nMid-lane: let go once, take one breath, reset the foot, re-grip, finish.\nIf your foot touches the line, the lane doesn't count - repeat it.",
               "cue": "The faults happen when you're tired, so practise the reset tired.",
               "videoQuery": "hyrox sled pull technique",
@@ -21316,63 +23461,80 @@ const PROGRAM = {
               }
             },
             {
-              "name": "Wall Balls - big sets",
-              "pattern": "wallball",
-              "prescription": "3 x 25, 75 s rest",
-              "detail": "6 kg to the 3 m target. Every set unbroken.\nIf you have to drop the ball, take 5 breaths, finish the set and note where it broke.",
-              "cue": "Three races between 4:46 and 4:50. Bigger sets are what moves it.",
-              "videoQuery": "wall ball technique",
-              "log": {
-                "fields": [
-                  {
-                    "key": "bigset",
-                    "label": "Biggest unbroken set",
-                    "placeholder": "reps",
-                    "inputmode": "numeric",
-                    "unit": " reps"
-                  },
-                  {
-                    "key": "time",
-                    "label": "Total time",
-                    "placeholder": "mm:ss",
-                    "inputmode": "numeric",
-                    "unit": ""
-                  }
-                ]
-              }
-            },
-            {
-              "name": "Row into Farmers Carry",
-              "pattern": "carry",
-              "prescription": "3 x (250m row + 50m carry)",
-              "detail": "Row: 250 m at race pace.\nCarry: straight off the rower, 2 x 28-32 kg - heavier than the 24 kg you race with. No putting them down.\nRest: 75 s.",
-              "cue": "Birmingham 1:34, London 1:59. Get the grip back.",
-              "videoQuery": "farmers carry technique",
+              "name": "Incline DB Press",
+              "pattern": "press",
+              "prescription": "3 x 8-10",
+              "detail": "Alternate sets with the face pull. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "incline db press technique",
               "log": {
                 "fields": [
                   {
                     "key": "weight",
-                    "label": "Per hand",
+                    "label": "Weight",
                     "placeholder": "kg",
                     "inputmode": "decimal",
                     "unit": "kg"
-                  },
-                  {
-                    "key": "time",
-                    "label": "Avg 50 m",
-                    "placeholder": "mm:ss",
-                    "inputmode": "numeric",
-                    "unit": ""
                   }
                 ]
               }
             },
             {
-              "name": "Dead Bug",
-              "pattern": "deadbug",
-              "prescription": "3 x 8 /side",
-              "detail": "Lower back pressed into the floor.",
-              "cue": ""
+              "name": "Face Pull",
+              "pattern": "raise",
+              "prescription": "3 x 15",
+              "detail": "Alternate sets with the incline DB press. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "face pull technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Overhead Triceps Extension",
+              "pattern": "pushdown",
+              "prescription": "3 x 10-12",
+              "detail": "Alternate sets with the hammer curl. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "overhead triceps extension technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Hammer Curl",
+              "pattern": "curl",
+              "prescription": "3 x 10-12",
+              "detail": "Alternate sets with the overhead triceps extension. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "hammer curl technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
             },
             {
               "name": "Cool-Down + Mobility",
@@ -21409,10 +23571,10 @@ const PROGRAM = {
             {
               "name": "Long Aerobic Run",
               "pattern": "run",
-              "prescription": "12.5 km (~72 min)",
-              "detail": "HR 135-150, usually 5:35-5:55/km for you. Up to 155 is OK in the last 20 min only.\nOutdoors on the road today, to rebuild tarmac durability.\nFuel practice: a gel (~25 g carbs) every 30-35 min with water - the same ones you'll race with.",
+              "prescription": "13 km (~75 min)",
+              "detail": "HR 135-150, usually 5:35-5:55/km for you. Up to 155 is OK in the last 20 min only.\nOutdoors on the road today, to rebuild tarmac durability.\nFuel practice: a gel (~25 g carbs) every 25 min with water - the same ones you'll race with.",
               "cue": "Time on feet. Finish feeling you could do 2 km more.",
-              "km": 12.5,
+              "km": 13,
               "hardKm": 0,
               "road": true,
               "log": {
@@ -21454,29 +23616,196 @@ const PROGRAM = {
     },
     {
       "weekNum": 37,
-      "phase": "Half Marathon - Build",
+      "phase": "Half Marathon + Pro Build",
       "dateRange": "Apr 12 - Apr 18",
       "runTarget": {
-        "km": 23.0,
+        "km": 25.0,
         "hardKm": 10,
         "longKm": 13.5,
-        "easyPct": 57,
-        "z2Min": 65,
+        "easyPct": 60,
+        "z2Min": 75,
         "tag": "test"
       },
       "days": [
         {
           "date": "2027-04-12",
           "dayName": "Monday",
-          "sessionType": "rest",
-          "title": "Rest / Active Recovery",
-          "subtitle": "After the long run",
+          "sessionType": "gym",
+          "title": "Upper Body",
+          "subtitle": "Legs rest after the long run",
           "blocks": [
             {
-              "name": "Rest / Active Recovery",
-              "pattern": "rest",
-              "prescription": "Full rest day",
-              "detail": "Full rest, or a 20-30 min easy walk plus the off-day mobility routine.",
+              "name": "Warm-Up",
+              "pattern": "run",
+              "prescription": "8-10 min",
+              "detail": "Easy bike or row, then dynamic mobility - leg swings, hip openers, ankle rocks.",
+              "cue": ""
+            },
+            {
+              "name": "Barbell Bench Press",
+              "pattern": "press",
+              "prescription": "4 x 6",
+              "detail": "RPE 7-8 - continue your established progression.\n2 min rest.",
+              "cue": "",
+              "videoQuery": "barbell bench press technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Weighted Pull-up",
+              "pattern": "pullup",
+              "prescription": "4 x 6-8",
+              "detail": "RPE 7-8.\n2 min rest.",
+              "cue": "",
+              "videoQuery": "weighted pull up technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "DB Shoulder Press",
+              "pattern": "press",
+              "prescription": "3 x 8-10",
+              "detail": "Stop 1-2 reps short of failure. Top number on every set? Add weight next time.\n90 s rest.",
+              "cue": "",
+              "videoQuery": "db shoulder press technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Seated Cable Row",
+              "pattern": "cablerow",
+              "prescription": "3 x 10",
+              "detail": "Stop 1-2 reps short of failure. Top number on every set? Add weight next time.\n90 s rest.",
+              "cue": "",
+              "videoQuery": "seated cable row technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Lateral Raise",
+              "pattern": "raise",
+              "prescription": "3 x 12-15",
+              "detail": "Alternate sets with the triceps pushdown. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "lateral raise technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Triceps Pushdown",
+              "pattern": "pushdown",
+              "prescription": "3 x 10-12",
+              "detail": "Alternate sets with the lateral raise. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "triceps pushdown technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "DB Shrug",
+              "pattern": "shrug",
+              "prescription": "3 x 12",
+              "detail": "Alternate sets with the incline DB curl. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "db shrug technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Incline DB Curl",
+              "pattern": "curl",
+              "prescription": "3 x 10-12",
+              "detail": "Alternate sets with the DB shrug. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "incline db curl technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Side Plank",
+              "pattern": "plank",
+              "prescription": "3 x 30-40 s /side",
+              "detail": "Straight line from ear to ankle. 30 s rest.",
+              "cue": "",
+              "videoQuery": "side plank technique"
+            },
+            {
+              "name": "Cool-Down + Mobility",
+              "pattern": "core",
+              "prescription": "8-10 min",
+              "detail": "Easy walk or spin, then static stretching - hips, hamstrings, shoulders.",
               "cue": ""
             }
           ]
@@ -21491,10 +23820,10 @@ const PROGRAM = {
             {
               "name": "Easy Aerobic Run",
               "pattern": "run",
-              "prescription": "5 km (~29 min)",
+              "prescription": "5.5 km (~32 min)",
               "detail": "HR 135-150, usually 5:35-5:55/km for you. Heart rate wins: over 150, slow down or walk until it drops.\nTreadmill at 1% is fine. Log the treadmill's distance - your watch reads long on a treadmill.",
               "cue": "You should be able to talk in full sentences.",
-              "km": 5,
+              "km": 5.5,
               "hardKm": 0,
               "log": {
                 "fields": [
@@ -21542,8 +23871,8 @@ const PROGRAM = {
           "date": "2027-04-14",
           "dayName": "Wednesday",
           "sessionType": "gym",
-          "title": "Strength (light)",
-          "subtitle": "Easier week, so you're fresh for Sunday",
+          "title": "Pro Sleds + Legs (light)",
+          "subtitle": "Krak\u00f3w build - Pro weights",
           "blocks": [
             {
               "name": "Warm-Up",
@@ -21556,7 +23885,7 @@ const PROGRAM = {
               "name": "Back Squat",
               "pattern": "squat",
               "prescription": "2 x 5",
-              "detail": "RPE 6-7.",
+              "detail": "RPE 6-7.\n2 min rest.",
               "cue": "",
               "videoQuery": "back squat technique",
               "log": {
@@ -21572,50 +23901,97 @@ const PROGRAM = {
               }
             },
             {
-              "name": "Romanian Deadlift",
+              "name": "Sled Push - Pro",
+              "pattern": "sledpush",
+              "prescription": "2 x 12.5m at 202 kg",
+              "detail": "2 min rest.\nGym sleds and floors differ. If it stops dead, take 10-20 kg off and keep it moving.",
+              "cue": "Arms locked, hips low, short fast steps. Krak\u00f3w is 202 kg.",
+              "videoQuery": "hyrox sled push technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Load",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  },
+                  {
+                    "key": "time",
+                    "label": "Time",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Sled Pull - Pro",
+              "pattern": "sledpull",
+              "prescription": "2 x 12.5m at 153 kg",
+              "detail": "Set-up: mark a 2 m box with tape or chalk at the pulling end.\nBefore you grip: front foot 15-20 cm behind the front line. Look down and check it.\n2 min rest.\nGym sleds and floors differ. If it stops dead, take 10-20 kg off and keep it moving.",
+              "cue": "Heavier rope, same feet. A lane only counts if it's clean.",
+              "videoQuery": "hyrox sled pull technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Load",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  },
+                  {
+                    "key": "time",
+                    "label": "Time",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  },
+                  {
+                    "key": "clean",
+                    "label": "Clean lanes",
+                    "placeholder": "e.g. 6",
+                    "inputmode": "numeric",
+                    "unit": " clean"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Sandbag Lunges - Pro",
+              "pattern": "lunge",
+              "prescription": "2 x 25m at 30 kg",
+              "detail": "Steady rhythm, knee kisses the floor. 2 min rest.",
+              "cue": "30 kg, up from 20. Stay tall.",
+              "videoQuery": "hyrox sandbag lunges technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Load",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  },
+                  {
+                    "key": "time",
+                    "label": "Time",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Trap-Bar Deadlift",
               "pattern": "hinge",
-              "prescription": "2 x 6",
-              "detail": "RPE 7.",
-              "cue": "",
-              "videoQuery": "romanian deadlift technique",
-              "log": {
-                "fields": [
-                  {
-                    "key": "weight",
-                    "label": "Weight",
-                    "placeholder": "kg",
-                    "inputmode": "decimal",
-                    "unit": "kg"
-                  }
-                ]
-              }
-            },
-            {
-              "name": "Barbell Bench Press",
-              "pattern": "press",
-              "prescription": "2 x 5",
-              "detail": "RPE 7.",
-              "cue": "",
-              "videoQuery": "barbell bench press technique",
-              "log": {
-                "fields": [
-                  {
-                    "key": "weight",
-                    "label": "Weight",
-                    "placeholder": "kg",
-                    "inputmode": "decimal",
-                    "unit": "kg"
-                  }
-                ]
-              }
-            },
-            {
-              "name": "Weighted Pull-up",
-              "pattern": "pullup",
-              "prescription": "2 x 5",
-              "detail": "RPE 7.",
-              "cue": "",
-              "videoQuery": "weighted pull up technique",
+              "prescription": "2 x 4",
+              "detail": "RPE 6. Push the floor away.\n2 min rest.",
+              "cue": "Hip drive for the 153 kg sled pull.",
+              "videoQuery": "trap bar deadlift technique",
               "log": {
                 "fields": [
                   {
@@ -21632,7 +24008,7 @@ const PROGRAM = {
               "name": "Standing Calf Raise",
               "pattern": "calf",
               "prescription": "3 x 12",
-              "detail": "Heavy, 2 s pause at the top. Your insurance for the road miles.",
+              "detail": "Heavy, 2 s pause at the top. Protects the calves and Achilles.",
               "cue": "",
               "log": {
                 "fields": [
@@ -21665,10 +24041,10 @@ const PROGRAM = {
             {
               "name": "Easy Aerobic Run",
               "pattern": "run",
-              "prescription": "4.5 km (~26 min)",
+              "prescription": "6 km (~34 min)",
               "detail": "HR 135-150, usually 5:35-5:55/km for you. Heart rate wins: over 150, slow down or walk until it drops.\nTreadmill at 1% is fine. Log the treadmill's distance - your watch reads long on a treadmill.",
               "cue": "You should be able to talk in full sentences.",
-              "km": 4.5,
+              "km": 6,
               "hardKm": 0,
               "log": {
                 "fields": [
@@ -21709,8 +24085,8 @@ const PROGRAM = {
           "date": "2027-04-16",
           "dayName": "Friday",
           "sessionType": "gym",
-          "title": "HYROX Upkeep (light)",
-          "subtitle": "Station skills, legs kept fresh for Sunday",
+          "title": "Pro Station Relays + Upper Body (light)",
+          "subtitle": "Pro weights, short and fast",
           "blocks": [
             {
               "name": "Warm-Up",
@@ -21720,23 +24096,17 @@ const PROGRAM = {
               "cue": ""
             },
             {
-              "name": "SkiErg",
+              "name": "SkiErg Relay - Pro",
               "pattern": "skierg",
-              "prescription": "2 x 250m, 60 s rest",
-              "detail": "Race pace.",
-              "cue": "",
+              "prescription": "3 x 200m, 50 s rest",
+              "detail": "This is your share of one full station. The rests are your partner's turns.\nClock: start to finish, rests included. No target yet, so log it and beat it next time.",
+              "cue": "Long pull from the hips, not the arms.",
+              "videoQuery": "skierg technique",
               "log": {
                 "fields": [
                   {
-                    "key": "power",
-                    "label": "Power Setting",
-                    "placeholder": "e.g. 8",
-                    "inputmode": "numeric",
-                    "unit": ""
-                  },
-                  {
                     "key": "time",
-                    "label": "Time",
+                    "label": "Total, with rests",
                     "placeholder": "mm:ss",
                     "inputmode": "numeric",
                     "unit": ""
@@ -21745,24 +24115,17 @@ const PROGRAM = {
               }
             },
             {
-              "name": "Sled Push - race load",
-              "pattern": "sledpush",
-              "prescription": "2 x 12.5m at 152 kg",
-              "detail": "Smooth, full rest.",
-              "cue": "Arms locked, hips low, short fast steps.",
-              "videoQuery": "hyrox sled push technique",
+              "name": "Carry Relay - Pro",
+              "pattern": "carry",
+              "prescription": "75m + 50m, 35 s rest",
+              "detail": "This is your share of one full station. The rests are your partner's turns.\nKit: 2 x 32 kg.\nClock: start to finish, rests included. No target yet, so log it and beat it next time.",
+              "cue": "Shoulders down, quick short steps.",
+              "videoQuery": "farmers carry technique",
               "log": {
                 "fields": [
                   {
-                    "key": "weight",
-                    "label": "Load",
-                    "placeholder": "kg",
-                    "inputmode": "decimal",
-                    "unit": "kg"
-                  },
-                  {
                     "key": "time",
-                    "label": "Time",
+                    "label": "Total, with rests",
                     "placeholder": "mm:ss",
                     "inputmode": "numeric",
                     "unit": ""
@@ -21797,11 +24160,80 @@ const PROGRAM = {
               }
             },
             {
-              "name": "Dead Bug",
-              "pattern": "deadbug",
-              "prescription": "3 x 8 /side",
-              "detail": "Lower back pressed into the floor.",
-              "cue": ""
+              "name": "Weighted Dip",
+              "pattern": "dip",
+              "prescription": "3 x 8-10",
+              "detail": "Alternate sets with the face pull. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "weighted dip technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Face Pull",
+              "pattern": "raise",
+              "prescription": "3 x 15",
+              "detail": "Alternate sets with the weighted dip. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "face pull technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Lateral Raise",
+              "pattern": "raise",
+              "prescription": "3 x 12-15",
+              "detail": "Alternate sets with the EZ-Bar curl. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "lateral raise technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "EZ-Bar Curl",
+              "pattern": "curl",
+              "prescription": "3 x 10-12",
+              "detail": "Alternate sets with the lateral raise. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "ez-bar curl technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
             },
             {
               "name": "Cool-Down + Mobility",
@@ -21833,14 +24265,14 @@ const PROGRAM = {
           "dayName": "Sunday",
           "sessionType": "run",
           "title": "10 km Time Trial",
-          "subtitle": "Is sub-1:45 on? Today tells you",
+          "subtitle": "How fast can the half be? Today tells you",
           "blocks": [
             {
               "name": "10 km Time Trial",
               "pattern": "run",
-              "prescription": "10 km, 47:30 or faster",
-              "detail": "Warm-up: 2 km easy, then 3 x 20 s strides.\nThe 10 km: flat road or track, 4:45/km. Hold back for the first 2 km, push the last 2.\nCool-down: 1.5 km easy.\n47:30 or faster: sub-1:45 is on.\n47:31-49:45: aim for 1:45-1:50, and run your pace sessions at 5:00-5:10/km.\nSlower than 49:45: aim for 1:50, which is 5:12/km.",
-              "cue": "This decides your half marathon goal, so run it honestly.",
+              "prescription": "10 km, as fast as you can hold",
+              "detail": "Warm-up: 2 km easy, then 3 x 20 s strides.\nKm 1-3: 4:35-4:40/km, HR up to 172.\nKm 4-8: hold it, or speed up if HR is under 175.\nKm 9-10: whatever you have left.\nCool-down: 1.5 km easy.\n45:30 or faster: about 1:40 for the half is in reach, so your pace runs move to 4:45/km.\n45:31-47:30: sub-1:45 is on.\n47:31-49:45: aim for 1:45-1:50, and run your pace sessions at 5:00-5:10/km.\nSlower than 49:45: aim for 1:50, which is 5:12/km.",
+              "cue": "You averaged 4:44/km between stations in Birmingham, so don't hold back to 4:45.",
               "km": 13.5,
               "hardKm": 10,
               "road": true,
@@ -21871,29 +24303,214 @@ const PROGRAM = {
     },
     {
       "weekNum": 38,
-      "phase": "Half Marathon - Peak",
+      "phase": "Half Marathon + Pro Peak",
       "dateRange": "Apr 19 - Apr 25",
       "runTarget": {
         "km": 31.5,
-        "hardKm": 4,
-        "longKm": 15,
-        "easyPct": 87,
-        "z2Min": 140,
+        "hardKm": 5.0,
+        "longKm": 15.5,
+        "easyPct": 84,
+        "z2Min": 135,
         "tag": ""
       },
       "days": [
         {
           "date": "2027-04-19",
           "dayName": "Monday",
-          "sessionType": "rest",
-          "title": "Rest / Active Recovery",
-          "subtitle": "After the time trial",
+          "sessionType": "gym",
+          "title": "Upper Body",
+          "subtitle": "Legs rest after the time trial",
           "blocks": [
             {
-              "name": "Rest / Active Recovery",
-              "pattern": "rest",
-              "prescription": "Full rest day",
-              "detail": "Full rest, or a 20-30 min easy walk plus the off-day mobility routine.",
+              "name": "Warm-Up",
+              "pattern": "run",
+              "prescription": "8-10 min",
+              "detail": "Easy bike or row, then dynamic mobility - leg swings, hip openers, ankle rocks.",
+              "cue": ""
+            },
+            {
+              "name": "Barbell Bench Press",
+              "pattern": "press",
+              "prescription": "4 x 6",
+              "detail": "RPE 7-8 - continue your established progression.\n2 min rest.",
+              "cue": "",
+              "videoQuery": "barbell bench press technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Weighted Pull-up",
+              "pattern": "pullup",
+              "prescription": "4 x 6-8",
+              "detail": "RPE 7-8.\n2 min rest.",
+              "cue": "",
+              "videoQuery": "weighted pull up technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "DB Shoulder Press",
+              "pattern": "press",
+              "prescription": "3 x 8-10",
+              "detail": "Stop 1-2 reps short of failure. Top number on every set? Add weight next time.\n90 s rest.",
+              "cue": "",
+              "videoQuery": "db shoulder press technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Seated Cable Row",
+              "pattern": "cablerow",
+              "prescription": "3 x 10",
+              "detail": "Stop 1-2 reps short of failure. Top number on every set? Add weight next time.\n90 s rest.",
+              "cue": "",
+              "videoQuery": "seated cable row technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Weighted Dip",
+              "pattern": "dip",
+              "prescription": "3 x 8-10",
+              "detail": "Stop 1-2 reps short of failure. Top number on every set? Add weight next time.\n90 s rest.",
+              "cue": "",
+              "videoQuery": "weighted dip technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Lateral Raise",
+              "pattern": "raise",
+              "prescription": "3 x 12-15",
+              "detail": "Alternate sets with the triceps pushdown. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "lateral raise technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Triceps Pushdown",
+              "pattern": "pushdown",
+              "prescription": "3 x 10-12",
+              "detail": "Alternate sets with the lateral raise. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "triceps pushdown technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "DB Shrug",
+              "pattern": "shrug",
+              "prescription": "3 x 12",
+              "detail": "Alternate sets with the incline DB curl. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "db shrug technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Incline DB Curl",
+              "pattern": "curl",
+              "prescription": "3 x 10-12",
+              "detail": "Alternate sets with the DB shrug. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "incline db curl technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Dead Bug",
+              "pattern": "deadbug",
+              "prescription": "3 x 8 /side",
+              "detail": "Lower back pressed into the floor.",
+              "cue": ""
+            },
+            {
+              "name": "Cool-Down + Mobility",
+              "pattern": "core",
+              "prescription": "8-10 min",
+              "detail": "Easy walk or spin, then static stretching - hips, hamstrings, shoulders.",
               "cue": ""
             }
           ]
@@ -21959,8 +24576,8 @@ const PROGRAM = {
           "date": "2027-04-21",
           "dayName": "Wednesday",
           "sessionType": "gym",
-          "title": "Strength + Easy Run",
-          "subtitle": "Half marathon block",
+          "title": "Pro Sleds + Legs",
+          "subtitle": "Krak\u00f3w build - Pro weights",
           "blocks": [
             {
               "name": "Warm-Up",
@@ -21970,10 +24587,18 @@ const PROGRAM = {
               "cue": ""
             },
             {
+              "name": "Small Jumps",
+              "pattern": "pogo",
+              "prescription": "3 rounds",
+              "detail": "20 pogo hops, then 4 box jumps to a knee-high box. Step down, don't jump down.\nRest 60 s between rounds.",
+              "cue": "Quick feet, soft landings. This is for running economy, not fitness.",
+              "videoQuery": "pogo hops box jump technique"
+            },
+            {
               "name": "Back Squat",
               "pattern": "squat",
-              "prescription": "3 x 4",
-              "detail": "RPE 8.",
+              "prescription": "2 x 4",
+              "detail": "RPE 7.\n2 min rest.",
               "cue": "",
               "videoQuery": "back squat technique",
               "log": {
@@ -21989,68 +24614,37 @@ const PROGRAM = {
               }
             },
             {
-              "name": "Romanian Deadlift",
-              "pattern": "hinge",
-              "prescription": "3 x 6",
-              "detail": "RPE 7.",
-              "cue": "",
-              "videoQuery": "romanian deadlift technique",
+              "name": "Sled Push - Pro",
+              "pattern": "sledpush",
+              "prescription": "3 x 12.5m at 202 kg",
+              "detail": "2 min rest.\nGym sleds and floors differ. If it stops dead, take 10-20 kg off and keep it moving.",
+              "cue": "Arms locked, hips low, short fast steps. Krak\u00f3w is 202 kg.",
+              "videoQuery": "hyrox sled push technique",
               "log": {
                 "fields": [
                   {
                     "key": "weight",
-                    "label": "Weight",
+                    "label": "Load",
                     "placeholder": "kg",
                     "inputmode": "decimal",
                     "unit": "kg"
+                  },
+                  {
+                    "key": "time",
+                    "label": "Time",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
                   }
                 ]
               }
             },
             {
-              "name": "Barbell Bench Press",
-              "pattern": "press",
-              "prescription": "3 x 6",
-              "detail": "RPE 7.",
-              "cue": "",
-              "videoQuery": "barbell bench press technique",
-              "log": {
-                "fields": [
-                  {
-                    "key": "weight",
-                    "label": "Weight",
-                    "placeholder": "kg",
-                    "inputmode": "decimal",
-                    "unit": "kg"
-                  }
-                ]
-              }
-            },
-            {
-              "name": "Weighted Pull-up",
-              "pattern": "pullup",
-              "prescription": "3 x 6",
-              "detail": "RPE 7.",
-              "cue": "",
-              "videoQuery": "weighted pull up technique",
-              "log": {
-                "fields": [
-                  {
-                    "key": "weight",
-                    "label": "Weight",
-                    "placeholder": "kg",
-                    "inputmode": "decimal",
-                    "unit": "kg"
-                  }
-                ]
-              }
-            },
-            {
-              "name": "Sled Pull - race load",
+              "name": "Sled Pull - Pro",
               "pattern": "sledpull",
-              "prescription": "4 x 12.5m at 103 kg",
-              "detail": "Set-up: mark a 2 m box with tape or chalk at the pulling end.\nBefore you grip: front foot 15-20 cm behind the front line. Look down and check it.\nPull: sit back, long hand-over-hand. If you creep forward, stop, step back, re-grip.\nRest: one lane each with Simon, or 45 s solo.\nCount it: a lane is clean only if the front foot never touches the line.",
-              "cue": "Both race penalties (30 s and 15 s) were a front foot on the line. Clean beats fast.",
+              "prescription": "3 x 12.5m at 153 kg",
+              "detail": "Set-up: mark a 2 m box with tape or chalk at the pulling end.\nBefore you grip: front foot 15-20 cm behind the front line. Look down and check it.\n2 min rest.\nGym sleds and floors differ. If it stops dead, take 10-20 kg off and keep it moving.",
+              "cue": "Heavier rope, same feet. A lane only counts if it's clean.",
               "videoQuery": "hyrox sled pull technique",
               "log": {
                 "fields": [
@@ -22079,11 +24673,38 @@ const PROGRAM = {
               }
             },
             {
-              "name": "Standing Calf Raise",
-              "pattern": "calf",
-              "prescription": "3 x 12",
-              "detail": "Heavy, 2 s pause at the top. Your insurance for the road miles.",
-              "cue": "",
+              "name": "Sandbag Lunges - Pro",
+              "pattern": "lunge",
+              "prescription": "2 x 25m at 30 kg",
+              "detail": "Steady rhythm, knee kisses the floor. 2 min rest.",
+              "cue": "30 kg, up from 20. Stay tall.",
+              "videoQuery": "hyrox sandbag lunges technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Load",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  },
+                  {
+                    "key": "time",
+                    "label": "Time",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Trap-Bar Deadlift",
+              "pattern": "hinge",
+              "prescription": "3 x 4",
+              "detail": "RPE 7-8. Push the floor away.\n2 min rest.",
+              "cue": "Hip drive for the 153 kg sled pull.",
+              "videoQuery": "trap bar deadlift technique",
               "log": {
                 "fields": [
                   {
@@ -22097,42 +24718,20 @@ const PROGRAM = {
               }
             },
             {
-              "name": "Easy Aerobic Run",
-              "pattern": "run",
-              "prescription": "3.5 km (~20 min)",
-              "detail": "HR 135-150, usually 5:35-5:55/km for you. Heart rate wins: over 150, slow down or walk until it drops.\nStraight after the weights, on the treadmill at 1%. It spreads the week's running so Sunday doesn't carry it all.",
-              "cue": "You should be able to talk in full sentences.",
-              "km": 3.5,
-              "hardKm": 0,
+              "name": "Bent-Knee Calf Raise",
+              "pattern": "calf",
+              "prescription": "3 x 12-15",
+              "detail": "Seated machine, or standing with soft knees. 2 s pause at the top.",
+              "cue": "Works the deep calf that takes the load when you run.",
+              "videoQuery": "seated calf raise technique",
               "log": {
                 "fields": [
                   {
-                    "key": "distance",
-                    "label": "Distance",
-                    "placeholder": "km",
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
                     "inputmode": "decimal",
-                    "unit": "km"
-                  },
-                  {
-                    "key": "mins",
-                    "label": "Time",
-                    "placeholder": "min",
-                    "inputmode": "decimal",
-                    "unit": " min"
-                  },
-                  {
-                    "key": "hr",
-                    "label": "Avg HR",
-                    "placeholder": "bpm",
-                    "inputmode": "numeric",
-                    "unit": "bpm"
-                  },
-                  {
-                    "key": "z2",
-                    "label": "Mins in Zone 2",
-                    "placeholder": "min",
-                    "inputmode": "decimal",
-                    "unit": " min in Z2"
+                    "unit": "kg"
                   }
                 ]
               }
@@ -22150,27 +24749,19 @@ const PROGRAM = {
           "date": "2027-04-22",
           "dayName": "Thursday",
           "sessionType": "run",
-          "title": "Threshold Run",
-          "subtitle": "The one faster run this week",
+          "title": "Easy Run",
+          "subtitle": "All Zone 2 - road or treadmill",
           "blocks": [
             {
-              "name": "Threshold Intervals",
+              "name": "Easy Aerobic Run",
               "pattern": "run",
-              "prescription": "4 x 1km",
-              "detail": "Warm-up and cool-down: 3 km in total, HR under 150.\nReps: 4:35-4:45/km, HR 168-176.\nRecovery: 90 s easy jog.\nWhere: treadmill at 1%, or a flat road or track.",
-              "cue": "Controlled, not a race. The old 4:25-4:35 target was your 5-10 km race pace.",
-              "km": 7,
-              "hardKm": 4,
+              "prescription": "8 km (~46 min)",
+              "detail": "HR 135-150, usually 5:35-5:55/km for you. Heart rate wins: over 150, slow down or walk until it drops.\nTreadmill at 1% is fine. Log the treadmill's distance - your watch reads long on a treadmill.",
+              "cue": "You should be able to talk in full sentences.",
+              "km": 8,
+              "hardKm": 0,
               "log": {
                 "fields": [
-                  {
-                    "key": "time",
-                    "label": "Average rep",
-                    "placeholder": "mm:ss",
-                    "inputmode": "numeric",
-                    "unit": "",
-                    "parts": "ms"
-                  },
                   {
                     "key": "distance",
                     "label": "Distance",
@@ -22208,31 +24799,26 @@ const PROGRAM = {
           "date": "2027-04-23",
           "dayName": "Friday",
           "sessionType": "gym",
-          "title": "HYROX Upkeep",
-          "subtitle": "Station skills, legs kept fresh for Sunday",
+          "title": "PRO HALF SIMULATION - Stations 1-4",
+          "subtitle": "Your one full test at Pro weights - with your partner if you can",
           "blocks": [
             {
               "name": "Warm-Up",
               "pattern": "run",
-              "prescription": "8-10 min",
-              "detail": "Easy bike or row, then dynamic mobility - leg swings, hip openers, ankle rocks.",
-              "cue": ""
+              "prescription": "12-15 min",
+              "detail": "Easy bike or row, then full dynamic mobility (leg swings, hip openers, ankle rocks, band work), finishing with 2-3 short build-up efforts.",
+              "cue": "This is a maximal-effort day - don't rush this."
             },
             {
-              "name": "SkiErg",
-              "pattern": "skierg",
-              "prescription": "4 x 250m, 60 s rest",
-              "detail": "Race pace.",
+              "name": "500m Run",
+              "pattern": "run",
+              "prescription": "500m",
+              "detail": "4:40-4:50/km - Krak\u00f3w race pace.",
               "cue": "",
+              "km": 0.5,
+              "hardKm": 0.5,
               "log": {
                 "fields": [
-                  {
-                    "key": "power",
-                    "label": "Power Setting",
-                    "placeholder": "e.g. 8",
-                    "inputmode": "numeric",
-                    "unit": ""
-                  },
                   {
                     "key": "time",
                     "label": "Time",
@@ -22244,10 +24830,49 @@ const PROGRAM = {
               }
             },
             {
-              "name": "Sled Push - race load",
+              "name": "SkiErg 1000m",
+              "pattern": "skierg",
+              "prescription": "1000m",
+              "detail": "Together: You 200 m, your partner 200, you 200, your partner 200, you 200.\nOn your own: 3 x 200m, resting 50 s for each of their turns.",
+              "cue": "Long pull from the hips.",
+              "videoQuery": "skierg technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "time",
+                    "label": "Time",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  }
+                ]
+              }
+            },
+            {
+              "name": "500m Run",
+              "pattern": "run",
+              "prescription": "500m",
+              "detail": "4:40-4:50/km - Krak\u00f3w race pace.",
+              "cue": "",
+              "km": 0.5,
+              "hardKm": 0.5,
+              "log": {
+                "fields": [
+                  {
+                    "key": "time",
+                    "label": "Time",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Sled Push 50m - Pro",
               "pattern": "sledpush",
-              "prescription": "4 x 12.5m at 152 kg",
-              "detail": "Smooth, full rest.",
+              "prescription": "50m at 202 kg",
+              "detail": "Together: You lane 1, your partner lane 2, you lane 3. your partner starts lane 4, you finish it.\nOn your own: 2 lanes, then half a lane, resting 35 s for each of their turns.\nNever let it stop.",
               "cue": "Arms locked, hips low, short fast steps.",
               "videoQuery": "hyrox sled push technique",
               "log": {
@@ -22270,24 +24895,18 @@ const PROGRAM = {
               }
             },
             {
-              "name": "Sled Pull - clean resets under fatigue",
-              "pattern": "sledpull",
-              "prescription": "4 x 12.5m at 103 kg",
-              "detail": "Set-up: mark a 2 m box with tape or chalk at the pulling end.\nBefore every lane: 200 m hard row, then straight to the rope.\nBefore you grip: front foot 15-20 cm behind the front line. Look down and check it.\nMid-lane: let go once, take one breath, reset the foot, re-grip, finish.\nIf your foot touches the line, the lane doesn't count - repeat it.",
-              "cue": "The faults happen when you're tired, so practise the reset tired.",
-              "videoQuery": "hyrox sled pull technique",
+              "name": "500m Run",
+              "pattern": "run",
+              "prescription": "500m",
+              "detail": "4:40-4:50/km - Krak\u00f3w race pace.",
+              "cue": "",
+              "km": 0.5,
+              "hardKm": 0.5,
               "log": {
                 "fields": [
                   {
-                    "key": "clean",
-                    "label": "Clean lanes",
-                    "placeholder": "e.g. 6",
-                    "inputmode": "numeric",
-                    "unit": " clean"
-                  },
-                  {
                     "key": "time",
-                    "label": "Avg lane",
+                    "label": "Time",
                     "placeholder": "mm:ss",
                     "inputmode": "numeric",
                     "unit": ""
@@ -22296,21 +24915,67 @@ const PROGRAM = {
               }
             },
             {
-              "name": "Wall Balls - big sets",
-              "pattern": "wallball",
-              "prescription": "3 x 25, 75 s rest",
-              "detail": "6 kg to the 3 m target. Every set unbroken.\nIf you have to drop the ball, take 5 breaths, finish the set and note where it broke.",
-              "cue": "Three races between 4:46 and 4:50. Bigger sets are what moves it.",
-              "videoQuery": "wall ball technique",
+              "name": "Sled Pull 50m - Pro",
+              "pattern": "sledpull",
+              "prescription": "50m at 153 kg",
+              "detail": "Before you grip: front foot 15-20 cm behind the front line. Look down and check it.\nTogether: You lane 1, your partner lane 2, you lane 3. your partner starts lane 4, you finish it.\nOn your own: 2 lanes, then half a lane, resting 55 s for each of their turns.",
+              "cue": "Target: zero foot faults.",
+              "videoQuery": "hyrox sled pull technique",
               "log": {
                 "fields": [
                   {
-                    "key": "bigset",
-                    "label": "Biggest unbroken set",
-                    "placeholder": "reps",
-                    "inputmode": "numeric",
-                    "unit": " reps"
+                    "key": "weight",
+                    "label": "Load",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
                   },
+                  {
+                    "key": "time",
+                    "label": "Time",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  },
+                  {
+                    "key": "clean",
+                    "label": "Clean lanes",
+                    "placeholder": "e.g. 6",
+                    "inputmode": "numeric",
+                    "unit": " clean"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "500m Run",
+              "pattern": "run",
+              "prescription": "500m",
+              "detail": "4:40-4:50/km - Krak\u00f3w race pace.",
+              "cue": "",
+              "km": 0.5,
+              "hardKm": 0.5,
+              "log": {
+                "fields": [
+                  {
+                    "key": "time",
+                    "label": "Time",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Burpee Broad Jumps",
+              "pattern": "burpee",
+              "prescription": "80m",
+              "detail": "Together: You 20 m, your partner 15, you 15, your partner 15, you 15.\nOn your own: 20m + 15m + 15m, resting 35 s for each of their turns.\nLand soft.",
+              "cue": "Keep the rhythm, not the longest jump.",
+              "videoQuery": "hyrox burpee broad jump technique",
+              "log": {
+                "fields": [
                   {
                     "key": "time",
                     "label": "Total time",
@@ -22322,46 +24987,25 @@ const PROGRAM = {
               }
             },
             {
-              "name": "Row into Farmers Carry",
-              "pattern": "carry",
-              "prescription": "3 x (250m row + 50m carry)",
-              "detail": "Row: 250 m at race pace.\nCarry: straight off the rower, 2 x 28-32 kg - heavier than the 24 kg you race with. No putting them down.\nRest: 75 s.",
-              "cue": "Birmingham 1:34, London 1:59. Get the grip back.",
-              "videoQuery": "farmers carry technique",
-              "log": {
-                "fields": [
-                  {
-                    "key": "weight",
-                    "label": "Per hand",
-                    "placeholder": "kg",
-                    "inputmode": "decimal",
-                    "unit": "kg"
-                  },
-                  {
-                    "key": "time",
-                    "label": "Avg 50 m",
-                    "placeholder": "mm:ss",
-                    "inputmode": "numeric",
-                    "unit": ""
-                  }
-                ]
-              }
-            },
-            {
-              "name": "Dead Bug",
-              "pattern": "deadbug",
-              "prescription": "3 x 8 /side",
-              "detail": "Lower back pressed into the floor.",
+              "name": "Log every split",
+              "pattern": "rest",
+              "prescription": "",
+              "detail": "Full stations, short runs, so Sunday's long run survives.\nRoxzone: jog in and out of every station.",
               "cue": ""
             },
             {
               "name": "Cool-Down + Mobility",
               "pattern": "core",
-              "prescription": "8-10 min",
-              "detail": "Easy walk or spin, then static stretching - hips, hamstrings, shoulders.",
-              "cue": ""
+              "prescription": "10-12 min",
+              "detail": "Easy walk or spin, then extended stretching - hips, hamstrings, shoulders, calves.",
+              "cue": "Prioritise recovery after a maximal effort."
             }
-          ]
+          ],
+          "flex": {
+            "from": "2027-04-09",
+            "to": "2027-04-28",
+            "with": "your partner"
+          }
         },
         {
           "date": "2027-04-24",
@@ -22384,16 +25028,16 @@ const PROGRAM = {
           "dayName": "Sunday",
           "sessionType": "run",
           "title": "Long Road Run",
-          "subtitle": "",
+          "subtitle": "Last 3 km at half marathon pace",
           "blocks": [
             {
               "name": "Long Aerobic Run",
               "pattern": "run",
-              "prescription": "15 km (~86 min)",
-              "detail": "HR 135-150, usually 5:35-5:55/km for you. Up to 155 is OK in the last 20 min only.\nOutdoors on the road today, to rebuild tarmac durability.\nFuel practice: a gel (~25 g carbs) every 30-35 min with water - the same ones you'll race with.",
+              "prescription": "15.5 km (~87 min)",
+              "detail": "First 12.5 km: HR 135-150, usually 5:35-5:55/km.\nLast 3 km: half marathon pace, 4:55-4:58/km, HR 165-172.\nOutdoors on the road today, to rebuild tarmac durability.\nFuel practice: a gel (~25 g carbs) every 25 min with water - the same ones you'll race with.",
               "cue": "Time on feet. Finish feeling you could do 2 km more.",
-              "km": 15,
-              "hardKm": 0,
+              "km": 15.5,
+              "hardKm": 3,
               "road": true,
               "log": {
                 "fields": [
@@ -22434,12 +25078,12 @@ const PROGRAM = {
     },
     {
       "weekNum": 39,
-      "phase": "Half Marathon - Peak",
+      "phase": "Half Marathon + Pro Peak",
       "dateRange": "Apr 26 - May 2",
       "runTarget": {
-        "km": 35.0,
+        "km": 35.5,
         "hardKm": 6,
-        "longKm": 17,
+        "longKm": 17.5,
         "easyPct": 83,
         "z2Min": 150,
         "tag": ""
@@ -22448,15 +25092,193 @@ const PROGRAM = {
         {
           "date": "2027-04-26",
           "dayName": "Monday",
-          "sessionType": "rest",
-          "title": "Rest / Active Recovery",
-          "subtitle": "After the long run",
+          "sessionType": "gym",
+          "title": "Upper Body",
+          "subtitle": "Legs rest after the long run",
           "blocks": [
             {
-              "name": "Rest / Active Recovery",
-              "pattern": "rest",
-              "prescription": "Full rest day",
-              "detail": "Full rest, or a 20-30 min easy walk plus the off-day mobility routine.",
+              "name": "Warm-Up",
+              "pattern": "run",
+              "prescription": "8-10 min",
+              "detail": "Easy bike or row, then dynamic mobility - leg swings, hip openers, ankle rocks.",
+              "cue": ""
+            },
+            {
+              "name": "Barbell Bench Press",
+              "pattern": "press",
+              "prescription": "4 x 6",
+              "detail": "RPE 7-8 - continue your established progression.\n2 min rest.",
+              "cue": "",
+              "videoQuery": "barbell bench press technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Weighted Pull-up",
+              "pattern": "pullup",
+              "prescription": "4 x 6-8",
+              "detail": "RPE 7-8.\n2 min rest.",
+              "cue": "",
+              "videoQuery": "weighted pull up technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "DB Shoulder Press",
+              "pattern": "press",
+              "prescription": "3 x 8-10",
+              "detail": "Stop 1-2 reps short of failure. Top number on every set? Add weight next time.\n90 s rest.",
+              "cue": "",
+              "videoQuery": "db shoulder press technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Seated Cable Row",
+              "pattern": "cablerow",
+              "prescription": "3 x 10",
+              "detail": "Stop 1-2 reps short of failure. Top number on every set? Add weight next time.\n90 s rest.",
+              "cue": "",
+              "videoQuery": "seated cable row technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Lateral Raise",
+              "pattern": "raise",
+              "prescription": "3 x 12-15",
+              "detail": "Alternate sets with the triceps pushdown. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "lateral raise technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Triceps Pushdown",
+              "pattern": "pushdown",
+              "prescription": "3 x 10-12",
+              "detail": "Alternate sets with the lateral raise. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "triceps pushdown technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "DB Shrug",
+              "pattern": "shrug",
+              "prescription": "3 x 12",
+              "detail": "Alternate sets with the incline DB curl. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "db shrug technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Incline DB Curl",
+              "pattern": "curl",
+              "prescription": "3 x 10-12",
+              "detail": "Alternate sets with the DB shrug. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "incline db curl technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Suitcase Carry",
+              "pattern": "carry",
+              "prescription": "3 x 40m /side",
+              "detail": "One heavy kettlebell, stand dead straight. 45 s rest.",
+              "cue": "Don't lean. Your side does the work.",
+              "videoQuery": "suitcase carry technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Cool-Down + Mobility",
+              "pattern": "core",
+              "prescription": "8-10 min",
+              "detail": "Easy walk or spin, then static stretching - hips, hamstrings, shoulders.",
               "cue": ""
             }
           ]
@@ -22472,9 +25294,9 @@ const PROGRAM = {
               "name": "Half Marathon Pace",
               "pattern": "run",
               "prescription": "3 x 2km",
-              "detail": "Warm-up and cool-down: 3 km in total, HR under 150.\nPace: 4:55-4:58/km, HR 165-172.\nRecovery: 2 min easy jog.\nWhere: on the road - you race on tarmac. Only use a treadmill (1%) if it's dark or icy.",
+              "detail": "Warm-up and cool-down: 4 km in total, HR under 150.\nPace: 4:55-4:58/km, HR 165-172.\nRecovery: 2 min easy jog.\nWhere: on the road - you race on tarmac. Only use a treadmill (1%) if it's dark or icy.",
               "cue": "Sub-1:45 needs 4:58/km. Learn what it feels like.",
-              "km": 9,
+              "km": 10,
               "hardKm": 6,
               "road": true,
               "log": {
@@ -22524,8 +25346,8 @@ const PROGRAM = {
           "date": "2027-04-28",
           "dayName": "Wednesday",
           "sessionType": "gym",
-          "title": "Strength + Easy Run",
-          "subtitle": "Half marathon block",
+          "title": "Pro Sleds + Legs",
+          "subtitle": "Krak\u00f3w build - Pro weights",
           "blocks": [
             {
               "name": "Warm-Up",
@@ -22535,10 +25357,18 @@ const PROGRAM = {
               "cue": ""
             },
             {
+              "name": "Small Jumps",
+              "pattern": "pogo",
+              "prescription": "3 rounds",
+              "detail": "20 pogo hops, then 4 box jumps to a knee-high box. Step down, don't jump down.\nRest 60 s between rounds.",
+              "cue": "Quick feet, soft landings. This is for running economy, not fitness.",
+              "videoQuery": "pogo hops box jump technique"
+            },
+            {
               "name": "Front Squat",
               "pattern": "squat",
-              "prescription": "3 x 4",
-              "detail": "RPE 7-8.",
+              "prescription": "2 x 4",
+              "detail": "RPE 7.\n2 min rest.",
               "cue": "",
               "videoQuery": "front squat technique",
               "log": {
@@ -22554,68 +25384,37 @@ const PROGRAM = {
               }
             },
             {
-              "name": "Romanian Deadlift",
-              "pattern": "hinge",
-              "prescription": "3 x 6",
-              "detail": "RPE 7.",
-              "cue": "",
-              "videoQuery": "romanian deadlift technique",
+              "name": "Sled Push - Pro",
+              "pattern": "sledpush",
+              "prescription": "3 x 12.5m at 202 kg",
+              "detail": "2 min rest.\nGym sleds and floors differ. If it stops dead, take 10-20 kg off and keep it moving.",
+              "cue": "Arms locked, hips low, short fast steps. Krak\u00f3w is 202 kg.",
+              "videoQuery": "hyrox sled push technique",
               "log": {
                 "fields": [
                   {
                     "key": "weight",
-                    "label": "Weight",
+                    "label": "Load",
                     "placeholder": "kg",
                     "inputmode": "decimal",
                     "unit": "kg"
+                  },
+                  {
+                    "key": "time",
+                    "label": "Time",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
                   }
                 ]
               }
             },
             {
-              "name": "Barbell Bench Press",
-              "pattern": "press",
-              "prescription": "3 x 6",
-              "detail": "RPE 7.",
-              "cue": "",
-              "videoQuery": "barbell bench press technique",
-              "log": {
-                "fields": [
-                  {
-                    "key": "weight",
-                    "label": "Weight",
-                    "placeholder": "kg",
-                    "inputmode": "decimal",
-                    "unit": "kg"
-                  }
-                ]
-              }
-            },
-            {
-              "name": "Weighted Pull-up",
-              "pattern": "pullup",
-              "prescription": "3 x 6",
-              "detail": "RPE 7.",
-              "cue": "",
-              "videoQuery": "weighted pull up technique",
-              "log": {
-                "fields": [
-                  {
-                    "key": "weight",
-                    "label": "Weight",
-                    "placeholder": "kg",
-                    "inputmode": "decimal",
-                    "unit": "kg"
-                  }
-                ]
-              }
-            },
-            {
-              "name": "Sled Pull - race load",
+              "name": "Sled Pull - Pro",
               "pattern": "sledpull",
-              "prescription": "4 x 12.5m at 103 kg",
-              "detail": "Set-up: mark a 2 m box with tape or chalk at the pulling end.\nBefore you grip: front foot 15-20 cm behind the front line. Look down and check it.\nPull: sit back, long hand-over-hand. If you creep forward, stop, step back, re-grip.\nRest: one lane each with Simon, or 45 s solo.\nCount it: a lane is clean only if the front foot never touches the line.",
-              "cue": "Both race penalties (30 s and 15 s) were a front foot on the line. Clean beats fast.",
+              "prescription": "3 x 12.5m at 153 kg",
+              "detail": "Set-up: mark a 2 m box with tape or chalk at the pulling end.\nBefore you grip: front foot 15-20 cm behind the front line. Look down and check it.\n2 min rest.\nGym sleds and floors differ. If it stops dead, take 10-20 kg off and keep it moving.",
+              "cue": "Heavier rope, same feet. A lane only counts if it's clean.",
               "videoQuery": "hyrox sled pull technique",
               "log": {
                 "fields": [
@@ -22644,11 +25443,38 @@ const PROGRAM = {
               }
             },
             {
-              "name": "Standing Calf Raise",
-              "pattern": "calf",
-              "prescription": "3 x 12",
-              "detail": "Heavy, 2 s pause at the top. Your insurance for the road miles.",
-              "cue": "",
+              "name": "Sandbag Lunges - Pro",
+              "pattern": "lunge",
+              "prescription": "3 x 25m at 30 kg",
+              "detail": "Steady rhythm, knee kisses the floor. 2 min rest.",
+              "cue": "30 kg, up from 20. Stay tall.",
+              "videoQuery": "hyrox sandbag lunges technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Load",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  },
+                  {
+                    "key": "time",
+                    "label": "Time",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Trap-Bar Deadlift",
+              "pattern": "hinge",
+              "prescription": "3 x 4",
+              "detail": "RPE 7-8. Push the floor away.\n2 min rest.",
+              "cue": "Hip drive for the 153 kg sled pull.",
+              "videoQuery": "trap bar deadlift technique",
               "log": {
                 "fields": [
                   {
@@ -22662,42 +25488,19 @@ const PROGRAM = {
               }
             },
             {
-              "name": "Easy Aerobic Run",
-              "pattern": "run",
-              "prescription": "3.5 km (~20 min)",
-              "detail": "HR 135-150, usually 5:35-5:55/km for you. Heart rate wins: over 150, slow down or walk until it drops.\nStraight after the weights, on the treadmill at 1%. It spreads the week's running so Sunday doesn't carry it all.",
-              "cue": "You should be able to talk in full sentences.",
-              "km": 3.5,
-              "hardKm": 0,
+              "name": "Standing Calf Raise",
+              "pattern": "calf",
+              "prescription": "3 x 12",
+              "detail": "Heavy, 2 s pause at the top. Protects the calves and Achilles.",
+              "cue": "",
               "log": {
                 "fields": [
                   {
-                    "key": "distance",
-                    "label": "Distance",
-                    "placeholder": "km",
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
                     "inputmode": "decimal",
-                    "unit": "km"
-                  },
-                  {
-                    "key": "mins",
-                    "label": "Time",
-                    "placeholder": "min",
-                    "inputmode": "decimal",
-                    "unit": " min"
-                  },
-                  {
-                    "key": "hr",
-                    "label": "Avg HR",
-                    "placeholder": "bpm",
-                    "inputmode": "numeric",
-                    "unit": "bpm"
-                  },
-                  {
-                    "key": "z2",
-                    "label": "Mins in Zone 2",
-                    "placeholder": "min",
-                    "inputmode": "decimal",
-                    "unit": " min in Z2"
+                    "unit": "kg"
                   }
                 ]
               }
@@ -22721,10 +25524,10 @@ const PROGRAM = {
             {
               "name": "Easy Aerobic Run",
               "pattern": "run",
-              "prescription": "5.5 km (~32 min)",
+              "prescription": "8 km (~46 min)",
               "detail": "HR 135-150, usually 5:35-5:55/km for you. Heart rate wins: over 150, slow down or walk until it drops.\nTreadmill at 1% is fine. Log the treadmill's distance - your watch reads long on a treadmill.",
               "cue": "You should be able to talk in full sentences.",
-              "km": 5.5,
+              "km": 8,
               "hardKm": 0,
               "log": {
                 "fields": [
@@ -22765,8 +25568,8 @@ const PROGRAM = {
           "date": "2027-04-30",
           "dayName": "Friday",
           "sessionType": "gym",
-          "title": "HYROX Upkeep",
-          "subtitle": "Station skills, legs kept fresh for Sunday",
+          "title": "Pro Station Relays + Upper Body",
+          "subtitle": "Pro weights, short and fast",
           "blocks": [
             {
               "name": "Warm-Up",
@@ -22776,23 +25579,17 @@ const PROGRAM = {
               "cue": ""
             },
             {
-              "name": "SkiErg",
-              "pattern": "skierg",
-              "prescription": "4 x 250m, 60 s rest",
-              "detail": "Race pace.",
-              "cue": "",
+              "name": "Burpee Relay - Pro",
+              "pattern": "burpee",
+              "prescription": "20m + 15m + 15m, 35 s rest",
+              "detail": "This is your share of one full station. The rests are your partner's turns.\nClock: start to finish, rests included. No target yet, so log it and beat it next time.",
+              "cue": "Low and quick. Rhythm beats distance.",
+              "videoQuery": "hyrox burpee broad jump technique",
               "log": {
                 "fields": [
                   {
-                    "key": "power",
-                    "label": "Power Setting",
-                    "placeholder": "e.g. 8",
-                    "inputmode": "numeric",
-                    "unit": ""
-                  },
-                  {
                     "key": "time",
-                    "label": "Time",
+                    "label": "Total, with rests",
                     "placeholder": "mm:ss",
                     "inputmode": "numeric",
                     "unit": ""
@@ -22801,24 +25598,36 @@ const PROGRAM = {
               }
             },
             {
-              "name": "Sled Push - race load",
-              "pattern": "sledpush",
-              "prescription": "4 x 12.5m at 152 kg",
-              "detail": "Smooth, full rest.",
-              "cue": "Arms locked, hips low, short fast steps.",
-              "videoQuery": "hyrox sled push technique",
+              "name": "Wall Ball Relay - Pro",
+              "pattern": "wallball",
+              "prescription": "6 x 10 reps, 22 s rest",
+              "detail": "This is your share of one full station. The rests are your partner's turns.\nKit: 9 kg, 3 m target.\nClock: start to finish, rests included. No target yet, so log it and beat it next time.",
+              "cue": "Fast, clean sets. Never go near failure.",
+              "videoQuery": "wall ball technique",
               "log": {
                 "fields": [
                   {
-                    "key": "weight",
-                    "label": "Load",
-                    "placeholder": "kg",
-                    "inputmode": "decimal",
-                    "unit": "kg"
-                  },
+                    "key": "time",
+                    "label": "Total, with rests",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Row Relay - Pro",
+              "pattern": "rowerg",
+              "prescription": "2 x 300m, 110 s rest",
+              "detail": "This is your share of one full station. The rests are your partner's turns.\nClock: start to finish, rests included. No target yet, so log it and beat it next time.",
+              "cue": "Get off the rower fast. That exit cost you 48 s in Cardiff.",
+              "videoQuery": "rowing machine technique",
+              "log": {
+                "fields": [
                   {
                     "key": "time",
-                    "label": "Time",
+                    "label": "Total, with rests",
                     "placeholder": "mm:ss",
                     "inputmode": "numeric",
                     "unit": ""
@@ -22829,7 +25638,7 @@ const PROGRAM = {
             {
               "name": "Sled Pull - clean resets under fatigue",
               "pattern": "sledpull",
-              "prescription": "4 x 12.5m at 103 kg",
+              "prescription": "3 x 12.5m at 103 kg",
               "detail": "Set-up: mark a 2 m box with tape or chalk at the pulling end.\nBefore every lane: 200 m hard row, then straight to the rope.\nBefore you grip: front foot 15-20 cm behind the front line. Look down and check it.\nMid-lane: let go once, take one breath, reset the foot, re-grip, finish.\nIf your foot touches the line, the lane doesn't count - repeat it.",
               "cue": "The faults happen when you're tired, so practise the reset tired.",
               "videoQuery": "hyrox sled pull technique",
@@ -22853,63 +25662,80 @@ const PROGRAM = {
               }
             },
             {
-              "name": "Wall Balls - big sets",
-              "pattern": "wallball",
-              "prescription": "3 x 25, 75 s rest",
-              "detail": "6 kg to the 3 m target. Every set unbroken.\nIf you have to drop the ball, take 5 breaths, finish the set and note where it broke.",
-              "cue": "Three races between 4:46 and 4:50. Bigger sets are what moves it.",
-              "videoQuery": "wall ball technique",
-              "log": {
-                "fields": [
-                  {
-                    "key": "bigset",
-                    "label": "Biggest unbroken set",
-                    "placeholder": "reps",
-                    "inputmode": "numeric",
-                    "unit": " reps"
-                  },
-                  {
-                    "key": "time",
-                    "label": "Total time",
-                    "placeholder": "mm:ss",
-                    "inputmode": "numeric",
-                    "unit": ""
-                  }
-                ]
-              }
-            },
-            {
-              "name": "Row into Farmers Carry",
-              "pattern": "carry",
-              "prescription": "3 x (250m row + 50m carry)",
-              "detail": "Row: 250 m at race pace.\nCarry: straight off the rower, 2 x 28-32 kg - heavier than the 24 kg you race with. No putting them down.\nRest: 75 s.",
-              "cue": "Birmingham 1:34, London 1:59. Get the grip back.",
-              "videoQuery": "farmers carry technique",
+              "name": "Weighted Dip",
+              "pattern": "dip",
+              "prescription": "3 x 8-10",
+              "detail": "Alternate sets with the face pull. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "weighted dip technique",
               "log": {
                 "fields": [
                   {
                     "key": "weight",
-                    "label": "Per hand",
+                    "label": "Weight",
                     "placeholder": "kg",
                     "inputmode": "decimal",
                     "unit": "kg"
-                  },
-                  {
-                    "key": "time",
-                    "label": "Avg 50 m",
-                    "placeholder": "mm:ss",
-                    "inputmode": "numeric",
-                    "unit": ""
                   }
                 ]
               }
             },
             {
-              "name": "Dead Bug",
-              "pattern": "deadbug",
-              "prescription": "3 x 8 /side",
-              "detail": "Lower back pressed into the floor.",
-              "cue": ""
+              "name": "Face Pull",
+              "pattern": "raise",
+              "prescription": "3 x 15",
+              "detail": "Alternate sets with the weighted dip. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "face pull technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Lateral Raise",
+              "pattern": "raise",
+              "prescription": "3 x 12-15",
+              "detail": "Alternate sets with the EZ-Bar curl. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "lateral raise technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "EZ-Bar Curl",
+              "pattern": "curl",
+              "prescription": "3 x 10-12",
+              "detail": "Alternate sets with the lateral raise. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "ez-bar curl technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
             },
             {
               "name": "Cool-Down + Mobility",
@@ -22941,15 +25767,15 @@ const PROGRAM = {
           "dayName": "Sunday",
           "sessionType": "run",
           "title": "Long Road Run",
-          "subtitle": "",
+          "subtitle": "Longest run - 3 weeks before the half",
           "blocks": [
             {
               "name": "Long Aerobic Run",
               "pattern": "run",
-              "prescription": "17 km (~98 min)",
-              "detail": "HR 135-150, usually 5:35-5:55/km for you. Up to 155 is OK in the last 20 min only.\nOutdoors on the road today, to rebuild tarmac durability.\nFuel practice: a gel (~25 g carbs) every 30-35 min with water - the same ones you'll race with.",
+              "prescription": "17.5 km (~101 min)",
+              "detail": "HR 135-150, usually 5:35-5:55/km for you. Up to 155 is OK in the last 20 min only.\nOutdoors on the road today, to rebuild tarmac durability.\nFuel practice: a gel (~25 g carbs) every 25 min with water - the same ones you'll race with.\nYour longest run before the half: rehearse the whole morning. Same wake-up, breakfast, shoes and gels. All easy - Krak\u00f3w is on Saturday.",
               "cue": "Time on feet. Finish feeling you could do 2 km more.",
-              "km": 17,
+              "km": 17.5,
               "hardKm": 0,
               "road": true,
               "log": {
@@ -22991,15 +25817,15 @@ const PROGRAM = {
     },
     {
       "weekNum": 40,
-      "phase": "Half Marathon - Peak",
+      "phase": "Taper & Race 5 - Krak\u00f3w",
       "dateRange": "May 3 - May 9",
       "runTarget": {
-        "km": 38.0,
-        "hardKm": 5,
-        "longKm": 19,
-        "easyPct": 87,
-        "z2Min": 170,
-        "tag": ""
+        "km": 8.7,
+        "hardKm": 1.2,
+        "longKm": 4,
+        "easyPct": 86,
+        "z2Min": 35,
+        "tag": "race"
       },
       "days": [
         {
@@ -23007,7 +25833,7 @@ const PROGRAM = {
           "dayName": "Monday",
           "sessionType": "rest",
           "title": "Rest / Active Recovery",
-          "subtitle": "After the long run",
+          "subtitle": "Race week",
           "blocks": [
             {
               "name": "Rest / Active Recovery",
@@ -23022,16 +25848,309 @@ const PROGRAM = {
           "date": "2027-05-04",
           "dayName": "Tuesday",
           "sessionType": "run",
-          "title": "Easy Run",
-          "subtitle": "All Zone 2 - road or treadmill",
+          "title": "Easy Run + Race-Pace Reminder",
+          "subtitle": "Volume is down, speed stays",
           "blocks": [
             {
               "name": "Easy Aerobic Run",
               "pattern": "run",
-              "prescription": "7.5 km (~43 min)",
+              "prescription": "4 km (~23 min)",
+              "detail": "HR 135-150, usually 5:35-5:55/km for you. Heart rate wins: over 150, slow down or walk until it drops.\nOutdoors on the road today, to rebuild tarmac durability.",
+              "cue": "You should be able to talk in full sentences.",
+              "km": 4,
+              "hardKm": 0,
+              "road": true,
+              "log": {
+                "fields": [
+                  {
+                    "key": "distance",
+                    "label": "Distance",
+                    "placeholder": "km",
+                    "inputmode": "decimal",
+                    "unit": "km"
+                  },
+                  {
+                    "key": "mins",
+                    "label": "Time",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min"
+                  },
+                  {
+                    "key": "hr",
+                    "label": "Avg HR",
+                    "placeholder": "bpm",
+                    "inputmode": "numeric",
+                    "unit": "bpm"
+                  },
+                  {
+                    "key": "z2",
+                    "label": "Mins in Zone 2",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min in Z2"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Race-Pace Reps",
+              "pattern": "run",
+              "prescription": "3 x 400m",
+              "detail": "After the easy km. 4:40-4:50/km, 90 s easy walk or jog between.",
+              "cue": "Smooth and quick. You should want more.",
+              "km": 1.2,
+              "hardKm": 1.2,
+              "log": {
+                "fields": [
+                  {
+                    "key": "time",
+                    "label": "Average rep",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "date": "2027-05-05",
+          "dayName": "Wednesday",
+          "sessionType": "gym",
+          "title": "Opener: Pro Stations",
+          "subtitle": "Taper into Krak\u00f3w - crisp, not tiring",
+          "blocks": [
+            {
+              "name": "Warm-Up",
+              "pattern": "run",
+              "prescription": "5-8 min",
+              "detail": "Easy movement - just enough to feel ready.",
+              "cue": "Keep it light - this session is intentionally shorter this week."
+            },
+            {
+              "name": "SkiErg",
+              "pattern": "skierg",
+              "prescription": "3 x 200m at race pace",
+              "detail": "Your race turns: 200 m at a time. Full rest.",
+              "cue": "Long pull from the hips, not the arms.",
+              "videoQuery": "skierg technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "power",
+                    "label": "Power Setting",
+                    "placeholder": "e.g. 8",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  },
+                  {
+                    "key": "time",
+                    "label": "Time",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Sled Push - Pro",
+              "pattern": "sledpush",
+              "prescription": "2 x 12.5m at 202 kg",
+              "detail": "Crisp lanes, full rest.\nGym sleds and floors differ. If it stops dead, take 10-20 kg off and keep it moving.",
+              "cue": "Arms locked, hips low, short fast steps. Krak\u00f3w is 202 kg.",
+              "videoQuery": "hyrox sled push technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Load",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  },
+                  {
+                    "key": "time",
+                    "label": "Time",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Sled Pull - Pro",
+              "pattern": "sledpull",
+              "prescription": "2 x 12.5m at 153 kg",
+              "detail": "Set-up: mark a 2 m box with tape or chalk at the pulling end.\nBefore you grip: front foot 15-20 cm behind the front line. Look down and check it.\nSame routine as race day: foot, look, grip.\nGym sleds and floors differ. If it stops dead, take 10-20 kg off and keep it moving.",
+              "cue": "Heavier rope, same feet. A lane only counts if it's clean.",
+              "videoQuery": "hyrox sled pull technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Load",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  },
+                  {
+                    "key": "time",
+                    "label": "Time",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  },
+                  {
+                    "key": "clean",
+                    "label": "Clean lanes",
+                    "placeholder": "e.g. 6",
+                    "inputmode": "numeric",
+                    "unit": " clean"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Sandbag Lunges - Pro",
+              "pattern": "lunge",
+              "prescription": "2 x 12.5m at 30 kg",
+              "detail": "Steady rhythm, knee kisses the floor. 2 min rest.",
+              "cue": "30 kg, up from 20. Stay tall.",
+              "videoQuery": "hyrox sandbag lunges technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Load",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  },
+                  {
+                    "key": "time",
+                    "label": "Time",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Wall Balls - Pro",
+              "pattern": "wallball",
+              "prescription": "2 x 10 with 9 kg",
+              "detail": "Smooth reps to the 3 m target. 10 is your race set.",
+              "cue": "",
+              "videoQuery": "wall ball technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "time",
+                    "label": "Total Time",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  },
+                  {
+                    "key": "restTime",
+                    "label": "Rest Interval",
+                    "placeholder": "sec",
+                    "inputmode": "numeric",
+                    "unit": "s"
+                  },
+                  {
+                    "key": "restEvery",
+                    "label": "Per (reps)",
+                    "placeholder": "e.g. 20",
+                    "inputmode": "numeric",
+                    "unit": " reps"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Burpee Broad Jumps",
+              "pattern": "burpee",
+              "prescription": "2 x 10m",
+              "detail": "Rhythm only, full rest.",
+              "cue": "Keep the rhythm, not the longest jump.",
+              "videoQuery": "hyrox burpee broad jump technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "time",
+                    "label": "Total time",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": ""
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Bench Press",
+              "pattern": "press",
+              "prescription": "2 x 4",
+              "detail": "Light and quick.",
+              "cue": "",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Hammer Curl",
+              "pattern": "curl",
+              "prescription": "2 x 12",
+              "detail": "Light.",
+              "cue": "",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Cool-Down",
+              "pattern": "core",
+              "prescription": "5 min",
+              "detail": "Easy movement + a brief stretch.",
+              "cue": ""
+            }
+          ]
+        },
+        {
+          "date": "2027-05-06",
+          "dayName": "Thursday",
+          "sessionType": "run",
+          "title": "Easy + Strides",
+          "subtitle": "",
+          "blocks": [
+            {
+              "name": "Easy Aerobic Run",
+              "pattern": "run",
+              "prescription": "3.5 km (~20 min)",
               "detail": "HR 135-150, usually 5:35-5:55/km for you. Heart rate wins: over 150, slow down or walk until it drops.\nTreadmill at 1% is fine. Log the treadmill's distance - your watch reads long on a treadmill.",
               "cue": "You should be able to talk in full sentences.",
-              "km": 7.5,
+              "km": 3.5,
               "hardKm": 0,
               "log": {
                 "fields": [
@@ -23069,52 +26188,256 @@ const PROGRAM = {
             {
               "name": "Strides",
               "pattern": "run",
-              "prescription": "6 x 20 sec",
+              "prescription": "4 x 20 sec",
               "detail": "At the end of the run. Quick but relaxed, full recovery between.",
               "cue": "Leg speed, not effort."
             }
           ]
         },
         {
-          "date": "2027-05-05",
+          "date": "2027-05-07",
+          "dayName": "Friday",
+          "sessionType": "rest",
+          "title": "Rest",
+          "subtitle": "Fuel-up day - see the Fuel tab",
+          "blocks": [
+            {
+              "name": "Rest / Active Recovery",
+              "pattern": "rest",
+              "prescription": "Full rest day",
+              "detail": "Full rest. Carbs step up today.",
+              "cue": ""
+            }
+          ]
+        },
+        {
+          "date": "2027-05-08",
+          "dayName": "Saturday",
+          "sessionType": "race",
+          "title": "RACE DAY - HYROX Krak\u00f3w",
+          "subtitle": "Men's Pro Doubles - wave between 19:10 and 20:30 (provisional)",
+          "blocks": [
+            {
+              "name": "HYROX Race 5 - Krak\u00f3w",
+              "pattern": "run",
+              "prescription": "Clean Pro lanes, no penalties",
+              "detail": "Evening race: eat as usual through the day - timings are on the Fuel tab.\nRun 1: HR 172 or below.\nRuns: 4:40-4:50/km, HR 175-180. Save something for the lunges and wall balls.\nSkiErg: You 200 m, your partner 200, you 200, your partner 200, you 200.\nSled push: You lane 1, your partner lane 2, you lane 3. your partner starts lane 4, you finish it.\nSled pull: You lane 1, your partner lane 2, you lane 3. your partner starts lane 4, you finish it. Foot, look, grip every time.\nBurpees: You 20 m, your partner 15, you 15, your partner 15, you 15.\nRow: You 300 m, your partner 400, you 300.\nFarmers carry: You 75 m, your partner 75, you 50.\nLunges: You 25 m, your partner 20, you 20, your partner 20, you 15.\nWall balls: You 10, your partner 8, and repeat. You take the first 10 and the last 10.\nThe half is 15 days away: race hard, but don't push through anything that feels like a strain.",
+              "cue": "First time in Pro. Start steadier than you want to.",
+              "log": {
+                "fields": [
+                  {
+                    "key": "ski",
+                    "label": "SkiErg",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": "",
+                    "type": "duration",
+                    "parts": "ms"
+                  },
+                  {
+                    "key": "push",
+                    "label": "Sled Push",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": "",
+                    "type": "duration",
+                    "parts": "ms"
+                  },
+                  {
+                    "key": "pull",
+                    "label": "Sled Pull",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": "",
+                    "type": "duration",
+                    "parts": "ms"
+                  },
+                  {
+                    "key": "bbj",
+                    "label": "Burpee Broad Jump",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": "",
+                    "type": "duration",
+                    "parts": "ms"
+                  },
+                  {
+                    "key": "row",
+                    "label": "Row",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": "",
+                    "type": "duration",
+                    "parts": "ms"
+                  },
+                  {
+                    "key": "farmers",
+                    "label": "Farmers Carry",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": "",
+                    "type": "duration",
+                    "parts": "ms"
+                  },
+                  {
+                    "key": "lunges",
+                    "label": "Sandbag Lunges",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": "",
+                    "type": "duration",
+                    "parts": "ms"
+                  },
+                  {
+                    "key": "wallballs",
+                    "label": "Wall Balls",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": "",
+                    "type": "duration",
+                    "parts": "ms"
+                  },
+                  {
+                    "key": "runtotal",
+                    "label": "Run total",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": "",
+                    "type": "duration",
+                    "parts": "ms"
+                  },
+                  {
+                    "key": "roxzone",
+                    "label": "Roxzone",
+                    "placeholder": "mm:ss",
+                    "inputmode": "numeric",
+                    "unit": "",
+                    "type": "duration",
+                    "parts": "ms"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "date": "2027-05-09",
+          "dayName": "Sunday",
+          "sessionType": "rest",
+          "title": "Recovery",
+          "subtitle": "The day after Krak\u00f3w",
+          "blocks": [
+            {
+              "name": "Rest / Active Recovery",
+              "pattern": "rest",
+              "prescription": "Full rest day",
+              "detail": "Easy walk only, no running. Log your race splits on Saturday's page.",
+              "cue": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "weekNum": 41,
+      "phase": "Half Marathon - Taper & Race",
+      "dateRange": "May 10 - May 16",
+      "runTarget": {
+        "km": 23,
+        "hardKm": 3,
+        "longKm": 13,
+        "easyPct": 87,
+        "z2Min": 100,
+        "tag": ""
+      },
+      "days": [
+        {
+          "date": "2027-05-10",
+          "dayName": "Monday",
+          "sessionType": "rest",
+          "title": "Recovery",
+          "subtitle": "Two days after Krak\u00f3w",
+          "blocks": [
+            {
+              "name": "Rest / Active Recovery",
+              "pattern": "rest",
+              "prescription": "Full rest day",
+              "detail": "Full rest, or a 20-30 min easy walk plus the off-day mobility routine.",
+              "cue": ""
+            }
+          ]
+        },
+        {
+          "date": "2027-05-11",
+          "dayName": "Tuesday",
+          "sessionType": "run",
+          "title": "Easy Run",
+          "subtitle": "Only if stairs feel normal",
+          "blocks": [
+            {
+              "name": "Easy Aerobic Run",
+              "pattern": "run",
+              "prescription": "4 km (~23 min)",
+              "detail": "HR 135-150, usually 5:35-5:55/km for you. Heart rate wins: over 150, slow down or walk until it drops.\nVery easy, HR under 145. Walk instead if your legs are still heavy.",
+              "cue": "You should be able to talk in full sentences.",
+              "km": 4,
+              "hardKm": 0,
+              "log": {
+                "fields": [
+                  {
+                    "key": "distance",
+                    "label": "Distance",
+                    "placeholder": "km",
+                    "inputmode": "decimal",
+                    "unit": "km"
+                  },
+                  {
+                    "key": "mins",
+                    "label": "Time",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min"
+                  },
+                  {
+                    "key": "hr",
+                    "label": "Avg HR",
+                    "placeholder": "bpm",
+                    "inputmode": "numeric",
+                    "unit": "bpm"
+                  },
+                  {
+                    "key": "z2",
+                    "label": "Mins in Zone 2",
+                    "placeholder": "min",
+                    "inputmode": "decimal",
+                    "unit": " min in Z2"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "date": "2027-05-12",
           "dayName": "Wednesday",
           "sessionType": "gym",
-          "title": "Strength + Easy Run",
-          "subtitle": "Half marathon block",
+          "title": "Upper Body + Light Legs",
+          "subtitle": "No sleds - legs are still recovering",
           "blocks": [
             {
               "name": "Warm-Up",
               "pattern": "run",
-              "prescription": "8-10 min",
-              "detail": "Easy bike or row, then dynamic mobility - leg swings, hip openers, ankle rocks.",
-              "cue": ""
+              "prescription": "5-8 min",
+              "detail": "Easy movement - just enough to feel ready.",
+              "cue": "Keep it light - this session is intentionally shorter this week."
             },
             {
               "name": "Front Squat",
               "pattern": "squat",
-              "prescription": "3 x 3",
-              "detail": "RPE 7.",
+              "prescription": "2 x 4",
+              "detail": "RPE 6.",
               "cue": "",
               "videoQuery": "front squat technique",
-              "log": {
-                "fields": [
-                  {
-                    "key": "weight",
-                    "label": "Weight",
-                    "placeholder": "kg",
-                    "inputmode": "decimal",
-                    "unit": "kg"
-                  }
-                ]
-              }
-            },
-            {
-              "name": "Romanian Deadlift",
-              "pattern": "hinge",
-              "prescription": "3 x 6",
-              "detail": "RPE 7.",
-              "cue": "",
-              "videoQuery": "romanian deadlift technique",
               "log": {
                 "fields": [
                   {
@@ -23131,7 +26454,7 @@ const PROGRAM = {
               "name": "Barbell Bench Press",
               "pattern": "press",
               "prescription": "3 x 6",
-              "detail": "RPE 7.",
+              "detail": "RPE 7-8 - continue your established progression.\n2 min rest.",
               "cue": "",
               "videoQuery": "barbell bench press technique",
               "log": {
@@ -23150,7 +26473,7 @@ const PROGRAM = {
               "name": "Weighted Pull-up",
               "pattern": "pullup",
               "prescription": "3 x 6",
-              "detail": "RPE 7.",
+              "detail": "RPE 7-8.\n2 min rest.",
               "cue": "",
               "videoQuery": "weighted pull up technique",
               "log": {
@@ -23166,44 +26489,12 @@ const PROGRAM = {
               }
             },
             {
-              "name": "Sled Pull - race load",
-              "pattern": "sledpull",
-              "prescription": "4 x 12.5m at 103 kg",
-              "detail": "Set-up: mark a 2 m box with tape or chalk at the pulling end.\nBefore you grip: front foot 15-20 cm behind the front line. Look down and check it.\nPull: sit back, long hand-over-hand. If you creep forward, stop, step back, re-grip.\nRest: one lane each with Simon, or 45 s solo.\nCount it: a lane is clean only if the front foot never touches the line.",
-              "cue": "Both race penalties (30 s and 15 s) were a front foot on the line. Clean beats fast.",
-              "videoQuery": "hyrox sled pull technique",
-              "log": {
-                "fields": [
-                  {
-                    "key": "weight",
-                    "label": "Load",
-                    "placeholder": "kg",
-                    "inputmode": "decimal",
-                    "unit": "kg"
-                  },
-                  {
-                    "key": "time",
-                    "label": "Time",
-                    "placeholder": "mm:ss",
-                    "inputmode": "numeric",
-                    "unit": ""
-                  },
-                  {
-                    "key": "clean",
-                    "label": "Clean lanes",
-                    "placeholder": "e.g. 6",
-                    "inputmode": "numeric",
-                    "unit": " clean"
-                  }
-                ]
-              }
-            },
-            {
-              "name": "Standing Calf Raise",
-              "pattern": "calf",
-              "prescription": "3 x 12",
-              "detail": "Heavy, 2 s pause at the top. Your insurance for the road miles.",
+              "name": "DB Shoulder Press",
+              "pattern": "press",
+              "prescription": "3 x 8-10",
+              "detail": "Stop 1-2 reps short of failure. Top number on every set? Add weight next time.\n90 s rest.",
               "cue": "",
+              "videoQuery": "db shoulder press technique",
               "log": {
                 "fields": [
                   {
@@ -23217,368 +26508,134 @@ const PROGRAM = {
               }
             },
             {
-              "name": "Easy Aerobic Run",
-              "pattern": "run",
-              "prescription": "4.5 km (~26 min)",
-              "detail": "HR 135-150, usually 5:35-5:55/km for you. Heart rate wins: over 150, slow down or walk until it drops.\nStraight after the weights, on the treadmill at 1%. It spreads the week's running so Sunday doesn't carry it all.",
-              "cue": "You should be able to talk in full sentences.",
-              "km": 4.5,
-              "hardKm": 0,
+              "name": "Seated Cable Row",
+              "pattern": "cablerow",
+              "prescription": "3 x 10",
+              "detail": "Stop 1-2 reps short of failure. Top number on every set? Add weight next time.\n90 s rest.",
+              "cue": "",
+              "videoQuery": "seated cable row technique",
               "log": {
                 "fields": [
                   {
-                    "key": "distance",
-                    "label": "Distance",
-                    "placeholder": "km",
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
                     "inputmode": "decimal",
-                    "unit": "km"
-                  },
-                  {
-                    "key": "mins",
-                    "label": "Time",
-                    "placeholder": "min",
-                    "inputmode": "decimal",
-                    "unit": " min"
-                  },
-                  {
-                    "key": "hr",
-                    "label": "Avg HR",
-                    "placeholder": "bpm",
-                    "inputmode": "numeric",
-                    "unit": "bpm"
-                  },
-                  {
-                    "key": "z2",
-                    "label": "Mins in Zone 2",
-                    "placeholder": "min",
-                    "inputmode": "decimal",
-                    "unit": " min in Z2"
+                    "unit": "kg"
                   }
                 ]
               }
             },
             {
-              "name": "Cool-Down + Mobility",
+              "name": "Lateral Raise",
+              "pattern": "raise",
+              "prescription": "3 x 12-15",
+              "detail": "Alternate sets with the triceps pushdown. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "lateral raise technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Triceps Pushdown",
+              "pattern": "pushdown",
+              "prescription": "3 x 10-12",
+              "detail": "Alternate sets with the lateral raise. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "triceps pushdown technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "DB Shrug",
+              "pattern": "shrug",
+              "prescription": "3 x 12",
+              "detail": "Alternate sets with the incline DB curl. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "db shrug technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Incline DB Curl",
+              "pattern": "curl",
+              "prescription": "3 x 10-12",
+              "detail": "Alternate sets with the DB shrug. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "incline db curl technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Bent-Knee Calf Raise",
+              "pattern": "calf",
+              "prescription": "2 x 12-15",
+              "detail": "Seated machine, or standing with soft knees. 2 s pause at the top.",
+              "cue": "Works the deep calf that takes the load when you run.",
+              "videoQuery": "seated calf raise technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Cool-Down",
               "pattern": "core",
-              "prescription": "8-10 min",
-              "detail": "Easy walk or spin, then static stretching - hips, hamstrings, shoulders.",
+              "prescription": "5 min",
+              "detail": "Easy movement + a brief stretch.",
               "cue": ""
             }
           ]
         },
         {
-          "date": "2027-05-06",
+          "date": "2027-05-13",
           "dayName": "Thursday",
           "sessionType": "run",
-          "title": "Easy Run",
-          "subtitle": "All Zone 2 - road or treadmill",
-          "blocks": [
-            {
-              "name": "Easy Aerobic Run",
-              "pattern": "run",
-              "prescription": "7 km (~40 min)",
-              "detail": "HR 135-150, usually 5:35-5:55/km for you. Heart rate wins: over 150, slow down or walk until it drops.\nTreadmill at 1% is fine. Log the treadmill's distance - your watch reads long on a treadmill.",
-              "cue": "You should be able to talk in full sentences.",
-              "km": 7,
-              "hardKm": 0,
-              "log": {
-                "fields": [
-                  {
-                    "key": "distance",
-                    "label": "Distance",
-                    "placeholder": "km",
-                    "inputmode": "decimal",
-                    "unit": "km"
-                  },
-                  {
-                    "key": "mins",
-                    "label": "Time",
-                    "placeholder": "min",
-                    "inputmode": "decimal",
-                    "unit": " min"
-                  },
-                  {
-                    "key": "hr",
-                    "label": "Avg HR",
-                    "placeholder": "bpm",
-                    "inputmode": "numeric",
-                    "unit": "bpm"
-                  },
-                  {
-                    "key": "z2",
-                    "label": "Mins in Zone 2",
-                    "placeholder": "min",
-                    "inputmode": "decimal",
-                    "unit": " min in Z2"
-                  }
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "date": "2027-05-07",
-          "dayName": "Friday",
-          "sessionType": "gym",
-          "title": "HYROX Upkeep",
-          "subtitle": "Station skills, legs kept fresh for Sunday",
-          "blocks": [
-            {
-              "name": "Warm-Up",
-              "pattern": "run",
-              "prescription": "8-10 min",
-              "detail": "Easy bike or row, then dynamic mobility - leg swings, hip openers, ankle rocks.",
-              "cue": ""
-            },
-            {
-              "name": "SkiErg",
-              "pattern": "skierg",
-              "prescription": "4 x 250m, 60 s rest",
-              "detail": "Race pace.",
-              "cue": "",
-              "log": {
-                "fields": [
-                  {
-                    "key": "power",
-                    "label": "Power Setting",
-                    "placeholder": "e.g. 8",
-                    "inputmode": "numeric",
-                    "unit": ""
-                  },
-                  {
-                    "key": "time",
-                    "label": "Time",
-                    "placeholder": "mm:ss",
-                    "inputmode": "numeric",
-                    "unit": ""
-                  }
-                ]
-              }
-            },
-            {
-              "name": "Sled Push - race load",
-              "pattern": "sledpush",
-              "prescription": "4 x 12.5m at 152 kg",
-              "detail": "Smooth, full rest.",
-              "cue": "Arms locked, hips low, short fast steps.",
-              "videoQuery": "hyrox sled push technique",
-              "log": {
-                "fields": [
-                  {
-                    "key": "weight",
-                    "label": "Load",
-                    "placeholder": "kg",
-                    "inputmode": "decimal",
-                    "unit": "kg"
-                  },
-                  {
-                    "key": "time",
-                    "label": "Time",
-                    "placeholder": "mm:ss",
-                    "inputmode": "numeric",
-                    "unit": ""
-                  }
-                ]
-              }
-            },
-            {
-              "name": "Sled Pull - clean resets under fatigue",
-              "pattern": "sledpull",
-              "prescription": "4 x 12.5m at 103 kg",
-              "detail": "Set-up: mark a 2 m box with tape or chalk at the pulling end.\nBefore every lane: 200 m hard row, then straight to the rope.\nBefore you grip: front foot 15-20 cm behind the front line. Look down and check it.\nMid-lane: let go once, take one breath, reset the foot, re-grip, finish.\nIf your foot touches the line, the lane doesn't count - repeat it.",
-              "cue": "The faults happen when you're tired, so practise the reset tired.",
-              "videoQuery": "hyrox sled pull technique",
-              "log": {
-                "fields": [
-                  {
-                    "key": "clean",
-                    "label": "Clean lanes",
-                    "placeholder": "e.g. 6",
-                    "inputmode": "numeric",
-                    "unit": " clean"
-                  },
-                  {
-                    "key": "time",
-                    "label": "Avg lane",
-                    "placeholder": "mm:ss",
-                    "inputmode": "numeric",
-                    "unit": ""
-                  }
-                ]
-              }
-            },
-            {
-              "name": "Wall Balls - big sets",
-              "pattern": "wallball",
-              "prescription": "3 x 25, 75 s rest",
-              "detail": "6 kg to the 3 m target. Every set unbroken.\nIf you have to drop the ball, take 5 breaths, finish the set and note where it broke.",
-              "cue": "Three races between 4:46 and 4:50. Bigger sets are what moves it.",
-              "videoQuery": "wall ball technique",
-              "log": {
-                "fields": [
-                  {
-                    "key": "bigset",
-                    "label": "Biggest unbroken set",
-                    "placeholder": "reps",
-                    "inputmode": "numeric",
-                    "unit": " reps"
-                  },
-                  {
-                    "key": "time",
-                    "label": "Total time",
-                    "placeholder": "mm:ss",
-                    "inputmode": "numeric",
-                    "unit": ""
-                  }
-                ]
-              }
-            },
-            {
-              "name": "Row into Farmers Carry",
-              "pattern": "carry",
-              "prescription": "3 x (250m row + 50m carry)",
-              "detail": "Row: 250 m at race pace.\nCarry: straight off the rower, 2 x 28-32 kg - heavier than the 24 kg you race with. No putting them down.\nRest: 75 s.",
-              "cue": "Birmingham 1:34, London 1:59. Get the grip back.",
-              "videoQuery": "farmers carry technique",
-              "log": {
-                "fields": [
-                  {
-                    "key": "weight",
-                    "label": "Per hand",
-                    "placeholder": "kg",
-                    "inputmode": "decimal",
-                    "unit": "kg"
-                  },
-                  {
-                    "key": "time",
-                    "label": "Avg 50 m",
-                    "placeholder": "mm:ss",
-                    "inputmode": "numeric",
-                    "unit": ""
-                  }
-                ]
-              }
-            },
-            {
-              "name": "Dead Bug",
-              "pattern": "deadbug",
-              "prescription": "3 x 8 /side",
-              "detail": "Lower back pressed into the floor.",
-              "cue": ""
-            },
-            {
-              "name": "Cool-Down + Mobility",
-              "pattern": "core",
-              "prescription": "8-10 min",
-              "detail": "Easy walk or spin, then static stretching - hips, hamstrings, shoulders.",
-              "cue": ""
-            }
-          ]
-        },
-        {
-          "date": "2027-05-08",
-          "dayName": "Saturday",
-          "sessionType": "rest",
-          "title": "Rest / Active Recovery",
-          "subtitle": "Fresh legs for the long run",
-          "blocks": [
-            {
-              "name": "Rest / Active Recovery",
-              "pattern": "rest",
-              "prescription": "Full rest day",
-              "detail": "Full rest, or a 20-30 min easy walk plus the off-day mobility routine.",
-              "cue": ""
-            }
-          ]
-        },
-        {
-          "date": "2027-05-09",
-          "dayName": "Sunday",
-          "sessionType": "run",
-          "title": "Long Road Run",
-          "subtitle": "Peak long run - 14 days out, last 5 km at race pace",
-          "blocks": [
-            {
-              "name": "Long Aerobic Run",
-              "pattern": "run",
-              "prescription": "19 km (~105 min)",
-              "detail": "First 14 km: HR 135-150, usually 5:35-5:55/km.\nLast 5 km: half marathon pace, 4:55-4:58/km, HR 165-172.\nOutdoors on the road today, to rebuild tarmac durability.\nFuel practice: a gel (~25 g carbs) every 30-35 min with water - the same ones you'll race with.\nFull race rehearsal: same shoes, breakfast and gels, same start time.",
-              "cue": "Time on feet. Finish feeling you could do 2 km more.",
-              "km": 19,
-              "hardKm": 5,
-              "road": true,
-              "log": {
-                "fields": [
-                  {
-                    "key": "distance",
-                    "label": "Distance",
-                    "placeholder": "km",
-                    "inputmode": "decimal",
-                    "unit": "km"
-                  },
-                  {
-                    "key": "mins",
-                    "label": "Time",
-                    "placeholder": "min",
-                    "inputmode": "decimal",
-                    "unit": " min"
-                  },
-                  {
-                    "key": "hr",
-                    "label": "Avg HR",
-                    "placeholder": "bpm",
-                    "inputmode": "numeric",
-                    "unit": "bpm"
-                  },
-                  {
-                    "key": "z2",
-                    "label": "Mins in Zone 2",
-                    "placeholder": "min",
-                    "inputmode": "decimal",
-                    "unit": " min in Z2"
-                  }
-                ]
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "weekNum": 41,
-      "phase": "Half Marathon - Taper & Race",
-      "dateRange": "May 10 - May 16",
-      "runTarget": {
-        "km": 26,
-        "hardKm": 3,
-        "longKm": 12,
-        "easyPct": 88,
-        "z2Min": 115,
-        "tag": ""
-      },
-      "days": [
-        {
-          "date": "2027-05-10",
-          "dayName": "Monday",
-          "sessionType": "rest",
-          "title": "Rest / Active Recovery",
-          "subtitle": "After the long run",
-          "blocks": [
-            {
-              "name": "Rest / Active Recovery",
-              "pattern": "rest",
-              "prescription": "Full rest day",
-              "detail": "Full rest, or a 20-30 min easy walk plus the off-day mobility routine.",
-              "cue": ""
-            }
-          ]
-        },
-        {
-          "date": "2027-05-11",
-          "dayName": "Tuesday",
-          "sessionType": "run",
           "title": "Half Marathon Pace Run",
-          "subtitle": "The one faster run this week",
+          "subtitle": "Find race rhythm again",
           "blocks": [
             {
               "name": "Half Marathon Pace",
@@ -23633,219 +26690,11 @@ const PROGRAM = {
           ]
         },
         {
-          "date": "2027-05-12",
-          "dayName": "Wednesday",
-          "sessionType": "gym",
-          "title": "Strength (light) + Easy Run",
-          "subtitle": "Taper",
-          "blocks": [
-            {
-              "name": "Warm-Up",
-              "pattern": "run",
-              "prescription": "5-8 min",
-              "detail": "Easy movement - just enough to feel ready.",
-              "cue": "Keep it light - this session is intentionally shorter this week."
-            },
-            {
-              "name": "Front Squat",
-              "pattern": "squat",
-              "prescription": "2 x 4",
-              "detail": "RPE 6-7.",
-              "cue": "",
-              "videoQuery": "front squat technique",
-              "log": {
-                "fields": [
-                  {
-                    "key": "weight",
-                    "label": "Weight",
-                    "placeholder": "kg",
-                    "inputmode": "decimal",
-                    "unit": "kg"
-                  }
-                ]
-              }
-            },
-            {
-              "name": "Romanian Deadlift",
-              "pattern": "hinge",
-              "prescription": "2 x 6",
-              "detail": "RPE 7.",
-              "cue": "",
-              "videoQuery": "romanian deadlift technique",
-              "log": {
-                "fields": [
-                  {
-                    "key": "weight",
-                    "label": "Weight",
-                    "placeholder": "kg",
-                    "inputmode": "decimal",
-                    "unit": "kg"
-                  }
-                ]
-              }
-            },
-            {
-              "name": "Barbell Bench Press",
-              "pattern": "press",
-              "prescription": "2 x 5",
-              "detail": "RPE 7.",
-              "cue": "",
-              "videoQuery": "barbell bench press technique",
-              "log": {
-                "fields": [
-                  {
-                    "key": "weight",
-                    "label": "Weight",
-                    "placeholder": "kg",
-                    "inputmode": "decimal",
-                    "unit": "kg"
-                  }
-                ]
-              }
-            },
-            {
-              "name": "Weighted Pull-up",
-              "pattern": "pullup",
-              "prescription": "2 x 5",
-              "detail": "RPE 7.",
-              "cue": "",
-              "videoQuery": "weighted pull up technique",
-              "log": {
-                "fields": [
-                  {
-                    "key": "weight",
-                    "label": "Weight",
-                    "placeholder": "kg",
-                    "inputmode": "decimal",
-                    "unit": "kg"
-                  }
-                ]
-              }
-            },
-            {
-              "name": "Standing Calf Raise",
-              "pattern": "calf",
-              "prescription": "3 x 12",
-              "detail": "Heavy, 2 s pause at the top. Your insurance for the road miles.",
-              "cue": "",
-              "log": {
-                "fields": [
-                  {
-                    "key": "weight",
-                    "label": "Weight",
-                    "placeholder": "kg",
-                    "inputmode": "decimal",
-                    "unit": "kg"
-                  }
-                ]
-              }
-            },
-            {
-              "name": "Easy Aerobic Run",
-              "pattern": "run",
-              "prescription": "3 km (~17 min)",
-              "detail": "HR 135-150, usually 5:35-5:55/km for you. Heart rate wins: over 150, slow down or walk until it drops.\nStraight after the weights, on the treadmill at 1%. It spreads the week's running so Sunday doesn't carry it all.",
-              "cue": "You should be able to talk in full sentences.",
-              "km": 3,
-              "hardKm": 0,
-              "log": {
-                "fields": [
-                  {
-                    "key": "distance",
-                    "label": "Distance",
-                    "placeholder": "km",
-                    "inputmode": "decimal",
-                    "unit": "km"
-                  },
-                  {
-                    "key": "mins",
-                    "label": "Time",
-                    "placeholder": "min",
-                    "inputmode": "decimal",
-                    "unit": " min"
-                  },
-                  {
-                    "key": "hr",
-                    "label": "Avg HR",
-                    "placeholder": "bpm",
-                    "inputmode": "numeric",
-                    "unit": "bpm"
-                  },
-                  {
-                    "key": "z2",
-                    "label": "Mins in Zone 2",
-                    "placeholder": "min",
-                    "inputmode": "decimal",
-                    "unit": " min in Z2"
-                  }
-                ]
-              }
-            },
-            {
-              "name": "Cool-Down",
-              "pattern": "core",
-              "prescription": "5 min",
-              "detail": "Easy movement + a brief stretch.",
-              "cue": ""
-            }
-          ]
-        },
-        {
-          "date": "2027-05-13",
-          "dayName": "Thursday",
-          "sessionType": "run",
-          "title": "Easy Run",
-          "subtitle": "All Zone 2 - road or treadmill",
-          "blocks": [
-            {
-              "name": "Easy Aerobic Run",
-              "pattern": "run",
-              "prescription": "5 km (~29 min)",
-              "detail": "HR 135-150, usually 5:35-5:55/km for you. Heart rate wins: over 150, slow down or walk until it drops.\nTreadmill at 1% is fine. Log the treadmill's distance - your watch reads long on a treadmill.",
-              "cue": "You should be able to talk in full sentences.",
-              "km": 5,
-              "hardKm": 0,
-              "log": {
-                "fields": [
-                  {
-                    "key": "distance",
-                    "label": "Distance",
-                    "placeholder": "km",
-                    "inputmode": "decimal",
-                    "unit": "km"
-                  },
-                  {
-                    "key": "mins",
-                    "label": "Time",
-                    "placeholder": "min",
-                    "inputmode": "decimal",
-                    "unit": " min"
-                  },
-                  {
-                    "key": "hr",
-                    "label": "Avg HR",
-                    "placeholder": "bpm",
-                    "inputmode": "numeric",
-                    "unit": "bpm"
-                  },
-                  {
-                    "key": "z2",
-                    "label": "Mins in Zone 2",
-                    "placeholder": "min",
-                    "inputmode": "decimal",
-                    "unit": " min in Z2"
-                  }
-                ]
-              }
-            }
-          ]
-        },
-        {
           "date": "2027-05-14",
           "dayName": "Friday",
           "sessionType": "gym",
-          "title": "HYROX Upkeep (light)",
-          "subtitle": "Station skills, legs kept fresh for Sunday",
+          "title": "Upper Body Top-Up",
+          "subtitle": "30 minutes, no legs",
           "blocks": [
             {
               "name": "Warm-Up",
@@ -23855,88 +26704,88 @@ const PROGRAM = {
               "cue": "Keep it light - this session is intentionally shorter this week."
             },
             {
-              "name": "SkiErg",
-              "pattern": "skierg",
-              "prescription": "2 x 250m, 60 s rest",
-              "detail": "Race pace.",
+              "name": "Weighted Dip",
+              "pattern": "dip",
+              "prescription": "3 x 8-10",
+              "detail": "Alternate sets with the face pull. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
               "cue": "",
-              "log": {
-                "fields": [
-                  {
-                    "key": "power",
-                    "label": "Power Setting",
-                    "placeholder": "e.g. 8",
-                    "inputmode": "numeric",
-                    "unit": ""
-                  },
-                  {
-                    "key": "time",
-                    "label": "Time",
-                    "placeholder": "mm:ss",
-                    "inputmode": "numeric",
-                    "unit": ""
-                  }
-                ]
-              }
-            },
-            {
-              "name": "Sled Push - race load",
-              "pattern": "sledpush",
-              "prescription": "2 x 12.5m at 152 kg",
-              "detail": "Smooth, full rest.",
-              "cue": "Arms locked, hips low, short fast steps.",
-              "videoQuery": "hyrox sled push technique",
+              "videoQuery": "weighted dip technique",
               "log": {
                 "fields": [
                   {
                     "key": "weight",
-                    "label": "Load",
+                    "label": "Weight",
                     "placeholder": "kg",
                     "inputmode": "decimal",
                     "unit": "kg"
-                  },
-                  {
-                    "key": "time",
-                    "label": "Time",
-                    "placeholder": "mm:ss",
-                    "inputmode": "numeric",
-                    "unit": ""
                   }
                 ]
               }
             },
             {
-              "name": "Sled Pull - clean resets",
-              "pattern": "sledpull",
-              "prescription": "3 x 12.5m at 60-80 kg",
-              "detail": "Set-up: mark a 2 m box with tape or chalk at the pulling end.\nBefore you grip: front foot 15-20 cm behind the front line. Look down and check it.\nOne deliberate reset per lane.",
-              "cue": "Light. This is footwork, not strength.",
-              "videoQuery": "hyrox sled pull technique",
+              "name": "Face Pull",
+              "pattern": "raise",
+              "prescription": "3 x 15",
+              "detail": "Alternate sets with the weighted dip. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "face pull technique",
               "log": {
                 "fields": [
                   {
-                    "key": "clean",
-                    "label": "Clean lanes",
-                    "placeholder": "e.g. 6",
-                    "inputmode": "numeric",
-                    "unit": " clean"
-                  },
-                  {
-                    "key": "time",
-                    "label": "Avg lane",
-                    "placeholder": "mm:ss",
-                    "inputmode": "numeric",
-                    "unit": ""
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
                   }
                 ]
               }
             },
             {
-              "name": "Dead Bug",
-              "pattern": "deadbug",
-              "prescription": "3 x 8 /side",
-              "detail": "Lower back pressed into the floor.",
-              "cue": ""
+              "name": "Lateral Raise",
+              "pattern": "raise",
+              "prescription": "3 x 12-15",
+              "detail": "Alternate sets with the EZ-Bar curl. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "lateral raise technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "EZ-Bar Curl",
+              "pattern": "curl",
+              "prescription": "3 x 10-12",
+              "detail": "Alternate sets with the lateral raise. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "ez-bar curl technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Side Plank",
+              "pattern": "plank",
+              "prescription": "3 x 30-40 s /side",
+              "detail": "Straight line from ear to ankle. 30 s rest.",
+              "cue": "",
+              "videoQuery": "side plank technique"
             },
             {
               "name": "Cool-Down",
@@ -23968,15 +26817,15 @@ const PROGRAM = {
           "dayName": "Sunday",
           "sessionType": "run",
           "title": "Long Road Run",
-          "subtitle": "Taper - 7 days out",
+          "subtitle": "Last longer run - 7 days out",
           "blocks": [
             {
               "name": "Long Aerobic Run",
               "pattern": "run",
-              "prescription": "12 km (~69 min)",
-              "detail": "HR 135-150, usually 5:35-5:55/km for you. Up to 155 is OK in the last 20 min only.\nOutdoors on the road today, to rebuild tarmac durability.",
+              "prescription": "13 km (~75 min)",
+              "detail": "HR 135-150, usually 5:35-5:55/km for you. Up to 155 is OK in the last 20 min only.\nOutdoors on the road today, to rebuild tarmac durability.\nFuel practice: a gel (~25 g carbs) every 25 min with water - the same ones you'll race with.",
               "cue": "Time on feet. Finish feeling you could do 2 km more.",
-              "km": 12,
+              "km": 13,
               "hardKm": 0,
               "road": true,
               "log": {
@@ -24173,6 +27022,42 @@ const PROGRAM = {
               }
             },
             {
+              "name": "Lateral Raise",
+              "pattern": "raise",
+              "prescription": "2 x 15",
+              "detail": "Light.",
+              "cue": "",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Hammer Curl",
+              "pattern": "curl",
+              "prescription": "2 x 12",
+              "detail": "Light.",
+              "cue": "",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
               "name": "Cool-Down",
               "pattern": "core",
               "prescription": "5 min",
@@ -24316,7 +27201,7 @@ const PROGRAM = {
               "name": "Great Manchester Half Marathon",
               "pattern": "run",
               "prescription": "21.1 km, sub-1:45",
-              "detail": "Goal: sub-1:45, which is 4:58/km.\nKm 1-3: 5:00/km. Let people go.\nKm 4-19: 4:55-4:58/km. HR 165-172 to km 15, then up to 178.\nKm 20-21: whatever you have left.\nCheckpoints, at the latest: 5 km in 24:55, 10 km in 49:45, 15 km in 1:14:35, 20 km in 1:39:25. Trust the km markers over your watch.\nGels: about 35 and 70 min, with water.\nBackup goals: 1:50 is 5:12/km. Finishing strong is still a win.",
+              "detail": "Goal: sub-1:45, which is 4:58/km.\nKm 1-3: 5:00/km. Let people go.\nKm 4-19: 4:55-4:58/km. HR 165-172 to km 15, then up to 178.\nKm 20-21: whatever you have left.\nCheckpoints, at the latest: 5 km in 24:55, 10 km in 49:45, 15 km in 1:14:35, 20 km in 1:39:25. Trust the km markers over your watch.\nGels: at 25, 50 and 75 min, with water.\nQuicker time trial than 45:30? Start at 4:50/km and build from km 5.\nBackup goals: 1:50 is 5:12/km. Finishing strong is still a win.",
               "cue": "The first 5 km should feel too easy."
             }
           ]
@@ -24388,8 +27273,8 @@ const PROGRAM = {
           "date": "2027-05-27",
           "dayName": "Thursday",
           "sessionType": "gym",
-          "title": "Easy Flush",
-          "subtitle": "",
+          "title": "Upper Body",
+          "subtitle": "Legs still off",
           "blocks": [
             {
               "name": "Warm-Up",
@@ -24399,19 +27284,153 @@ const PROGRAM = {
               "cue": "Keep it light - this session is intentionally shorter this week."
             },
             {
-              "name": "Easy bike or row",
-              "pattern": "rowerg",
-              "prescription": "20 min",
-              "detail": "Conversational, HR under 130.",
+              "name": "Barbell Bench Press",
+              "pattern": "press",
+              "prescription": "3 x 6",
+              "detail": "RPE 7-8 - continue your established progression.\n2 min rest.",
               "cue": "",
+              "videoQuery": "barbell bench press technique",
               "log": {
                 "fields": [
                   {
-                    "key": "time",
-                    "label": "Time",
-                    "placeholder": "mm:ss",
-                    "inputmode": "numeric",
-                    "unit": ""
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Weighted Pull-up",
+              "pattern": "pullup",
+              "prescription": "3 x 6",
+              "detail": "RPE 7-8.\n2 min rest.",
+              "cue": "",
+              "videoQuery": "weighted pull up technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "DB Shoulder Press",
+              "pattern": "press",
+              "prescription": "3 x 8-10",
+              "detail": "Stop 1-2 reps short of failure. Top number on every set? Add weight next time.\n90 s rest.",
+              "cue": "",
+              "videoQuery": "db shoulder press technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Seated Cable Row",
+              "pattern": "cablerow",
+              "prescription": "3 x 10",
+              "detail": "Stop 1-2 reps short of failure. Top number on every set? Add weight next time.\n90 s rest.",
+              "cue": "",
+              "videoQuery": "seated cable row technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Lateral Raise",
+              "pattern": "raise",
+              "prescription": "3 x 12-15",
+              "detail": "Alternate sets with the triceps pushdown. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "lateral raise technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Triceps Pushdown",
+              "pattern": "pushdown",
+              "prescription": "3 x 10-12",
+              "detail": "Alternate sets with the lateral raise. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "triceps pushdown technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "DB Shrug",
+              "pattern": "shrug",
+              "prescription": "3 x 12",
+              "detail": "Alternate sets with the incline DB curl. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "db shrug technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Incline DB Curl",
+              "pattern": "curl",
+              "prescription": "3 x 10-12",
+              "detail": "Alternate sets with the DB shrug. 60 s rest after each pair.\nStop 1-2 reps short of failure. Top number on every set? Add weight next time.",
+              "cue": "",
+              "videoQuery": "incline db curl technique",
+              "log": {
+                "fields": [
+                  {
+                    "key": "weight",
+                    "label": "Weight",
+                    "placeholder": "kg",
+                    "inputmode": "decimal",
+                    "unit": "kg"
                   }
                 ]
               }
@@ -24512,4 +27531,4 @@ const PROGRAM = {
   ]
 };
 
-(window.HYROX_FILES = window.HYROX_FILES || {})['program-data'] = 'v10'; /* end hyrox v10 */
+(window.HYROX_FILES = window.HYROX_FILES || {})['program-data'] = 'v12'; /* end hyrox v12 */

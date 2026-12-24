@@ -152,6 +152,77 @@ const PICTOGRAMS = {
      @keyframes rs-r{ 0%,100%{ transform:rotate(0deg); } 50%{ transform:rotate(45deg); } }
     `),
 
+  /* ---------- CURL ---------- */
+  curl: svgWrap('curl', `
+    <g class="p-rig">
+      <circle class="p-head" cx="50" cy="16" r="8"/>
+      <line x1="50" y1="24" x2="50" y2="58"/>
+      <line x1="50" y1="58" x2="43" y2="102"/><line x1="50" y1="58" x2="57" y2="102"/>
+      <line x1="50" y1="30" x2="36" y2="48"/><line x1="50" y1="30" x2="64" y2="48"/>
+      <g class="p-fore-l"><line x1="36" y1="48" x2="34" y2="66"/><line x1="28" y1="66" x2="40" y2="66"/></g>
+      <g class="p-fore-r"><line x1="64" y1="48" x2="66" y2="66"/><line x1="60" y1="66" x2="72" y2="66"/></g>
+    </g>`,
+    `${BASE_CSS}
+     .pictogram--curl .p-fore-l{ animation: cu-l 1.8s ease-in-out infinite; transform-origin: 36px 48px; }
+     .pictogram--curl .p-fore-r{ animation: cu-r 1.8s ease-in-out infinite; transform-origin: 64px 48px; }
+     @keyframes cu-l{ 0%,100%{ transform:rotate(0deg); } 50%{ transform:rotate(140deg); } }
+     @keyframes cu-r{ 0%,100%{ transform:rotate(0deg); } 50%{ transform:rotate(-140deg); } }
+    `),
+
+  /* ---------- TRICEPS PUSHDOWN ---------- */
+  pushdown: svgWrap('pushdown', `
+    <line x1="76" y1="4" x2="76" y2="14"/>
+    <g class="p-rig">
+      <circle class="p-head" cx="42" cy="18" r="8"/>
+      <line x1="42" y1="26" x2="40" y2="60"/>
+      <line x1="40" y1="60" x2="34" y2="102"/><line x1="40" y1="60" x2="48" y2="102"/>
+      <line x1="42" y1="32" x2="48" y2="50"/>
+      <g class="p-fore"><line x1="48" y1="50" x2="68" y2="42"/><line x1="68" y1="35" x2="68" y2="49"/></g>
+    </g>`,
+    `${BASE_CSS}
+     .pictogram--pushdown .p-fore{ animation: pd-f 1.7s ease-in-out infinite; transform-origin: 48px 50px; }
+     @keyframes pd-f{ 0%,100%{ transform:rotate(0deg); } 50%{ transform:rotate(85deg); } }
+    `),
+
+  /* ---------- SHRUG ---------- */
+  shrug: svgWrap('shrug', `
+    <circle class="p-head" cx="50" cy="16" r="8"/>
+    <line x1="50" y1="26" x2="50" y2="58"/>
+    <line x1="50" y1="58" x2="43" y2="102"/><line x1="50" y1="58" x2="57" y2="102"/>
+    <g class="p-arms"><line x1="32" y1="34" x2="68" y2="34"/><line x1="32" y1="34" x2="30" y2="62"/><line x1="68" y1="34" x2="70" y2="62"/><line x1="24" y1="64" x2="36" y2="64"/><line x1="64" y1="64" x2="76" y2="64"/></g>`,
+    `${BASE_CSS}
+     .pictogram--shrug .p-arms{ animation: sh-a 1.5s ease-in-out infinite; }
+     @keyframes sh-a{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-8px); } }
+    `),
+
+  /* ---------- DIP ---------- */
+  dip: svgWrap('dip', `
+    <line x1="22" y1="56" x2="22" y2="106"/><line x1="78" y1="56" x2="78" y2="106"/><line x1="22" y1="56" x2="34" y2="56"/><line x1="66" y1="56" x2="78" y2="56"/>
+    <g class="p-rig">
+      <circle class="p-head" cx="50" cy="14" r="8"/>
+      <line x1="50" y1="22" x2="50" y2="62"/>
+      <line x1="50" y1="28" x2="34" y2="54"/><line x1="50" y1="28" x2="66" y2="54"/>
+      <line x1="50" y1="62" x2="45" y2="84"/><line x1="50" y1="62" x2="55" y2="84"/>
+    </g>`,
+    `${BASE_CSS}
+     .pictogram--dip .p-rig{ animation: dp-r 1.8s ease-in-out infinite; }
+     @keyframes dp-r{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(12px); } }
+    `),
+
+  /* ---------- SIDE PLANK ---------- */
+  plank: svgWrap('plank', `
+    <line x1="8" y1="92" x2="92" y2="92"/>
+    <g class="p-rig">
+      <circle class="p-head" cx="22" cy="46" r="8"/>
+      <line x1="30" y1="54" x2="86" y2="86"/>
+      <line x1="34" y1="57" x2="30" y2="86"/><line x1="30" y1="88" x2="18" y2="88"/>
+      <line x1="38" y1="58" x2="50" y2="34"/>
+    </g>`,
+    `${BASE_CSS}
+     .pictogram--plank .p-rig{ animation: pk-r 2.6s ease-in-out infinite; transform-origin: 86px 88px; }
+     @keyframes pk-r{ 0%,100%{ transform:rotate(0deg); } 50%{ transform:rotate(-2.5deg); } }
+    `),
+
   /* ---------- FARMERS CARRY ---------- */
   carry: svgWrap('carry', `
     <g class="p-rig">
@@ -346,4 +417,4 @@ PICTOGRAMS.bike = svgWrap('bike', `
 
 if (typeof module !== 'undefined') { module.exports = { PICTOGRAMS }; }
 
-(window.HYROX_FILES = window.HYROX_FILES || {})['pictograms'] = 'v10'; /* end hyrox v10 */
+(window.HYROX_FILES = window.HYROX_FILES || {})['pictograms'] = 'v12'; /* end hyrox v12 */

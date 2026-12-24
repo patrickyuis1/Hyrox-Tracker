@@ -115,4 +115,4 @@ const TimeBox = (function(){
   return { html, wire, read, parse, format, valid };
 })();
 
-(window.HYROX_FILES = window.HYROX_FILES || {})['timebox'] = 'v10'; /* end hyrox v10 */
+(window.HYROX_FILES = window.HYROX_FILES || {})['timebox'] = 'v12'; /* end hyrox v12 */

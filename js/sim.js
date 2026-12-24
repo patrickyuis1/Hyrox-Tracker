@@ -116,36 +116,50 @@ const SimUI = (function(){
   }
 
   /* ---------------- rest timer ---------------- */
-  let restTimer = null, restEnd = 0;
+  // Counts down inside the open exercise, right under the one you just finished. The bar
+  // above the tabs only appears when that card is scrolled out of sight.
+  let restTimer = null, restEnd = 0, rang = false;
+  const live = cls => `<div class="rest-live ${cls || ''}"><span class="rest-label">Rest</span><b class="rest-left"></b><button type="button" data-rest-more>+30 s</button><button type="button" data-rest-skip>Skip</button></div>`;
+  function idle(slot){
+    const secs = +slot.getAttribute('data-secs');
+    slot.innerHTML = secs ? `<button type="button" class="rest-start" data-rest="${secs}"><span>Start rest</span><b>${TimeBox.format(secs)}</b></button>` : '';
+  }
+  function mountRest(){
+    const slot = document.getElementById('restSlot');
+    if (!slot) return restTimer ? paint() : undefined;
+    if (restTimer){ slot.innerHTML = live(); paint(); } else idle(slot);
+  }
+  function paint(){
+    const left = Math.ceil((restEnd - Date.now()) / 1000), over = left <= 0;
+    if (left < -20) return stopRest();
+    document.querySelectorAll('.rest-left').forEach(e => { e.textContent = over ? 'Go' : fmt(left); });
+    document.querySelectorAll('.rest-live').forEach(e => e.classList.toggle('is-over', over));
+    const card = document.querySelector('#restSlot .rest-live'), r = card && card.getBoundingClientRect();
+    document.getElementById('restBar').hidden = !!r && r.height > 0 && r.top >= 0 && r.bottom <= window.innerHeight - 88;
+    if (over && !rang){ rang = true; try { if (navigator.vibrate) navigator.vibrate([200, 100, 200]); } catch(e){} }
+  }
   function stopRest(){
     clearInterval(restTimer); restTimer = null;
-    const el = document.getElementById('restBar');
-    el.hidden = true; el.innerHTML = '';
+    const bar = document.getElementById('restBar'), slot = document.getElementById('restSlot');
+    bar.hidden = true; bar.innerHTML = '';
+    if (slot) idle(slot);
   }
   function startRest(secs){
-    stopRest();
-    restEnd = Date.now() + secs * 1000;
-    const el = document.getElementById('restBar');
-    el.innerHTML = `<span class="rest-label">Rest</span><b id="restLeft"></b><button type="button" id="restMore">+30 s</button><button type="button" id="restSkip">Skip</button>`;
-    el.hidden = false;
-    el.classList.remove('is-over');
-    const draw = () => {
-      const left = Math.ceil((restEnd - Date.now()) / 1000);
-      if (left > 0){ el.querySelector('#restLeft').textContent = fmt(left); return; }
-      if (!el.classList.contains('is-over')){
-        el.classList.add('is-over');
-        el.querySelector('#restLeft').textContent = 'Go';
-        try { if (navigator.vibrate) navigator.vibrate([200, 100, 200]); } catch(e){}
-      }
-      if (left < -20) stopRest();
-    };
-    draw();
-    restTimer = setInterval(draw, 250);
-    el.querySelector('#restSkip').addEventListener('click', stopRest);
-    el.querySelector('#restMore').addEventListener('click', () => { restEnd = Math.max(restEnd, Date.now()) + 30000; el.classList.remove('is-over'); draw(); });
+    clearInterval(restTimer);
+    restEnd = Date.now() + secs * 1000; rang = false;
+    document.getElementById('restBar').innerHTML = live();
+    restTimer = setInterval(paint, 250);
+    mountRest();
   }
+  document.addEventListener('click', e => {
+    const hit = sel => e.target.closest && e.target.closest(sel);
+    const go = hit('[data-rest]');
+    if (go) return startRest(+go.getAttribute('data-rest'));
+    if (hit('[data-rest-skip]')) return stopRest();
+    if (hit('[data-rest-more]')){ restEnd = Math.max(restEnd, Date.now()) + 30000; rang = false; paint(); }
+  });
 
-  return { init, open, running, splitsFor, startRest, stopRest };
+  return { init, open, running, splitsFor, startRest, stopRest, mountRest };
 })();
 
-(window.HYROX_FILES = window.HYROX_FILES || {})['sim'] = 'v10'; /* end hyrox v10 */
+(window.HYROX_FILES = window.HYROX_FILES || {})['sim'] = 'v12'; /* end hyrox v12 */

@@ -18,6 +18,7 @@
   const OWN_KEY = 'hyroxOwn_v1';
   const RUNS_KEY = 'hyroxRunLog_v1';
   const ORDER_SIG_KEY = 'hyroxOrderSig_v1';
+  const MOVES_KEY = 'hyroxMoves_v1';        // simulations moved to another week
   const BACKUP_KEY = 'hyroxLastBackup_v1';
   const BACKUP_SNOOZE_KEY = 'hyroxBackupSnooze_v1';
   // Race weeks are fixed to the real race date, so swapping is switched off for them.
@@ -57,7 +58,7 @@
   }
   function deleteProfile(id){
     saveProfiles(loadProfiles().filter(p => p.id !== id));
-    [STORAGE_KEY, RACE_TIME_KEY, DAYORDER_KEY, EXLOG_KEY, HOLIDAY_KEY, OWN_KEY, RUNS_KEY, ORDER_SIG_KEY, 'hyroxCoachDismiss_v1', 'hyroxSim_v1'].forEach(base => Store.remove(nsKey(base, id)));
+    [STORAGE_KEY, RACE_TIME_KEY, DAYORDER_KEY, EXLOG_KEY, HOLIDAY_KEY, OWN_KEY, RUNS_KEY, ORDER_SIG_KEY, MOVES_KEY, 'hyroxCoachDismiss_v1', 'hyroxSim_v1'].forEach(base => Store.remove(nsKey(base, id)));
     if (getActiveProfileId() === id) setActiveProfileId(null);
   }
   function avatarColor(name){
@@ -165,6 +166,102 @@
     return `The plan changed for the week of ${dropped.map(w => shortDay(w.days[0].date)).join(' and ')}, so the days you'd moved are back in their planned order.`;
   }
 
+  /* ---------------- moving a simulation to another week ---------------- */
+  // A partner session has a window ("flex") instead of a fixed day. Moving it swaps two
+  // sessions of the plan in memory, so everything else in the app (weekly km, fuel, coach)
+  // follows. The list of moves is what's saved, per profile.
+  const SESSION = ['sessionType', 'title', 'subtitle', 'blocks', 'flex', 'home'];
+  const PLANNED = {}, PLAN_KM = new Map();
+  FLAT_DATES.forEach(d => { const day = DAY_INDEX[d].day; day.home = d; PLANNED[d] = {}; SESSION.forEach(k => { PLANNED[d][k] = day[k]; }); });
+  PROGRAM.weeks.forEach(w => { if (w.runTarget) PLAN_KM.set(w, w.runTarget); });
+  function loadMoves(){ const m = Store.readObj(nsKey(MOVES_KEY)); return Array.isArray(m.list) ? m.list : []; }
+  function saveMoves(list){ return list.length ? Store.writeJSON(nsKey(MOVES_KEY), { list }) : Store.remove(nsKey(MOVES_KEY)); }
+  function swapSlots(a, b){
+    const A = DAY_INDEX[a].day, B = DAY_INDEX[b].day;
+    SESSION.forEach(k => { const t = A[k]; A[k] = B[k]; B[k] = t; });
+    [DAY_INDEX[a].week, DAY_INDEX[b].week].forEach(recount);
+  }
+  // Same sums as generate_program.py.
+  function recount(week){
+    const plan = PLAN_KM.get(week);
+    if (!plan) return;
+    if (week.days.every(d => DAY_INDEX[d.home].week === week)){ week.runTarget = plan; return; }
+    const blocks = week.days.filter(d => d.sessionType !== 'race').flatMap(d => d.blocks).filter(b => b.km);
+    const r1 = n => Math.round(n * 10) / 10, km = blocks.reduce((s, b) => s + b.km, 0), hard = blocks.reduce((s, b) => s + (b.hardKm || 0), 0);
+    const titles = week.days.map(d => d.title).join(' ');
+    week.runTarget = { km: r1(km), hardKm: r1(hard), longKm: Math.max(0, ...blocks.filter(b => b.name !== 'Threshold Intervals').map(b => b.km)),
+      easyPct: km ? Math.round((km - hard) / km * 100) : 100, z2Min: Math.floor((km - hard) * 345 / 60 * 0.9 / 5) * 5,
+      tag: week.days.some(d => d.sessionType === 'race') ? 'race' : /FULL SIM/.test(titles) ? 'sim' : /Time Trial/.test(titles) ? 'test' : '' };
+  }
+  // Puts the plan back as written, then applies this profile's moves. A move is dropped if
+  // a plan update has changed either session since.
+  function applyMoves(){
+    FLAT_DATES.forEach(d => Object.assign(DAY_INDEX[d].day, PLANNED[d]));
+    PROGRAM.weeks.forEach(recount);
+    const list = loadMoves(), good = [];
+    for (const m of list){
+      if (!m || !DAY_INDEX[m.a] || !DAY_INDEX[m.b] || DAY_INDEX[m.a].day.title !== m.ta || DAY_INDEX[m.b].day.title !== m.tb) break;
+      swapSlots(m.a, m.b); good.push(m);
+    }
+    if (good.length === list.length) return '';
+    saveMoves(good);
+    return "The plan changed, so a simulation you'd moved is back on its planned day. You can move it again.";
+  }
+  function planSlot(dateStr){ const w = weekOf(dateStr); return w.days[getWeekOrder(w.days[0].date)[posInWeek(dateStr)]].date; }
+  function moveAcross(dateA, dateB){
+    if (weekOf(dateA) === weekOf(dateB)) return performSwap(dateA, dateB);
+    const a = planSlot(dateA), b = planSlot(dateB), list = loadMoves(), last = list[list.length - 1];
+    if (last && ((last.a === a && last.b === b) || (last.a === b && last.b === a))) list.pop();     // straight back again
+    else list.push({ a, b, ta: DAY_INDEX[a].day.title, tb: DAY_INDEX[b].day.title });
+    if (!saveMoves(list)) return;
+    swapSlots(a, b);
+    moveRecords(dateA, dateB);
+    [weekOf(dateA), weekOf(dateB)].forEach(w => { const s = w.days[0].date; if (loadDayOrder()[s]) setWeekOrder(s, getWeekOrder(s)); });
+  }
+  const legsDay = c => (c.sessionType === 'gym' && c.blocks.some(b => /^(sledpush|squat)$/.test(b.pattern))) || c.blocks.some(b => (b.km || 0) >= 9 || (b.hardKm || 0) >= 2);
+  // Days this session could move to, each with a word on how well it fits.
+  function moveOptions(fromDate){
+    const c = getContentFor(fromDate), today = todayISO(), out = [];
+    if (!c.flex) return out;
+    for (let d = c.flex.from; d <= c.flex.to; d = addDays(d, 1)){
+      if (d < today || d === fromDate || !DAY_INDEX[d] || !weekAllowsSwap(weekOf(d)) || isHoliday(d) || touched(d) || ownSession(d)) continue;
+      const there = getContentFor(d);
+      if (there.flex || there.sessionType === 'race') continue;
+      const at = n => { const x = addDays(d, n); return DAY_INDEX[x] ? (x === fromDate ? there : getContentFor(x)) : null; };
+      const near = [-5, -4, -3, -2, -1, 1, 2, 3, 4, 5].some(n => { const x = addDays(d, n); return x !== fromDate && DAY_INDEX[x] && getContentFor(x).flex; });
+      const before = at(-1), after = at(1);
+      const fit = near ? ['is-poor', 'Too close to your other simulation'] : before && legsDay(before) ? ['is-poor', 'Tired legs from the day before'] : after && legsDay(after) ? ['is-ok', 'Go easier the day after'] : ['is-good', 'Good day'];
+      out.push({ date: d, content: there, cls: fit[0], note: fit[1] });
+    }
+    return out;
+  }
+  const dayLabel = iso => fromISO(iso).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+  function canMove(dateStr){
+    const c = getContentFor(dateStr);
+    return !!c.flex && !touched(dateStr) && !ownSession(dateStr) && !isHoliday(dateStr) && moveOptions(dateStr).length > 0;
+  }
+  function openMoveSim(opener){
+    const from = viewDate, c = getContentFor(from), f = c.flex, list = moveOptions(from);
+    const race = RACES.find(r => r.date > f.to);
+    let wk = null;
+    const rows = list.map(o => {
+      const w = weekOf(o.date), head = w === wk ? '' : `<li class="mv-week">Week of ${shortDay(w.days[0].date)}</li>`;
+      wk = w;
+      return `${head}<li class="rr-row mv-row"><div class="rr-day"><b>${DAY_INDEX[o.date].day.dayName.slice(0, 3)}</b><span>${shortDay(o.date)}</span></div>
+        <button type="button" class="rr-tile mv-tile type-${o.content.sessionType}" data-move="${o.date}"><span class="mv-main"><span class="rr-title">${escapeHtml(o.content.title)}</span><span class="mv-note ${o.cls}">${o.note}</span></span><i aria-hidden="true">⇄</i></button></li>`;
+    }).join('');
+    openSheet('Move this simulation', `Any day from ${dayLabel(f.from)} to ${dayLabel(f.to)}${race ? `, so you're fresh for ${escapeHtml(race.city && race.kind !== 'half' ? race.city : 'the half')}` : ''}.`,
+      `<p class="rr-help">Pick a day you and ${escapeHtml(f.with || 'your partner')} are both free. The two sessions swap places, with their ticks and logs.</p>
+       <ol class="rr-list mv-list">${rows}</ol>
+       <p class="rr-status">Can't meet at all? Do it on its planned day on your own: your turns only, resting for ${f.with === 'Simon' ? "Simon's" : "your partner's"}.</p>`, opener);
+    document.querySelectorAll('#sheetBody [data-move]').forEach(btn => btn.addEventListener('click', () => {
+      const to = btn.getAttribute('data-move'), other = getContentFor(to).title;
+      moveAcross(from, to);
+      closeSheet(); goTo(to);
+      toast(`Simulation moved to ${dayLabel(to)}. ${other} is now on ${dayLabel(from)}.`, { ms: 7000 });
+    }));
+  }
+
   // The content actually shown for a given calendar date (after any swap).
   function getContentFor(dateStr){
     const week = weekOf(dateStr);
@@ -185,7 +282,7 @@
     const week = weekOf(dateStr);
     const perm = getWeekOrder(week.days[0].date);
     const pos = posInWeek(dateStr);
-    return perm[pos] !== pos;
+    return perm[pos] !== pos || DAY_INDEX[week.days[perm[pos]].home].week !== week;
   }
   function performSwap(dateA, dateB){
     const week = weekOf(dateA);
@@ -195,8 +292,10 @@
     const perm = getWeekOrder(weekStart).slice();
     const tmp = perm[posA]; perm[posA] = perm[posB]; perm[posB] = tmp;
     setWeekOrder(weekStart, perm);
-
-    // completion state follows the content it belongs to
+    moveRecords(dateA, dateB);
+  }
+  // Ticks, "my own session" notes, weights, times and runs go with the session they belong to.
+  function moveRecords(dateA, dateB){
     const prog = loadProgress();
     const a = prog[dateA], b = prog[dateB];
     if (b === undefined) delete prog[dateA]; else prog[dateA] = b;
@@ -538,8 +637,10 @@
     shownToday = todayISO();
     viewDate = clampISO(shownToday);
     ownEditing = false; openIdx = undefined;
+    FuelUI.reset();
+    const movedBack = applyMoves();
     const moved = repairNovemberMove();
-    const news = [moved ? `${moved} logs from your sled session are now on Thursday 26 November, with their ticks.` : '', dropStaleMoves()].filter(Boolean);
+    const news = [moved ? `${moved} logs from your sled session are now on Thursday 26 November, with their ticks.` : '', movedBack, dropStaleMoves()].filter(Boolean);
     if (news.length) toast(news.join(' '), { ms: 6000 + 5000 * news.length });
     closeSheet();
     showTab('plan');
@@ -600,7 +701,7 @@
       .sort((a, b) => a.rank - b.rank || (a.r.date < b.r.date ? -1 : 1))
       .forEach(({ r, rank }) => {
         const text = rank === 0 && r.city && r.kind !== 'half' ? r.city : RACE_SHORT(r);
-        const at = x(r.date), w = text.length * WIDE, end = at > 90;
+        const at = x(r.date), w = text.length * WIDE, end = at + w / 2 > 102;
         const from = end ? at - w * .85 : at - w / 2, to = from + w;
         const row = [0, 1].find(n => taken[n].every(([a, b]) => to < a - 1 || from > b + 1));
         if (row === undefined) return;
@@ -731,9 +832,9 @@
   function restSecs(content, b){
     if (content.sessionType !== 'gym' || b.name === 'Warm-Up' || /cool-down/i.test(b.name)) return 0;
     const t = `${b.prescription || ''} ${b.detail || ''}`;
-    let m = /(\d+)\s*s(?:ec)?\s+rest/i.exec(t) || /rest\s+(\d+)\s*s\b/i.exec(t);
+    let m = /(\d+)\s*s(?:ec)?\s+rest/i.exec(t) || /rest:?\s+(\d+)\s*s\b/i.exec(t);
     if (m) return +m[1];
-    m = /(\d+)\s*min(?:ute)?s?\s+rest/i.exec(t);
+    m = /(\d+)\s*min(?:ute)?s?\s+rest/i.exec(t) || /rest:?\s+(\d+)\s*min/i.exec(t);
     if (m) return +m[1] * 60;
     return /\d\s*x\s*\d/i.test(b.prescription || '') ? 90 : 0;
   }
@@ -934,6 +1035,7 @@
         <div class="station-body ex-card">
           <div class="ex-head"><button type="button" class="ex-title" data-open="${idx}" aria-expanded="true"><span class="station-name">${name}</span></button>${isKeyBlock(b) ? '<span class="ex-key">Key focus</span>' : ''}</div>
           ${b.prescription ? `<div class="station-prescription">${rxText(b)}</div>` : ''}
+          <div class="rest-slot" id="restSlot" data-secs="${checked ? 0 : rest}"></div>
           ${cuesHTML(b)}
           ${b.cue ? `<div class="station-cue">${escapeHtml(T(b.cue))}</div>` : ''}
           ${boxes}
@@ -943,7 +1045,6 @@
             ${hasLog && new Set(getExerciseHistory(b.name).map(e => e.date)).size >= 2 ? `<button type="button" class="ex-link log-progress" data-progress="${escapeHtml(b.name)}">Progress ›</button>` : ''}
             ${routine ? `<button type="button" class="ex-link" data-routine="${routine}">Show the moves</button>` : ''}
             ${b.videoQuery ? `<a class="ex-link" target="_blank" rel="noopener" href="${videoURL(b.videoQuery)}">Demo ↗</a>` : ''}
-            ${rest ? `<button type="button" class="ex-link" data-rest="${rest}">Rest timer ${TimeBox.format(rest)}</button>` : ''}
           </div>
         </div>
       </div>`;
@@ -1261,12 +1362,15 @@
     const paces = PROGRAM.athlete.paces, pace = name => { const p = paces.find(x => x.name.startsWith(name)); return p ? p.pace.replace('/km', '') : ''; };
     let kind = 'other', target = '', zone = 0, note = 'target /km';
     if (/Threshold/i.test(main.name)){ kind = 'threshold'; target = pace('Threshold'); zone = 4; note = 'rep pace /km'; }
+    else if (/800 m/i.test(main.name)){ kind = 'threshold'; target = pace('800 m'); zone = 4; note = 'rep pace /km'; }
+    else if (/Steady Tempo/i.test(main.name)){ kind = 'tempo'; target = pace('Steady tempo'); zone = 4; note = 'tempo pace /km'; }
     else if (/Half Marathon Pace/i.test(main.name)){ kind = 'half'; target = pace('Half marathon'); zone = 4; note = 'race pace /km'; }
     else if (/Easy|Long/i.test(main.name)){ kind = 'easy'; target = pace('Easy'); zone = 2; note = 'Zone 2 pace /km'; }
     else if (/Tempo/i.test(main.name)) zone = 3;
     const m = /(\d+)\s*min/.exec(main.prescription || '') || /(\d+)\s*min/.exec(content.blocks[0].prescription || '');
     let mins = m ? +m[1] : 0;
     if (!mins && km && kind === 'easy') mins = Math.round(km * 345 / 60);
+    if (kind === 'tempo') mins = Math.round(((km - (main.hardKm || 0)) * 345 + (main.hardKm || 0) * 287) / 60);
     let doneKm = 0, doneMins = 0, hr = 0;
     content.blocks.forEach((b, i) => {
       if (!isRunLog(b)) return;
@@ -1330,6 +1434,7 @@
       ${done && done === idxs.length && type !== 'rest' && type !== 'race' ? '<p class="hero-done">✓ Session complete</p>' : ''}
       ${stats}${zone}
       ${links.length || type === 'race' ? `<div class="hero-links">${links.map(([k, label]) => `<button type="button" class="routine-link pill" data-routine="${k}">${label} ›</button>`).join('')}${type === 'race' ? '<button type="button" class="routine-link pill" data-open-fuel="1">Race-day fuel timeline ›</button>' : ''}</div>` : ''}
+      ${canMove(viewDate) ? `<button type="button" class="mv-open" id="simMove"><i aria-hidden="true">⇄</i><span><b>Move this simulation</b><small>Any day from ${dayLabel(content.flex.from)} to ${dayLabel(content.flex.to)}</small></span></button>` : ''}
       ${sim ? `<button type="button" class="go-btn sim-go" id="simStart">${SimUI.running(viewDate) ? 'Back to the simulation timer' : 'Time this session, split by split'}</button>` : ''}`;
   }
 
@@ -1432,7 +1537,7 @@
     rail.querySelectorAll('[data-more]').forEach(btn => btn.addEventListener('click', () => { btn.previousElementSibling.classList.add('show-all'); btn.remove(); }));
     rail.querySelectorAll('.log-row').forEach(row => wireLogRow(row, day, content));
     rail.querySelectorAll('[data-save]').forEach(btn => btn.addEventListener('click', () => saveAndNext(content, day, Number(btn.getAttribute('data-save')))));
-    rail.querySelectorAll('[data-rest]').forEach(btn => btn.addEventListener('click', () => SimUI.startRest(+btn.getAttribute('data-rest'))));
+    SimUI.mountRest();
     rail.querySelectorAll('[data-progress]').forEach(btn => btn.addEventListener('click', () => openProgress(btn.getAttribute('data-progress'), btn)));
     wirePenalty(rail, day);
     const raceBox = rail.querySelector('[data-tbox="raceTime"]');
@@ -1453,13 +1558,16 @@
     [rail, hero].forEach(scope => scope.querySelectorAll('[data-routine]').forEach(btn => {
       btn.addEventListener('click', () => openRoutine(btn.getAttribute('data-routine'), btn));
     }));
-    const fuelBtns = [...fuelSlot.querySelectorAll('[data-fuel-race]'), ...hero.querySelectorAll('[data-open-fuel]')];
+    const fuelBtns = [...fuelSlot.querySelectorAll('[data-fuel-race], [data-fuel-day]'), ...hero.querySelectorAll('[data-open-fuel]')];
     fuelBtns.forEach(btn => btn.addEventListener('click', () => {
       const hit = FuelUI.raceWindowFor(viewDate);
+      if (!hit) FuelUI.selectDay(viewDate);
       showTab('fuel', hit ? { raceId: hit.race.id, offset: hit.offset } : {});
     }));
     const sim = hero.querySelector('#simStart');
     if (sim) sim.addEventListener('click', () => { flushPending(); SimUI.open(day, content, sim); });
+    const mv = hero.querySelector('#simMove');
+    if (mv) mv.addEventListener('click', () => openMoveSim(mv));
 
     renderOwnUI(content);
     renderHolidayUI();
@@ -1869,4 +1977,4 @@
   window.HYROX_BOOT = boot;      // started by index.html once every file has been checked
 })();
 
-(window.HYROX_FILES = window.HYROX_FILES || {})['app'] = 'v10'; /* end hyrox v10 */
+(window.HYROX_FILES = window.HYROX_FILES || {})['app'] = 'v12'; /* end hyrox v12 */

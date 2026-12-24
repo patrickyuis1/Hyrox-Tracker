@@ -186,12 +186,26 @@ const TargetsUI = (function(){
   function racePlanHTML(){
     const today = ctx.todayISO(), list = PROGRAM.races.filter(r => r.targets && r.date >= today);
     if (!list.length) return '';
-    const last = PROGRAM.results[PROGRAM.results.length - 1], bham = PROGRAM.results.find(x => x.roxzone && x.name === 'Birmingham');
+    // your newest split for each line, so this moves on as soon as you log a race
+    const { newest } = latestSplits(), used = new Set();
+    const pick = get => { const r = newest(x => sec(get(x))); if (r) used.add(r.name); return r ? get(r) : ''; };
+    const st = {}; ROWS.forEach(([k]) => { st[k] = pick(x => x.stations[k]); });
+    const all = Object.values(st).map(sec), whole = all.every(Boolean) ? TimeBox.format(all.reduce((a, v) => a + v, 0)) : '';
+    const split = newest(x => sec(x.runtotal) && sec(x.roxzone) && x.name !== 'London') || {}, done = newest(x => sec(x.overall)) || {};
     const row = (l, ref, get, cls) => `<tr class="${cls || ''}"><th>${l}</th><td>${esc(ref || '-')}</td>${list.map(r => `<td>${esc(get(r.targets))}</td>`).join('')}</tr>`;
+    const rox = list[0].targets.roxzone;
     return `<div class="tg-scroll"><table class="tg-table"><thead><tr><th></th><th>Last time</th>${list.map(r => `<th>${esc(r.city)} target</th>`).join('')}</tr></thead><tbody>
-      ${ROWS.map(([k, l]) => row(l, last.stations[k], t => t.stations[k])).join('')}
-      ${row('All stations', TimeBox.format(Object.values(last.stations).reduce((a, v) => a + TimeBox.parse(v), 0)), t => t.stationtotal, 'is-top')}${row('Running, 8 km', bham.runtotal, t => t.runtotal, 'is-top')}${row('Roxzone', bham.roxzone, t => t.roxzone, 'is-top')}${row('Finish', last.overall, t => t.total, 'is-top')}</tbody></table></div>
-      <p class="tg-foot">Last time is London, except running and Roxzone, which are Birmingham's because London's mats mixed the two. Manchester's 5:00 Roxzone is about 38 s per station: jog in, jog out.</p>`;
+      ${ROWS.map(([k, l]) => row(l, st[k], t => t.stations[k])).join('')}
+      ${row('All stations', whole, t => t.stationtotal, 'is-top')}${row('Running, 8 km', split.runtotal, t => t.runtotal, 'is-top')}${row('Roxzone', split.roxzone, t => t.roxzone, 'is-top')}${row('Finish', done.overall, t => t.total, 'is-top')}</tbody></table></div>
+      <p class="tg-foot">Stations are your newest logged splits (${esc([...used].join(' and '))}). Running and Roxzone are from ${esc(split.name || '-')}${split.name === 'Birmingham' ? ", because London's mats mixed the two" : ''}. ${esc(list[0].city)}'s ${esc(rox)} Roxzone is about ${Math.round(sec(rox) / 8)} s per station: jog in, jog out.</p>`;
+  }
+  // You start and finish every station and do 60-65% of it.
+  function shareHTML(){
+    const list = PROGRAM.share || [];
+    if (!list.length) return '';
+    const lo = Math.min(...list.map(s => s.pct)), hi = Math.max(...list.map(s => s.pct));
+    return `<p class="tg-foot tg-lead">You start and finish every station, and do ${lo}-${hi}% of the work.</p><ul class="shr">${list.map(s => `<li><div class="shr-top"><b>${esc(s.station)}</b><em>${s.pct}%</em></div><span class="shr-bar"><i style="width:${s.pct}%"></i></span><p>${esc(s.turns)}</p></li>`).join('')}</ul>
+      <p class="tg-foot">Kraków is the same, except the 9 kg wall balls: you 10, your partner 8. Lanes are 12.5 m, and lane 4 changes hands halfway.</p>`;
   }
   const ROWS = [['ski', 'SkiErg'], ['push', 'Sled push'], ['pull', 'Sled pull'], ['bbj', 'Burpee broad jump'], ['row', 'Row'], ['farmers', 'Farmers carry'], ['lunges', 'Sandbag lunges'], ['wallballs', 'Wall balls']];
   /* ---------------- where the next minutes are ---------------- */
@@ -199,10 +213,11 @@ const TargetsUI = (function(){
   // Your newest HYROX splits: whatever you've logged, else the last published race.
   function latestSplits(){
     const log = ctx.loadExerciseLog(), times = ctx.loadRaceTimes();
-    const all = PROGRAM.results.map(r => ({ date: r.date, name: r.name, stations: r.stations, runtotal: r.runtotal, roxzone: r.roxzone }));
-    PROGRAM.races.filter(r => r.kind === 'hyrox' && !all.some(x => x.date === r.date)).forEach(r => {
+    const all = PROGRAM.results.map(r => ({ date: r.date, name: r.name, stations: r.stations, runtotal: r.runtotal, roxzone: r.roxzone, overall: r.overall }));
+    // Pro races use heavier weights, so they never stand in for an Open split
+    PROGRAM.races.filter(r => r.kind === 'hyrox' && !r.pro && !all.some(x => x.date === r.date)).forEach(r => {
       const e = Object.keys(log).filter(k => k.startsWith('HYROX Race')).map(k => log[k].find(x => x.date === r.date)).find(Boolean);
-      if (e) all.push({ date: r.date, name: r.city, stations: e, runtotal: e.runtotal, roxzone: e.roxzone });
+      if (e || times[r.date]) all.push({ date: r.date, name: r.city, stations: e || {}, runtotal: e && e.runtotal, roxzone: e && e.roxzone, overall: times[r.date] });
     });
     all.sort((a, b) => a.date < b.date ? -1 : 1);
     const newest = test => all.filter(test).pop();
@@ -230,7 +245,7 @@ const TargetsUI = (function(){
   // Each bar takes your newest usable split, so they can come from two races.
   // Say how that compares with an actual finish time.
   function mixNote(d){
-    if (d.used.length < 2) return '';
+    if (d.used.length < 2 || !d.used.includes('London')) return '';
     const last = PROGRAM.results.filter(r => r.overall).sort((a, b) => a.date < b.date ? -1 : 1).pop();
     const goal = sec(d.race.targets.total), done = last && sec(last.overall);
     if (!goal || !done || done <= goal) return '';
@@ -341,7 +356,7 @@ const TargetsUI = (function(){
       const st = {}; ROWS.forEach(([k]) => { st[k] = e && e[k]; });
       const a = e && TimeBox.parse(e.runtotal), b = e && TimeBox.parse(e.roxzone);
       const pen = !e || !e.pen ? '' : e.pen === 'none' ? 'None' : `${e.penAt || 'Yes'}${e.penTime ? ' +' + e.penTime : ''}`;
-      cols.push({ name: r.city, overall: times[r.date], runrox: a && b ? TimeBox.format(a + b) : '', st, pen });
+      cols.push({ name: r.pro ? r.city + ' (Pro)' : r.city, overall: times[r.date], runrox: a && b ? TimeBox.format(a + b) : '', st, pen });
     });
     const row = (label, get, cls) => {
       const secs = cols.map(c => TimeBox.parse(get(c)));
@@ -358,7 +373,7 @@ const TargetsUI = (function(){
     const card = (t, h) => `<section class="panel"><h2>${t}</h2>${h}</section>`;
     el.innerHTML = `<div class="view-head"><div class="eyebrow">Targets</div><h1 class="view-title">Where you stand</h1></div>
       ${gapHTML()}${rampHTML()}${splitHTML()}${weeksHTML()}${card('Race calendar', calendarHTML())}
-      ${racePlanHTML() ? card('What your race goals add up to', racePlanHTML()) : ''}${card('Race comparison', comparisonHTML())}${card('Your heart rate zones', zonesHTML())}${card('Pace targets', pacesHTML())}`;
+      ${racePlanHTML() ? card('What your race goals add up to', racePlanHTML()) : ''}${shareHTML() ? card('Who does what', shareHTML()) : ''}${card('Race comparison', comparisonHTML())}${card('Your heart rate zones', zonesHTML())}${card('Pace targets', pacesHTML())}`;
     el.querySelector('#allWeeksBtn').addEventListener('click', () => {
       allWeeks = !allWeeks;
       const at = window.scrollY;
@@ -369,4 +384,4 @@ const TargetsUI = (function(){
   return { init, renderTab, weekCardHTML, openRunSheet };
 })();
 
-(window.HYROX_FILES = window.HYROX_FILES || {})['targets'] = 'v10'; /* end hyrox v10 */
+(window.HYROX_FILES = window.HYROX_FILES || {})['targets'] = 'v12'; /* end hyrox v12 */
