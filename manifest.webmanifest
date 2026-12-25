@@ -1,6 +1,6 @@
 {
-  "name": "HYROX Daily",
-  "short_name": "HYROX Daily",
+  "name": "Pats Hyrox App",
+  "short_name": "Pats Hyrox App",
   "description": "Daily HYROX training plan, race-week fuel and mobility routines.",
   "start_url": "./",
   "scope": "./",

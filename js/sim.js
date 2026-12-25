@@ -162,4 +162,4 @@ const SimUI = (function(){
   return { init, open, running, splitsFor, startRest, stopRest, mountRest };
 })();
 
-(window.HYROX_FILES = window.HYROX_FILES || {})['sim'] = 'v12'; /* end hyrox v12 */
+(window.HYROX_FILES = window.HYROX_FILES || {})['sim'] = 'v13'; /* end hyrox v13 */

@@ -395,4 +395,4 @@ const FuelUI = (function(){
   return { init, renderTab, todayCardHTML, select, selectDay, reset: () => { everyday = null; selected = null; }, raceWindowFor, clockAt, variantFor, dayMenu, dayFor };
 })();
 
-(window.HYROX_FILES = window.HYROX_FILES || {})['fuel'] = 'v12'; /* end hyrox v12 */
+(window.HYROX_FILES = window.HYROX_FILES || {})['fuel'] = 'v13'; /* end hyrox v13 */

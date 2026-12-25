@@ -1,4 +1,4 @@
-# HYROX Daily — Training Tracker
+# Pats Hyrox App — Training Tracker
 
 A single-page, no-build web app for the 2026-27 season. Open it, see
 today's session, tick things off. It opens on the right day every time.
@@ -230,7 +230,7 @@ That also means:
 Tap **Switch** (top right) to reach the profile screen. Under "Your data on
 this device":
 
-- **Back up to a file** saves `hyrox-daily-backup-<date>.json` to your
+- **Back up to a file** saves `pats-hyrox-backup-<date>.json` to your
   downloads. It holds every profile on the device: ticks, logged weights
   and times, day swaps, holiday days, race times and fuel settings.
 - **Restore from a file** loads a backup and replaces what's on the device

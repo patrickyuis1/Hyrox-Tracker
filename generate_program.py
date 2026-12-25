@@ -1300,7 +1300,10 @@ def build_week21():
     days = christmas_week(21)
     days[1] = make_day(d[1], "run", "Easy Run", "All Zone 2", z2_run(5.5, strides="5 x 20 sec"))
     days[3]["blocks"][0].update({"detail": "Easy 2 km first, HR under 150.\n20 m burpee broad jumps straight into 400 m at race pace (4:35-4:45/km).\nRest 90 s.", "km": 3.6, "hardKm": 1.6})
-    days[5] = make_day(d[5], "run", "Boxing Day Run", "Easy - treadmill, or outside if the gym is shut", z2_long(6.5, "First run outside in a while? Keep it to 5 km on the flat.", road=False))
+    days[4] = make_day(d[4], "run", "Xmas Day parkrun", "Easy 5 km - Merry Christmas", [
+        nb("Xmas Day parkrun", "run", "5 km", "Easy effort: HR 135-150, usually 5:35-5:55/km for you.\nStart towards the back so the crowd doesn't pull you faster.",
+           "Enjoy it. This is not a time trial.", km=5, road=True, log=LOG_RUN)])
+    days[5] = make_day(d[5], "rest", "Boxing Day", "", rest_day("Moved your run to Christmas Day. Enjoy the rest."))
     return days
 
 def build_week22():

@@ -12395,11 +12395,11 @@ const PROGRAM = {
       "phase": "Manchester Block - Build",
       "dateRange": "Dec 21 - Dec 27",
       "runTarget": {
-        "km": 15.6,
+        "km": 14.1,
         "hardKm": 1.6,
-        "longKm": 6.5,
-        "easyPct": 90,
-        "z2Min": 70,
+        "longKm": 5.5,
+        "easyPct": 89,
+        "z2Min": 60,
         "tag": ""
       },
       "days": [
@@ -12772,34 +12772,19 @@ const PROGRAM = {
         {
           "date": "2026-12-25",
           "dayName": "Friday",
-          "sessionType": "rest",
-          "title": "Christmas Day",
-          "subtitle": "",
-          "blocks": [
-            {
-              "name": "Rest / Active Recovery",
-              "pattern": "rest",
-              "prescription": "Full rest day",
-              "detail": "Enjoy it. No training.",
-              "cue": ""
-            }
-          ]
-        },
-        {
-          "date": "2026-12-26",
-          "dayName": "Saturday",
           "sessionType": "run",
-          "title": "Boxing Day Run",
-          "subtitle": "Easy - treadmill, or outside if the gym is shut",
+          "title": "Xmas Day parkrun",
+          "subtitle": "Easy 5 km - Merry Christmas",
           "blocks": [
             {
-              "name": "Long Aerobic Run",
+              "name": "Xmas Day parkrun",
               "pattern": "run",
-              "prescription": "6.5 km (~37 min)",
-              "detail": "HR 135-150, usually 5:35-5:55/km for you. Up to 155 is OK in the last 20 min only.\nFirst run outside in a while? Keep it to 5 km on the flat.",
-              "cue": "Time on feet. Finish feeling you could do 2 km more.",
-              "km": 6.5,
+              "prescription": "5 km",
+              "detail": "Easy effort: HR 135-150, usually 5:35-5:55/km for you.\nStart towards the back so the crowd doesn't pull you faster.",
+              "cue": "Enjoy it. This is not a time trial.",
+              "km": 5,
               "hardKm": 0,
+              "road": true,
               "log": {
                 "fields": [
                   {
@@ -12832,6 +12817,22 @@ const PROGRAM = {
                   }
                 ]
               }
+            }
+          ]
+        },
+        {
+          "date": "2026-12-26",
+          "dayName": "Saturday",
+          "sessionType": "rest",
+          "title": "Boxing Day",
+          "subtitle": "",
+          "blocks": [
+            {
+              "name": "Rest / Active Recovery",
+              "pattern": "rest",
+              "prescription": "Full rest day",
+              "detail": "Moved your run to Christmas Day. Enjoy the rest.",
+              "cue": ""
             }
           ]
         },
@@ -27531,4 +27532,4 @@ const PROGRAM = {
   ]
 };
 
-(window.HYROX_FILES = window.HYROX_FILES || {})['program-data'] = 'v12'; /* end hyrox v12 */
+(window.HYROX_FILES = window.HYROX_FILES || {})['program-data'] = 'v13'; /* end hyrox v13 */

@@ -1043,4 +1043,4 @@ body{ padding-bottom: calc(var(--tabbar-h) + 84px + env(safe-area-inset-bottom))
   .week-dot .wd-svg{ width:34px; height:34px; }
 }
 
-:root{ --build: "v12"; } /* end hyrox v12 */
+:root{ --build: "v13"; } /* end hyrox v13 */

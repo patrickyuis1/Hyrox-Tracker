@@ -1856,13 +1856,13 @@
       const blob = new Blob([JSON.stringify(Store.collect(), null, 1)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = `hyrox-daily-backup-${todayISO()}.json`;
+      a.download = `pats-hyrox-backup-${todayISO()}.json`;
       document.body.appendChild(a);
       a.click();
       setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
       Store.write(BACKUP_KEY, new Date().toISOString());
       renderBackupAge();
-      dataStatus('Backup made. Look in your downloads for hyrox-daily-backup-' + todayISO() + '.json.');
+      dataStatus('Backup made. Look in your downloads for pats-hyrox-backup-' + todayISO() + '.json.');
       toast('Backup made. It\'s in your downloads.');
     } catch(e){
       dataStatus('Could not create the backup file on this browser.', true);
@@ -1977,4 +1977,4 @@
   window.HYROX_BOOT = boot;      // started by index.html once every file has been checked
 })();
 
-(window.HYROX_FILES = window.HYROX_FILES || {})['app'] = 'v12'; /* end hyrox v12 */
+(window.HYROX_FILES = window.HYROX_FILES || {})['app'] = 'v13'; /* end hyrox v13 */

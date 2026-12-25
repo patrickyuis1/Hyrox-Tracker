@@ -3,18 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>HYROX Daily</title>
+<title>Pats Hyrox App</title>
 <meta name="description" content="Daily HYROX and half marathon training plan, race-week fuel, mobility and targets.">
 <meta name="theme-color" content="#0D0E10">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="HYROX Daily">
+<meta name="apple-mobile-web-app-title" content="Pats Hyrox App">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/favicon-64.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="stylesheet" href="css/style.css?v=12">
-<script>window.HYROX_BUILD = "v12";</script>
+<link rel="stylesheet" href="css/style.css?v=13">
+<script>window.HYROX_BUILD = "v13";</script>
 </head>
 <body>
 
@@ -22,7 +22,7 @@
 
   <div id="profileScreen" class="profile-screen">
     <div class="profile-screen-inner">
-      <div class="brand">HYROX <span>DAILY</span></div>
+      <div class="brand">PATS <span>HYROX APP</span></div>
       <p class="profile-screen-sub">Who's training?</p>
       <div class="profile-list" id="profileList"></div>
       <div class="profile-add-row">
@@ -49,7 +49,7 @@
 
   <header class="app-header">
     <div class="header-top">
-      <div class="brand">HYROX <span>DAILY</span></div>
+      <div class="brand">PATS <span>HYROX APP</span></div>
       <div class="header-actions">
         <button id="switchProfileBtn" class="ava" aria-label="Switch profile">P</button>
         <button id="menuBtn" class="ico-btn" aria-label="Day options: move, holiday, own session, backup" aria-haspopup="dialog"><i></i><i></i><i></i></button>
@@ -64,7 +64,7 @@
     <div class="install-banner nudge" id="backupNudge" hidden></div>
 
     <div class="install-banner" id="installBanner" hidden>
-      <span>Install HYROX Daily on your phone - it opens like an app and works with no signal.</span>
+      <span>Install Pats Hyrox App on your phone - it opens like an app and works with no signal.</span>
       <button id="installBtn" class="install-btn">Install</button>
       <button id="installDismiss" class="install-x" aria-label="Dismiss">×</button>
     </div>
@@ -180,20 +180,20 @@
   </div>
 </div>
 
-<script src="js/pictograms.js?v=12"></script>
-<script src="js/pictograms-mobility.js?v=12"></script>
-<script src="js/program-data.js?v=12"></script>
-<script src="js/routines-data.js?v=12"></script>
-<script src="js/store.js?v=12"></script>
-<script src="js/timebox.js?v=12"></script>
-<script src="js/fuel-data.js?v=12"></script>
-<script src="js/fuel.js?v=12"></script>
-<script src="js/mobility.js?v=12"></script>
-<script src="js/coach.js?v=12"></script>
-<script src="js/sim.js?v=12"></script>
-<script src="js/targets.js?v=12"></script>
-<script src="js/hubsync.js?v=12"></script>
-<script src="js/app.js?v=12"></script>
+<script src="js/pictograms.js?v=13"></script>
+<script src="js/pictograms-mobility.js?v=13"></script>
+<script src="js/program-data.js?v=13"></script>
+<script src="js/routines-data.js?v=13"></script>
+<script src="js/store.js?v=13"></script>
+<script src="js/timebox.js?v=13"></script>
+<script src="js/fuel-data.js?v=13"></script>
+<script src="js/fuel.js?v=13"></script>
+<script src="js/mobility.js?v=13"></script>
+<script src="js/coach.js?v=13"></script>
+<script src="js/sim.js?v=13"></script>
+<script src="js/targets.js?v=13"></script>
+<script src="js/hubsync.js?v=13"></script>
+<script src="js/app.js?v=13"></script>
 <script>
 /* Start the app only when every file has arrived, complete and from the same version. */
 (function(){
@@ -220,7 +220,7 @@
       for (i = 0; i < localStorage.length; i++){ k = localStorage.key(i); if (k && k.indexOf('hyrox') === 0) data[k] = localStorage.getItem(k); }
       var a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([JSON.stringify({ app: 'hyrox-daily', version: 1, exportedAt: new Date().toISOString(), data: data }, null, 1)], { type: 'application/json' }));
-      a.download = 'hyrox-daily-backup-' + new Date().toISOString().slice(0, 10) + '.json';
+      a.download = 'pats-hyrox-backup-' + new Date().toISOString().slice(0, 10) + '.json';
       document.body.appendChild(a); a.click(); a.remove();
     };
   }
@@ -230,4 +230,4 @@
 </script>
 </body>
 </html>
-<!-- end hyrox v12 -->
+<!-- end hyrox v13 -->

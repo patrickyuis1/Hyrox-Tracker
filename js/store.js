@@ -71,8 +71,8 @@ const Store = (function(){
   function check(text){
     const damaged = { error: 'That backup file looks damaged. Nothing was changed.' };
     let obj;
-    try { obj = JSON.parse(text); } catch(e){ return { error: "That file isn't a HYROX Daily backup, or it didn't download fully. Nothing was changed." }; }
-    if (!isObj(obj) || obj.app !== APP || !isObj(obj.data)) return { error: "That file isn't a HYROX Daily backup. Nothing was changed." };
+    try { obj = JSON.parse(text); } catch(e){ return { error: "That file isn't a Pats Hyrox App backup, or it didn't download fully. Nothing was changed." }; }
+    if (!isObj(obj) || obj.app !== APP || !isObj(obj.data)) return { error: "That file isn't a Pats Hyrox App backup. Nothing was changed." };
     const ks = Object.keys(obj.data);
     if (!ks.length || ks.some(k => !k.startsWith(PREFIX) || typeof obj.data[k] !== 'string' || !readable(k, obj.data[k]))) return damaged;
     let profiles;
@@ -108,4 +108,4 @@ const Store = (function(){
     onFail: f => { failHandler = f; }, onDamage: f => { damageHandler = f; } };
 })();
 
-(window.HYROX_FILES = window.HYROX_FILES || {})['store'] = 'v12'; /* end hyrox v12 */
+(window.HYROX_FILES = window.HYROX_FILES || {})['store'] = 'v13'; /* end hyrox v13 */

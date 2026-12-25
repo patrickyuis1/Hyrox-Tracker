@@ -5,7 +5,7 @@
 const Coach = (function(){
   "use strict";
 
-  const OPTIONAL = /shakeout|strides|flush|recovery|mobility|walk|easy movement|very easy|boxing day|easy jog|light station/i;
+  const OPTIONAL = /shakeout|strides|flush|recovery|mobility|walk|easy movement|very easy|boxing day|xmas day parkrun|easy jog|light station/i;
   const KEY = /simulation|benchmark|station circuit|relay|tempo|speed reps|compromised|threshold|pace run|time trial|tune-up|rehearsal|long |race-pace|station test|sled load|sled speed|sleds/i;
 
   // 'key' = protect it, 'useful' = do it if you can, 'optional' = first to drop.
@@ -24,4 +24,4 @@ const Coach = (function(){
   return { priority, LABEL };
 })();
 
-(window.HYROX_FILES = window.HYROX_FILES || {})['coach'] = 'v12'; /* end hyrox v12 */
+(window.HYROX_FILES = window.HYROX_FILES || {})['coach'] = 'v13'; /* end hyrox v13 */
