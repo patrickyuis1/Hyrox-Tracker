@@ -1977,4 +1977,4 @@
   window.HYROX_BOOT = boot;      // started by index.html once every file has been checked
 })();
 
-(window.HYROX_FILES = window.HYROX_FILES || {})['app'] = 'v13'; /* end hyrox v13 */
+(window.HYROX_FILES = window.HYROX_FILES || {})['app'] = 'v14'; /* end hyrox v14 */
