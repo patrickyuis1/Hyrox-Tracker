@@ -8,7 +8,7 @@
 const HubSync = (function(){
   "use strict";
   const HUB = 'https://island-hub.vercel.app', LINK = 'hubLink_v1';
-  const PARTS = { progress: 'hyroxProgress_v1', log: 'hyroxExerciseLog_v1', dayOrder: 'hyroxDayOrder_v1', holiday: 'hyroxHoliday_v1', own: 'hyroxOwn_v1', raceTimes: 'hyroxRaceTimes_v1' };
+  const PARTS = { progress: 'hyroxProgress_v1', log: 'hyroxExerciseLog_v1', dayOrder: 'hyroxDayOrder_v1', holiday: 'hyroxHoliday_v1', own: 'hyroxOwn_v1', moves: 'hyroxMoves_v1', raceTimes: 'hyroxRaceTimes_v1' };
   let ctx = null, busy = false, problem = '', redraw = null;
 
   function link(){ try { const v = JSON.parse(localStorage.getItem(LINK)); return Store.isObj(v) && v.key ? v : null; } catch(e){ return null; } }
@@ -126,4 +126,4 @@ const HubSync = (function(){
   return { init, open, subtitle: () => { const l = link(); return !l ? 'See your ticks on your hub' : l.stopped ? 'Unlinked. Tap to link again' : 'Linked: a copy is sent after changes'; } };
 })();
 
-(window.HYROX_FILES = window.HYROX_FILES || {})['hubsync'] = 'v13'; /* end hyrox v13 */
+(window.HYROX_FILES = window.HYROX_FILES || {})['hubsync'] = 'v14'; /* end hyrox v14 */
