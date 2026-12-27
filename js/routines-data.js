@@ -109,4 +109,4 @@ const ROUTINES = {
 };
 const ROUTINE_ORDER = ["gymWarmup", "runWarmup", "raceWarmup", "raceWarmupMetrix", "raceWarmupHalf", "cooldown", "offday"];
 
-(window.HYROX_FILES = window.HYROX_FILES || {})['routines-data'] = 'v15'; /* end hyrox v15 */
+(window.HYROX_FILES = window.HYROX_FILES || {})['routines-data'] = 'v16'; /* end hyrox v16 */
