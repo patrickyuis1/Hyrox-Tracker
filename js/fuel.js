@@ -125,7 +125,7 @@ const FuelUI = (function(){
     const w = weight();
     const city = shortName(hit.race);
     const line = d.race
-      ? `Race-day timeline for ${hit.race.startWindow || settings().starts[hit.race.id] ? 'a' : 'an assumed'} ${ctx.escapeHtml(startFor(hit.race))} start: meals, drinks, caffeine and recovery.`
+      ? `Race-day timeline for ${settings().starts[hit.race.id] ? 'a' : 'an assumed'} ${ctx.escapeHtml(startFor(hit.race))} start: meals, drinks, caffeine and recovery.`
       : `<b>${round5(d.carbs * w)} g</b> carbs · <b>${round5(d.protein * w)} g</b> protein · <b>${ctx.escapeHtml(d.fluid)}</b> fluid${/^(none|optional)$/i.test(d.electrolytes) ? '' : ` · <b>${ctx.escapeHtml(d.electrolytes)}</b> electrolytes`}`;
     return `<button class="fuel-today" data-fuel-race="${hit.race.id}" data-fuel-offset="${hit.offset}">
       <span class="ft-off">${offLabel(hit.offset)}</span>
@@ -395,4 +395,4 @@ const FuelUI = (function(){
   return { init, renderTab, todayCardHTML, select, selectDay, reset: () => { everyday = null; selected = null; }, raceWindowFor, clockAt, variantFor, dayMenu, dayFor };
 })();
 
-(window.HYROX_FILES = window.HYROX_FILES || {})['fuel'] = 'v14'; /* end hyrox v14 */
+(window.HYROX_FILES = window.HYROX_FILES || {})['fuel'] = 'v15'; /* end hyrox v15 */

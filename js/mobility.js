@@ -66,4 +66,4 @@ const MobilityUI = (function(){
   return { init, renderTab, stepsHTML, routineForBlock, routineForSession };
 })();
 
-(window.HYROX_FILES = window.HYROX_FILES || {})['mobility'] = 'v14'; /* end hyrox v14 */
+(window.HYROX_FILES = window.HYROX_FILES || {})['mobility'] = 'v15'; /* end hyrox v15 */

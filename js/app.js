@@ -58,7 +58,7 @@
   }
   function deleteProfile(id){
     saveProfiles(loadProfiles().filter(p => p.id !== id));
-    [STORAGE_KEY, RACE_TIME_KEY, DAYORDER_KEY, EXLOG_KEY, HOLIDAY_KEY, OWN_KEY, RUNS_KEY, ORDER_SIG_KEY, MOVES_KEY, 'hyroxCoachDismiss_v1', 'hyroxSim_v1'].forEach(base => Store.remove(nsKey(base, id)));
+    [STORAGE_KEY, RACE_TIME_KEY, DAYORDER_KEY, EXLOG_KEY, HOLIDAY_KEY, OWN_KEY, RUNS_KEY, ORDER_SIG_KEY, MOVES_KEY, 'hyroxFuelSettings_v1', 'hyroxCoachDismiss_v1', 'hyroxSim_v1'].forEach(base => Store.remove(nsKey(base, id)));
     if (getActiveProfileId() === id) setActiveProfileId(null);
   }
   function avatarColor(name){
@@ -373,6 +373,15 @@
     const same = hist.filter(e => slotOf(e) === (n || 1));
     return (same.length ? same : hist).pop() || null;
   }
+  // Taper sessions say "Light". What you lift on those isn't a guide for a normal day, or the other way round.
+  const isLight = b => !!b && /^(Light\b|Bodyweight or light)/.test(b.detail || '');
+  function getLastEntry(block, beforeDate, n){
+    const recent = getMostRecentEntry(block.name, beforeDate, n);
+    if (!recent || isLight(block) || !hasField(block, 'weight')) return recent;
+    const wasLight = e => !!DAY_INDEX[e.date] && isLight(getContentFor(e.date).blocks.find(b => b.name === block.name));
+    if (!wasLight(recent)) return recent;
+    return getExerciseHistory(block.name).filter(e => e.date < beforeDate && !wasLight(e)).pop() || recent;
+  }
   function putExerciseEntry(name, dateStr, n, entry){      // entry = null deletes it
     const log = loadExerciseLog();
     if (log[name] !== undefined && !Array.isArray(log[name])){
@@ -475,7 +484,7 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => { el.hidden = true; }, opts.ms || (opts.action ? 9000 : opts.bad ? 8000 : 3500));
   }
-  Store.onFail(() => toast("That wasn't saved. This phone's storage for the app is full or blocked. Tap Switch, then Back up to a file.", { bad: true }));
+  Store.onFail(() => toast("That wasn't saved. This phone's storage for the app is full or blocked. Tap the three dots, then Back up to a file.", { bad: true }));
   Store.onDamage(() => toast("Some saved data couldn't be read. A copy has been kept. Restoring your latest backup should fix it.", { bad: true, ms: 15000 }));
 
   /* ---------------- anything still being typed ---------------- */
@@ -700,7 +709,7 @@
     RACES.filter(r => r.date >= real).map(r => ({ r, rank: next && r.date === next.date ? 0 : r.priority === 'A' ? 1 : 2 }))
       .sort((a, b) => a.rank - b.rank || (a.r.date < b.r.date ? -1 : 1))
       .forEach(({ r, rank }) => {
-        const text = rank === 0 && r.city && r.kind !== 'half' ? r.city : RACE_SHORT(r);
+        const text = RACE_SHORT(r);
         const at = x(r.date), w = text.length * WIDE, end = at + w / 2 > 102;
         const from = end ? at - w * .85 : at - w / 2, to = from + w;
         const row = [0, 1].find(n => taken[n].every(([a, b]) => to < a - 1 || from > b + 1));
@@ -899,7 +908,7 @@
     n = n || 0;
     if (!block.log || !block.log.fields || !block.log.fields.length) return '';
     const fields = block.log.fields;
-    const prev = getMostRecentEntry(block.name, dateStr, n);
+    const prev = getLastEntry(block, dateStr, n);
     const saved = getEntryOn(block.name, dateStr, n);
     const current = saved || {};
     const race = /^(HYROX Race|METRIX)/.test(block.name);
@@ -913,7 +922,7 @@
 
     // A weight is filled in for you (dimmed) from the plan or last time. It's
     // only recorded when you tap Save, or change it.
-    const prefill = !current.weight && hasField(block, 'weight') && !race ? (planLoad(block) || (prev && prev.weight) || '') : '';
+    const prefill = !current.weight && hasField(block, 'weight') && !race ? (planLoad(block) || (!isLight(block) && prev && prev.weight) || '') : '';
     const attr = (f, value, extra) => `class="log-input ${extra || ''}" data-logfield="${f.key}" type="text" inputmode="${f.inputmode || 'text'}" value="${escapeHtml(value)}" aria-label="${aria(f)}" autocomplete="off"`;
 
     const steppers = race ? [] : fields.filter(f => STEP[f.key]);
@@ -1005,7 +1014,7 @@
       </div>`;
     }
     const entry = b.log ? getEntryOn(b.name, dateStr, n) : null;
-    const prev = b.log ? getMostRecentEntry(b.name, dateStr, n) : null;
+    const prev = b.log ? getLastEntry(b, dateStr, n) : null;
     const name = `${escapeHtml(b.name)}${n ? ` <span class="station-n">${n}</span>` : ''}`;
 
     if (idx !== open){
@@ -1157,13 +1166,13 @@
       <p class="rr-status" id="rrStatus" role="status">${rrSelected ? `Now tap the day to swap <b>${escapeHtml(getContentFor(rrSelected).title)}</b> with.` : ''}</p>
       <div class="rr-actions">
         <button class="ghost-btn" id="rrReset" ${moved ? '' : 'disabled'}>Reset week</button>
-        <button class="today-btn" id="rrDone">Done</button>
+        <button class="hub-btn" id="rrDone">Done</button>
       </div>`;
   }
   function openRearrange(opener){
     rrSelected = null;
     const week = weekOf(viewDate);
-    openSheet('Move sessions around', `Week ${week.weekNum} · ${week.dateRange}. Ticks and logs move with their session.`, rearrangeHTML(week), opener);
+    openSheet('Move sessions around', `Week ${week.weekNum} · ${shortDay(week.days[0].date)} to ${shortDay(week.days[6].date)}. Ticks and logs move with their session.`, rearrangeHTML(week), opener);
     wireRearrange(week);
   }
   function refreshRearrange(week, flash){
@@ -1308,7 +1317,7 @@
       slot.innerHTML = `<div class="own-panel">
         <label for="ownNote">What did you do instead? <small>(optional)</small></label>
         <input id="ownNote" type="text" maxlength="100" placeholder="e.g. 45 min spin class, my usual leg day">
-        <div class="own-actions"><button class="ghost-btn" id="ownCancel">Cancel</button><button class="solid-btn" id="ownSave">Count today as done</button></div>
+        <div class="own-actions"><button class="ghost-btn" id="ownCancel">Cancel</button><button class="hub-btn" id="ownSave">Count this day as done</button></div>
       </div>`;
       slot.querySelector('#ownCancel').addEventListener('click', () => { ownEditing = false; renderOwnUI(content); });
       slot.querySelector('#ownSave').addEventListener('click', () => { setOwnSession(viewDate, slot.querySelector('#ownNote').value.trim()); ownEditing = false; renderAll(); });
@@ -1478,8 +1487,11 @@
     const keys = left.filter(d => Coach.priority(getContentFor(d.date)) === 'key').map(d => name(d.date));
     const opt = left.filter(d => Coach.priority(getContentFor(d.date)) === 'optional').map(d => name(d.date));
     const lostKey = missed.filter(d => Coach.priority(getContentFor(d.date)) === 'key').map(d => name(d.date));
+    // a rest day is only offered if it isn't next to a simulation, a race or another hard day for the legs
+    const hard = d => { const c = DAY_INDEX[d] && getContentFor(d); return !!c && (!!c.flex || c.sessionType === 'race' || legsDay(c)); };
+    const spare = week.days.find(d => d.date >= real && getContentFor(d.date).sessionType === 'rest' && !isHoliday(d.date) && !hard(addDays(d.date, 1)) && !hard(addDays(d.date, -1)));
     return { key, title: `${missed.length === 1 ? name(missed[0].date) + " isn't" : missed.length + " sessions aren't"} ticked`, ok: 'Got it',
-      body: [lostKey.length && weekAllowsSwap(week) && week.days.some(d => d.date >= real && getContentFor(d.date).sessionType === 'rest') ? `${lostKey.join(', ')} was a Key session: you can move it onto a rest day from the ⋯ menu.` : "Don't double up to catch up.",
+      body: [lostKey.length && weekAllowsSwap(week) && spare ? `${lostKey.join(', ')} ${lostKey.length === 1 ? 'was a Key session: you can move it' : 'were Key sessions: you can move one'} to ${dayLabel(spare.date)} from the ⋯ menu.` : "Don't double up to catch up.",
         keys.length ? `Protect: ${keys.join(', ')}.` : '', opt.length ? `Short on time? Drop ${opt.join(', ')} first.` : ''].filter(Boolean).join(' ') };
   }
   function renderCoach(){
@@ -1588,7 +1600,7 @@
     openIdx = was ? null : nextOpen(content, day, idx);
     renderAll();
     if (openIdx !== null) revealOpen();
-    else if (!was){ toast('Session complete. Nice work.'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    else if (!was){ SimUI.stopRest(); toast('Session complete. Nice work.'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
     if (rest && openIdx !== null && day === clampISO(todayISO())) SimUI.startRest(rest);
   }
 
@@ -1638,6 +1650,13 @@
       });
       const chosen = seg.find(b => b.classList.contains('is-on') && !b.classList.contains('is-prefill'));
       if (chosen) values.surface = chosen.getAttribute('data-surface');
+      // 34:30 typed into the hours box reads as 3 h 43. Only something you've just changed is questioned.
+      const pace = toNumber(values.mins) / toNumber(values.distance);
+      if (isRunLog(block) && (pace < 2.5 || pace > 20) && (values.mins !== keep('mins') || values.distance !== keep('distance'))){
+        errors.push(`${values.distance} km in ${minsText(values.mins)} doesn't look right. Check both`);
+        values.mins = keep('mins'); values.distance = keep('distance');
+        const box = boxes.find(b => b.getAttribute('data-tbox') === 'mins'); if (box) box.classList.add('is-bad');
+      }
       if (toNumber(values.z2) > toNumber(values.mins)){
         errors.push("Zone 2 minutes can't be more than the total time"); values.z2 = keep('z2');
         const z = inputs.find(i => i.getAttribute('data-logfield') === 'z2'); if (z) z.classList.add('is-bad');
@@ -1977,4 +1996,4 @@
   window.HYROX_BOOT = boot;      // started by index.html once every file has been checked
 })();
 
-(window.HYROX_FILES = window.HYROX_FILES || {})['app'] = 'v14'; /* end hyrox v14 */
+(window.HYROX_FILES = window.HYROX_FILES || {})['app'] = 'v15'; /* end hyrox v15 */

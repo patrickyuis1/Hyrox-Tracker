@@ -40,10 +40,11 @@ const TargetsUI = (function(){
         const e = b.log && log[b.name] ? ctx.getEntryOn(b.name, slot.date, ctx.occurrence(c, i)) : null;
         const km = e ? num(e.distance) : 0;
         const road = e && e.surface ? e.surface === 'road' : !!b.road;      // what you said beats what was planned
+        const planned = !km && b.km && ctx.isChecked(slot.date, i);      // done, but the distance was left blank
         if (km){
           out.push({ date: slot.date, name: b.name, km, mins: num(e.mins), z2: known(e.z2), hr: num(e.hr), road, easy: /^(Easy|Long) Aerobic Run$/.test(b.name) && !b.hardKm });
-        } else if (!km && b.km && ctx.isChecked(slot.date, i)){
-          out.push({ date: slot.date, name: b.name, km: b.km, mins: 0, z2: null, hr: 0, road, planned: true });
+        } else if (planned){
+          out.push({ date: slot.date, name: b.name, km: b.km, mins: e ? num(e.mins) : 0, z2: e ? known(e.z2) : null, hr: e ? num(e.hr) : 0, road, easy: /^(Easy|Long) Aerobic Run$/.test(b.name) && !b.hardKm, planned: true });
         }
       });
     });
@@ -124,7 +125,7 @@ const TargetsUI = (function(){
       <p class="ar-pace" id="arPace" aria-live="polite"></p>
       <p class="rr-help">On a treadmill, use the machine's distance. Your watch reads long indoors.</p>
       <p class="rr-status" id="arStatus" role="status"></p>
-      <div class="rr-actions"><span></span><button class="today-btn" id="arSave">Save run</button></div>
+      <div class="rr-actions"><span></span><button class="hub-btn" id="arSave">Save run</button></div>
       ${mine.length ? `<ul class="ar-list">${mine.map(r => `<li><span>${wd(r.date)} · ${r.surface === 'road' ? 'Road' : 'Treadmill'} · ${r1(num(r.km))} km${num(r.mins) ? ` · ${TimeBox.format(Math.round(num(r.mins) * 60))} · ${TimeBox.format(Math.round(num(r.mins) * 60 / num(r.km)))}/km` : ''}${num(r.hr) ? ` · ${num(r.hr)} bpm` : ''}</span><button data-del-run="${r.id}" aria-label="Delete this run">×</button></li>`).join('')}</ul>` : ''}`;
   }
   function openRunSheet(week, date, opener){
@@ -258,7 +259,7 @@ const TargetsUI = (function(){
     const max = Math.max(1, ...d.rows.map(r => r.gap));
     const top = d.rows.slice(0, 4).reduce((t, r) => t + r.gap, 0);
     return `<section class="panel" id="gapPanel"><h2>Where your next minutes are</h2>
-      <p class="sb">${esc(d.used.join(' and '))} splits against your ${esc(d.race.city)} targets</p>
+      <p class="sb">${esc(d.used.join(', ').replace(/, ([^,]*)$/, ' and $1'))} splits against your ${esc(d.race.city)} targets</p>
       <p class="gp-big">${d.total ? `${TimeBox.format(d.total)} <small>to find</small>` : 'On target <small>everywhere</small>'}</p>
       <ul class="gp">${d.rows.map((r, i) => `<li class="${i > 3 || !r.gap ? 'is-low' : ''}" title="${esc(`${r.from}: ${r.now}, target ${r.target}`)}"><span>${esc(r.label)}</span><span class="gp-track"><i style="width:${(r.gap / max * 100).toFixed(1)}%"></i></span><em>${r.gap ? (r.gap >= 60 ? TimeBox.format(r.gap) : r.gap + ' s') : '✓'}</em></li>`).join('')}</ul>
       ${d.total ? `<p class="panel-note">The top four are ${Math.round(top / d.total * 100)}% of the gap.</p>` : ''}
@@ -267,12 +268,20 @@ const TargetsUI = (function(){
   }
 
   /* ---------------- is the next jump safe? ---------------- */
+  // Older 1 km simulation runs carry no distance in the plan, so each one ticked counts as 1 km.
+  function loggedKm(w){
+    let km = weekRuns(w).reduce((s, r) => s + r.km, 0);
+    w.days.forEach(slot => ctx.getContentFor(slot.date).blocks.forEach((b, i) => { if (b.name === '1km Run' && !b.km && ctx.isChecked(slot.date, i)) km++; }));
+    return km;
+  }
   function rampData(){
     const list = PROGRAM.weeks.filter(w => w.runTarget);
     const today = ctx.todayISO();
     let i = list.findIndex(w => w.days[6].date >= today);
     if (i < 0) i = list.length - 1;
-    let high = Math.max(0, ...list.slice(0, i).map(w => w.runTarget.km));
+    // Weeks before the plan had km targets count too, from what you logged.
+    const before = PROGRAM.weeks.filter(w => !w.runTarget && w.days[0].date < list[i].days[0].date).map(loggedKm);
+    let high = Math.max(0, ...before, ...list.slice(0, i).map(w => w.runTarget.km));
     return list.slice(i, i + 8).map(w => {
       const km = w.runTarget.km, jump = high && km > high ? (km / high - 1) * 100 : 0;
       high = Math.max(high, km);
@@ -284,7 +293,7 @@ const TargetsUI = (function(){
     if (!d.length) return '';
     const max = Math.max(...d.map(x => x.km));
     const big = d.filter(x => Math.round(x.jump) > 15), worst = Math.max(0, ...d.map(x => x.jump));
-    const note = big.length ? `Careful: the week of ${sd(big[0].week.days[0].date)} is ${Math.round(big[0].jump)}% above anything before it. Keep every run in it easy.`
+    const note = big.length ? `Careful: the week of ${sd(big[0].week.days[0].date)} is ${Math.round(big[0].jump)}% above any week before it. Keep its easy runs properly easy.`
       : worst ? `Steady build. No new weekly high is more than ${Math.ceil(worst)}% above the last.` : 'No new weekly high in these weeks: you have covered this distance before.';
     return `<section class="panel" id="rampPanel"><h2>Is the next jump safe?</h2><p class="sb">Planned km each week from ${sd(d[0].week.days[0].date)}</p>
       <ol class="vb">${d.map((x, i) => `<li class="${i === 0 ? 'is-now' : ''} ${x.race ? 'is-race' : ''} ${Math.round(x.jump) > 15 ? 'is-steep' : ''}" title="Week of ${sd(x.week.days[0].date)}: ${r1(x.km)} km${x.race ? ', race week' : ''}"><span class="vb-v">${r1(x.km)}</span><i style="height:${Math.max(4, x.km / max * 100 * .66).toFixed(1)}%"></i><span class="vb-d">${sd(x.week.days[0].date)}</span></li>`).join('')}</ol>
@@ -384,4 +393,4 @@ const TargetsUI = (function(){
   return { init, renderTab, weekCardHTML, openRunSheet };
 })();
 
-(window.HYROX_FILES = window.HYROX_FILES || {})['targets'] = 'v14'; /* end hyrox v14 */
+(window.HYROX_FILES = window.HYROX_FILES || {})['targets'] = 'v15'; /* end hyrox v15 */
