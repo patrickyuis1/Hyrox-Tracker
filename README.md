@@ -227,7 +227,7 @@ That also means:
 
 ## Backing up and moving to a new phone
 
-Tap **Switch** (top right) to reach the profile screen. Under "Your data on
+Tap the coloured circle (top right) to reach the profile screen. Under "Your data on
 this device":
 
 - **Back up to a file** saves `pats-hyrox-backup-<date>.json` to your
@@ -253,11 +253,11 @@ in the background, every file is checked, and an **Update ready** bar appears.
 
 ## Uploading a new version
 
-1. In the app: **Switch → Back up to a file**.
+1. In the app: **⋯ → Back up to a file**.
 2. On the GitHub repo: **Add file → Upload files**, and drag in *everything
    inside* the `hyrox-tracker` folder in one go. Commit.
 3. Wait for the green tick next to the commit (a minute or two).
-4. Open the app, then close and reopen it. **Switch** shows the version number.
+4. Open the app, then close and reopen it. The profile screen (coloured circle, top right) shows the version number.
 
 A half-finished upload can't break the app: every file carries the same version
 stamp, and the phone keeps its working copy until a complete, matching set is there.

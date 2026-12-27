@@ -30,10 +30,13 @@ const HubSync = (function(){
   function fingerprint(s){ let h = 5381; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return `${s.length}.${h}`; }
 
   async function post(path, body){
+    // a send that hangs on weak signal is given up on, so the next one can go
+    const stop = new AbortController(), limit = setTimeout(() => stop.abort(), 30000);
     let res;
-    try { res = await fetch(HUB + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }); }
-    catch(e){ return { error: 'offline' }; }
+    try { res = await fetch(HUB + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: stop.signal }); }
+    catch(e){ clearTimeout(limit); return { error: 'offline' }; }
     const out = await res.json().catch(() => null);
+    clearTimeout(limit);
     return res.ok && out ? out : { error: (out && out.error) || 'failed' };
   }
 
@@ -42,14 +45,16 @@ const HubSync = (function(){
     failed: "Island Hub couldn't save the copy. It will try again.",
     bad_data: "Island Hub couldn't read this phone's copy. Your training here is fine.",
     would_empty: 'This phone looks empty, so Island Hub kept the earlier copy. Restore your backup file if history is missing.',
+    no_profile: "The linked profile isn't on this phone any more, so nothing is being sent. Tap Stop sending, then link again with a new code.",
     not_linked: 'This phone was unlinked on Island Hub. Get a new code there to link it again.',
   };
 
   // Sends only when something changed, or once every 12 hours so the hub shows it's still in touch.
+  const hasProfile = l => Store.readList(Store.PROFILES).some(p => p && p.id === l.profile);
   async function push(force){
     const l = link();
     if (!l || l.stopped || busy) return;
-    if (!Store.readList(Store.PROFILES).some(p => p && p.id === l.profile)) return;
+    if (!hasProfile(l)){ problem = WHY.no_profile; if (redraw) redraw(); return; }
     const data = collect(l.profile), mark = fingerprint(JSON.stringify(data));
     if (!force && l.sent && l.sent.mark === mark && Date.now() - l.sent.at < 12 * 3600e3) return;
     busy = true;
@@ -75,6 +80,7 @@ const HubSync = (function(){
   const esc = s => ctx.escapeHtml(s);
   const tally = c => `${c.days} day${c.days === 1 ? '' : 's'} ticked, ${c.logs} log ${c.logs === 1 ? 'entry' : 'entries'}`;
   function statusText(l){
+    if (!hasProfile(l)) return WHY.no_profile;
     if (!l.sent) return problem || 'Sending the first copy…';
     const s = l.sent, same = s.days === s.here.days && s.logs === s.here.logs;
     const when = new Date(s.at).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
@@ -94,7 +100,7 @@ const HubSync = (function(){
     const l = link(), profile = ctx.profile();
     if (l && !l.stopped){
       const text = statusText(l);
-      body.innerHTML = `<p class="sim-help" role="status">${l.sent ? text : esc(text)}</p><p class="sim-help">Profile linked: <b>${esc(l.name)}</b>. Nothing on this phone is changed or removed.</p>
+      body.innerHTML = `<p class="sim-help" role="status">${l.sent && hasProfile(l) ? text : esc(text)}</p><p class="sim-help">Profile linked: <b>${esc(l.name)}</b>. Nothing on this phone is changed or removed.</p>
         <div class="own-actions"><button type="button" class="ghost-btn" id="hubStop">Stop sending</button><button type="button" class="hub-btn" id="hubNow">Send now</button></div>`;
       body.querySelector('#hubNow').addEventListener('click', () => push(true));
       body.querySelector('#hubStop').addEventListener('click', () => { if (window.confirm('Stop sending copies to Island Hub? Your training stays on this phone.')){ keep(null); draw(); } });
@@ -102,7 +108,7 @@ const HubSync = (function(){
     }
     const mine = counts(collect(profile.id));
     body.innerHTML = `${l ? `<p class="sim-help">${esc(WHY.not_linked)}</p>` : ''}
-      <label for="hubCode">Code from Island Hub <small>(Islands, then Health)</small></label>
+      <label for="hubCode">Code from Island Hub <small>(on its Health page)</small></label>
       <input id="hubCode" type="text" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCDE-23456">
       <p class="sim-help">This sends a copy of <b>${esc(profile.name)}</b> only: ${tally(mine)}. Nothing on this phone is changed or removed.</p>
       <p class="sim-help" id="hubMsg" role="status"></p>
@@ -123,7 +129,7 @@ const HubSync = (function(){
     document.addEventListener('visibilitychange', () => push());
     setTimeout(() => push(), 3000);
   }
-  return { init, open, subtitle: () => { const l = link(); return !l ? 'See your ticks on your hub' : l.stopped ? 'Unlinked. Tap to link again' : 'Linked: a copy is sent after changes'; } };
+  return { init, open, subtitle: () => { const l = link(); return !l ? 'See your ticks on your hub' : l.stopped ? 'Unlinked. Tap to link again' : !hasProfile(l) ? 'Not sending. Tap to see why' : 'Linked: a copy is sent after changes'; } };
 })();
 
-(window.HYROX_FILES = window.HYROX_FILES || {})['hubsync'] = 'v14'; /* end hyrox v14 */
+(window.HYROX_FILES = window.HYROX_FILES || {})['hubsync'] = 'v15'; /* end hyrox v15 */

@@ -22,12 +22,19 @@ const SimUI = (function(){
   const running = date => load().date === date;
   const nameAt = (content, i) => { const n = ctx.occurrence(content, i); return content.blocks[i].name + (n ? ' ' + n : ''); };
 
+  // The phone drops this by itself whenever you leave the app, so it's asked for again on the way back.
+  let awake = false, asking = false;
   async function keepAwake(on){
+    awake = on;
+    if (asking) return;
+    asking = true;
     try {
-      if (on && !wake && navigator.wakeLock) wake = await navigator.wakeLock.request('screen');
-      else if (!on && wake){ await wake.release(); wake = null; }
+      if (on && (!wake || wake.released) && navigator.wakeLock) wake = await navigator.wakeLock.request('screen');
+      if (!awake && wake){ await wake.release(); wake = null; }
     } catch(e){ wake = null; }
+    asking = false;
   }
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && awake) keepAwake(true); });
 
   function open(date, content, opener){
     const list = splitsFor(content);
@@ -51,6 +58,18 @@ const SimUI = (function(){
     const mine = st.date === date ? st : null;
     const pos = mine ? mine.splits.length : 0;
     const finished = mine && mine.done;
+    const undo = () => {
+      const cur = load();
+      if (!cur.splits || !cur.splits.length) return;
+      const k = cur.splits.length - 1, idx = list[k], b = content.blocks[idx], n = ctx.occurrence(content, idx);
+      const secs = cur.splits.pop(), before = (cur.prev || []).pop() || {};
+      const entry = Object.assign({}, ctx.getEntryOn(b.name, date, n) || {}, { time: before.time });
+      delete entry.date; delete entry.n; if (!entry.time) delete entry.time;
+      ctx.putExerciseEntry(b.name, date, n, Object.keys(entry).length ? entry : null);
+      if (!before.ticked && ctx.isChecked(date, idx)) ctx.toggleChecked(date, idx);
+      cur.splitAt -= secs * 1000; cur.done = false;
+      save(cur); ctx.refresh(); draw(date, content, list);
+    };
     const doneList = mine ? `<ol class="sim-list">${mine.splits.map((s, i) => `<li><span>${esc(nameAt(content, list[i]))}</span><b>${fmt(s)}</b></li>`).join('')}</ol>` : '';
     if (!mine){
       body.innerHTML = `<p class="sim-help">Press start as you set off. Tap the big button each time you finish a run or a station. Each split runs from one tap to the next, so walking between stations is included.</p>
@@ -66,7 +85,9 @@ const SimUI = (function(){
       body.innerHTML = `<p class="sim-clock"><span>Total</span><b>${fmt(mine.splits.reduce((a, b) => a + b, 0))}</b></p>
         <p class="sim-help">${mine.splits.length} of ${list.length} splits saved to today's log. Add weights and notes on the exercises as usual.</p>
         ${doneList}
-        <button type="button" class="sim-btn" id="simClose">Done</button>`;
+        <button type="button" class="sim-btn" id="simClose">Done</button>
+        ${pos === list.length ? '<div class="sim-actions"><button type="button" class="ghost-btn" id="simUndo">Undo last tap</button></div>' : ''}`;
+      if (pos === list.length) body.querySelector('#simUndo').addEventListener('click', undo);
       body.querySelector('#simClose').addEventListener('click', () => { save({}); keepAwake(false); ctx.closeSheet(); ctx.refresh(); });
       return;
     }
@@ -88,27 +109,17 @@ const SimUI = (function(){
       const entry = Object.assign({}, old || {}, { time: fmt(secs) });
       delete entry.date; delete entry.n;
       if (!ctx.putExerciseEntry(b.name, date, n, entry)) return;
-      if (!ctx.isChecked(date, idx)) ctx.toggleChecked(date, idx);
+      const ticked = ctx.isChecked(date, idx);
+      if (!ticked) ctx.toggleChecked(date, idx);
       // remember what was there before, so Undo can put it back
-      cur.prev = (cur.prev || []).concat([{ time: (old && old.time) || '', ticked: true }]);
+      cur.prev = (cur.prev || []).concat([{ time: (old && old.time) || '', ticked }]);
       cur.splits.push(secs); cur.splitAt = at;
       if (cur.splits.length >= list.length) cur.done = true;
       save(cur); ctx.refresh();
       try { if (navigator.vibrate) navigator.vibrate(60); } catch(e){}
       draw(date, content, list);
     });
-    body.querySelector('#simUndo').addEventListener('click', () => {
-      const cur = load();
-      if (!cur.splits.length) return;
-      const k = cur.splits.length - 1, idx = list[k], b = content.blocks[idx], n = ctx.occurrence(content, idx);
-      const secs = cur.splits.pop(), before = (cur.prev || []).pop() || {};
-      const entry = Object.assign({}, ctx.getEntryOn(b.name, date, n) || {}, { time: before.time });
-      delete entry.date; delete entry.n; if (!entry.time) delete entry.time;
-      ctx.putExerciseEntry(b.name, date, n, Object.keys(entry).length ? entry : null);
-      if (ctx.isChecked(date, idx)) ctx.toggleChecked(date, idx);
-      cur.splitAt -= secs * 1000; cur.done = false;
-      save(cur); ctx.refresh(); draw(date, content, list);
-    });
+    body.querySelector('#simUndo').addEventListener('click', undo);
     body.querySelector('#simStop').addEventListener('click', () => {
       if (!window.confirm('Stop the timer? The splits you have already tapped stay saved.')) return;
       const cur = load(); cur.done = true; save(cur); keepAwake(false); draw(date, content, list);
@@ -162,4 +173,4 @@ const SimUI = (function(){
   return { init, open, running, splitsFor, startRest, stopRest, mountRest };
 })();
 
-(window.HYROX_FILES = window.HYROX_FILES || {})['sim'] = 'v14'; /* end hyrox v14 */
+(window.HYROX_FILES = window.HYROX_FILES || {})['sim'] = 'v15'; /* end hyrox v15 */
