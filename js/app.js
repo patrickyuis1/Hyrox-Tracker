@@ -208,15 +208,24 @@
     return "The plan changed, so a simulation you'd moved is back on its planned day. You can move it again.";
   }
   function planSlot(dateStr){ const w = weekOf(dateStr); return w.days[getWeekOrder(w.days[0].date)[posInWeek(dateStr)]].date; }
+  // A move is several writes. With the phone's storage full, some could work and others not,
+  // leaving a session on a different day from its ticks and logs. So check there's room first.
+  function roomToMove(){
+    const ok = Store.write('roomCheck', '.'.repeat(4000));
+    Store.remove('roomCheck');
+    return ok;
+  }
   function moveAcross(dateA, dateB){
     if (weekOf(dateA) === weekOf(dateB)) return performSwap(dateA, dateB);
+    if (!roomToMove()) return false;
     const a = planSlot(dateA), b = planSlot(dateB), list = loadMoves(), last = list[list.length - 1];
     if (last && ((last.a === a && last.b === b) || (last.a === b && last.b === a))) list.pop();     // straight back again
     else list.push({ a, b, ta: DAY_INDEX[a].day.title, tb: DAY_INDEX[b].day.title });
-    if (!saveMoves(list)) return;
+    if (!saveMoves(list)) return false;
     swapSlots(a, b);
     moveRecords(dateA, dateB);
     [weekOf(dateA), weekOf(dateB)].forEach(w => { const s = w.days[0].date; if (loadDayOrder()[s]) setWeekOrder(s, getWeekOrder(s)); });
+    return true;
   }
   const legsDay = c => (c.sessionType === 'gym' && c.blocks.some(b => /^(sledpush|squat)$/.test(b.pattern))) || c.blocks.some(b => (b.km || 0) >= 9 || (b.hardKm || 0) >= 2);
   // Days this session could move to, each with a word on how well it fits.
@@ -256,7 +265,7 @@
        <p class="rr-status">Can't meet at all? Do it on its planned day on your own: your turns only, resting for ${f.with === 'Simon' ? "Simon's" : "your partner's"}.</p>`, opener);
     document.querySelectorAll('#sheetBody [data-move]').forEach(btn => btn.addEventListener('click', () => {
       const to = btn.getAttribute('data-move'), other = getContentFor(to).title;
-      moveAcross(from, to);
+      if (!moveAcross(from, to)) return closeSheet();
       closeSheet(); goTo(to);
       toast(`Simulation moved to ${dayLabel(to)}. ${other} is now on ${dayLabel(from)}.`, { ms: 7000 });
     }));
@@ -285,6 +294,7 @@
     return perm[pos] !== pos || DAY_INDEX[week.days[perm[pos]].home].week !== week;
   }
   function performSwap(dateA, dateB){
+    if (!roomToMove()) return false;
     const week = weekOf(dateA);
     const weekStart = week.days[0].date;
     const posA = posInWeek(dateA);
@@ -293,6 +303,7 @@
     const tmp = perm[posA]; perm[posA] = perm[posB]; perm[posB] = tmp;
     setWeekOrder(weekStart, perm);
     moveRecords(dateA, dateB);
+    return true;
   }
   // Ticks, "my own session" notes, weights, times and runs go with the session they belong to.
   function moveRecords(dateA, dateB){
@@ -341,7 +352,7 @@
       const i = perm.findIndex((v, idx) => v !== idx);
       if (i < 0) break;
       const j = perm.indexOf(i);
-      performSwap(week.days[i].date, week.days[j].date);
+      if (!performSwap(week.days[i].date, week.days[j].date)) break;
     }
   }
 
@@ -1320,7 +1331,7 @@
         <div class="own-actions"><button class="ghost-btn" id="ownCancel">Cancel</button><button class="hub-btn" id="ownSave">Count this day as done</button></div>
       </div>`;
       slot.querySelector('#ownCancel').addEventListener('click', () => { ownEditing = false; renderOwnUI(content); });
-      slot.querySelector('#ownSave').addEventListener('click', () => { setOwnSession(viewDate, slot.querySelector('#ownNote').value.trim()); ownEditing = false; renderAll(); });
+      slot.querySelector('#ownSave').addEventListener('click', () => { setOwnSession(viewDate, slot.querySelector('#ownNote').value.trim()); ownEditing = false; SimUI.stopRest(); renderAll(); });
       slot.querySelector('#ownNote').focus();
     } else {
       slot.innerHTML = '';
@@ -1536,6 +1547,7 @@
         const i = Number(elm.getAttribute('data-toggle'));
         toggleChecked(day, i);
         if (openIdx === i || openIdx === undefined) openIdx = undefined;
+        if (isDayComplete(day)) SimUI.stopRest();
         renderAll();
       });
     });
@@ -1655,6 +1667,12 @@
       if (isRunLog(block) && (pace < 2.5 || pace > 20) && (values.mins !== keep('mins') || values.distance !== keep('distance'))){
         errors.push(`${values.distance} km in ${minsText(values.mins)} doesn't look right. Check both`);
         values.mins = keep('mins'); values.distance = keep('distance');
+        const box = boxes.find(b => b.getAttribute('data-tbox') === 'mins'); if (box) box.classList.add('is-bad');
+      }
+      // With no distance the planned one is counted, so the time has to be possible for that.
+      if (isRunLog(block) && !values.distance && toNumber(values.mins) / block.km > 20 && values.mins !== keep('mins')){
+        errors.push(`${minsText(values.mins)} is too long for ${block.km} km. Check the time, or fill in the distance`);
+        values.mins = keep('mins');
         const box = boxes.find(b => b.getAttribute('data-tbox') === 'mins'); if (box) box.classList.add('is-bad');
       }
       if (toNumber(values.z2) > toNumber(values.mins)){
@@ -1834,6 +1852,27 @@
     if (wasToday){ if (!document.getElementById('sheet').hidden) closeSheet(); viewDate = clampISO(now); ownEditing = false; openIdx = undefined; }
     if (currentTab === 'plan') renderAll(); else showTab(currentTab);
   }
+  // The app and a browser tab can both be open on one phone. When the other one saves
+  // something, this one shows it, so a tap here never lands on a session that has moved.
+  let elsewhere = '';
+  function catchUp(){
+    if (!elsewhere) return;
+    if (/^(INPUT|SELECT|TEXTAREA)$/.test((document.activeElement || {}).tagName || '') && !document.hidden && document.hasFocus()) return;
+    const people = elsewhere === 'people';
+    elsewhere = '';
+    if (people) return document.getElementById('mainApp').hidden ? renderProfileList() : boot();
+    if (document.getElementById('mainApp').hidden) return;
+    applyMoves();
+    if (!document.getElementById('sheet').hidden && !SimUI.running(viewDate)) closeSheet();
+    if (currentTab === 'plan') renderAll(); else showTab(currentTab);
+  }
+  window.addEventListener('storage', e => {
+    if (e.key !== null && !e.key.startsWith('hyrox')) return;
+    if (e.key === null || e.key === PROFILES_KEY || e.key === ACTIVE_PROFILE_KEY) elsewhere = 'people';
+    else if (e.key.endsWith('::' + getActiveProfileId()) && elsewhere !== 'people') elsewhere = 'log';
+    setTimeout(catchUp, 150);
+  });
+  document.addEventListener('focusout', () => setTimeout(catchUp, 300));
   setInterval(checkNewDay, 30000);
   window.addEventListener('focus', checkNewDay);
   window.addEventListener('pageshow', checkNewDay);
@@ -1996,4 +2035,4 @@
   window.HYROX_BOOT = boot;      // started by index.html once every file has been checked
 })();
 
-(window.HYROX_FILES = window.HYROX_FILES || {})['app'] = 'v15'; /* end hyrox v15 */
+(window.HYROX_FILES = window.HYROX_FILES || {})['app'] = 'v16'; /* end hyrox v16 */

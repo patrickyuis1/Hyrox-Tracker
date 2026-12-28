@@ -393,4 +393,4 @@ const TargetsUI = (function(){
   return { init, renderTab, weekCardHTML, openRunSheet };
 })();
 
-(window.HYROX_FILES = window.HYROX_FILES || {})['targets'] = 'v15'; /* end hyrox v15 */
+(window.HYROX_FILES = window.HYROX_FILES || {})['targets'] = 'v16'; /* end hyrox v16 */
