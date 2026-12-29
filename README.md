@@ -37,8 +37,13 @@ turns, with rests the length of Simon's, so the total is a real race time.
 
 - **Gym:** one exercise is open at a time. A dimmed weight comes from the plan
   or your last session and is **not saved** until you change it or tap the big
-  button. That button saves, ticks, opens the next one and starts the rest timer,
-  which counts down inside the open exercise.
+  button. That button finishes the exercise: it saves, ticks and opens the next one.
+- **Rest timer:** inside the open exercise. Tap **Set 1 done** (or Lane, Round, Pair)
+  after every set and the next rest starts; the dots show how many are left. Rests and
+  set counts are read from the plan's wording (`restSecs` and `restPlan` in `js/app.js`).
+  At the end it beeps and buzzes; **⋯ → Rest timer sound** turns the sound off. The screen
+  stays on between sets. The count is kept outside the training log, so it's never in a
+  backup or the Island Hub copy.
 - **Runs:** enter distance, time and average heart rate; pace is worked out for
   you. For interval sessions the boxes say whether they mean one rep or the whole run.
 - **Simulations:** on the day, "Time this session" gives one button per split.
@@ -75,7 +80,7 @@ js/fuel.js                  the Fuel tab
 js/mobility.js              the Mobility tab and routine sheet
 js/targets.js               the Targets tab, weekly running card and add-a-run sheet
 js/coach.js                 Key / Useful / Optional labels
-js/sim.js                   simulation timer and rest timer
+js/sim.js                   simulation timer, rest timer and its sound
 js/store.js                 every read, write, backup and restore of saved data
 js/hubsync.js               the optional one-way copy to Island Hub
 js/app.js                   Plan tab, profiles, dates, ticks, logging, tabs, backup, install

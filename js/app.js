@@ -58,7 +58,7 @@
   }
   function deleteProfile(id){
     saveProfiles(loadProfiles().filter(p => p.id !== id));
-    [STORAGE_KEY, RACE_TIME_KEY, DAYORDER_KEY, EXLOG_KEY, HOLIDAY_KEY, OWN_KEY, RUNS_KEY, ORDER_SIG_KEY, MOVES_KEY, 'hyroxFuelSettings_v1', 'hyroxCoachDismiss_v1', 'hyroxSim_v1'].forEach(base => Store.remove(nsKey(base, id)));
+    [STORAGE_KEY, RACE_TIME_KEY, DAYORDER_KEY, EXLOG_KEY, HOLIDAY_KEY, OWN_KEY, RUNS_KEY, ORDER_SIG_KEY, MOVES_KEY, 'hyroxFuelSettings_v1', 'hyroxCoachDismiss_v1', 'hyroxSim_v1', 'restTimer_v1'].forEach(base => Store.remove(nsKey(base, id)));
     if (getActiveProfileId() === id) setActiveProfileId(null);
   }
   function avatarColor(name){
@@ -511,7 +511,8 @@
   FuelUI.init(CTX);
   MobilityUI.init(CTX);
   TargetsUI.init(Object.assign({ isChecked, loadRaceTimes, isHoliday, onChange: () => renderRunWeek() }, CTX));
-  SimUI.init(Object.assign({ isChecked, toggleChecked, putExerciseEntry, closeSheet, refresh: () => { if (currentTab === 'plan') renderAll(); } }, CTX));
+  SimUI.init(Object.assign({ isChecked, toggleChecked, putExerciseEntry, closeSheet, refresh: () => { if (currentTab === 'plan') renderAll(); },
+    onSets: () => { const btn = document.querySelector('#stationRail [data-save]'); if (btn) dressGo(btn, getContentFor(viewDate), viewDate, +btn.getAttribute('data-save')); } }, CTX));
   HubSync.init(Object.assign({ profile: () => loadProfiles().find(p => p.id === getActiveProfileId()) }, CTX));
   const T = str => str || '';
 
@@ -856,7 +857,27 @@
     if (m) return +m[1];
     m = /(\d+)\s*min(?:ute)?s?\s+rest/i.exec(t) || /rest:?\s+(\d+)\s*min/i.exec(t);
     if (m) return +m[1] * 60;
+    if (/\bbefore each\b/i.test(t)) return 0;                 // runs that lead straight into another exercise
     return /\d\s*x\s*\d/i.test(b.prescription || '') ? 90 : 0;
+  }
+  // How many sets the rest timer counts for an exercise, read from the plan's own wording.
+  // Two exercises done as alternating sets share one count.
+  function pairOf(content, idx){
+    const other = b => { const m = /Alternate sets with the ([^.]+)\./i.exec((b && b.detail) || ''); return m ? m[1].toLowerCase() : ''; };
+    const name = other(content.blocks[idx]);
+    return name ? content.blocks.findIndex(b => b.name.toLowerCase() === name && other(b) === content.blocks[idx].name.toLowerCase()) : -1;
+  }
+  function restPlan(content, dateStr, idx){
+    const b = content.blocks[idx], secs = restSecs(content, b), rx = b.prescription || '';
+    if (!secs) return null;
+    const pair = pairOf(content, idx);
+    let per = 0, rounds = 1, m;
+    if ((m = /^(\d+) rounds? of (\d+)\s*x/i.exec(rx))){ rounds = +m[1]; per = +m[2]; }
+    else if ((m = /^(\d+)\s*(?:x\s|rounds?\b)/i.exec(rx))) per = +m[1];
+    else if (/^\d+\s*m(\s*\+\s*\d+\s*m)+/i.test(rx)) per = rx.split(',')[0].split('+').length;
+    const total = per * rounds, long = /(\d+)\s*min between rounds/i.exec(b.detail || '');
+    return { id: `${dateStr}|${content.title}|${pair < 0 ? idx : Math.min(idx, pair)}`, secs, per, total: total > 1 && total <= 12 ? total : 0, between: rounds > 1 && long ? +long[1] * 60 : 0, paired: pair >= 0,
+      word: pair >= 0 ? 'Pair' : /x\s*12\.5\s*m/i.test(rx) ? 'Lane' : /^\d+\s*(rounds?\b|x\s*\()/i.test(rx) ? 'Round' : 'Set' };
   }
   function fieldLabel(b, f){
     // interval sessions log one rep and the whole run: say which is which
@@ -983,7 +1004,7 @@
       ${tiles ? `<span class="log-inputs">${tiles}</span>` : ''}
       ${durations}
       ${run && !race ? `<div class="run-result" ${result ? '' : 'hidden'}>${result}</div>` : ''}
-      <span class="log-foot"><span class="log-saved" aria-live="polite"></span><button class="log-clear" type="button" ${saved ? '' : 'hidden'}>Clear</button>${histCount >= 2 && (race || n < 0) ? `<button class="log-progress" type="button" data-progress="${escapeHtml(block.name)}">Progress ›</button>` : ''}</span>
+      <span class="log-foot"><span class="log-saved" aria-live="polite"></span>${race ? `<button class="log-clear" type="button" ${saved ? '' : 'hidden'}>Clear</button>` : ''}${histCount >= 2 && (race || n < 0) ? `<button class="log-progress" type="button" data-progress="${escapeHtml(block.name)}">Progress ›</button>` : ''}</span>
     </div>`;
   }
 
@@ -1041,13 +1062,9 @@
     }
 
     const routine = MobilityUI.routineForBlock(b.name);
-    const rest = restSecs(content, b);
-    const next = nextOpen(Object.assign({}, content), dateStr, idx);
-    const more = next !== null && next !== idx;
     const hasLog = !!(b.log && b.log.fields && b.log.fields.length);
-    const go = checked ? 'Save and close' : rest ? (hasLog ? 'Save and start rest' : 'Done, start rest') : more ? (hasLog ? 'Save and next' : 'Done, next') : (hasLog ? 'Save and finish' : 'Done');
     const load = planLoad(b);
-    const boxes = hasLog && !isRunLog(b) ? `<div class="lasts ${load ? '' : 'is-one'}"><div>Last time<b>${prev ? `${escapeHtml(b.log.fields.map(f => formatEntryValue(f, prev)).filter(Boolean).join(' / '))}<small>${shortDay(prev.date)}</small>` : 'Nothing yet'}</b></div>${load ? `<div class="is-target">Today<b>${escapeHtml(load)} kg<small>plan load</small></b></div>` : ''}</div>` : '';
+    const boxes = hasLog && !isRunLog(b) ? `<div class="lasts ${load ? '' : 'is-one'}"><div>${prev ? `Last, ${shortDay(prev.date)}` : 'Last time'}<b>${prev ? `${escapeHtml(b.log.fields.map(f => formatEntryValue(f, prev)).filter(Boolean).join(' / '))}` : 'Nothing yet'}</b></div>${load ? `<div class="is-target">Today's plan<b>${escapeHtml(load)} kg</b></div>` : ''}</div>` : '';
     return `
       <div class="station is-open ${checked?'checked':''}" data-idx="${idx}">
         <div class="station-line"></div>
@@ -1055,19 +1072,40 @@
         <div class="station-body ex-card">
           <div class="ex-head"><button type="button" class="ex-title" data-open="${idx}" aria-expanded="true"><span class="station-name">${name}</span></button>${isKeyBlock(b) ? '<span class="ex-key">Key focus</span>' : ''}</div>
           ${b.prescription ? `<div class="station-prescription">${rxText(b)}</div>` : ''}
-          <div class="rest-slot" id="restSlot" data-secs="${checked ? 0 : rest}"></div>
+          <div class="rest-slot" id="restSlot"></div>
           ${cuesHTML(b)}
           ${b.cue ? `<div class="station-cue">${escapeHtml(T(b.cue))}</div>` : ''}
           ${boxes}
           ${logInputHTML(b, dateStr, n)}
-          <button type="button" class="go-btn" data-save="${idx}">${go}</button>
+          <button type="button" class="go-btn ${goLater(content, dateStr, idx) ? 'is-later' : ''}" data-save="${idx}">${goText(content, dateStr, idx)}</button>
           <div class="ex-links">
             ${hasLog && new Set(getExerciseHistory(b.name).map(e => e.date)).size >= 2 ? `<button type="button" class="ex-link log-progress" data-progress="${escapeHtml(b.name)}">Progress ›</button>` : ''}
             ${routine ? `<button type="button" class="ex-link" data-routine="${routine}">Show the moves</button>` : ''}
             ${b.videoQuery ? `<a class="ex-link" target="_blank" rel="noopener" href="${videoURL(b.videoQuery)}">Demo ↗</a>` : ''}
+            ${hasLog ? `<button type="button" class="ex-link log-clear" ${entry ? '' : 'hidden'}>Clear</button>` : ''}
           </div>
         </div>
       </div>`;
+  }
+
+  // The big button finishes the whole exercise, so it says so whenever there are sets to count.
+  const restsNow = (content, dateStr, idx) => {
+    const p = dateStr === clampISO(todayISO()) && !isChecked(dateStr, idx) ? restPlan(content, dateStr, idx) : null;
+    return p && !SimUI.setsDone(p) ? p : null;             // the last set's rest is already running
+  };
+  function goText(content, dateStr, idx){
+    const hasLog = !!(content.blocks[idx].log && content.blocks[idx].log.fields && content.blocks[idx].log.fields.length);
+    if (isChecked(dateStr, idx)) return 'Save and close';
+    const next = nextOpen(content, dateStr, idx);
+    if (next === null || next === idx) return hasLog ? 'Save and finish' : 'Done';
+    const p = restsNow(content, dateStr, idx);
+    if (p) return p.total ? 'Finish exercise and rest' : hasLog ? 'Save and start rest' : 'Done, start rest';
+    return hasLog ? 'Save and next' : 'Done, next';
+  }
+  const goLater = (content, dateStr, idx) => { const p = restsNow(content, dateStr, idx); return !!p && p.total > 0; };
+  function dressGo(btn, content, dateStr, idx){
+    btn.textContent = goText(content, dateStr, idx);
+    btn.classList.toggle('is-later', goLater(content, dateStr, idx));
   }
 
   function restBlockHTML(content, dateStr){
@@ -1356,6 +1394,7 @@
       ${item('swapToggleBtn', '⇄', 'Move sessions around this week', weekAllowsSwap(week) ? 'Ticks and logs move with their session' : 'Switched off in race week', !weekAllowsSwap(week))}
       ${content.sessionType === 'race' ? '' : item('holidayToggleBtn', '⛱', isHoliday(viewDate) ? 'Undo Holiday Mode' : 'Mark as Holiday Mode', isHoliday(viewDate) ? 'Count this day again' : 'Excuses this day')}
       ${train ? item('ownBtn', '✓', ownSession(viewDate) ? 'Undo my own session' : 'I did my own session instead', ownSession(viewDate) ? 'Go back to the planned one' : 'Counts this day as done') : ''}
+      ${item('menuSound', '♪', `Rest timer sound: ${SimUI.soundOn() ? 'on' : 'off'}`, SimUI.soundOn() ? 'Tap to turn it off' : 'Tap to turn it on and hear it')}
       ${item('menuBackup', '⤓', 'Back up to a file', backupAgeText())}
       ${item('menuHub', '⇪', 'Link to Island Hub', HubSync.subtitle())}
       ${item('menuSwitch', '☺', 'Switch profile', 'Restore a backup, see the app version')}
@@ -1368,6 +1407,11 @@
       closeSheet();
       if (ownSession(viewDate)){ setOwnSession(viewDate, null); renderAll(); }
       else { ownEditing = true; renderOwnUI(content); const s = document.getElementById('ownSlot'); s.scrollIntoView({ block: 'center' }); document.getElementById('ownNote').focus(); }
+    });
+    q('menuSound').addEventListener('click', () => {
+      const on = SimUI.toggleSound(), b = q('menuSound');
+      b.querySelector('b').textContent = `Rest timer sound: ${on ? 'on' : 'off'}`;
+      b.querySelector('small').textContent = on ? 'Tap to turn it off' : 'Tap to turn it on and hear it';
     });
     q('menuBackup').addEventListener('click', () => { closeSheet(); downloadBackup(); renderBackupNudge(); });
     q('menuHub').addEventListener('click', () => HubSync.open(document.getElementById('menuBtn')));
@@ -1561,7 +1605,8 @@
     rail.querySelectorAll('[data-more]').forEach(btn => btn.addEventListener('click', () => { btn.previousElementSibling.classList.add('show-all'); btn.remove(); }));
     rail.querySelectorAll('.log-row').forEach(row => wireLogRow(row, day, content));
     rail.querySelectorAll('[data-save]').forEach(btn => btn.addEventListener('click', () => saveAndNext(content, day, Number(btn.getAttribute('data-save')))));
-    SimUI.mountRest();
+    const openNow = document.getElementById('restSlot') ? currentOpen(content, day) : null;
+    SimUI.mountRest(openNow !== null && !isChecked(day, openNow) ? restPlan(content, day, openNow) : null);
     rail.querySelectorAll('[data-progress]').forEach(btn => btn.addEventListener('click', () => openProgress(btn.getAttribute('data-progress'), btn)));
     wirePenalty(rail, day);
     const raceBox = rail.querySelector('[data-tbox="raceTime"]');
@@ -1599,8 +1644,9 @@
   function revealOpen(){
     const card = document.querySelector('#stationRail .station.is-open');
     if (!card) return;
-    const top = card.getBoundingClientRect().top;
-    if (top < 8 || top > window.innerHeight * 0.45) window.scrollBy({ top: top - 72, behavior: 'smooth' });
+    const top = card.getBoundingClientRect().top, btn = card.querySelector('.go-btn');
+    const under = btn && btn.getBoundingClientRect().bottom > document.querySelector('.tabbar').getBoundingClientRect().top - 8;
+    if (top < 8 || top > window.innerHeight * 0.45 || under) window.scrollBy({ top: top - 12, behavior: 'smooth' });
   }
 
   function saveAndNext(content, day, idx){
@@ -1608,12 +1654,13 @@
     if (row && !row._save()) return;                       // something needs fixing first
     const was = isChecked(day, idx);
     if (!was && !toggleChecked(day, idx)) return;
-    const rest = was ? 0 : restSecs(content, content.blocks[idx]);
+    const p = was ? null : restPlan(content, day, idx), rest = p && day === clampISO(todayISO()) && !SimUI.setsDone(p) ? p.secs : 0;
+    if (p && p.paired) SimUI.setCount(p, p.total);          // its partner was done in the same sets
     openIdx = was ? null : nextOpen(content, day, idx);
     renderAll();
     if (openIdx !== null) revealOpen();
     else if (!was){ SimUI.stopRest(); toast('Session complete. Nice work.'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
-    if (rest && openIdx !== null && day === clampISO(todayISO())) SimUI.startRest(rest);
+    if (rest && openIdx !== null) SimUI.startRest(rest);
   }
 
   function say(el, msg, bad){
@@ -1631,7 +1678,7 @@
     const block = content.blocks.find(b => b.name === name && b.log) || content.blocks[0];
     const inputs = [...row.querySelectorAll('.log-input')], boxes = [...row.querySelectorAll('.tbox')];
     const seg = [...row.querySelectorAll('[data-surface]')];
-    const status = row.querySelector('.log-saved'), clear = row.querySelector('.log-clear');
+    const status = row.querySelector('.log-saved'), clear = row.parentNode.querySelector('.log-clear');
     const result = row.querySelector('.run-result');
     let timer = null, dead = false;
     const read = final => {
@@ -2035,4 +2082,4 @@
   window.HYROX_BOOT = boot;      // started by index.html once every file has been checked
 })();
 
-(window.HYROX_FILES = window.HYROX_FILES || {})['app'] = 'v16'; /* end hyrox v16 */
+(window.HYROX_FILES = window.HYROX_FILES || {})['app'] = 'v17'; /* end hyrox v17 */
