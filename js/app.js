@@ -58,7 +58,7 @@
   }
   function deleteProfile(id){
     saveProfiles(loadProfiles().filter(p => p.id !== id));
-    [STORAGE_KEY, RACE_TIME_KEY, DAYORDER_KEY, EXLOG_KEY, HOLIDAY_KEY, OWN_KEY, RUNS_KEY, ORDER_SIG_KEY, MOVES_KEY, 'hyroxFuelSettings_v1', 'hyroxCoachDismiss_v1', 'hyroxSim_v1', 'restTimer_v1'].forEach(base => Store.remove(nsKey(base, id)));
+    [STORAGE_KEY, RACE_TIME_KEY, DAYORDER_KEY, EXLOG_KEY, HOLIDAY_KEY, OWN_KEY, RUNS_KEY, ORDER_SIG_KEY, MOVES_KEY, 'hyroxFuelSettings_v1', 'hyroxCoachDismiss_v1', 'hyroxSim_v1', 'restTimer_v1', 'hyroxWatch_v1', 'watchInbox_v1'].forEach(base => Store.remove(nsKey(base, id)));
     if (getActiveProfileId() === id) setActiveProfileId(null);
   }
   function avatarColor(name){
@@ -327,6 +327,7 @@
       });
     });
     saveExerciseLog(log);
+    WatchUI.swapDays(dateA, dateB);
   }
   // One-off repair. Before v8, moving a session left its logs behind. Patrick moved
   // Monday 23 November's sled session to Thursday 26th and confirmed that's when he did it,
@@ -513,6 +514,10 @@
   TargetsUI.init(Object.assign({ isChecked, loadRaceTimes, isHoliday, onChange: () => renderRunWeek() }, CTX));
   SimUI.init(Object.assign({ isChecked, toggleChecked, putExerciseEntry, closeSheet, refresh: () => { if (currentTab === 'plan') renderAll(); },
     onSets: () => { const btn = document.querySelector('#stationRail [data-save]'); if (btn) dressGo(btn, getContentFor(viewDate), viewDate, +btn.getAttribute('data-save')); } }, CTX));
+  WatchUI.init(Object.assign({ known: d => !!DAY_INDEX[d], weekDates: d => weekOf(d).days.map(x => x.date), isRunLog: b => isRunLog(b), isHoliday, isDayComplete, isChecked, toggleChecked, ownSession, putExerciseEntry, closeSheet,
+    checkable: checkableIndices, refresh: () => { if (currentTab === 'plan') renderAll(); else showTab(currentTab); },
+    addRun: r => { const list = Store.readList(nsKey(RUNS_KEY)); return list.some(x => x && x.id === r.id) || Store.writeJSON(nsKey(RUNS_KEY), [...list, r]); },
+    removeRun: id => Store.writeJSON(nsKey(RUNS_KEY), Store.readList(nsKey(RUNS_KEY)).filter(x => !x || x.id !== id)) }, CTX));
   HubSync.init(Object.assign({ profile: () => loadProfiles().find(p => p.id === getActiveProfileId()) }, CTX));
   const T = str => str || '';
 
@@ -1571,6 +1576,10 @@
     renderHero(content);
     const hero = document.getElementById('hero');
 
+    const worn = document.getElementById('watchLine');
+    worn.innerHTML = WatchUI.lineHTML(viewDate);
+    WatchUI.wireLine(worn);
+
     const fuelSlot = document.getElementById('fuelToday');
     fuelSlot.innerHTML = FuelUI.todayCardHTML(viewDate);
 
@@ -1873,6 +1882,7 @@
     renderRaceStrip();
     renderWeekHead();
     renderWeekRail();
+    WatchUI.draw(document.getElementById('watchCard'));
     renderCoach();
     renderDay();
     updateToday();
@@ -2082,4 +2092,4 @@
   window.HYROX_BOOT = boot;      // started by index.html once every file has been checked
 })();
 
-(window.HYROX_FILES = window.HYROX_FILES || {})['app'] = 'v17'; /* end hyrox v17 */
+(window.HYROX_FILES = window.HYROX_FILES || {})['app'] = 'v18'; /* end hyrox v18 */

@@ -299,4 +299,4 @@ const SimUI = (function(){
   return { init, open, running, splitsFor, startRest, stopRest, mountRest, setsDone, setCount, soundOn: Beep.on, toggleSound: Beep.toggle };
 })();
 
-(window.HYROX_FILES = window.HYROX_FILES || {})['sim'] = 'v17'; /* end hyrox v17 */
+(window.HYROX_FILES = window.HYROX_FILES || {})['sim'] = 'v18'; /* end hyrox v18 */

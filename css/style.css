@@ -1060,5 +1060,31 @@ body{ padding-bottom: calc(var(--tabbar-h) + 84px + env(safe-area-inset-bottom))
   .rw-ring{ width:92px; height:92px; }
   .week-dot .wd-svg{ width:34px; height:34px; }
 }
+/* --- workouts from the watch --- */
+.wa-icon{ width:34px; height:34px; flex:none; border-radius:50%; background:rgba(255,255,255,.07); display:flex; align-items:center; justify-content:center; }
+.wa-icon svg{ width:20px; height:20px; fill:none; stroke:var(--text); stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+.wa-in{ display:flex; align-items:center; gap:12px; margin-bottom:14px; padding:12px 14px; background:var(--surface); border:1px solid #3B3F47; border-radius:14px; }
+.wa-in[hidden]{ display:none; }
+.wa-in > div{ flex:1; min-width:0; display:flex; flex-direction:column; gap:2px; }
+.wa-in b{ font-size:14.5px; } .wa-in div span{ font-size:13px; color:var(--text-dim); }
+.wa-day{ font-size:13.5px; font-weight:700; color:var(--text-dim); margin:18px 2px 8px; } .wa-day:first-child{ margin-top:0; }
+.wa-card{ background:var(--surface-2); border-radius:var(--radius); padding:14px; margin-bottom:10px; }
+.wa-card h3{ font-size:16px; font-weight:700; } .wa-fig{ font-size:14px; color:var(--text-dim); }
+.wa-ask{ font-size:14px; font-weight:600; margin-top:12px; }
+.wa-opts{ display:flex; flex-direction:column; gap:8px; margin-top:10px; }
+.wa-opt{ --c:var(--rest); display:flex; align-items:center; gap:12px; width:100%; min-height:54px; text-align:left; padding:8px 12px; background:var(--surface); color:var(--text); border:1.5px solid var(--border); border-radius:12px; }
+.wa-opt.type-gym{ --c:var(--gym); } .wa-opt.type-run{ --c:var(--run); } .wa-opt.type-race{ --c:var(--race); }
+.wa-opt.type-rest{ --c:var(--text-dim); }
+.wa-opt.is-on{ border-color:var(--c); }
+.wa-opt i{ width:24px; height:24px; flex:none; border-radius:7px; border:1.5px solid #6B6F76; font-style:normal; font-weight:700; font-size:14px; display:flex; align-items:center; justify-content:center; }
+.wa-opt[role=radio] i{ border-radius:50%; }
+.wa-opt.is-on i{ background:var(--c); border-color:var(--c); color:#0D0E10; }
+.wa-opt span{ min-width:0; display:flex; flex-direction:column; } .wa-opt b{ font-size:14.5px; overflow-wrap:anywhere; } .wa-opt small{ font-size:12.5px; color:var(--text-dim); }
+.wa-eff{ font-size:13.5px; color:var(--text-dim); margin-top:10px; }
+.wa-change{ min-height:44px; margin:-12px 0; padding:0 6px; background:none; border:none; color:var(--text); font-size:13.5px; font-weight:700; text-decoration:underline; text-underline-offset:3px; }
+.wa-save{ width:100%; min-height:52px; margin-top:6px; font-size:16px; }
+.wa-line{ display:flex; align-items:center; gap:12px; margin:0 0 12px; padding:8px 12px; background:var(--surface); border:1px solid var(--border); border-radius:12px; font-size:14px; }
+.wa-line > span:nth-child(2){ flex:1; min-width:0; } .wa-line small{ display:block; font-size:12.5px; color:var(--text-dim); }
+.wa-line button{ min-height:44px; background:none; border:none; color:var(--text-dim); font-size:13.5px; font-weight:600; padding:0 4px; }
 
-:root{ --build: "v17"; } /* end hyrox v17 */
+:root{ --build: "v18"; } /* end hyrox v18 */
