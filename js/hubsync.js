@@ -1,7 +1,9 @@
 /* =====================================================================
    HUB SYNC — sends a copy of one profile's training to Island Hub.
-   One way only: nothing is ever read back, so nothing here can change or
-   remove what's on the phone. The phone stays the place where you log.
+   One way only: your training is never read back, so nothing here can
+   change or remove what's on the phone. The phone stays the place where
+   you log. The one thing it fetches is workouts from the watch, which wait
+   to one side until you match them (watch.js).
    The link is kept outside the "hyrox" names, so it never goes into a
    backup file and a restore never removes it.
    ===================================================================== */
@@ -67,6 +69,24 @@ const HubSync = (function(){
     if (redraw) redraw();
   }
 
+  // Workouts from the watch. The first look goes back three days, so weeks you've already logged don't all come up.
+  const LOOK_EVERY = 5 * 60000, FIRST_DAYS = 3;
+  let looked = 0, looking = false;
+  async function fetchWatch(every){
+    const l = link();
+    if (!l || l.stopped || looking || document.hidden || !hasProfile(l) || Date.now() - looked < every) return;
+    looked = Date.now(); looking = true;
+    const out = await post('/api/hyrox/watch', { key: l.key });
+    looking = false;
+    const now = link();
+    if (!now || now.key !== l.key || !Array.isArray(out.workouts)) return;
+    if (!now.watchFrom){
+      now.watchFrom = new Date(Date.now() - FIRST_DAYS * 86400e3).toISOString();
+      if (!keep(now)) return;
+    }
+    WatchUI.arrived(now.profile, out.workouts.filter(w => w && w.start > now.watchFrom));
+  }
+
   async function connect(code, profile){
     const out = await post('/api/hyrox/claim', { code, profile: profile.name });
     if (out.error === 'offline') return "Couldn't reach Island Hub. Check your signal, then tap Link this phone again.";
@@ -74,6 +94,7 @@ const HubSync = (function(){
     if (!keep({ key: out.key, profile: profile.id, name: profile.name })) return "This phone couldn't keep the link. Its storage is full or blocked.";
     problem = '';
     await push(true);
+    looked = 0; fetchWatch(0);
     return '';
   }
 
@@ -88,7 +109,7 @@ const HubSync = (function(){
   }
 
   function open(opener){
-    ctx.openSheet('Island Hub', 'A one-way copy of your training', '<div class="own-panel" id="hubBody"></div>', opener);
+    ctx.openSheet('Island Hub', 'A copy of your training, and your watch', '<div class="own-panel" id="hubBody"></div>', opener);
     redraw = draw;
     draw();
     push(true);
@@ -100,7 +121,7 @@ const HubSync = (function(){
     const l = link(), profile = ctx.profile();
     if (l && !l.stopped){
       const text = statusText(l);
-      body.innerHTML = `<p class="sim-help" role="status">${l.sent && hasProfile(l) ? text : esc(text)}</p><p class="sim-help">Profile linked: <b>${esc(l.name)}</b>. Nothing on this phone is changed or removed.</p>
+      body.innerHTML = `<p class="sim-help" role="status">${l.sent && hasProfile(l) ? text : esc(text)}</p><p class="sim-help">Profile linked: <b>${esc(l.name)}</b>. Nothing on this phone is changed or removed.</p><p class="sim-help">Workouts from your watch show on Plan, for you to match.</p>
         <div class="own-actions"><button type="button" class="ghost-btn" id="hubStop">Stop sending</button><button type="button" class="hub-btn" id="hubNow">Send now</button></div>`;
       body.querySelector('#hubNow').addEventListener('click', () => push(true));
       body.querySelector('#hubStop').addEventListener('click', () => { if (window.confirm('Stop sending copies to Island Hub? Your training stays on this phone.')){ keep(null); draw(); } });
@@ -124,12 +145,12 @@ const HubSync = (function(){
 
   function init(c){
     ctx = c;
-    setInterval(() => push(), 20000);
-    window.addEventListener('online', () => push());
-    document.addEventListener('visibilitychange', () => push());
-    setTimeout(() => push(), 3000);
+    setInterval(() => { push(); fetchWatch(LOOK_EVERY); }, 20000);
+    window.addEventListener('online', () => { push(); fetchWatch(0); });
+    document.addEventListener('visibilitychange', () => { push(); fetchWatch(30000); });
+    setTimeout(() => { push(); fetchWatch(0); }, 3000);
   }
   return { init, open, subtitle: () => { const l = link(); return !l ? 'See your ticks on your hub' : l.stopped ? 'Unlinked. Tap to link again' : !hasProfile(l) ? 'Not sending. Tap to see why' : 'Linked: a copy is sent after changes'; } };
 })();
 
-(window.HYROX_FILES = window.HYROX_FILES || {})['hubsync'] = 'v17'; /* end hyrox v17 */
+(window.HYROX_FILES = window.HYROX_FILES || {})['hubsync'] = 'v18'; /* end hyrox v18 */
