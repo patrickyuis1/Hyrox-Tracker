@@ -14,7 +14,7 @@ const WatchUI = (function(){
   const INBOX = 'watchInbox_v1', DONE = 'hyroxWatch_v1';
   const NEAR = 2;                  // a gym day can be done up to this many days outside its own week
   const LEFT_ON = 9.5;             // minutes per km: slower than any run here, so the watch was probably left going
-  let ctx = null, picks = {}, open = {};
+  let ctx = null, picks = {}, open = {}, showing = [];
 
   /* ---------------- what's kept ---------------- */
   function done(){ const v = ctx.readObj(DONE); if (!Store.isObj(v.links)) v.links = {}; return v; }
@@ -28,6 +28,15 @@ const WatchUI = (function(){
   }
   const dayOf = w => ctx.toISO(new Date(w.start));
   const isRun = w => /RUNNING/.test(w.type);
+
+  // What the hub has, for the linked profile. It replaces what was waiting; anything already matched is left out by inbox().
+  function arrived(pid, list){
+    const k = `${INBOX}::${pid}`, v = JSON.stringify(list.filter(good));
+    if (Store.raw(k) === v) return;
+    try { localStorage.setItem(k, v); } catch(e){ return; }          // full storage: it's fetched again later, so no need to say so
+    const el = document.getElementById('watchCard');
+    if (el && k === ctx.nsKey(INBOX)) draw(el);
+  }
 
   /* ---------------- which session was it? ---------------- */
   const runBlocks = c => c.blocks.map((b, i) => i).filter(i => ctx.isRunLog(c.blocks[i]));
@@ -94,8 +103,10 @@ const WatchUI = (function(){
       if (slot < 0) return 'Ticks the session. It has several parts, so add those distances yourself.';
       if (typedIn(ctx.getEntryOn(c.blocks[slot].name, days[0], ctx.occurrence(c, slot)))) return 'You\'ve already logged this one, so your numbers stay.';
       if (leftOn(w)) return `Fills in ${km(w.km)}. ${clock(w.secs)} looks like the watch was left running, so add the time yourself.`;
-      return `Fills in distance, time${w.hr ? `, heart rate and ${w.z2} min in Zone 2` : ''}.`;
+      const reps = c.blocks[slot].log.fields.some(f => f.key === 'time') ? ' Add your average for the fast part yourself.' : '';
+      return `Fills in distance, time${w.hr ? `, heart rate and ${w.z2} min in Zone 2` : ''}.${reps}`;
     }
+    if (days.length === 1 && c.sessionType === 'race') return 'Shows the time and heart rate on your race. Your result stays yours to fill in.';
     if (days.every(d => ctx.isDayComplete(d))) return 'Already ticked. Adds the time and heart rate.';
     return `Ticks ${days.length === 1 ? 'that session' : `those ${days.length} sessions`}. Weights stay blank until you add them.`;
   }
@@ -115,7 +126,8 @@ const WatchUI = (function(){
   function show(opener){
     picks = {}; open = {};
     const used = new Set();
-    inbox().forEach(w => {
+    showing = inbox();                // one that arrives while this is open waits for next time
+    showing.forEach(w => {
       const g = guess(w), mine = g && !used.has(g) ? g : '';
       if (mine) used.add(mine);
       picks[w.id] = isRun(w) ? (mine || 'extra') : (mine ? [mine] : []);
@@ -142,7 +154,7 @@ const WatchUI = (function(){
   function body(){
     const el = document.getElementById('waBody');
     if (!el) return;
-    const list = inbox();
+    const list = showing;
     let day = '';
     el.innerHTML = list.map(w => { const d = dayOf(w), head = d === day ? '' : `<h2 class="wa-day">${when(d)}</h2>`; day = d; return head + card(w); }).join('')
       + '<button type="button" class="hub-btn wa-save" id="waSave">Save</button>';
@@ -198,7 +210,7 @@ const WatchUI = (function(){
   }
   function forget(ids){ const v = done(); ids.forEach(id => { if (v.links[id]) takeOut(v.links[id]); delete v.links[id]; }); ctx.writeObj(DONE, v); ctx.refresh(); }
   function save(){
-    const list = inbox(), ids = [], days = new Set();
+    const seen = done().links, list = showing.filter(w => !seen[w.id]), ids = [], days = new Set();
     for (const w of list){
       const link = put(w, picks[w.id]);
       if (!link) break;                                          // storage is full, and the app has already said so
@@ -233,7 +245,7 @@ const WatchUI = (function(){
     ctx.writeObj(DONE, v);
   }
 
-  return { init: c => { ctx = c; }, draw, lineHTML, wireLine, swapDays, INBOX };
+  return { init: c => { ctx = c; }, draw, lineHTML, wireLine, swapDays, arrived, INBOX };
 })();
 
 (window.HYROX_FILES = window.HYROX_FILES || {})['watch'] = 'v18'; /* end hyrox v18 */
