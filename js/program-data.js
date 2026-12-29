@@ -27532,4 +27532,4 @@ const PROGRAM = {
   ]
 };
 
-(window.HYROX_FILES = window.HYROX_FILES || {})['program-data'] = 'v16'; /* end hyrox v16 */
+(window.HYROX_FILES = window.HYROX_FILES || {})['program-data'] = 'v17'; /* end hyrox v17 */
