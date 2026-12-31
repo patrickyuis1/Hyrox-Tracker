@@ -66,6 +66,15 @@ minutes; a harder one counts only the Zone 2 minutes you logged. The
 easy/grey/hard chart goes by each run's average heart rate (up to 150,
 151-165, 166 and over). On a treadmill, log the machine's distance, not the watch's.
 
+## Workouts from your watch
+
+With the phone linked to Island Hub, runs and gym sessions from the watch arrive
+here. One that can only be one thing is filed by itself, with Undo: a single run
+on a one-run day, within 20% of the planned distance, or a single gym session of
+20 minutes or more on a gym day. Anything else waits on a card for you to match.
+It only fills empty boxes, so numbers you typed stay. If your typed time or
+distance is more than 10% from the watch's, it adds nothing to that entry.
+
 ## What's in this folder
 
 ```

@@ -153,4 +153,4 @@ const HubSync = (function(){
   return { init, open, subtitle: () => { const l = link(); return !l ? 'See your ticks on your hub' : l.stopped ? 'Unlinked. Tap to link again' : !hasProfile(l) ? 'Not sending. Tap to see why' : 'Linked: a copy is sent after changes'; } };
 })();
 
-(window.HYROX_FILES = window.HYROX_FILES || {})['hubsync'] = 'v18'; /* end hyrox v18 */
+(window.HYROX_FILES = window.HYROX_FILES || {})['hubsync'] = 'v19'; /* end hyrox v19 */

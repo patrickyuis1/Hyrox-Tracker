@@ -1,7 +1,8 @@
 /* =====================================================================
    WATCH — turns workouts from the watch into ticks and numbers.
    The watch knows a run from a gym session, but not which planned session
-   it was, so this suggests one and nothing is saved until you say so.
+   it was. Where only one answer makes sense it files the workout itself,
+   with Undo; otherwise it suggests one and nothing is saved until you say so.
    It only ever fills what's empty: a number you typed, or a day you've
    started ticking, is left as it is. Everything it wrote is remembered, so
    Undo takes out exactly that and nothing else.
@@ -14,6 +15,8 @@ const WatchUI = (function(){
   const INBOX = 'watchInbox_v1', DONE = 'hyroxWatch_v1';
   const NEAR = 2;                  // a gym day can be done up to this many days outside its own week
   const LEFT_ON = 9.5;             // minutes per km: slower than any run here, so the watch was probably left going
+  const GYM_AT_LEAST = 20 * 60;    // seconds: anything shorter isn't a whole session
+  const CLOSE_KM = 0.2, SAME = 0.1; // how far off the plan's distance, or your own typed figure, still counts as the same run
   let ctx = null, picks = {}, open = {}, showing = [];
 
   /* ---------------- what's kept ---------------- */
@@ -32,10 +35,12 @@ const WatchUI = (function(){
   // What the hub has, for the linked profile. It replaces what was waiting; anything already matched is left out by inbox().
   function arrived(pid, list){
     const k = `${INBOX}::${pid}`, v = JSON.stringify(list.filter(good));
-    if (Store.raw(k) === v) return;
-    try { localStorage.setItem(k, v); } catch(e){ return; }          // full storage: it's fetched again later, so no need to say so
-    const el = document.getElementById('watchCard');
-    if (el && k === ctx.nsKey(INBOX)) draw(el);
+    if (Store.raw(k) !== v){
+      try { localStorage.setItem(k, v); } catch(e){ return; }        // full storage: it's fetched again later, so no need to say so
+      const el = document.getElementById('watchCard');
+      if (el && k === ctx.nsKey(INBOX)) draw(el);
+    }
+    if (k === ctx.nsKey(INBOX)) file();                              // every look, in case one was waiting for a quiet moment
   }
 
   /* ---------------- which session was it? ---------------- */
@@ -93,6 +98,14 @@ const WatchUI = (function(){
   }
   const FIELDS = ['distance', 'mins', 'hr', 'z2'];
   const typedIn = e => !!e && FIELDS.some(k => e[k]);
+  // What the watch can add beside numbers you typed yourself. Nothing if yours look like a different run.
+  const differs = (a, b) => !!a && !!b && Math.abs(ctx.toNumber(a) - ctx.toNumber(b)) / ctx.toNumber(b) > SAME;
+  function blanks(old, e){
+    if (differs(old.distance, e.distance) || differs(old.mins, e.mins)) return null;
+    const add = {};
+    Object.keys(e).forEach(k => { if (old[k] === undefined || old[k] === '') add[k] = e[k]; });
+    return FIELDS.some(k => add[k]) ? add : null;
+  }
   function effect(w, to){
     if (to === 'extra') return 'Adds it to this week\'s running.';
     if (to === 'skip') return 'Leaves it out. Nothing changes.';
@@ -101,7 +114,8 @@ const WatchUI = (function(){
     const c = ctx.getContentFor(days[0]), slot = isRun(w) ? runSlot(c) : -1;
     if (isRun(w)){
       if (slot < 0) return 'Ticks the session. It has several parts, so add those distances yourself.';
-      if (typedIn(ctx.getEntryOn(c.blocks[slot].name, days[0], ctx.occurrence(c, slot)))) return 'You\'ve already logged this one, so your numbers stay.';
+      const old = ctx.getEntryOn(c.blocks[slot].name, days[0], ctx.occurrence(c, slot));
+      if (typedIn(old)) return blanks(old, runEntry(w)) ? 'Your numbers stay. The watch fills the boxes you left empty.' : 'You\'ve already logged this one, so your numbers stay.';
       if (leftOn(w)) return `Fills in ${km(w.km)}. ${clock(w.secs)} looks like the watch was left running, so add the time yourself.`;
       const reps = c.blocks[slot].log.fields.some(f => f.key === 'time') ? ' Add your average for the fast part yourself.' : '';
       return `Fills in distance, time${w.hr ? `, heart rate and ${w.z2} min in Zone 2` : ''}.${reps}`;
@@ -189,7 +203,12 @@ const WatchUI = (function(){
       const slot = isRun(w) ? runSlot(c) : -1;
       if (slot >= 0){
         const name = c.blocks[slot].name, n = ctx.occurrence(c, slot), old = ctx.getEntryOn(name, d, n);
-        if (!typedIn(old)){ const e = runEntry(w); if (!ctx.putExerciseEntry(name, d, n, e)) return null; link.logs.push({ name, d, n, e }); }
+        const e = runEntry(w);
+        if (!typedIn(old)){ if (!ctx.putExerciseEntry(name, d, n, e)) return null; link.logs.push({ name, d, n, e }); }
+        else {
+          const add = blanks(old, e);
+          if (add){ if (!ctx.putExerciseEntry(name, d, n, Object.assign({}, old, add))) return null; link.logs.push({ name, d, n, e: add, blanks: true }); }
+        }
       }
       const idxs = ctx.checkable(c);
       // a day you've started ticking yourself says what you did better than the watch can
@@ -203,30 +222,79 @@ const WatchUI = (function(){
   function takeOut(link){
     (link.logs || []).forEach(l => {
       const now = ctx.getEntryOn(l.name, l.d, l.n);
-      if (now && Object.keys(l.e).every(k => String(now[k]) === String(l.e[k])) && FIELDS.every(k => !now[k] || l.e[k])) ctx.putExerciseEntry(l.name, l.d, l.n, null);
+      if (now && l.blanks){                                      // your own entry stays; only what was added comes out
+        const mine = Object.assign({}, now);
+        Object.keys(l.e).forEach(k => { if (String(mine[k]) === String(l.e[k])) delete mine[k]; });
+        ctx.putExerciseEntry(l.name, l.d, l.n, mine);
+      } else if (now && Object.keys(l.e).every(k => String(now[k]) === String(l.e[k])) && FIELDS.every(k => !now[k] || l.e[k])) ctx.putExerciseEntry(l.name, l.d, l.n, null);
     });
     Object.entries(link.ticks || {}).forEach(([d, idxs]) => idxs.forEach(i => { if (ctx.isChecked(d, i)) ctx.toggleChecked(d, i); }));
     if (link.run) ctx.removeRun(link.run);
   }
-  function forget(ids){ const v = done(); ids.forEach(id => { if (v.links[id]) takeOut(v.links[id]); delete v.links[id]; }); ctx.writeObj(DONE, v); ctx.refresh(); }
-  function save(){
-    const seen = done().links, list = showing.filter(w => !seen[w.id]), ids = [], days = new Set();
+  // Anything you take back is left for you to match: it's never filed by itself a second time.
+  function forget(ids){
+    const v = done();
+    if (!Store.isObj(v.ask)) v.ask = {};
+    ids.forEach(id => { if (v.links[id]){ takeOut(v.links[id]); v.ask[id] = 1; } delete v.links[id]; });
+    ctx.writeObj(DONE, v); ctx.refresh();
+  }
+  // Writes each one down, stopping at the first that can't be kept.
+  function record(list, to, auto){
+    const ids = [], days = new Set();
     for (const w of list){
-      const link = put(w, picks[w.id]);
+      const link = put(w, to(w));
       if (!link) break;                                          // storage is full, and the app has already said so
+      if (auto) link.auto = true;
       const v = done();
       v.links[w.id] = link;
       if (!ctx.writeObj(DONE, v)){ takeOut(link); break; }
       ids.push(w.id); (link.days || []).forEach(d => days.add(d));
     }
+    return { ids, days: [...days].sort() };
+  }
+  function save(){
+    const seen = done().links, got = record(showing.filter(w => !seen[w.id]), w => picks[w.id]);
     ctx.closeSheet(); ctx.refresh();
-    if (ids.length) ctx.toast(days.size ? `Saved to ${[...days].sort().map(when).join(' and ')}.` : 'Saved.', { ms: 12000, action: 'Undo', run: () => forget(ids) });
+    if (got.ids.length) ctx.toast(got.days.length ? `Saved to ${got.days.map(when).join(' and ')}.` : 'Saved.', { ms: 12000, action: 'Undo', run: () => forget(got.ids) });
+  }
+
+  /* ---------------- the ones with only one answer ---------------- */
+  // The day's own session, or null if there's any doubt: then it waits on the card for you.
+  function sure(w, list){
+    const d = dayOf(w), run = isRun(w);
+    if ((done().ask || {})[w.id] || ctx.isHoliday(d) || ctx.ownSession(d) || linkedDays().has(d)) return null;
+    if (list.filter(o => dayOf(o) === d && isRun(o) === run).length !== 1) return null;   // two that day: which was which?
+    const c = ctx.getContentFor(d);
+    if (!run) return c.sessionType === 'gym' && w.secs >= GYM_AT_LEAST ? [d] : null;
+    const slot = c.sessionType === 'run' ? runSlot(c) : -1;
+    if (slot < 0 || !w.km || leftOn(w)) return null;
+    const planned = c.blocks[slot].km;
+    if (!planned || Math.abs(w.km - planned) / planned > CLOSE_KM) return null;
+    const old = ctx.getEntryOn(c.blocks[slot].name, d, ctx.occurrence(c, slot)), e = runEntry(w);
+    if (old && (differs(old.distance, e.distance) || differs(old.mins, e.mins))) return null;
+    // added by hand with "+ Add a run": filing it too would count the distance twice
+    if (ctx.runsOn(d).some(r => !differs(r.km, w.km))) return null;
+    return d;
+  }
+  // Never while a panel is open or something is being typed: it waits for the next look.
+  function file(){
+    if (ctx.busy()) return;
+    ctx.flush();
+    const list = inbox(), answers = new Map();
+    list.forEach(w => { const to = sure(w, list); if (to) answers.set(w.id, to); });
+    if (!answers.size) return;
+    const got = record(list.filter(w => answers.has(w.id)), w => answers.get(w.id), true);
+    if (!got.ids.length) return;
+    ctx.refresh();
+    const what = got.ids.length === 1 ? `Filed your ${isRun(list.find(w => w.id === got.ids[0])) ? 'run' : 'gym session'} from ${when(got.days[0])}.`
+      : `Filed ${got.ids.length} workouts from your watch.`;
+    ctx.toast(what, { ms: 15000, action: 'Undo', run: () => forget(got.ids) });
   }
 
   /* ---------------- on the day itself ---------------- */
   function lineHTML(d){
     const mine = Object.entries(done().links).filter(([, l]) => (l.days || []).includes(d));
-    return mine.map(([id, l]) => `<div class="wa-line"><span class="wa-icon" aria-hidden="true">${ICON}</span><span>${esc(figures(l))}${dayOf(l) === d ? '' : `<small>Done ${when(dayOf(l))}${l.days.length > 1 ? `, with ${l.days.length - 1} other session${l.days.length > 2 ? 's' : ''}` : ''}</small>`}</span><button type="button" data-unlink="${esc(id)}">Undo</button></div>`).join('');
+    return mine.map(([id, l]) => `<div class="wa-line"><span class="wa-icon" aria-hidden="true">${ICON}</span><span>${esc(figures(l))}${l.auto ? '<small>Filed by itself. Undo to match it yourself.</small>' : ''}${dayOf(l) === d ? '' : `<small>Done ${when(dayOf(l))}${l.days.length > 1 ? `, with ${l.days.length - 1} other session${l.days.length > 2 ? 's' : ''}` : ''}</small>`}</span><button type="button" data-unlink="${esc(id)}">Undo</button></div>`).join('');
   }
   function wireLine(root){
     root.querySelectorAll('[data-unlink]').forEach(b => b.addEventListener('click', () => {
@@ -245,7 +313,7 @@ const WatchUI = (function(){
     ctx.writeObj(DONE, v);
   }
 
-  return { init: c => { ctx = c; }, draw, lineHTML, wireLine, swapDays, arrived, INBOX };
+  return { init: c => { ctx = c; }, draw, lineHTML, wireLine, swapDays, arrived, file, INBOX };
 })();
 
-(window.HYROX_FILES = window.HYROX_FILES || {})['watch'] = 'v18'; /* end hyrox v18 */
+(window.HYROX_FILES = window.HYROX_FILES || {})['watch'] = 'v19'; /* end hyrox v19 */
