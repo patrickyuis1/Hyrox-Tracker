@@ -517,7 +517,9 @@
   WatchUI.init(Object.assign({ known: d => !!DAY_INDEX[d], weekDates: d => weekOf(d).days.map(x => x.date), isRunLog: b => isRunLog(b), isHoliday, isDayComplete, isChecked, toggleChecked, ownSession, putExerciseEntry, closeSheet,
     checkable: checkableIndices, refresh: () => { if (currentTab === 'plan') renderAll(); else showTab(currentTab); },
     addRun: r => { const list = Store.readList(nsKey(RUNS_KEY)); return list.some(x => x && x.id === r.id) || Store.writeJSON(nsKey(RUNS_KEY), [...list, r]); },
-    removeRun: id => Store.writeJSON(nsKey(RUNS_KEY), Store.readList(nsKey(RUNS_KEY)).filter(x => !x || x.id !== id)) }, CTX));
+    removeRun: id => Store.writeJSON(nsKey(RUNS_KEY), Store.readList(nsKey(RUNS_KEY)).filter(x => !x || x.id !== id)),
+    runsOn: d => Store.readList(nsKey(RUNS_KEY)).filter(x => x && x.date === d), flush: () => flushPending(),
+    busy: () => !document.getElementById('sheet').hidden || /^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || '') }, CTX));
   HubSync.init(Object.assign({ profile: () => loadProfiles().find(p => p.id === getActiveProfileId()) }, CTX));
   const T = str => str || '';
 
@@ -2092,4 +2094,4 @@
   window.HYROX_BOOT = boot;      // started by index.html once every file has been checked
 })();
 
-(window.HYROX_FILES = window.HYROX_FILES || {})['app'] = 'v18'; /* end hyrox v18 */
+(window.HYROX_FILES = window.HYROX_FILES || {})['app'] = 'v19'; /* end hyrox v19 */
